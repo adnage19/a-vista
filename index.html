@@ -631,7 +631,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp .nt-answer:active{transform:scale(.97)}
 #noteApp .nt-answer.is-correct{background:#1e7257;border-color:#145340;color:#fff;box-shadow:0 3px 0 #0f4537;opacity:1}
 #noteApp .nt-answer.is-correct::after{content:"✓";position:absolute;top:4px;right:8px;font:800 13px/1 system-ui,sans-serif;color:#e4f4e8}
-#noteApp .nt-answer.is-wrong{background:var(--nt-warm);border-color:#cd8a58;color:#7a4421;box-shadow:0 2px 0 #efd6bd}
+#noteApp .nt-answer.is-wrong{background:repeating-linear-gradient(135deg,#fff3e5 0,#fff3e5 8px,#ffe8d0 8px,#ffe8d0 11px);border-color:#cd8a58;color:#7a4421;box-shadow:0 2px 0 #efd6bd}
 #noteApp .nt-answer:disabled{cursor:default}
 #noteApp .nt-answer:disabled:not(.is-correct){opacity:.52}
 #noteApp .nt-answer:focus-visible,#noteApp .nt-next:focus-visible,#noteApp .nt-restart:focus-visible,#noteApp .nt-end-round:focus-visible,#noteApp .nt-note-chip:focus-visible,#noteApp .nt-preset:focus-visible{outline:3px solid #bc7a22;outline-offset:3px;position:relative;z-index:2}
@@ -833,6 +833,42 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-restart{min-height:44px;height:44px;padding:0 20px;font-size:14px}
  #noteApp .nt-panel-body{gap:9px;padding:11px 14px 13px}
 }
+/* N2c — opcjonalny widok odpowiedzi na klawiaturze 1-oktawowej. */
+#noteApp .nt-answers[data-view="keyboard"]{display:block}
+#noteApp .nt-kb{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:700 / 180}
+#noteApp .nt-kb::before{content:"";display:block;width:100%;height:0;padding-top:25.7142857143%}
+#noteApp .nt-kb-svg{position:absolute;left:0;right:0;top:0;bottom:0;display:block;width:100%;height:100%;border-radius:18px;pointer-events:none;box-shadow:0 5px 14px rgba(12,44,36,.14)}
+#noteApp .nt-kb-caption{margin:5px 0 0;color:#5d746c;font:600 11.5px/1.35 system-ui,sans-serif;letter-spacing:.01em;text-align:center}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key{position:absolute;display:flex;flex:none;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:0;max-width:none;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:var(--nt-ink);box-shadow:none;font:inherit;line-height:1;text-transform:none;white-space:nowrap;appearance:none;-webkit-appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--white{z-index:1;align-items:flex-end;padding:0 1px clamp(2px,1.1vw,6px)}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--black{z-index:2;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(2px,1vw,5px) 1px}
+#noteApp .nt-kb-blocker{position:absolute;z-index:2;border-radius:10px;background:transparent;pointer-events:auto;cursor:default}
+#noteApp .nt-key-label{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:0;padding:1px 3px;border:1px solid #b7c7bc;border-radius:999px;background:#fffdf8;color:#143d34;font:700 clamp(10px,2.9vw,14px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.02em;white-space:nowrap;text-transform:none;box-shadow:0 1px 2px rgba(20,61,52,.18);pointer-events:none}
+#noteApp .nt-key--black .nt-key-label{border-color:#d8c592;background:#fff6df;color:#143d34;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+@media (hover:hover){
+ #noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:not(:disabled):not(.is-correct):not(.is-wrong):hover{background:transparent;border-color:transparent;box-shadow:none;transform:none}
+ #noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:not(:disabled):not(.is-correct):not(.is-wrong):hover .nt-key-label{border-color:#bc7a22;background:#fff9e8}
+}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:active{transform:none}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key.is-correct,
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key.is-wrong{background:transparent;border-color:transparent;color:var(--nt-ink);box-shadow:none}
+#noteApp .nt-answers[data-view="keyboard"] .nt-key.is-wrong .nt-key-label{border-color:#cd8a58;background:repeating-linear-gradient(135deg,#fff4e8 0,#fff4e8 5px,#ffd8b6 5px,#ffd8b6 9px);color:#632f10;box-shadow:0 0 0 2px rgba(205,138,88,.55),0 2px 3px rgba(80,35,10,.18)}
+#noteApp .nt-answers[data-view="keyboard"] .nt-key--black.is-wrong .nt-key-label{border-color:#e88b45;background:repeating-linear-gradient(135deg,#fff1e2 0,#fff1e2 5px,#ffc38a 5px,#ffc38a 9px);color:#3d1c09;box-shadow:0 0 0 2px rgba(232,139,69,.65),0 2px 4px rgba(0,0,0,.28)}
+#noteApp .nt-answers[data-view="keyboard"] .nt-key.is-correct .nt-key-label{border-color:#0f4537;background:#1e7257;color:#fff;box-shadow:0 2px 4px rgba(15,69,55,.32)}
+#noteApp .nt-answers[data-view="keyboard"] .nt-key.is-correct::after{content:"✓";position:static;top:auto;right:auto;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(11px,3.2vw,16px);height:clamp(11px,3.2vw,16px);border-radius:50%;background:#1e7257;color:#fff;font:800 clamp(8px,2.3vw,12px)/1 system-ui,sans-serif;letter-spacing:0;box-shadow:0 0 0 1.5px #fffdf8}
+#noteApp .nt-answers[data-view="keyboard"] .nt-key--black.is-correct::after{margin-top:auto}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:focus-visible{position:absolute;z-index:3;outline:3px solid #bc7a22;outline-offset:2px}
+@media screen and (max-height:620px) and (orientation:landscape){
+ #noteApp[data-answer-view="keyboard"] .nt-kb{height:86px;height:clamp(86px,22.5vh,108px);height:clamp(86px,22.5dvh,108px);width:auto;max-width:100%;aspect-ratio:700 / 180}
+ #noteApp[data-answer-view="keyboard"] .nt-kb::before{display:none}
+ #noteApp[data-answer-view="keyboard"] .nt-kb-caption{margin-top:1px;font-size:9.5px;line-height:1}
+ #noteApp[data-answer-view="keyboard"] #ntStaff[data-clef="grand"]{height:clamp(124px,36vh,150px);height:clamp(124px,36dvh,150px)}
+}
+@supports not (aspect-ratio:700 / 180){
+ @media screen and (max-height:620px) and (orientation:landscape){
+  #noteApp[data-answer-view="keyboard"] .nt-kb{width:clamp(334.44px,87.5vh,420px);width:clamp(334.44px,87.5dvh,420px)}
+ }
+}
 /* B3: stała szerokość prawej kolumny nagłówka niezależnie od #help/#focusBtn. */
 @media (min-width:781px) and (min-height:521px){
  html{scrollbar-gutter:stable}
@@ -957,7 +993,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 <details open><summary>Kolejność znaków na klawiaturze</summary><div id="pianos"></div></details>
 <details><summary>Wszystkie pary dur i moll</summary><div id="pairs"></div></details>
 <a id="bookPDF" href="#theory" download="Kompendium_tonacji.pdf">Pobierz kompendium PDF · 4 strony</a></div>
-<div id="noteApp" hidden data-animate="on" data-paused="true">
+<div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
  <div class="nt-intro">
   <div><p class="nt-eyebrow">Czytanie nut krok po kroku</p><h1>Poznaj nuty</h1></div>
   <p class="nt-intro-copy">Przyjrzyj się nutce, wybierz jej nazwę i ucz się we własnym tempie. Tu nie ma zegara ani punktów karnych.</p>
@@ -1004,6 +1040,12 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
       <option value="3">3 odpowiedzi</option>
       <option value="5">5 odpowiedzi</option>
       <option value="7">Wszystkie dostępne nazwy (maksymalnie 7)</option>
+     </select>
+    </label>
+    <label class="nt-field">Widok odpowiedzi
+     <select id="ntView" autocomplete="off">
+      <option value="tiles">Kafelki</option>
+      <option value="keyboard">Klawiatura (1 oktawa)</option>
      </select>
     </label>
     <label class="nt-field">Długość rundy
@@ -1107,7 +1149,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
       <div id="ntProgress" class="nt-progress" role="progressbar" aria-label="Postęp rundy" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="ntProgressFill" class="nt-progress-fill"></div></div>
       <h1 id="ntPrompt" class="nt-prompt">Jak nazywa się ta nuta?</h1>
       <div class="nt-staff-wrap"><svg id="ntStaff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 304" role="img" aria-label="Pięciolinia z jedną nutą"></svg></div>
-      <div id="ntAnswers" class="nt-answers" role="group" aria-labelledby="ntPrompt"></div>
+      <div id="ntAnswers" class="nt-answers" data-view="tiles" role="group" aria-labelledby="ntPrompt"></div>
       <div class="nt-actions">
        <p class="nt-mini-tip">Bez pośpiechu. Możesz próbować kilka razy.</p>
        <button id="ntNext" class="nt-next" type="button" disabled><span id="ntNextLabel">Następna nuta</span><span class="nt-next-arrow" aria-hidden="true">→</span></button>
@@ -5310,6 +5352,8 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  const ACCIDENTAL_MODES=Object.freeze(['none','sharps','flats','both']);
  const ACCIDENTAL_LABELS=Object.freeze({none:'Bez znaków',sharps:'Krzyżyki (♯)',flats:'Bemole (♭)',both:'Krzyżyki i bemole (♯, ♭)'});
  const ACCIDENTAL_SUFFIX=Object.freeze({none:'',sharps:'krzyżyki',flats:'bemole',both:'krzyżyki i bemole'});
+ const ANSWER_VIEWS=Object.freeze(['tiles','keyboard']);
+ const ANSWER_VIEW_LABELS=Object.freeze({tiles:'Kafelki',keyboard:'Klawiatura (1 oktawa)'});
  const SHARP_NAMES=Object.freeze(['Cis','Dis',null,'Fis','Gis','Ais',null]);
  const FLAT_NAMES=Object.freeze([null,'Des','Es',null,'Ges','As','B']);
  const STORAGE_KEY='avista.n1.v1';
@@ -5359,6 +5403,18 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  function isAlterable(step,mode){return accidentalsFor(step,mode).length>1;}
  function pitchClass(step,acc=0){return mod(SEMITONES[mod(step,7)]+Number(acc||0),12);}
+ const NAME_TO_PITCH_CLASS=(()=>{
+  const map=Object.create(null);
+  for(let i=0;i<LETTERS.length;i++){
+   map[LETTERS[i]]=SEMITONES[i];
+   if(SHARP_NAMES[i])map[SHARP_NAMES[i]]=(SEMITONES[i]+1)%12;
+   if(FLAT_NAMES[i])map[FLAT_NAMES[i]]=(SEMITONES[i]+11)%12;
+  }
+  return Object.freeze(map);
+ })();
+ function nameToPitchClass(name){
+  return typeof name==='string'&&Object.prototype.hasOwnProperty.call(NAME_TO_PITCH_CLASS,name)?NAME_TO_PITCH_CLASS[name]:null;
+ }
  function alterableCount(notes,mode){
   let count=0;
   for(const note of notes)if(isAlterable(note.step,mode))count++;
@@ -5582,12 +5638,13 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return Object.freeze({step,clef:safeClef,y,kind,zone,side,ordinal,label,hint});
  }
  function defaultSettings(){
-  return {clef:'treble',range:'first3',answerCount:3,roundLength:10,animations:true,accidentals:'none',
+  return {clef:'treble',range:'first3',answerCount:3,roundLength:10,animations:true,accidentals:'none',answerView:'tiles',
    custom:{treble:[...DEFAULT_CUSTOM.treble],bass:[...DEFAULT_CUSTOM.bass],grand:copyGrand(DEFAULT_CUSTOM.grand)}};
  }
  function cloneSettings(s){
   return {clef:s.clef,range:s.range,answerCount:s.answerCount,roundLength:s.roundLength,
    animations:s.animations,accidentals:ACCIDENTAL_MODES.includes(s.accidentals)?s.accidentals:'none',
+   answerView:ANSWER_VIEWS.includes(s.answerView)?s.answerView:'tiles',
    custom:{treble:s.custom.treble.slice(),bass:s.custom.bass.slice(),grand:copyGrand(s.custom.grand)}};
  }
  function normalizeSettings(raw){
@@ -5601,6 +5658,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   if(length===0||length===5||length===10||length===20)out.roundLength=length;
   if(typeof raw.animations==='boolean')out.animations=raw.animations;
   if(ACCIDENTAL_MODES.includes(raw.accidentals))out.accidentals=raw.accidentals;
+  if(ANSWER_VIEWS.includes(raw.answerView))out.answerView=raw.answerView;
   for(const clef of ['treble','bass']){
    const list=raw.custom&&Array.isArray(raw.custom[clef])?raw.custom[clef]:null;
    if(!list)continue;
@@ -5985,6 +6043,14 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   oops:'Nutka przekręca głowę i myśli nad odpowiedzią',
   celebrate:'Nutka tańczy z radości, wokół niej unoszą się gwiazdki'
  };
+ const WHITE_KEY_PCS=Object.freeze(LETTERS.map((_,i)=>SEMITONES[i]));
+ const BLACK_KEYS=Object.freeze([
+  Object.freeze({pc:1,center:100}),Object.freeze({pc:3,center:200}),
+  Object.freeze({pc:6,center:400}),Object.freeze({pc:8,center:500}),Object.freeze({pc:10,center:600})
+ ]);
+ const BLACK_KEY_BY_PC=new Map(BLACK_KEYS.map(key=>[key.pc,key]));
+ const KB_WHITE={top:10,height:162,width:100,radius:10};
+ const KB_BLACK={top:10,height:108,width:68,hitWidth:77,radius:10};
  function $(id){return document.getElementById(id);}
  function loadSettings(){
   try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return raw?normalizeSettings(raw):null;}
@@ -5996,7 +6062,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function cacheElements(){
   for(const [key,id] of Object.entries({
    app:'noteApp',panel:'ntPanel',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
-   customPresets:'ntCustomPresets',customGrid:'ntCustomGrid',customHelp:'ntCustomHelp',rangeNow:'ntRangeNow',choices:'ntChoices',
+   customPresets:'ntCustomPresets',customGrid:'ntCustomGrid',customHelp:'ntCustomHelp',rangeNow:'ntRangeNow',choices:'ntChoices',view:'ntView',
    round:'ntRound',anim:'ntAnim',mascot:'ntMascot',feedback:'ntFeedback',progressLabel:'ntProgressLabel',
    endRound:'ntEndRound',progress:'ntProgress',progressFill:'ntProgressFill',staff:'ntStaff',
    answers:'ntAnswers',next:'ntNext',nextLabel:'ntNextLabel',play:'ntPlay',summary:'ntSummary',
@@ -6030,14 +6096,17 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.range.value=settings.range;
   el.acc.value=settings.accidentals;
   el.choices.value=String(settings.answerCount);
+  el.view.value=settings.answerView;
   el.round.value=String(settings.roundLength);
   el.anim.checked=settings.animations;
+  el.app.dataset.answerView=settings.answerView;
+  el.answers.dataset.view=settings.answerView;
   applyAnimationSetting();
  }
  function readFormSettings(){
   return normalizeSettings({
    clef:el.clef.value,range:el.range.value,answerCount:el.choices.value,
-   roundLength:el.round.value,animations:el.anim.checked,accidentals:el.acc.value,custom:settings.custom
+   roundLength:el.round.value,animations:el.anim.checked,accidentals:el.acc.value,answerView:el.view.value,custom:settings.custom
   });
  }
  function renderCustomGrid(){
@@ -6097,6 +6166,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.customHelp.classList.remove('is-notice');
  }
  function commitSettings(next){
+  const beforeView=settings.answerView;
   const before=engine.snapshot();
   settings=normalizeSettings(next);
   applyAnimationSetting();
@@ -6107,8 +6177,15 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   if(after.roundId!==before.roundId){
    renderAll(after,{celebrate:false,focus:false});
    setMood('idle');
-  }else if(!settings.animations&&currentMood==='oops'){
-   setMood('idle');
+  }else{
+   if(beforeView!==settings.answerView&&after.phase==='playing'&&after.current){
+    renderAnswers(after);
+    reflectAnswers(after);
+    syncPositionHint(after);
+    progressState(after);
+    nextState(after);
+   }
+   if(!settings.animations&&currentMood==='oops')setMood('idle');
   }
  }
  function onSelectChange(){
@@ -6161,13 +6238,96 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.next.disabled=!s.current.solved;
   el.nextLabel.textContent=s.roundLength>0&&s.questionIndex+1>=s.roundLength?'Zobacz wynik':'Następna nuta';
  }
+ const kbPercent=(value,total)=>((value/total)*100).toFixed(4)+'%';
+ function setKeyGeometry(node,x,y,width,height){
+  node.style.left=kbPercent(x,700);
+  node.style.top=kbPercent(y,180);
+  node.style.width=kbPercent(width,700);
+  node.style.height=kbPercent(height,180);
+ }
+ function makeAnswerButton(name,view,pc){
+  const b=document.createElement('button');b.type='button';
+  b.dataset.answer=name;b.setAttribute('aria-label',name);
+  if(view==='keyboard'){
+   b.className='nt-answer nt-key';b.dataset.pitchClass=String(pc);
+   const label=document.createElement('span');label.className='nt-key-label';label.textContent=name;b.append(label);
+  }else{
+   b.className='nt-answer'+(name.length>1?' is-long':'');b.textContent=name;
+  }
+  return b;
+ }
+ function whiteKeyPath(x){
+  const top=KB_WHITE.top,bottom=top+KB_WHITE.height,r=KB_WHITE.radius,right=x+KB_WHITE.width;
+  return 'M'+x+' '+top+' H'+right+' V'+(bottom-r)+' Q'+right+' '+bottom+' '+(right-r)+' '+bottom+' H'+(x+r)+' Q'+x+' '+bottom+' '+x+' '+(bottom-r)+' Z';
+ }
+ function keyboardSvg(activePcs){
+  let svg='<svg class="nt-kb-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" aria-hidden="true" focusable="false">';
+  svg+='<defs><clipPath id="ntKbClip"><rect x="0" y="0" width="700" height="180" rx="18"/></clipPath></defs>';
+  svg+='<rect x="0" y="0" width="700" height="180" rx="18" fill="#143d34"/><g clip-path="url(#ntKbClip)">';
+  WHITE_KEY_PCS.forEach((pc,i)=>{
+   const active=activePcs.has(pc);
+   svg+='<path class="nt-kb-key nt-kb-key--white '+(active?'is-active':'is-inactive')+'" data-pitch-class="'+pc+'" d="'+whiteKeyPath(i*KB_WHITE.width)+'" fill="'+(active?'#fffdf8':'#ece8dc')+'" stroke="#a7a290" stroke-width="1.2"/>';
+  });
+  BLACK_KEYS.forEach(key=>{
+   const active=activePcs.has(key.pc),x=key.center-KB_BLACK.width/2;
+   svg+='<rect class="nt-kb-key nt-kb-key--black '+(active?'is-active':'is-inactive')+'" data-pitch-class="'+key.pc+'" x="'+x+'" y="'+KB_BLACK.top+'" width="'+KB_BLACK.width+'" height="'+KB_BLACK.height+'" rx="'+KB_BLACK.radius+'" fill="'+(active?'#1c2d29':'#5d6b65')+'" stroke="'+(active?'#0e221d':'#708079')+'" stroke-width="1.2"/>';
+  });
+  svg+='</g><rect x="1.5" y="1.5" width="697" height="177" rx="17" fill="none" stroke="#d7a746" stroke-width="3"/></svg>';
+  return svg;
+ }
+ function buildKeyboard(q){
+  const byPc=new Map();
+  for(const name of q.options){
+   const pc=nameToPitchClass(name);
+   if(Number.isInteger(pc)&&!byPc.has(pc))byPc.set(pc,name);
+  }
+  const kb=document.createElement('div');kb.className='nt-kb';
+  kb.innerHTML=keyboardSvg(new Set(byPc.keys()));
+  for(const [pc,name] of [...byPc.entries()].sort((a,b)=>a[0]-b[0])){
+   const black=BLACK_KEY_BY_PC.get(pc);
+   const btn=makeAnswerButton(name,'keyboard',pc);
+   if(black){
+    btn.classList.add('nt-key--black');
+    setKeyGeometry(btn,black.center-KB_BLACK.hitWidth/2,KB_BLACK.top,KB_BLACK.hitWidth,KB_BLACK.height);
+   }else{
+    btn.classList.add('nt-key--white');
+    setKeyGeometry(btn,WHITE_KEY_PCS.indexOf(pc)*KB_WHITE.width,KB_WHITE.top,KB_WHITE.width,KB_WHITE.height);
+   }
+   kb.append(btn);
+  }
+  for(const black of BLACK_KEYS){
+   if(byPc.has(black.pc))continue;
+   const blocker=document.createElement('span');
+   blocker.className='nt-kb-blocker';blocker.setAttribute('aria-hidden','true');blocker.dataset.pitchClass=String(black.pc);
+   setKeyGeometry(blocker,black.center-KB_BLACK.width/2,KB_BLACK.top,KB_BLACK.width,KB_BLACK.height);
+   kb.append(blocker);
+  }
+  return kb;
+ }
+ function renderAnswers(s){
+  const q=s.current,view=settings.answerView;
+  el.answers.replaceChildren();
+  el.answers.dataset.view=view;
+  if(view==='keyboard'){
+   el.answers.append(buildKeyboard(q));
+   const caption=document.createElement('p');caption.className='nt-kb-caption';caption.textContent='Układ dźwięków w jednej oktawie';
+   el.answers.append(caption);
+  }else{
+   for(const name of q.options)el.answers.append(makeAnswerButton(name,'tiles'));
+  }
+  el.answers.dataset.count=String(q.options.length);
+  el.answers.dataset.key=s.roundId+':'+s.questionIndex+':'+q.id;
+ }
  function reflectAnswers(s){
   const q=s.current;
   for(const b of el.answers.querySelectorAll('.nt-answer')){
    const name=b.dataset.answer;
+   const correct=q.solved&&name===q.name;
+   const wrong=!q.solved&&q.wrongNames.includes(name);
    b.disabled=q.solved;
-   b.classList.toggle('is-correct',q.solved&&name===q.name);
-   b.classList.toggle('is-wrong',!q.solved&&q.wrongNames.includes(name));
+   b.classList.toggle('is-correct',correct);
+   b.classList.toggle('is-wrong',wrong);
+   b.setAttribute('aria-label',correct?name+' — poprawna odpowiedź':wrong?name+' — niepoprawna odpowiedź':name);
   }
  }
  function syncPositionHint(s){
@@ -6190,13 +6350,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.staff.dataset.step=String(q.step);
   el.staff.dataset.acc=String(q.acc);
   el.staff.setAttribute('aria-label',grand?'Wielka pięciolinia z jedną nutą. Klucz wiolinowy i basowy.':'Pięciolinia z jedną nutą. Klucz '+(bass?'basowy':'wiolinowy')+'.');
-  el.answers.replaceChildren();
-  for(const name of q.options){
-   const b=document.createElement('button');b.type='button';b.className='nt-answer'+(name.length>1?' is-long':'');
-   b.dataset.answer=name;b.textContent=name;el.answers.append(b);
-  }
-  el.answers.dataset.count=String(q.options.length);
-  el.answers.dataset.key=s.roundId+':'+s.questionIndex+':'+q.id;
+  renderAnswers(s);
   setFeedback(IDLE_MESSAGE,'idle');
   setMood('idle');
   reflectAnswers(s);
@@ -6331,6 +6485,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.range.addEventListener('change',onSelectChange);
   el.acc.addEventListener('change',onSelectChange);
   el.choices.addEventListener('change',onSelectChange);
+  el.view.addEventListener('change',onSelectChange);
   el.round.addEventListener('change',onSelectChange);
   el.anim.addEventListener('change',()=>commitSettings(readFormSettings()));
   el.customPresets.addEventListener('click',onPresetClick);
@@ -6377,8 +6532,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  // Publiczny, niewielki punkt zaczepienia dla przyszłych rozszerzeń:
  // np. dźwięk po zdarzeniu 'correct', statystyki po 'answer'/'finish'.
  const api={
-  version:'N2b',storageKey:STORAGE_KEY,
-  labels:Object.freeze({letters:LETTERS,ranges:RANGE_LABELS,accidentals:ACCIDENTAL_LABELS}),
+  version:'N2c',storageKey:STORAGE_KEY,
+  answerViews:ANSWER_VIEWS,
+  labels:Object.freeze({letters:LETTERS,ranges:RANGE_LABELS,accidentals:ACCIDENTAL_LABELS,answerViews:ANSWER_VIEW_LABELS}),
   accidentals:Object.freeze({modes:ACCIDENTAL_MODES,labels:ACCIDENTAL_LABELS,
    sharps:Object.freeze(SHARP_NAMES.filter(Boolean)),flats:Object.freeze(FLAT_NAMES.filter(Boolean))}),
   catalog:CATALOG,
@@ -6389,6 +6545,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   presetSteps,
   pitchLabel,
   pitchClass,
+  nameToPitchClass,
   expandNotes:activeNotesFor,
   createEngine,
   notation:Object.freeze({staff:STAFF,grandStaff:STAFF_GRAND,make:renderStaffMarkup,hintBox,hintMarkup}),
