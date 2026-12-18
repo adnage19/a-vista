@@ -1,0 +1,75 @@
+# A vista — mapa projektu
+
+Aplikacja działa bez etapu kompilacji. `index.html` zawiera interfejs, CSS, kolejne skrypty JavaScript, grafikę SVG i osadzony PDF. Moduły poniżej to obszary tego samego pliku. Zachowaj kolejność inicjalizacji skryptów i identyfikatory DOM używane przez kontrolki.
+
+## Jak znaleźć właściwy fragment
+
+Szukaj po nazwach funkcji. Przy powtarzających się nazwach, np. `render` i `reset`, sprawdź otaczający moduł. Przykład wyszukania odwołań bez wypisywania długich linii z danymi:
+
+```sh
+grep -nE 'generateExercise|generateHandDialogue|generateLeftHand' index.html | cut -c1-160
+```
+
+Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:application/pdf;base64,` przy analizie i nie przepisuj go przy edycji.
+
+## Nawigacja i ustawienia
+
+`switchTo(t)` przełącza widoki. Dla zakładki `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
+
+| Obszar | Klucz localStorage | Odczyt i zapis |
+| --- | --- | --- |
+| Ruchome nuty | `avista-v2` | `pref`, `saved`, `save()` |
+| Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
+| Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
+
+Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
+
+## Generatory i przepływ danych
+
+### Ruchome nuty
+
+`prepare()` przygotowuje ćwiczenie. `extend()` uzupełnia strumień `notes` z użyciem generatora losowego `streamRandom`. Reguł długości szukaj w `rhythm()`. Położenie nut na ekranie wyznaczają `movingPositions()` i `draw()`, a symbole rysuje `drawNotes()`.
+
+### Studio i dialog rąk
+
+W module `Duet` zacznij od `preparePiece()` i `make()`. Ta ostatnia przekazuje wybory z interfejsu do `Studio.generateExercise()`. Sprawdź mapowanie poziomu na `grade`, tonacji na `keyId` oraz oddzielne pole metrum `pieceMeter`.
+
+- **Akompaniament** (`handMode === 'accomp'`). Wewnętrzne `arrange()` tworzy prawą rękę przez `melody()`, stosuje `spelling()`, a następnie przekazuje `rhBars` i progresję do `generateLeftHand()`. Zmiana melodii może więc wpłynąć też na lewą rękę.
+- **Tryby mixed i dialogue**. `generateExercise()` kieruje je do `generateHandDialogue()`. Funkcja korzysta również z generatora akompaniamentu. Przy zmianie rozgałęzienia sprawdź wewnętrzne wywołanie `generateExercise()` i opcję `rawLegacy`.
+- **Rytm i trudność**. Punkty wejścia to `GRADE_LEVELS`, `METERS`, `getRhRhythmTemplates()`, `rhythmAllowed()` i `rhythmPlan()`. Zachowaj zgodność długości obu partii z metrum, także w 6/8.
+- **Ekspresja, znaki i palcowanie**. Po wygenerowaniu obu rąk ćwiczenie domykają `resolveMeasureAccidentals()`, `assignExpression()` (łuki, dynamika, widełki), `fingers()` oraz `setEnding()` (pauza na końcu melodii).
+
+## Rytownictwo i audio
+
+Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBars`, `lhBars` i `meterInfo`. Gdy błąd dotyczy jednej nuty, porównaj jej dane z obrazem i dźwiękiem przed zmianą generatora.
+
+- **Partytura SVG**. `renderGrandStaffSVG()` składa zapis obu pięciolinii. Rozstaw sprawdzaj w `measurePlan()`, grupowanie belek w `buildBeamGroups()`, znaki w `signLayout()`, a rysowanie w `renderMeasureEvents()`. Po zmianie geometrii sprawdź też wydruk i zmianę szerokości okna.
+- **Czas**. Ruchome nuty używają ósemek, Studio szesnastek, a zegar uderzeń. Przeliczenia dla 6/8 znajdziesz w `movingBar`, `movingBeat`, `movingCount` i `Studio.METERS`.
+- **Web Audio**. `unlockAudio()` korzysta z `sharedAudio.unlock()`. W trybie ruchomym sprawdź `schedule()`, `planClicks()` i `frame()`. W Studio `DuetPlayer` planuje dźwięki przez `schedulePianoNote()`. `hidePlayback()` zatrzymuje oba tryby i usypia audio.
+
+## Poznaj nuty
+
+Osobny skrypt udostępnia `window.PoznajNuty`. `notesFor()` i `materialNotes()` określają dostępne nuty. W `createEngine()` szukaj kolejki pytań (`refill`, `drawStep`), budowy pytania (`makeQuestion`) i stanu rundy (`snapshot`). Widok korzysta z `renderStaffMarkup()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
+
+## Tonacje
+
+Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualizację kolejności znaków na klawiaturze (`piano()`) oraz pobieranie osadzonego kompendium PDF (`#bookPDF`, `ensurePdfUrl()`).
+
+## Testy dobrane do zmiany
+
+| Zmiana | Minimalna kontrola |
+| --- | --- |
+| Generator | Wygeneruj kilka przykładów dla zmienionej reguły i wariantu kontrolnego. Porównaj sumy czasów w taktach obu rąk, zakresy i pauzy. |
+| Rytownictwo | Sprawdź gęsty takt ze znakami i belkami na wąskim i szerokim ekranie. |
+| Audio | Uruchom po geście użytkownika, zmień tempo, zatrzymaj i wznów. Sprawdź synchronizację oraz ciszę po opuszczeniu widoku. |
+| Poznaj nuty | Wybierz własny zestaw, odpowiedz poprawnie i błędnie, zakończ rundę i wróć do zakładki. |
+| Ustawienia | Zmień opcję, przełącz widok i przeładuj stronę. Sprawdź też starszy zapis. |
+
+## PWA — procedura wydania
+
+`index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
+
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość. Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
+3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa wszystkie cache o innej nazwie w tym samym originie i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
+4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
