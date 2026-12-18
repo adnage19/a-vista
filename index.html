@@ -713,7 +713,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media (min-width:1180px){
  #noteApp .nt-workspace{grid-template-columns:minmax(274px,304px) minmax(0,1fr);gap:20px}
  #noteApp .nt-workspace:has(#ntPanel:not([open])){grid-template-columns:minmax(0,1fr)}
- #noteApp .nt-panel[open]{position:sticky;top:10px;max-height:calc(100dvh - 24px);overflow:auto}
+ #noteApp .nt-panel[open]{position:sticky;top:10px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
 }
 @media (max-width:860px){
  #noteApp .nt-intro{align-items:flex-start;flex-direction:column;gap:5px}
@@ -757,6 +757,8 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media (max-width:560px){
  #noteApp{margin:6px 0 18px}
  #noteApp .nt-intro{display:none}
+ #noteApp .nt-answer.is-long.is-correct{padding-left:4px;padding-right:14px}
+ #noteApp .nt-answer.is-long.is-correct::after{top:3px;right:5px;font-size:11px}
  #noteApp .nt-answers[data-count="5"] .nt-answer,
  #noteApp .nt-answers[data-count="6"] .nt-answer{flex:0 1 calc((100% - 14px)/3);min-width:56px;max-width:112px}
  #noteApp .nt-answers[data-count="7"] .nt-answer{flex:0 1 calc((100% - 21px)/4);min-width:50px;max-width:96px}
@@ -812,7 +814,8 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-progress-head #ntEndRound{position:absolute;left:11px;bottom:5px;width:114px;min-height:44px;height:44px;padding:0 5px;font-size:11px;z-index:2}
  #noteApp .nt-prompt{margin:0 0 1px;font-size:clamp(18px,3vw,22px);line-height:1.1}
  #noteApp .nt-staff-wrap{margin:0 0 2px;padding:0 2px;border-radius:13px}
- #noteApp #ntStaff{width:auto;max-width:100%;height:clamp(134px,37dvh,175px);margin:0 auto}
+ #noteApp #ntStaff{width:auto;max-width:100%;height:clamp(134px,37vh,175px);height:clamp(134px,37dvh,175px);margin:0 auto}
+ #noteApp #ntStaff[data-clef="grand"]{width:auto;max-width:100%;height:clamp(155px,46vh,195px);height:clamp(155px,46dvh,195px)}
  #noteApp .nt-answers{gap:5px;margin-bottom:2px}
  #noteApp .nt-answer{min-height:44px;height:44px;padding:2px 7px;border-width:1px 1px 3px;border-radius:12px;font-size:24px}
  #noteApp .nt-answer.is-correct::after{top:2px;right:5px;font-size:10px}
@@ -6264,7 +6267,10 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   if(result.kind==='correct'){
    setFeedback(result.praise,'happy');
    setMood('happy');
-   if(active)el.next.focus({preventScroll:true});
+   if(active){
+    el.next.focus({preventScroll:true});
+    if(typeof el.next.scrollIntoView==='function')el.next.scrollIntoView({block:'nearest'});
+   }
   }else{
    const hint=s.current.hintShown?positionInfo(s.current.step,s.current.clef,{grand:s.settings.clef==='grand',acc:s.current.acc,accidentals:s.settings.accidentals}).hint:null;
    setFeedback(hint||'Spróbuj jeszcze raz!','try');
@@ -6309,9 +6315,11 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   }
   if(settings.accidentals!=='none')return;
   let letter=null;
-  const byCode=/^Key([CDEFGAH])$/.exec(event.code||'');
-  if(byCode)letter=byCode[1];
-  else if(typeof event.key==='string'&&/^[CDEFGAHcdefgah]$/.test(event.key))letter=event.key.toUpperCase();
+  if(typeof event.key==='string'&&/^[a-z]$/i.test(event.key))letter=event.key.toUpperCase();
+  else{
+   const byCode=/^Key([CDEFGAH])$/.exec(event.code||'');
+   if(byCode)letter=byCode[1];
+  }
   if(!letter)return;
   const btn=[...el.answers.querySelectorAll('.nt-answer')].find(b=>b.dataset.answer===letter);
   if(!btn)return;
