@@ -609,6 +609,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp .nt-prompt{margin:0 0 7px;color:var(--nt-ink);font-size:clamp(22px,2.3vw,30px);font-weight:400;line-height:1.18;letter-spacing:-.018em}
 #noteApp .nt-staff-wrap{width:100%;margin:0 0 12px;padding:2px 4px;border:1px solid #e7dfce;border-radius:18px;background:linear-gradient(180deg,#fffdf8,#fbf6e9);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
 #noteApp #ntStaff{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;overflow:visible}
+#noteApp #ntStaff[data-clef="grand"]{width:100%;max-width:472px;height:auto}
+#noteApp .nt-clef-group h3{margin:14px 0 6px;font:700 14px/1.3 system-ui,sans-serif;color:var(--nt-green)}
+#noteApp .nt-clef-group .nt-octave-notes{grid-template-columns:repeat(auto-fit,44px)}
 #noteApp #ntStaff .nt-note path{stroke:#111}
 #noteApp #ntStaff .nt-hint-layer{pointer-events:none}
 #noteApp .nt-answers{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%;margin:0 0 13px}
@@ -959,7 +962,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
    <summary><span class="nt-panel-title"><span class="nt-panel-kicker">Dla nauczyciela</span>Ustawienia nauczyciela</span><span class="nt-panel-chev" aria-hidden="true"></span></summary>
    <div class="nt-panel-body">
     <label class="nt-field">Klucz
-     <select id="ntClef" autocomplete="off"><option value="treble">Wiolinowy</option><option value="bass">Basowy</option></select>
+     <select id="ntClef" autocomplete="off"><option value="treble">Wiolinowy</option><option value="bass">Basowy</option><option value="grand">Wielka pięciolinia</option></select>
     </label>
     <label class="nt-field">Zakres materiału
      <select id="ntRange" autocomplete="off">
@@ -5301,7 +5304,14 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   ledger:'Nuty z liniami dodanymi',
   custom:'Zakres własny'
  });
- const DEFAULT_CUSTOM=Object.freeze({treble:Object.freeze([28,29,30]),bass:Object.freeze([21,22,23])});
+ const GRAND_LABELS=Object.freeze({...RANGE_LABELS,
+  first3:'Okolice c¹ (po 3 nuty)',next5:'Pozycja przy c¹ (po 5 nut)',
+  octave:'Dwie oktawy (c–c²)',staff:'Nuty na pięcioliniach'
+ });
+ const GRAND_PRESETS={triad:'Trójdźwięki C–E–G',lines:'Linie obu pięciolinii',
+  spaces:'Pola obu pięciolinii',all:'Wszystkie (34)'};
+ const DEFAULT_CUSTOM=Object.freeze({treble:Object.freeze([28,29,30]),bass:Object.freeze([21,22,23]),
+  grand:Object.freeze({treble:Object.freeze([28,29,30]),bass:Object.freeze([26,27,28])})});
  const PITCH_KEY=Object.freeze({f:0,t:0,alter:Object.freeze([0,0,0,0,0,0,0])});
  const ORD_DAT=Object.freeze(['','pierwszej','drugiej','trzeciej','czwartej','piątej','szóstej']);
  const ORD_ACC=Object.freeze(['','pierwszą','drugą','trzecią','czwartą','piątą','szóstą']);
@@ -5327,11 +5337,17 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  // 17 naturalnych wysokości w każdym kluczu. C4 (c¹) występuje w obu jako
  // wspólny punkt odniesienia. Wiolinowy: a–c³ (A3–C6), basowy: C–e¹ (C2–E4).
- const CATALOG=Object.freeze({
-  treble:Object.freeze(Array.from({length:17},(_,i)=>makeNote('treble',26+i))),
-  bass:Object.freeze(Array.from({length:17},(_,i)=>makeNote('bass',14+i)))
- });
+ const treble=Object.freeze(Array.from({length:17},(_,i)=>makeNote('treble',26+i)));
+ const bass=Object.freeze(Array.from({length:17},(_,i)=>makeNote('bass',14+i)));
+ const CATALOG=Object.freeze({treble,bass,grand:Object.freeze([...treble,...bass])});
  const RANGE_SPECS=Object.freeze({
+  grand:Object.freeze({
+   first3:{treble:[28,30],bass:[26,28]},
+   next5:{treble:[28,32],bass:[24,28]},
+   octave:{treble:[28,35],bass:[21,28]},
+   staff:{treble:[29,39],bass:[17,27]},
+   ledger:{ledger:true}
+  }),
   treble:Object.freeze({
    first3:Object.freeze({lo:28,hi:30}),
    next5:Object.freeze({lo:28,hi:32}),
@@ -5351,7 +5367,19 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function pitchLabel(step){
   return pitch(step,PITCH_KEY);
  }
+ function copyGrand(g){
+  return {treble:g.treble.slice(),bass:g.bass.slice()};
+ }
+ function validGrand(raw){
+  if(!Array.isArray(raw?.treble)||!Array.isArray(raw?.bass))return null;
+  const picked=CATALOG.grand.filter(n=>raw[n.clef].includes(n.step));
+  if(new Set(picked.map(n=>n.name)).size<2)return null;
+  const steps=clef=>picked.filter(n=>n.clef===clef).map(n=>n.step);
+  const treble=steps('treble'),bass=steps('bass');
+  return treble.length&&bass.length?{treble,bass}:null;
+ }
  function validCustomSteps(clef,list){
+  if(clef==='grand')return validGrand(list);
   const safeClef=clef==='bass'?'bass':'treble';
   if(!Array.isArray(list))return null;
   const byStep=new Map(CATALOG[safeClef].map(n=>[n.step,n]));
@@ -5363,6 +5391,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return CATALOG[clef].filter(n=>DEFAULT_CUSTOM[clef].includes(n.step));
  }
  function presetSteps(clef,id){
+  if(clef==='grand')return {treble:presetSteps('treble',id),bass:presetSteps('bass',id)};
   const safeClef=clef==='bass'?'bass':'treble',all=CATALOG[safeClef];
   const yOf=n=>((safeClef==='bass'?22:34)-n.step)/2;
   if(id==='all')return all.map(n=>n.step);
@@ -5375,6 +5404,18 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return [];
  }
  function notesFor(clef,range,custom){
+  if(clef==='grand'){
+   if(range==='custom'){
+    const selected=validGrand(custom?.grand)||DEFAULT_CUSTOM.grand;
+    return CATALOG.grand.filter(n=>selected[n.clef].includes(n.step));
+   }
+   const spec=RANGE_SPECS.grand[range]||RANGE_SPECS.grand.first3;
+   return CATALOG.grand.filter(n=>{
+    if(spec.ledger)return n.ledgerLines>0;
+    const [lo,hi]=spec[n.clef];
+    return n.step>=lo&&n.step<=hi;
+   });
+  }
   const safeClef=clef==='bass'?'bass':'treble';
   const all=CATALOG[safeClef];
   if(range==='custom'){
@@ -5401,7 +5442,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  // Podpowiedź edukacyjna: opisuje wyłącznie położenie w pięciolinii.
  // Nie zawiera nazwy dźwięku, numeru oktawy ani odniesienia do przycisków.
- function positionInfo(step,clef){
+ function positionInfo(step,clef,options={}){
   const safeClef=clef==='bass'?'bass':'treble';
   const y=((safeClef==='bass'?22:34)-step)/2;
   let kind,zone,ordinal,label,hint;
@@ -5456,20 +5497,25 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    }
   }
   const side=(zone==='ledger-below'||zone==='outside-below')?'below':(zone==='ledger-above'||zone==='outside-above')?'above':'staff';
+  if(options.grand){
+   const prefix=safeClef==='bass'?'Dolna pięciolinia (klucz basowy): ':'Górna pięciolinia (klucz wiolinowy): ';
+   hint=prefix+hint;
+   label=prefix+label;
+  }
   return Object.freeze({step,clef:safeClef,y,kind,zone,side,ordinal,label,hint});
  }
  function defaultSettings(){
   return {clef:'treble',range:'first3',answerCount:3,roundLength:10,animations:true,
-   custom:{treble:[...DEFAULT_CUSTOM.treble],bass:[...DEFAULT_CUSTOM.bass]}};
+   custom:{treble:[...DEFAULT_CUSTOM.treble],bass:[...DEFAULT_CUSTOM.bass],grand:copyGrand(DEFAULT_CUSTOM.grand)}};
  }
  function cloneSettings(s){
   return {clef:s.clef,range:s.range,answerCount:s.answerCount,roundLength:s.roundLength,
-   animations:s.animations,custom:{treble:s.custom.treble.slice(),bass:s.custom.bass.slice()}};
+   animations:s.animations,custom:{treble:s.custom.treble.slice(),bass:s.custom.bass.slice(),grand:copyGrand(s.custom.grand)}};
  }
  function normalizeSettings(raw){
   const out=defaultSettings();
   if(!raw||typeof raw!=='object')return out;
-  out.clef=raw.clef==='bass'?'bass':'treble';
+  if(['treble','bass','grand'].includes(raw.clef))out.clef=raw.clef;
   out.range=Object.prototype.hasOwnProperty.call(RANGE_LABELS,raw.range)?raw.range:out.range;
   const count=Number(raw.answerCount);
   if(count===3||count===5||count===7)out.answerCount=count;
@@ -5482,10 +5528,11 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    const picked=validCustomSteps(clef,list);
    if(picked)out.custom[clef]=picked;
   }
+  out.custom.grand=validGrand(raw.custom?.grand)||out.custom.grand;
   return out;
  }
  function gameplaySignature(s){
-  return JSON.stringify([s.clef,s.range,s.answerCount,s.roundLength,s.custom.treble,s.custom.bass]);
+  return JSON.stringify([s.clef,s.range,s.answerCount,s.roundLength,s.custom.treble,s.custom.bass,s.custom.grand]);
  }
 
  function createEngine(options={}){
@@ -5493,7 +5540,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   let settings=normalizeSettings(options.settings||defaultSettings());
   const listeners=new Map();
   let roundSerial=0,phase='playing',roundIndex=0,solvedCount=0,firstTryCount=0,starsCount=0;
-  let bag=[],lastStep=null,current=null,wrongTotal=0;
+  let bag={},balance=0,streak=0,lastId=null,current=null,wrongTotal=0;
 
   function shuffle(arr){
    for(let i=arr.length-1;i>0;i--){
@@ -5513,38 +5560,51 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   function materialNotes(){
    return notesFor(settings.clef,settings.range,settings.custom);
   }
-  function refill(notes){
-   bag=notes.map(n=>n.step);
-   shuffle(bag);
-   // Koniec worka nie może powtórzyć nuty, od której zaczął się poprzedni
-   // cykl. Przy jednym wyborze powtórka jest oczywiście jedyną możliwością.
-   if(bag.length>1&&bag[bag.length-1]===lastStep){
-    const j=randomInt(bag.length-1);
-    const tmp=bag[j];bag[j]=bag[bag.length-1];bag[bag.length-1]=tmp;
+  // Losujemy klucz, potem pełny identyfikator z jego worka. Dla równych
+  // zakresów kończymy oba worki przed powtórzeniem cyklu materiału.
+  function drawId(notes){
+   let clef=settings.clef;
+   if(clef==='grand'){
+    const upper=notes.filter(n=>n.clef==='treble');
+    const lower=notes.filter(n=>n.clef==='bass');
+    const symmetric=upper.length===lower.length;
+    if(symmetric&&!bag.treble.length&&!bag.bass.length){
+     bag.treble=shuffle(upper.map(n=>n.id));
+     bag.bass=shuffle(lower.map(n=>n.id));
+    }
+    const available=(pool,side)=>!(pool.length===1&&pool[0].id===lastId)&&
+     (!symmetric||bag[side].length);
+    // Dodatnie wartości oznaczają przewagę lub serię klucza wiolinowego.
+    if(!available(upper,'treble'))clef='bass';
+    else if(!available(lower,'bass'))clef='treble';
+    else if(balance>=2||streak>=3)clef='bass';
+    else if(balance<=-2||streak<=-3)clef='treble';
+    else clef=randomInt(2)?'bass':'treble';
+    const sign=clef==='treble'?1:-1;
+    balance+=sign;
+    streak=streak*sign>0?streak+sign:sign;
    }
-  }
-  function drawStep(notes){
-   if(!bag.length)refill(notes);
-   let step=bag.pop();
-   if(step===lastStep&&notes.length>1&&bag.length){
-    const alt=bag.findIndex(v=>v!==lastStep);
-    if(alt>=0){const tmp=bag[alt];bag[alt]=step;step=tmp;}
+   if(!bag[clef].length)bag[clef]=shuffle(notes.filter(n=>n.clef===clef).map(n=>n.id));
+   const ids=bag[clef];
+   if(ids.length>1&&ids.at(-1)===lastId){
+    const j=randomInt(ids.length-1);
+    [ids[j],ids[ids.length-1]]=[ids.at(-1),ids[j]];
    }
-   lastStep=step;
-   return step;
+   lastId=ids.pop();
+   return lastId;
   }
-  function makeQuestion(step){
-   const notes=materialNotes();
-   const target=notes.find(n=>n.step===step)||notes[0];
+  function makeQuestion(id,notes){
+   const target=notes.find(n=>n.id===id);
    const distinct=[];
    for(const n of notes)if(!distinct.includes(n.name))distinct.push(n.name);
    const wanted=Math.min(settings.answerCount,distinct.length);
    const others=shuffle(distinct.filter(n=>n!==target.name));
    const options=shuffle([target.name,...others.slice(0,Math.max(0,wanted-1))]);
-   return {step:target.step,name:target.name,options,attempts:0,solved:false,wrongNames:[],hintShown:false};
+   return {id:target.id,clef:target.clef,step:target.step,name:target.name,options,attempts:0,solved:false,wrongNames:[],hintShown:false};
   }
   function nextQuestion(){
-   current=makeQuestion(drawStep(materialNotes()));
+   const notes=materialNotes();
+   current=makeQuestion(drawId(notes),notes);
   }
   function snapshot(){
    const notes=materialNotes();
@@ -5553,16 +5613,16 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
     questionNumber:phase==='playing'?roundIndex+1:null,questionIndex:roundIndex,
     solved:solvedCount,firstTry:firstTryCount,stars:starsCount,
     maxStars:settings.roundLength>0?settings.roundLength*2:null,wrongAttempts:wrongTotal,
-    current:current?{step:current.step,name:current.name,options:current.options.slice(),attempts:current.attempts,
+    current:current?{id:current.id,clef:current.clef,step:current.step,name:current.name,options:current.options.slice(),attempts:current.attempts,
      solved:current.solved,wrongNames:current.wrongNames.slice(),hintShown:current.hintShown}:null,
-    material:notes.map(n=>({step:n.step,name:n.name,octave:n.octave,midi:n.midi,
+    material:notes.map(n=>({id:n.id,clef:n.clef,step:n.step,name:n.name,octave:n.octave,midi:n.midi,
      pitch:pitchLabel(n.step),ledgerLines:n.ledgerLines})),
     settings:cloneSettings(settings)
    };
   }
   function reset(){
    roundSerial++;phase='playing';roundIndex=0;solvedCount=0;firstTryCount=0;starsCount=0;
-   bag=[];lastStep=null;wrongTotal=0;current=null;
+   bag={treble:[],bass:[]};balance=0;streak=0;lastId=null;wrongTotal=0;current=null;
    nextQuestion();
    const s=snapshot();emit('reset',s);return s;
   }
@@ -5627,10 +5687,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
 
  // ======================================================================
  // 2. ZAPIS NUTOWY: istniejące header(), line(), path(), glyph() i pitch().
- //    Dodajemy wyłącznie kompozycję jednej pięciolinii, klasę .nt-note
- //    i dekoracyjną warstwę podpowiedzi położenia (bez zmiany geometrii nut).
  // ======================================================================
  const STAFF={viewBox:'0 0 472 260',left:20,centerY:130,scale:27,width:16,noteX:10.8};
+ const STAFF_GRAND={viewBox:'0 0 472 480',left:48,centerY:240,scale:25,width:16,noteX:10.8,gap:9};
  function hintBox(y){
   let box;
   if(Number.isInteger(y)){
@@ -5645,7 +5704,21 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   const b=hintBox(y);
   return '<rect class="nt-hint-shape" data-part="'+b.part+'" x="'+b.x.toFixed(2)+'" y="'+b.y.toFixed(2)+'" width="'+b.width+'" height="'+b.height+'" rx="'+b.rx+'" fill="#d7a746" opacity="'+b.opacity+'"/>';
  }
- function renderStaffMarkup(step,bass){
+ function renderGrandStaff(step,bass){
+  const g=STAFF_GRAND,half=g.gap/2,edge=half+2;
+  const transform='translate('+g.left+' '+g.centerY+') scale('+g.scale+')';
+  const offset='translate(0 '+(bass?half:-half)+')';
+  const brace='<path d="M-.24 -6.5 C-1.6 -5.6 -1.35 -2.35 -.8 -1.1 Q-.48 -.38 -1.55 0 Q-.48 .38 -.8 1.1 C-1.35 2.35 -1.6 5.6 -.24 6.5 C-1.15 5.35 -.96 2.55 -.53 1 Q-.25 .3 -1.2 0 Q-.25 -.3 -.53 -1 C-.96 -2.55 -1.15 -5.35 -.24 -6.5Z"/>';
+  return '<g transform="'+transform+'" fill="#163c34">'+
+   '<g class="nt-hint-layer" aria-hidden="true" transform="'+offset+'"></g>'+
+   '<g class="nt-staff-header">'+brace+'<path d="M0 '+(-edge)+' V'+edge+'" stroke="#163c34" stroke-width=".11"/>'+
+   '<g transform="translate(0 '+(-half)+')">'+header(PITCH_KEY,false,0,g.width)+'</g>'+
+   '<g transform="translate(0 '+half+')">'+header(PITCH_KEY,true,0,g.width)+'</g></g>'+
+   '<g class="nt-note-wrap" transform="'+offset+'"><g class="nt-note" data-step="'+step+'" fill="#111111">'+
+   glyph({p:step,time:0,len:2},g.noteX,bass,null,0)+'</g></g></g>';
+ }
+ function renderStaffMarkup(step,bass,grand=false){
+  if(grand)return renderGrandStaff(step,bass);
   const transform='translate('+STAFF.left+' '+STAFF.centerY+') scale('+STAFF.scale+')';
   const staff=header(PITCH_KEY,!!bass,0,STAFF.width);
   const note=glyph({p:step,time:0,len:2},STAFF.noteX,!!bass,null,0);
@@ -5661,6 +5734,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  let settings=null,engine=null,active=false,currentMood='idle',customGridClef=null;
  let reducedMotion=null;
  const IDLE_MESSAGE='Dotknij jednej z odpowiedzi.';
+ const GRAND_HELP='Zostaw co najmniej jedną nutę w każdym kluczu i dwie różne nazwy dźwięków łącznie.';
  const CUSTOM_HELP='Wybierz nuty z różnych oktaw, nawet niesąsiadujące. Potrzebne są co najmniej dwie różne nazwy.';
  const MOOD_LABELS={
   idle:'Sympatyczna nutka czeka na Twoją odpowiedź',
@@ -5703,6 +5777,12 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.feedback.dataset.tone=tone||'idle';
  }
  function syncFormControls(){
+  const grand=settings.clef==='grand';
+  for(const opt of el.range.options)opt.textContent=(grand?GRAND_LABELS:RANGE_LABELS)[opt.value];
+  for(const btn of el.customPresets.querySelectorAll('.nt-preset')){
+   btn.dataset.original??=btn.textContent;
+   btn.textContent=grand?GRAND_PRESETS[btn.dataset.preset]:btn.dataset.original;
+  }
   el.clef.value=settings.clef;
   el.range.value=settings.range;
   el.choices.value=String(settings.answerCount);
@@ -5718,8 +5798,20 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  function renderCustomGrid(){
   customGridClef=settings.clef;
-  const notes=CATALOG[settings.clef];
   const fragment=document.createDocumentFragment();
+  if(settings.clef==='grand'){
+   for(const clef of ['treble','bass']){
+    const group=document.createElement('div'),title=document.createElement('h3');
+    title.textContent=clef==='treble'?'Klucz wiolinowy':'Klucz basowy';
+    group.className='nt-clef-group';
+    group.setAttribute('role','group');group.setAttribute('aria-label',title.textContent);
+    group.append(title);appendOctaves(group,clef);fragment.append(group);
+   }
+  }else appendOctaves(fragment,settings.clef);
+  el.customGrid.replaceChildren(fragment);
+ }
+ function appendOctaves(fragment,clef){
+  const notes=CATALOG[clef];
   const octaves=[...new Set(notes.map(n=>n.octave))];
   for(const octave of octaves){
    const inOctave=notes.filter(n=>n.octave===octave);
@@ -5729,29 +5821,30 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    const row=document.createElement('div');row.className='nt-octave-notes';
    for(const n of inOctave){
     const b=document.createElement('button');b.type='button';b.className='nt-note-chip';
-    b.dataset.step=String(n.step);b.textContent=n.name;
+    b.dataset.clef=clef;b.dataset.step=String(n.step);b.textContent=n.name;
     b.setAttribute('aria-label',n.name+', '+pitchLabel(n.step));
-    b.setAttribute('aria-pressed',String(settings.custom[settings.clef].includes(n.step)));
     row.append(b);
    }
    box.append(label,row);fragment.append(box);
   }
-  el.customGrid.replaceChildren(fragment);
  }
  function refreshPanel(){
   const isCustom=settings.range==='custom';
   el.customBox.hidden=!isCustom;
   if(isCustom&&customGridClef!==settings.clef)renderCustomGrid();
   if(isCustom){
+   const selection=settings.clef==='grand'?settings.custom.grand:settings.custom;
    for(const b of el.customGrid.querySelectorAll('.nt-note-chip')){
-    b.setAttribute('aria-pressed',String(settings.custom[settings.clef].includes(Number(b.dataset.step))));
+    b.setAttribute('aria-pressed',String(selection[b.dataset.clef].includes(Number(b.dataset.step))));
    }
   }
   const notes=notesFor(settings.clef,settings.range,settings.custom);
-  el.rangeNow.textContent='Materiał: '+formatMaterial(notes)+' · '+pluralNotes(notes.length);
+  const part=clef=>formatMaterial(notes.filter(n=>n.clef===clef));
+  const label=settings.clef==='grand'?'wiol. '+part('treble')+', bas. '+part('bass'):formatMaterial(notes);
+  el.rangeNow.textContent='Materiał: '+label+' · '+pluralNotes(notes.length);
  }
  function resetCustomHelp(){
-  el.customHelp.textContent=CUSTOM_HELP;
+  el.customHelp.textContent=settings.clef==='grand'?'Wybierz nuty z obu pięciolinii i co najmniej dwie różne nazwy.':CUSTOM_HELP;
   el.customHelp.classList.remove('is-notice');
  }
  function commitSettings(next){
@@ -5770,25 +5863,22 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   }
  }
  function onSelectChange(){
-  resetCustomHelp();
   commitSettings(readFormSettings());
+  resetCustomHelp();
  }
  function onCustomClick(event){
   const btn=event.target.closest('.nt-note-chip');if(!btn)return;
   const step=Number(btn.dataset.step),clef=settings.clef;
-  const current=settings.custom[clef].slice();
-  const at=current.indexOf(step);
-  if(at>=0){
-   const remaining=current.filter((_,i)=>i!==at);
-   if(!validCustomSteps(clef,remaining)){
-    el.customHelp.textContent='Zostaw nuty z co najmniej dwiema różnymi nazwami dźwięków.';
-    el.customHelp.classList.add('is-notice');return;
-   }
-   current.splice(at,1);
-  }else current.push(step);
-  current.sort((a,b)=>a-b);
+  const side=btn.dataset.clef,grand=clef==='grand';
+  const current=grand?settings.custom.grand[side]:settings.custom[clef];
+  const steps=current.includes(step)?current.filter(v=>v!==step):[...current,step];
+  const next=grand?{...settings.custom.grand,[side]:steps}:steps;
+  if(!validCustomSteps(clef,next)){
+   el.customHelp.textContent=grand?GRAND_HELP:'Zostaw nuty z co najmniej dwiema różnymi nazwami dźwięków.';
+   el.customHelp.classList.add('is-notice');return;
+  }
   resetCustomHelp();
-  commitSettings({...settings,custom:{...settings.custom,[clef]:current}});
+  commitSettings({...settings,custom:{...settings.custom,[clef]:next}});
  }
  function onPresetClick(event){
   const btn=event.target.closest('.nt-preset');if(!btn)return;
@@ -5839,23 +5929,24 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    layer.removeAttribute('data-kind');layer.removeAttribute('data-zone');layer.removeAttribute('data-y');
    return;
   }
-  const pos=positionInfo(q.step,s.settings.clef);
+  const pos=positionInfo(q.step,q.clef,{grand:s.settings.clef==='grand'});
   layer.innerHTML=hintMarkup(pos.y);
   layer.dataset.kind=pos.kind;layer.dataset.zone=pos.zone;layer.dataset.y=String(pos.y);
  }
  function buildQuestion(s){
-  const q=s.current,bass=s.settings.clef==='bass';
-  el.staff.innerHTML=renderStaffMarkup(q.step,bass);
+  const q=s.current,bass=q.clef==='bass',grand=s.settings.clef==='grand';
+  el.staff.setAttribute('viewBox',(grand?STAFF_GRAND:STAFF).viewBox);
+  el.staff.innerHTML=renderStaffMarkup(q.step,bass,grand);
   el.staff.dataset.clef=s.settings.clef;
   el.staff.dataset.step=String(q.step);
-  el.staff.setAttribute('aria-label','Pięciolinia z jedną nutą. Klucz '+(bass?'basowy':'wiolinowy')+'.');
+  el.staff.setAttribute('aria-label',grand?'Wielka pięciolinia z jedną nutą. Klucz wiolinowy i basowy.':'Pięciolinia z jedną nutą. Klucz '+(bass?'basowy':'wiolinowy')+'.');
   el.answers.replaceChildren();
   for(const name of q.options){
    const b=document.createElement('button');b.type='button';b.className='nt-answer';
    b.dataset.answer=name;b.textContent=name;el.answers.append(b);
   }
   el.answers.dataset.count=String(q.options.length);
-  el.answers.dataset.key=s.roundId+':'+s.questionIndex+':'+q.step;
+  el.answers.dataset.key=s.roundId+':'+s.questionIndex+':'+q.id;
   setFeedback(IDLE_MESSAGE,'idle');
   setMood('idle');
   reflectAnswers(s);
@@ -5865,7 +5956,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function playView(s){
   el.play.hidden=false;el.summary.hidden=true;
   progressState(s);
-  const key=s.roundId+':'+s.questionIndex+':'+s.current.step;
+  const key=s.roundId+':'+s.questionIndex+':'+s.current.id;
   if(el.answers.dataset.key!==key)buildQuestion(s);
   else{reflectAnswers(s);syncPositionHint(s);nextState(s);}
  }
@@ -5928,7 +6019,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    setMood('happy');
    if(active)el.next.focus({preventScroll:true});
   }else{
-   const hint=s.current.hintShown?positionInfo(s.current.step,s.settings.clef).hint:null;
+   const hint=s.current.hintShown?positionInfo(s.current.step,s.current.clef,{grand:s.settings.clef==='grand'}).hint:null;
    setFeedback(hint||'Spróbuj jeszcze raz!','try');
    if(motionEnabled()){
     setMood('idle');
@@ -5994,7 +6085,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   reducedMotion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
   settings=loadSettings()||defaultSettings();
   engine=createEngine({settings});
-  syncFormControls();refreshPanel();bindUi();
+  syncFormControls();refreshPanel();resetCustomHelp();bindUi();
   if(window.matchMedia)el.panel.open=window.matchMedia('(min-width:1180px)').matches;
   el.answers.dataset.key='';
   renderAll(engine.snapshot(),{celebrate:false,focus:false});
@@ -6005,7 +6096,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  // Publiczny, niewielki punkt zaczepienia dla przyszłych rozszerzeń:
  // np. dźwięk po zdarzeniu 'correct', statystyki po 'answer'/'finish'.
  const api={
-  version:'N1.3',storageKey:STORAGE_KEY,
+  version:'N2a',storageKey:STORAGE_KEY,
   labels:Object.freeze({letters:LETTERS,ranges:RANGE_LABELS}),
   catalog:CATALOG,
   defaults:defaultSettings,
@@ -6015,7 +6106,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   presetSteps,
   pitchLabel,
   createEngine,
-  notation:Object.freeze({staff:STAFF,make:renderStaffMarkup,hintBox,hintMarkup}),
+  notation:Object.freeze({staff:STAFF,grandStaff:STAFF_GRAND,make:renderStaffMarkup,hintBox,hintMarkup}),
   getSettings(){return cloneSettings(settings);},
   getSnapshot(){return engine.snapshot();},
   enter,leave,
