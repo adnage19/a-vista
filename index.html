@@ -5560,6 +5560,41 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   function materialNotes(){
    return notesFor(settings.clef,settings.range,settings.custom);
   }
+  function drawMixed(notes,upper,lower){
+   const majLen=Math.max(upper.length,lower.length);
+   const minLen=Math.min(upper.length,lower.length);
+   const maxStreak=Math.max(4,Math.ceil(majLen/minLen));
+   if(!bag.mixed.length)bag.mixed=shuffle(notes.map(n=>n.id));
+   const ids=bag.mixed;
+   if(ids.length>1&&ids.at(-1)===lastId){
+    const j=randomInt(ids.length-1);
+    [ids[j],ids[ids.length-1]]=[ids.at(-1),ids[j]];
+   }
+   let id;
+   if(Math.abs(streak)>=maxStreak){
+    // Po serii większości wybierz mniejszość. Nie przedłużaj też
+    // serii samej mniejszości (np. czterech basów w zakresie 6+4).
+    const other=streak>0?lower:upper;
+    const i=ids.findIndex(v=>other.some(n=>n.id===v));
+    id=i<0?other[randomInt(other.length)].id:ids.splice(i,1)[0];
+   }else id=ids.pop();
+   const sign=id.startsWith('treble:')?1:-1;
+   streak=streak*sign>0?streak+sign:sign;
+   lastId=id;
+   return id;
+  }
+  function drawAsymmetric(notes,upper,lower){
+   if(!settings.roundLength)return drawMixed(notes,upper,lower);
+   if(!bag.round){
+    const round=Array.from({length:settings.roundLength},()=>drawMixed(notes,upper,lower));
+    // Brakujący klucz nie występuje u żadnego sąsiada podmienianej nuty.
+    const missing=round.every(id=>id.startsWith('treble:'))?lower:
+     round.every(id=>id.startsWith('bass:'))?upper:null;
+    if(missing)round[randomInt(round.length)]=missing[randomInt(missing.length)].id;
+    bag.round=round;
+   }
+   return bag.round[roundIndex];
+  }
   // Losujemy klucz, potem pełny identyfikator z jego worka. Dla równych
   // zakresów kończymy oba worki przed powtórzeniem cyklu materiału.
   function drawId(notes){
@@ -5568,6 +5603,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
     const upper=notes.filter(n=>n.clef==='treble');
     const lower=notes.filter(n=>n.clef==='bass');
     const symmetric=upper.length===lower.length;
+    if(!symmetric)return drawAsymmetric(notes,upper,lower);
     if(symmetric&&!bag.treble.length&&!bag.bass.length){
      bag.treble=shuffle(upper.map(n=>n.id));
      bag.bass=shuffle(lower.map(n=>n.id));
@@ -5622,7 +5658,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   }
   function reset(){
    roundSerial++;phase='playing';roundIndex=0;solvedCount=0;firstTryCount=0;starsCount=0;
-   bag={treble:[],bass:[]};balance=0;streak=0;lastId=null;wrongTotal=0;current=null;
+   bag={treble:[],bass:[],mixed:[],round:null};balance=0;streak=0;lastId=null;wrongTotal=0;current=null;
    nextQuestion();
    const s=snapshot();emit('reset',s);return s;
   }
