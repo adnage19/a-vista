@@ -49,6 +49,8 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ## Poznaj nuty
 
+W łatce v20.2.1 poprawiono wielką pięciolinię w poziomie, widoczność przycisku „Następna nuta”, odstęp przy ✓, obsługę układów klawiatury i zgodność z przeglądarkami bez `dvh`. `window.PoznajNuty.version` pozostaje równe `'N2b'`.
+
 W wydaniu v20.2 API `window.PoznajNuty` ma wersję `N2b`. Selektor `#ntAcc` zapisuje pole `accidentals` w `avista.n1.v1` (`none`, `sharps`, `flats`, `both`). Starsze ustawienia domyślnie używają `none`. W `getSnapshot().current` pole `acc` określa znak (−1, 0, 1), `pitchClass` klasę wysokości (0–11), a `baseId` pozycję bez znaku.
 
 `#ntStaff` używa `viewBox` z profilu `STAFF` (`0 0 472 304`, `centerY:162`) lub `STAFF_GRAND` (`0 0 472 512`, `centerY:264`). Tryb `grand` obejmuje 34 pozycje. `renderStaffMarkup()` korzysta z profilu `STAFF_GRAND` dla dwóch pięciolinii połączonych klamrą. Podpowiedź wskazuje właściwą pięciolinię. Zapis `avista.n1.v1` przechowuje wybór dla obu kluczy w `custom.grand`.
