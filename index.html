@@ -835,14 +835,16 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 /* N2c — opcjonalny widok odpowiedzi na klawiaturze 1-oktawowej. */
 #noteApp .nt-answers[data-view="keyboard"]{display:block}
-#noteApp .nt-kb{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:700 / 180}
-#noteApp .nt-kb::before{content:"";display:block;width:100%;height:0;padding-top:25.7142857143%}
+#noteApp .nt-kb{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:700 / 216}
+#noteApp .nt-kb::before{content:"";display:block;width:100%;height:0;padding-top:30.8571428571%}
 #noteApp .nt-kb-svg{position:absolute;left:0;right:0;top:0;bottom:0;display:block;width:100%;height:100%;border-radius:18px;pointer-events:none;box-shadow:0 5px 14px rgba(12,44,36,.14)}
 #noteApp .nt-kb-caption{margin:5px 0 0;color:#5d746c;font:600 11.5px/1.35 system-ui,sans-serif;letter-spacing:.01em;text-align:center}
 #noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key{position:absolute;display:flex;flex:none;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:0;max-width:none;width:auto;height:auto;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:var(--nt-ink);box-shadow:none;font:inherit;line-height:1;text-transform:none;white-space:nowrap;appearance:none;-webkit-appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--white{z-index:1;align-items:flex-end;padding:0 1px clamp(2px,1.1vw,6px)}
-#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--black{z-index:2;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(2px,1vw,5px) 1px}
-#noteApp .nt-kb-blocker{position:absolute;z-index:2;border-radius:10px;background:transparent;pointer-events:auto;cursor:default}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--black{z-index:3;border-radius:3px;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(2px,1vw,5px) 1px}
+/* Prostokątny obszar trafienia obejmuje też narożniki zaokrąglonego przycisku. */
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--black::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0}
+#noteApp .nt-kb-blocker{position:absolute;z-index:3;border-radius:0;background:transparent;pointer-events:auto;cursor:default}
 #noteApp .nt-key-label{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:0;padding:1px 3px;border:1px solid #b7c7bc;border-radius:999px;background:#fffdf8;color:#143d34;font:700 clamp(10px,2.9vw,14px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.02em;white-space:nowrap;text-transform:none;box-shadow:0 1px 2px rgba(20,61,52,.18);pointer-events:none}
 #noteApp .nt-key--black .nt-key-label{border-color:#d8c592;background:#fff6df;color:#143d34;box-shadow:0 1px 3px rgba(0,0,0,.28)}
 @media (hover:hover){
@@ -857,16 +859,19 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp .nt-answers[data-view="keyboard"] .nt-key.is-correct .nt-key-label{border-color:#0f4537;background:#1e7257;color:#fff;box-shadow:0 2px 4px rgba(15,69,55,.32)}
 #noteApp .nt-answers[data-view="keyboard"] .nt-key.is-correct::after{content:"✓";position:static;top:auto;right:auto;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(11px,3.2vw,16px);height:clamp(11px,3.2vw,16px);border-radius:50%;background:#1e7257;color:#fff;font:800 clamp(8px,2.3vw,12px)/1 system-ui,sans-serif;letter-spacing:0;box-shadow:0 0 0 1.5px #fffdf8}
 #noteApp .nt-answers[data-view="keyboard"] .nt-key--black.is-correct::after{margin-top:auto}
-#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:focus-visible{position:absolute;z-index:3;outline:3px solid #bc7a22;outline-offset:2px}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key:focus-visible{position:absolute;outline:3px solid #bc7a22;outline-offset:2px}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--white:focus-visible{z-index:2}
+#noteApp .nt-answers[data-view="keyboard"] .nt-answer.nt-key--black:focus-visible{z-index:4}
 @media screen and (max-height:620px) and (orientation:landscape){
- #noteApp[data-answer-view="keyboard"] .nt-kb{height:86px;height:clamp(86px,22.5vh,108px);height:clamp(86px,22.5dvh,108px);width:auto;max-width:100%;aspect-ratio:700 / 180}
+ #noteApp[data-answer-view="keyboard"] .nt-kb{height:86px;height:clamp(86px,22.5vh,108px);height:clamp(86px,22.5dvh,108px);width:auto;max-width:100%;aspect-ratio:700 / 216}
  #noteApp[data-answer-view="keyboard"] .nt-kb::before{display:none}
+ #noteApp[data-answer-view="keyboard"] .nt-key-label{font-size:10.5px;font-size:clamp(10px,2.8vh,11.5px);font-size:clamp(10px,2.8dvh,11.5px);padding:1px 2px}
  #noteApp[data-answer-view="keyboard"] .nt-kb-caption{margin-top:1px;font-size:9.5px;line-height:1}
  #noteApp[data-answer-view="keyboard"] #ntStaff[data-clef="grand"]{height:clamp(124px,36vh,150px);height:clamp(124px,36dvh,150px)}
 }
-@supports not (aspect-ratio:700 / 180){
+@supports not (aspect-ratio:700 / 216){
  @media screen and (max-height:620px) and (orientation:landscape){
-  #noteApp[data-answer-view="keyboard"] .nt-kb{width:clamp(334.44px,87.5vh,420px);width:clamp(334.44px,87.5dvh,420px)}
+  #noteApp[data-answer-view="keyboard"] .nt-kb{width:278.70px;width:clamp(278.70px,72.92vh,350px);width:clamp(278.70px,72.92dvh,350px)}
  }
 }
 /* B3: stała szerokość prawej kolumny nagłówka niezależnie od #help/#focusBtn. */
@@ -6049,8 +6054,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   Object.freeze({pc:6,center:400}),Object.freeze({pc:8,center:500}),Object.freeze({pc:10,center:600})
  ]);
  const BLACK_KEY_BY_PC=new Map(BLACK_KEYS.map(key=>[key.pc,key]));
- const KB_WHITE={top:10,height:162,width:100,radius:10};
- const KB_BLACK={top:10,height:108,width:68,hitWidth:77,radius:10};
+ const KB_VIEW={width:700,height:216};
+ const KB_WHITE={top:12,height:194,width:100,radius:10};
+ const KB_BLACK={top:12,height:130,width:68,hitWidth:77,radius:10};
  function $(id){return document.getElementById(id);}
  function loadSettings(){
   try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return raw?normalizeSettings(raw):null;}
@@ -6240,10 +6246,10 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  const kbPercent=(value,total)=>((value/total)*100).toFixed(4)+'%';
  function setKeyGeometry(node,x,y,width,height){
-  node.style.left=kbPercent(x,700);
-  node.style.top=kbPercent(y,180);
-  node.style.width=kbPercent(width,700);
-  node.style.height=kbPercent(height,180);
+  node.style.left=kbPercent(x,KB_VIEW.width);
+  node.style.top=kbPercent(y,KB_VIEW.height);
+  node.style.width=kbPercent(width,KB_VIEW.width);
+  node.style.height=kbPercent(height,KB_VIEW.height);
  }
  function makeAnswerButton(name,view,pc){
   const b=document.createElement('button');b.type='button';
@@ -6261,9 +6267,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return 'M'+x+' '+top+' H'+right+' V'+(bottom-r)+' Q'+right+' '+bottom+' '+(right-r)+' '+bottom+' H'+(x+r)+' Q'+x+' '+bottom+' '+x+' '+(bottom-r)+' Z';
  }
  function keyboardSvg(activePcs){
-  let svg='<svg class="nt-kb-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" aria-hidden="true" focusable="false">';
-  svg+='<defs><clipPath id="ntKbClip"><rect x="0" y="0" width="700" height="180" rx="18"/></clipPath></defs>';
-  svg+='<rect x="0" y="0" width="700" height="180" rx="18" fill="#143d34"/><g clip-path="url(#ntKbClip)">';
+  let svg='<svg class="nt-kb-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 216" aria-hidden="true" focusable="false">';
+  svg+='<defs><clipPath id="ntKbClip"><rect x="0" y="0" width="700" height="216" rx="18"/></clipPath></defs>';
+  svg+='<rect x="0" y="0" width="700" height="216" rx="18" fill="#143d34"/><g clip-path="url(#ntKbClip)">';
   WHITE_KEY_PCS.forEach((pc,i)=>{
    const active=activePcs.has(pc);
    svg+='<path class="nt-kb-key nt-kb-key--white '+(active?'is-active':'is-inactive')+'" data-pitch-class="'+pc+'" d="'+whiteKeyPath(i*KB_WHITE.width)+'" fill="'+(active?'#fffdf8':'#ece8dc')+'" stroke="#a7a290" stroke-width="1.2"/>';
@@ -6272,7 +6278,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    const active=activePcs.has(key.pc),x=key.center-KB_BLACK.width/2;
    svg+='<rect class="nt-kb-key nt-kb-key--black '+(active?'is-active':'is-inactive')+'" data-pitch-class="'+key.pc+'" x="'+x+'" y="'+KB_BLACK.top+'" width="'+KB_BLACK.width+'" height="'+KB_BLACK.height+'" rx="'+KB_BLACK.radius+'" fill="'+(active?'#1c2d29':'#5d6b65')+'" stroke="'+(active?'#0e221d':'#708079')+'" stroke-width="1.2"/>';
   });
-  svg+='</g><rect x="1.5" y="1.5" width="697" height="177" rx="17" fill="none" stroke="#d7a746" stroke-width="3"/></svg>';
+  svg+='</g><rect x="1.5" y="1.5" width="697" height="213" rx="17" fill="none" stroke="#d7a746" stroke-width="3"/></svg>';
   return svg;
  }
  function buildKeyboard(q){
