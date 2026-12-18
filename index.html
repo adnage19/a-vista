@@ -1103,7 +1103,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
       <div class="nt-progress-head"><span id="ntProgressLabel" class="nt-progress-label">Nuta 1 z 10</span><button id="ntEndRound" class="nt-end-round" type="button" hidden>Zakończ rundę</button></div>
       <div id="ntProgress" class="nt-progress" role="progressbar" aria-label="Postęp rundy" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="ntProgressFill" class="nt-progress-fill"></div></div>
       <h1 id="ntPrompt" class="nt-prompt">Jak nazywa się ta nuta?</h1>
-      <div class="nt-staff-wrap"><svg id="ntStaff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 260" role="img" aria-label="Pięciolinia z jedną nutą"></svg></div>
+      <div class="nt-staff-wrap"><svg id="ntStaff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 304" role="img" aria-label="Pięciolinia z jedną nutą"></svg></div>
       <div id="ntAnswers" class="nt-answers" role="group" aria-labelledby="ntPrompt"></div>
       <div class="nt-actions">
        <p class="nt-mini-tip">Bez pośpiechu. Możesz próbować kilka razy.</p>
@@ -5912,8 +5912,8 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  // ======================================================================
  // Pionowe marginesy obejmują całe glify ♯ i ♭ na skrajnych dźwiękach
  // (c³ u góry, C na dole), także na wielkiej pięciolinii.
- const STAFF={viewBox:'0 0 472 336',left:20,centerY:168,scale:27,width:16,noteX:10.8};
- const STAFF_GRAND={viewBox:'0 0 472 552',left:48,centerY:276,scale:25,width:16,noteX:10.8,gap:9};
+ const STAFF={viewBox:'0 0 472 304',left:20,centerY:162,scale:27,width:16,noteX:10.8};
+ const STAFF_GRAND={viewBox:'0 0 472 512',left:48,centerY:264,scale:25,width:16,noteX:10.8,gap:9};
  function hintBox(y){
   let box;
   if(Number.isInteger(y)){

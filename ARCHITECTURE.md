@@ -49,11 +49,13 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ## Poznaj nuty
 
-API `window.PoznajNuty` ma wersję `N2a`. Tryb `grand` obejmuje 34 pozycje. `renderStaffMarkup()` korzysta z profilu `STAFF_GRAND` dla dwóch pięciolinii połączonych klamrą. Podpowiedź wskazuje właściwą pięciolinię. Zapis `avista.n1.v1` przechowuje wybór dla obu kluczy w `custom.grand`.
+W wydaniu v20.2 API `window.PoznajNuty` ma wersję `N2b`. Selektor `#ntAcc` zapisuje pole `accidentals` w `avista.n1.v1` (`none`, `sharps`, `flats`, `both`). Starsze ustawienia domyślnie używają `none`. W `getSnapshot().current` pole `acc` określa znak (−1, 0, 1), `pitchClass` klasę wysokości (0–11), a `baseId` pozycję bez znaku.
 
-W `createEngine()` losowanie i blokada powtórzeń używają pełnego `note.id`, więc w strefie wspólnej `treble:28` i `bass:28` to osobne zadania. Dla `grand` funkcja `drawId()` używa dwóch worków przy równych liczbach pozycji w obu kluczach. Przy nierównych liczbach korzysta ze wspólnego worka `bag.mixed`, dynamicznego limitu serii `maxStreak` i zapewnia oba klucze w każdej rundzie o ustalonej długości.
+`#ntStaff` używa `viewBox` z profilu `STAFF` (`0 0 472 304`, `centerY:162`) lub `STAFF_GRAND` (`0 0 472 512`, `centerY:264`). Tryb `grand` obejmuje 34 pozycje. `renderStaffMarkup()` korzysta z profilu `STAFF_GRAND` dla dwóch pięciolinii połączonych klamrą. Podpowiedź wskazuje właściwą pięciolinię. Zapis `avista.n1.v1` przechowuje wybór dla obu kluczy w `custom.grand`.
 
-Materiał określają `notesFor()` i `materialNotes()`, pytanie buduje `makeQuestion()`, a stan rundy zwraca `snapshot()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
+W `createEngine()` losowanie i blokada powtórzeń używają identyfikatora pozycji bazowej (`baseId`), więc w strefie wspólnej `treble:28` i `bass:28` to osobne zadania. Dla `grand` funkcja `drawBaseId()` używa dwóch worków przy równych liczbach pozycji w obu kluczach. Przy nierównych liczbach korzysta ze wspólnego worka `bag.mixed`, dynamicznego limitu serii `maxStreak` i zapewnia oba klucze w każdej rundzie o ustalonej długości.
+
+Znaki dobiera `pickAccidental()`. Materiał określają `notesFor()` i `materialNotes()`, pytanie buduje `makeQuestion()`, a stan rundy zwraca `snapshot()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
 
 ## Tonacje
 
@@ -73,7 +75,7 @@ Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualiza
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość. Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v20.2 jest to `avista-v20-2-n2b`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
