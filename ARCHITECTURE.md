@@ -49,7 +49,11 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ## Poznaj nuty
 
-Osobny skrypt udostępnia `window.PoznajNuty`. `notesFor()` i `materialNotes()` określają dostępne nuty. W `createEngine()` szukaj kolejki pytań (`refill`, `drawStep`), budowy pytania (`makeQuestion`) i stanu rundy (`snapshot`). Widok korzysta z `renderStaffMarkup()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
+API `window.PoznajNuty` ma wersję `N2a`. Tryb `grand` obejmuje 34 pozycje. `renderStaffMarkup()` korzysta z profilu `STAFF_GRAND` dla dwóch pięciolinii połączonych klamrą. Podpowiedź wskazuje właściwą pięciolinię. Zapis `avista.n1.v1` przechowuje wybór dla obu kluczy w `custom.grand`.
+
+W `createEngine()` losowanie i blokada powtórzeń używają pełnego `note.id`, więc w strefie wspólnej `treble:28` i `bass:28` to osobne zadania. Dla `grand` funkcja `drawId()` używa dwóch worków przy równych liczbach pozycji w obu kluczach. Przy nierównych liczbach korzysta ze wspólnego worka `bag.mixed`, dynamicznego limitu serii `maxStreak` i zapewnia oba klucze w każdej rundzie o ustalonej długości.
+
+Materiał określają `notesFor()` i `materialNotes()`, pytanie buduje `makeQuestion()`, a stan rundy zwraca `snapshot()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
 
 ## Tonacje
 
@@ -71,5 +75,5 @@ Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualiza
 
 1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość. Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
-3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa wszystkie cache o innej nazwie w tym samym originie i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
+3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
