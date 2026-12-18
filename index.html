@@ -1288,6 +1288,7 @@ function extend(a,g,m,l,until,random=Math.random,minorKey=null,gapMode='limit',m
      candidates=[prev+1]
  }
  if(m)candidates=phraseChoices(a,candidates,key,opening&&index===0,closing&&index===lengths.length-1,random)
+ else candidates=phraseChoices(a,candidates,key,false,false,random)
  let p=candidates[Math.floor(random()*candidates.length)]
  a.push({time,p,len});time+=len
  }
@@ -2040,10 +2041,11 @@ const Studio = (()=>{
       const label=levels[b/4],next=levels[b/4+1]
       dynamics.push({bar:b,tick:0,label})
       if(spec.useHairpins){
-        const endBar=b+(bars===4?2:3)
+        const endBar=b+3
         const target=next??(label==='p'?'mp':label==='mp'?'mf':'mp')
         if(target!==label)hairpins.push({
           startBar:endBar-1,startTick:0,endBar,
+          ...(bars===4?{endTick:0}:{}),
           type:dynamicOrder.indexOf(target)>dynamicOrder.indexOf(label)?'cresc':'dim',
           target
         })
