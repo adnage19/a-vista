@@ -529,7 +529,7 @@ body.stand #studio .tools{justify-content:flex-end}
  body header>.row:has(#help[hidden]):has(#focusBtn[hidden]){display:none}
 }
 #mazeApp{margin:12px 0 24px;color:#143d34;--mz-rule:#d7dfd7;--mz-mint:#e9f2ec;--mz-green:#125b4d}
-#mazeApp .mz-intro,#mazeApp .mz-tools,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout,#mazeApp .mz-check{display:flex;align-items:center;gap:6px}
+#mazeApp .mz-intro,#mazeApp .mz-toolbar,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout,#mazeApp .mz-check{display:flex;align-items:center;gap:6px}
 #mazeApp .mz-intro{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
 #mazeApp h1{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0}
 #mazeApp p{margin:0;color:#526b63;font-size:14px}
@@ -542,7 +542,7 @@ body.stand #studio .tools{justify-content:flex-end}
 #mazeApp select,#mazeApp button{min-height:44px;height:auto;min-width:44px;padding:4px 10px;font-size:14px;line-height:1.15}
 #mazeApp button:disabled{opacity:.5;cursor:default}
 #mazeApp :focus-visible{outline:3px solid #d7a746;outline-offset:1px}
-#mazeApp .mz-tools{padding:10px;justify-content:center}
+#mazeApp .mz-toolbar{padding:10px;justify-content:center}
 #mazeApp #mazeNew,#mazeApp #mazePlay{color:white;background:var(--mz-green);border-color:var(--mz-green)}
 #mazeApp #mazePlay[aria-pressed=true]{background:#973e2c;border-color:#973e2c}
 #mazeApp .mz-bar{position:sticky;top:0;z-index:1;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--mz-mint);border-block:1px solid var(--mz-rule)}
@@ -572,10 +572,11 @@ body.stand #studio .tools{justify-content:flex-end}
  #mazeApp .mz-intro p{font-size:12px}
  #mazeApp .mz-work{gap:6px}
  #mazeApp summary{padding:10px 12px}
- #mazeApp .mz-bar,#mazeApp .mz-tools{padding:5px;gap:4px}
+ #mazeApp .mz-bar{padding:12px 5px;gap:11px}
+ #mazeApp .mz-toolbar{padding:5px;gap:4px}
  #mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo{gap:4px}
  #mazeApp button{font-size:13px;padding:3px 6px}
- #mazeApp .mz-tools button,#mazeApp .mz-listen button{flex:1 1 0}
+ #mazeApp .mz-listen button{flex:1 1 0}
  #mazeApp .mz-listen{flex:1 1 250px;max-width:330px}
  #mazeApp .mz-steps{flex:1 1 280px;max-width:345px}
  #mazeApp .mz-readout{flex:1;gap:3px;font-size:14px}
@@ -585,6 +586,32 @@ body.stand #studio .tools{justify-content:flex-end}
  #mazeApp .mz-tempo{display:grid;grid-template-columns:44px minmax(44px,1fr) 60px 44px}
  #mazeApp #mazeBpm{width:100%}
 }
+
+#mazeApp .mz-toolbar button{gap:3px;white-space:nowrap}
+#mazeApp #mazeQuick{font-size:21px}
+#mazeApp #mazeQuick span{font-size:14px}
+#mazeApp #mazeTransportToggle.mz-playing{box-shadow:inset 0 -4px #b9533c}
+#mazeApp .mz-only-fs{display:none}
+@media(max-width:720px){
+ #mazeApp .mz-long{display:none}
+ #mazeApp .mz-toolbar button{flex:1 0 auto;padding-inline:3px}
+}
+body.mz-fs-lock{overflow:hidden}
+#mazeApp.mz-fullscreen{
+ position:fixed;inset:0;z-index:1000;width:100%;height:100vh;height:100dvh;
+ display:flex;flex-direction:column;margin:0;overflow:hidden;background:white;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#mazeApp.mz-fullscreen :is(.mz-intro,#mazePanel,#mazeTransport,.mz-long){display:none}
+#mazeApp.mz-fullscreen :is(.mz-work,.mz-practice,.mz-viewport){
+ display:flex;flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:0;border:0;border-radius:0
+}
+#mazeApp.mz-fullscreen .mz-toolbar{flex:none;padding:5px;gap:5px;background:var(--mz-mint)}
+#mazeApp.mz-fullscreen .mz-toolbar button{flex:1 0 44px;max-width:100px;padding:2px}
+#mazeApp.mz-fullscreen .mz-only-fs{display:flex;font-size:18px;font-variant-emoji:text}
+#mazeApp.mz-fullscreen #mazeTransportToggle{display:none}
+#mazeApp.mz-fullscreen .mz-viewport{overflow:auto;overscroll-behavior:contain}
+#mazeApp.mz-fullscreen #mazeBoard{flex:none;width:100%;height:100%;max-width:none;min-height:var(--mz-min-height)}
 
 /* N1 — „Poznaj nuty” */
 #noteApp{
@@ -1137,12 +1164,15 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
    </div>
   </details>
   <div class="mz-practice">
-   <div class="mz-tools">
-    <button id="mazeNew">Nowy labirynt</button>
-    <button id="mazeRotate" aria-pressed="false">Obróć 180°</button>
-    <button id="mazeQuick" title="Zmień klucz"></button>
+   <div class="mz-toolbar">
+    <button id="mazeNew" aria-label="Nowy labirynt">Nowy<span class="mz-long">labirynt</span></button>
+    <button id="mazeRotate" aria-pressed="false" aria-label="Obróć 180°"><span class="mz-long">Obróć</span>180°</button>
+    <button id="mazeQuick" title="Zmień klucz">𝄞<span class="mz-long"></span></button>
+    <button id="mazeTransportToggle" aria-expanded="false" aria-controls="mazeTransport">Odsłuch ▾</button>
+    <button id="mazeFsPlay" class="mz-only-fs" aria-label="Odsłuchaj" aria-pressed="false">▶︎</button>
+    <button id="mazeFsBtn" aria-label="Tryb pełnoekranowy" aria-pressed="false">⛶<span class="mz-long">Pełny ekran</span></button>
    </div>
-   <div class="mz-bar">
+   <div class="mz-bar" id="mazeTransport" hidden>
     <div class="mz-steps">
      <button id="mazePrev" aria-label="Poprzednia nuta">←</button>
      <div class="mz-readout" aria-live="polite" aria-atomic="true"><span id="mazeIndex"></span><strong id="mazeName"></strong></div>
@@ -1161,7 +1191,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
     </div>
     <span id="mazeMessage" role="status"></span>
    </div>
-   <svg id="mazeBoard" role="group" aria-label="Labirynt nut"></svg>
+   <div class="mz-viewport">
+    <svg id="mazeBoard" role="group" aria-label="Labirynt nut"></svg>
+   </div>
   </div>
  </div>
 </div>
@@ -7024,16 +7056,17 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
 
  // Wszystkie odległości, w tym obszary dotyku, w jednostkach viewBox.
  const geometry=Object.freeze({
-  W:540,sp:12,margin:96,laneGap:184,rx:8.4,ry:5.7,stem:42,ledger:30,
+  W:540,sp:12,margin:96,rx:8.4,ry:5.7,stem:42,ledger:30,
   hit:86,minDx:88,clefWidth:98,clefHalfHeight:60,startMax:190,ring:19,trim:15
  });
- function layout(lanes){
-  const {W,margin,laneGap,clefWidth,clefHalfHeight}=geometry;
+ function layout(lanes,range='ledger1'){
+  const {W,margin,sp,clefWidth,clefHalfHeight}=geometry;
+  const laneGap=range==='staff'?10*sp:range==='ledger1'?12*sp:184;
   const H=2*margin+(lanes-1)*laneGap;
   const center=lane=>margin+lane*laneGap;
   const zone=(x,y)=>Object.freeze({left:x,right:x+clefWidth,top:y-clefHalfHeight,bottom:y+clefHalfHeight});
   const zones=Object.freeze([zone(0,margin),zone(W-clefWidth,H-margin)]);
-  return Object.freeze({...geometry,H,center,zones});
+  return Object.freeze({...geometry,laneGap,H,center,zones});
  }
  function strokes(n,g){
   const dir=n.offset>=0?1:-1,x=n.x-dir*(g.rx-1);
@@ -7065,18 +7098,18 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return Math.min(y(left),y(right))<=z.bottom&&Math.max(y(left),y(right))>=z.top;
  }
  // Odrzuć również prawie równoległe odcinki biegnące blisko siebie.
- function overlaps(a,b,c,d,g){
+ function closeAngle(a,b,c,d,g,threshold){
   const sin=Math.abs(side(a,b,d)-side(a,b,c))/(Math.hypot(b.x-a.x,b.y-a.y)*Math.hypot(d.x-c.x,d.y-c.y));
-  return sin<0.10&&(intersects(a,b,c,d)||Math.min(distance(a,c,d),distance(b,c,d),distance(c,a,b),distance(d,a,b))<1.8*g.rx);
+  return sin<threshold&&(intersects(a,b,c,d)||Math.min(distance(a,c,d),distance(b,c,d),distance(c,a,b),distance(d,a,b))<1.8*g.rx);
  }
  function clearSegment(path,i,b,nodes,g){
   const a=path[i];
   if(a.lane===b.lane||a.offset===b.offset||g.zones.some(z=>hitsZone(a,b,z)))return false;
-  if(nodes.some(p=>p!==a&&p!==b&&distance(p,a,b)<1.8*g.rx))return false;
-  for(let j=0;j<i;j++)if(overlaps(a,b,path[j],path[j+1],g))return false;
+  if(nodes.some(p=>p!==a&&p!==b&&distance(p,a,b)<2.4*g.rx))return false;
+  for(let j=0;j<i;j++)if(closeAngle(a,b,path[j],path[j+1],g,0.10))return false;
   return true;
  }
- function validateMaze(maze,g=layout(maze.lanes)){
+ function validateMaze(maze,g=layout(maze.lanes,maze.range)){
   const {nodes,lanes,nodeCount,range}=maze,last=nodes.length-1;
   if(!Object.hasOwn(limits,range)||!nodeCount||nodes.length!==nodeCount||nodes[0].lane!==0||nodes[0].x>g.startMax
    ||nodes[last].lane!==lanes-1||nodes[last].x<g.W-g.startMax)return false;
@@ -7102,9 +7135,13 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   for(let i=1;i<nodes.length;i++){
    const a=nodes[i-1],b=nodes[i];
    for(const p of nodes)if(p!==a&&p!==b){
-    for(const [c,d] of strokes(p,g))if(intersects(a,b,c,d))score+=4;
+    for(const [c,d] of strokes(p,g))if(intersects(a,b,c,d))score+=16;
    }
-   for(let j=1;j<i-1;j++)if(intersects(a,b,nodes[j-1],nodes[j]))score++;
+   for(let j=1;j<i-1;j++){
+    const c=nodes[j-1],d=nodes[j];
+    if(closeAngle(a,b,c,d,g,0.25))score+=8;
+    else if(intersects(a,b,c,d))score++;
+   }
   }
   return score;
  }
@@ -7158,7 +7195,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    }
    return best;
   }
-  const maze=!forceFallback&&search(random,48,false);
+  const maze=!forceFallback&&search(random,96,false);
   if(maze)return maze;
   // Stałe ziarno, ograniczona liczba prób sprawdzona dla wszystkich 48 ustawień.
   let seed=1;
@@ -7178,7 +7215,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    revealed=false;
   }
   function renew(){
-   geom=layout(settings.lanes);
+   geom=layout(settings.lanes,settings.range);
    maze=generate(settings,geom,random,forceFallback);
    flipped=false;
    select(0);
@@ -7197,7 +7234,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   renew();
   return {snapshot,renew,configure,select,rotate(){flipped=!flipped;select(0);},reveal(){revealed=true;}};
  }
- const api={version:'S1a',createEngine,validateMaze,geometry,layout,normalizeSettings,loadSettings,pitch};
+ const api={version:'S1b',createEngine,validateMaze,geometry,layout,normalizeSettings,loadSettings,pitch};
  if(typeof window!=='undefined')window.Labirynt=api;
  if(typeof document==='undefined')return;
 
@@ -7243,6 +7280,8 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    staff+=line({x:4,y},{x:g.W-4,y});
   }
   const pair=clefs(settings.clef,g);
+  // Długie plansze przewijamy, gdy dopasowanie do wysokości dałoby mniej niż 5 px na linię.
+  board.style.setProperty('--mz-min-height',settings.lanes>6?g.H*5/g.sp+'px':'0px');
   board.setAttribute('viewBox','0 0 '+g.W+' '+g.H);
   board.setAttribute('aria-label','Labirynt, klucz '+(settings.clef==='bass'?'basowy':'wiolinowy')+(flipped?', po obrocie':''));
   board.innerHTML='<g class="mz-layer" transform="'+(flipped?rotate:'')+'">'+
@@ -7270,7 +7309,10 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    el(id).disabled=false;
    el(id).value=s[key];
   }
-  el('Quick').textContent=s.clef==='bass'?'𝄢 Basowy':'𝄞 Wiolinowy';
+  const bass=s.clef==='bass',name=bass?'Basowy':'Wiolinowy';
+  el('Quick').firstChild.data=bass?'𝄢':'𝄞';
+  el('Quick').lastElementChild.textContent=name;
+  el('Quick').setAttribute('aria-label',name+' — zmień klucz');
   el('Rotate').setAttribute('aria-pressed',String(flipped));
   el('Metro').checked=s.metronome;
   el('Bpm').value=s.bpm;
@@ -7279,6 +7321,10 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el('Minus').disabled=playing||s.bpm===40;
   el('Plus').disabled=playing||s.bpm===120;
   el('Play').textContent=playing?'■ Zatrzymaj':'▶︎ Odsłuchaj';
+  el('TransportToggle').classList.toggle('mz-playing',playing);
+  el('FsPlay').textContent=playing?'■':'▶︎';
+  el('FsPlay').setAttribute('aria-label',playing?'Zatrzymaj':'Odsłuchaj');
+  el('FsPlay').setAttribute('aria-pressed',String(playing));
   el('Play').setAttribute('aria-pressed',String(playing));
  }
  function refresh(rebuild=false){
@@ -7357,6 +7403,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function configure(change){
   stopPlayback();
   engine.configure(change);
+  if(change.pathMode==='step')setTransport(true);
   try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
   refresh(['clef','range','lanes','nodeCount'].some(k=>k in change));
  }
@@ -7365,6 +7412,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   if(rotate)engine.rotate();
   else engine.renew();
   refresh(true);
+  if(fullscreen())board.parentElement.scrollTop=0;
  }
  function move(delta){
   stopPlayback();
@@ -7404,7 +7452,51 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  el('Next').onclick=()=>move(1);
  el('Show').onclick=()=>{engine.reveal();highlight(engine.snapshot());};
  el('Single').onclick=()=>listen(true);
- el('Play').onclick=()=>playing?stopPlayback():listen(false);
+ el('Play').onclick=el('FsPlay').onclick=()=>playing?stopPlayback():listen(false);
+
+ const app=el('App'),fsBtn=el('FsBtn'),transport=el('Transport'),toggle=el('TransportToggle');
+ function setTransport(open){
+  transport.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.textContent=open?'Odsłuch ▴':'Odsłuch ▾';
+ }
+ toggle.onclick=()=>setTransport(transport.hidden);
+
+ function fullscreen(){
+  return app.classList.contains('mz-fullscreen');
+ }
+ async function setFullscreen(open,restoreFocus=true){
+  if(open===fullscreen())return;
+  app.classList.toggle('mz-fullscreen',open);
+  document.body.classList.toggle('mz-fs-lock',open);
+  fsBtn.setAttribute('aria-pressed',String(open));
+  fsBtn.setAttribute('aria-label',open?'Zamknij pełny ekran':'Tryb pełnoekranowy');
+  fsBtn.firstChild.data=open?'✕':'⛶';
+  if(!open&&restoreFocus)fsBtn.focus({preventScroll:true});
+  // Nakładka CSS działa także bez zgody na natywny pełny ekran.
+  try{
+   if(open)await app.requestFullscreen?.();
+   else if(document.fullscreenElement===app)await document.exitFullscreen();
+  }catch{}
+ }
+ fsBtn.onclick=()=>setFullscreen(!fullscreen());
+ document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement!==app)setFullscreen(false);
+  else if(!fullscreen())document.exitFullscreen().catch(()=>{});
+ });
+ document.addEventListener('keydown',event=>{
+  if(!fullscreen())return;
+  if(event.key==='Escape'){
+   event.preventDefault();
+   setFullscreen(false);
+  }else if(event.key==='Tab'){
+   const first=el('New'),last=board.querySelector('.mz-note:last-child');
+   if(event.shiftKey?event.target===first:event.target===last){
+    event.preventDefault();
+    (event.shiftKey?last:first).focus();
+   }
+  }
+ });
  document.addEventListener('keydown',event=>{
   if(typeof tab==='undefined'||tab!=='maze'||event.defaultPrevented||event.ctrlKey||event.altKey||event.metaKey
    ||document.querySelector('dialog[open]'))return;
@@ -7432,11 +7524,19 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }).observe(el('App').querySelector('.mz-bar'));
  function enter(){
   stopPlayback();
-  if(!engine)engine=createEngine({settings:loadSettings()});
+  if(!engine){
+   const settings=loadSettings();
+   engine=createEngine({settings});
+   setTransport(settings.pathMode==='step'||matchMedia('(min-width:900px)').matches);
+  }
   el('Message').textContent='';
   refresh(true);
  }
- Object.assign(api,{enter,leave:stopPlayback,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
+ function leave(){
+  stopPlayback();
+  setFullscreen(false,false);
+ }
+ Object.assign(api,{enter,leave,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
 
 })();
 </script>
