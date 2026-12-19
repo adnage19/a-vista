@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 21001,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "C-dur",
+   "minorForm": "auto",
+   "gapMode": "limit",
+   "bars": 4,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "auto",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  },
+  "rh": "C4/1(4) D4/2(4) | D4/2(4) C4/1(4) | D4/2(4) C4/1(4) | C4/1(4) R(4)",
+  "lh": "C3/5(8) | G3/1(8) | G3/1(8) | C3/5(8)"
+ },
+ {
+  "seed": 21035,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "d-moll",
+   "minorForm": "auto",
+   "gapMode": "train",
+   "bars": 4,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  },
+  "rh": "F4/3(4) D4/1(4) F4/3(8) | R(16) | E4/2(4) D4/1(4) E4/2(4) D4/1(4) | D4/1(12) R(4)",
+  "lh": "R(16) | F3/3(4) D3/5(4) F3/3(8) | A3/1(16) | D3/5(16)"
+ },
+ {
+  "seed": 21183,
+  "params": {
+   "grade": 2,
+   "meter": "2/4",
+   "keyId": "G-dur",
+   "minorForm": "auto",
+   "gapMode": "limit",
+   "bars": 8,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "auto",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  },
+  "rh": "G4/1(2) B4/3(2) R(4) | R(8) | R(8) | D5/1(4) R(4) | B4/1(4) R(4) | R(8) | R(8) | G4/1(4) R(4)",
+  "lh": "R(8) | G2/3(2) B2/1(2) R(4) | D3/5(4) R(4) | R(8) | R(8) | B2/5(4) R(4) | A2/5(4) R(4) | G2/5(8)"
+ },
+ {
+  "seed": 21196,
+  "params": {
+   "grade": 2,
+   "meter": "4/4",
+   "keyId": "fis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "allow",
+   "bars": 12,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  },
+  "rh": "F#4/2(4) G#4/3(2) A4/4(2) F#4/2(4) G#4/3(4) | F#4/2(4) F#4/2(4) F#4/2(4) G#4/3(4) | G#4/3(8) G#4/3(2) A4/4(2) A4/4(4) | G#4/3(8) G#4/3(8) | B4/5(4) A4/4(4) B4/5(4) A4/4(4) | F#4/1(4) G#4/2(2) F#4/1(2) A4/2(4) B4/3(4) | C#5/4(4) B4/3(4) C#5/4(4) D5/5(4) | C#5/4(4) A4/2(4) G#4/1(4) R(4) | F#4/2(4) A4/3(2) B4/4(2) A4/3(4) B4/4(4) | C#5/5(2) B4/4(2) A4/3(4) F#4/2(4) G#4/3(2) F#4/2(2) | G#4/3(8) G#4/3(2) A4/4(2) G#4/3(4) | F#4/2(16)",
+  "lh": "F#3+A3/3-1(8) F#3+A3/3-1(8) | D3+F#3/5-3(8) D3+F#3/5-3(8) | C#3+E#3/4-2(8) C#3+E#3/4-2(8) | C#3+E#3/4-2(16) | B2+F#3/5-1(8) B2+F#3/5-1(8) | C#3+F#3/5-2(8) C#3+F#3/5-2(8) | C#3+G#3/5-1(8) C#3+G#3/5-1(8) | C#3+G#3/5-1(16) | F#2+C#3/5-1(8) F#2+C#3/5-1(8) | F#2+C#3/5-1(8) F#2+C#3/5-1(8) | C#3+G#3/5-1(8) C#3+G#3/5-1(8) | F#2+C#3/5-1(16)"
+ },
+ {
+  "seed": 21383,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "f-moll",
+   "minorForm": "natural",
+   "gapMode": "limit",
+   "bars": 12,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "waltz",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  },
+  "rh": "Ab4/3(4) G4/2(6) Ab4/3(2) | Ab4/3(4) G4/2(4) F4/1(4) | Bb4/4(8) Ab4/3(2) G4/1(2) | C5/2(12) | Db5/3(6) C5/2(2) F5/5(4) | Db5/3(4) Ab4/1(8) | R(12) | Db5/3(6) F5/5(2) Eb5/4(2) Bb4/1(2) | Ab4/3(4) G4/2(6) F4/1(2) | Bb4/4(4) Ab4/3(4) G4/2(4) | Eb4/1(2) F4/2(2) Ab4/3(4) Bb4/1(2) Db5/3(2) | F5/5(8) R(4)",
+  "lh": "F2/5(4) Ab2+C3/3-1(4) Ab2+C3/3-1(4) | Db3/2(4) Ab2+F3/5-1(4) Ab2+F3/5-1(4) | Bb2/5(4) Db3+F3/3-1(4) Db3+F3/3-1(4) | C3/4(12) | R(12) | Db3/4(6) C3/5(2) F3/2(4) | Db3/4(6) F3/2(2) Eb3/1(2) Bb2/2(2) | F2/5(8) G2/4(4) | F2/5(4) Ab2+C3/3-1(4) Ab2+C3/3-1(4) | Bb2/2(4) Db3+F3/3-1(4) Db3+F3/3-1(4) | C3/3(4) G2+Eb3/5-1(4) G2+Eb3/5-1(4) | F2+Ab2+C3/5-3-1(12)"
+ },
+ {
+  "seed": 21396,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "mixed",
+   "gapMode": "allow",
+   "bars": 8,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "rh": "C5/5(4) Ab4/3(4) C5/5(4) G4/2(4) | D4/1(4) B3/3(4) D4/5(4) B3/3(4) | R(16) | R(16) | C4/1(4) F4/2(4) G4/3(4) C5/5(4) | C5/5(4) Ab4/3(4) F4/2(4) C4/1(4) | R(16) | C4/1(12) R(4)",
+  "lh": "R(16) | R(16) | Eb3/4(4) G3/2(4) Eb3/4(4) G3/2(4) | B3/1(4) F3/3(4) G3/2(4) D3/5(4) | R(16) | R(16) | B2/5(4) Eb3/2(4) D3/3(4) B2/5(4) | C3/4(16)"
+ },
+ {
+  "seed": 21542,
+  "params": {
+   "grade": 4,
+   "meter": "2/4",
+   "keyId": "A-dur",
+   "minorForm": "auto",
+   "gapMode": "train",
+   "bars": 4,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "auto",
+   "dialogueKind": "alternate",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  },
+  "rh": "R(8) | R(8) | G#5/5(4) E5/3(2) B4/1(2) | A4/3(4) R(4)",
+  "lh": "C#3/3(4) E3/1(4) | C#3/3(4) A2/5(4) | B2/4(4) D3/2(4) | A2+C#3+E3/5-2-1(8)"
+ },
+ {
+  "seed": 21574,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "f-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 12,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "auto",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  },
+  "rh": "Ab4/4(2) E4/1(2) F4/2(2) F4/2(6) | E4/1(2) Db4/3(2) E4/1(2) G4/2(4) F4/1(2) | C5/5(6) F4/2(2) Db4/1(2) F4/2(2) | G4/3(4) C5/5(2) C5/5(4) R(2) | Ab4/1(4) Bb4/2(2) Db5/4(2) C5/3(2) Ab4/1(2) | Bb4/2(2) Db5/3(2) E5/4(2) F5/5(4) C5/2(2) | Db5/3(2) C5/2(4) G5/5(2) F5/4(4) | G5/5(6) E5/3(6) | F5/5(2) E5/4(2) C5/2(2) F4/1(6) | Ab4/2(2) G4/1(2) Ab4/2(2) Db5/4(4) E5/1(2) | G5/5(6) C5/2(2) Ab4/1(2) E5/4(2) | F5/5(12)",
+  "lh": "F2/5(2) Ab2/3(2) C3/1(2) F2/5(2) Ab2/3(2) C3/1(2) | C3/1(2) E3/3(2) G3/2(2) C3/5(2) E3/3(2) G3/1(2) | C3/5(2) F3/3(2) Ab3/1(2) F3/3(2) C3/5(2) F3/3(2) | C3+E3/5-3(12) | Db3/5(2) F3/3(2) Ab3/1(2) F3/3(2) Db3/5(2) F3/3(2) | Bb2/5(2) Db3/3(2) F3/1(2) Bb2/5(2) Db3/3(2) F3/1(2) | Bb2/5(2) Db3/3(2) G3/1(2) Db3/3(2) Bb2/5(2) Db3/3(2) | G2+C3/4-1(12) | F2/5(2) Ab2/3(2) C3/1(2) F2/5(2) Ab2/3(2) C3/1(2) | F2/5(2) Ab2/3(2) Db3/1(2) Ab2/3(2) F2/5(2) Ab2/3(2) | G2/5(2) Bb2/3(2) C3/1(2) G2/5(2) Bb2/3(2) C3/1(2) | F2+Ab2+C3/5-3-1(12)"
+ },
+ {
+  "seed": 21741,
+  "params": {
+   "grade": 5,
+   "meter": "4/4",
+   "keyId": "Es-dur",
+   "minorForm": "auto",
+   "gapMode": "train",
+   "bars": 8,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "rh": "Bb4/1(2) D5/2(4) Eb5/3(2) G5/5(4) Bb4/1(4) | Eb4/3(2) D4/2(4) F4/4(2) Eb4/3(4) C4/1(4) | R(16) | R(16) | G4/5(4) Eb4/3(4) G4/5(4) Eb4/3(4) | Eb4/3(4) F4/1(4) Ab4/3(4) C5/5(4) | R(16) | Eb4/2(16)",
+  "lh": "R(16) | R(16) | Eb3/3(2) D3/4(4) Eb3/3(2) C3/5(4) Eb3/3(4) | Bb3/1(2) Ab3/2(4) F3/3(2) D3/5(4) F3/3(4) | R(16) | R(16) | D3/5(4) Eb3/4(4) D3/5(4) Bb3/1(4) | Eb3/4(16)"
+ },
+ {
+  "seed": 21820,
+  "params": {
+   "grade": 5,
+   "meter": "3/4",
+   "keyId": "C-dur",
+   "minorForm": "auto",
+   "gapMode": "allow",
+   "bars": 8,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  },
+  "rh": "G4/5(4) C4/1(4) G4/4(4) | A4/1(4) B4/2(4) C5/3(4) | F4/1(4) E4/3(4) C4/1(4) | D4/2(4) E4/3(4) D4/2(4) | G4/5(4) C4/1(4) C4/1(4) | A4/3(4) C5/5(4) B4/4(4) | G4/2(4) D5/5(4) G4/2(4) | C4/1(12)",
+  "lh": "C2/5(2) G2/1(2) E2/2(2) G2/1(2) C2/5(2) G2/1(2) | C2/5(2) A2/1(2) E2/2(2) A2/1(2) C2/5(2) A2/1(2) | F2/5(2) C3/1(2) A2/2(2) C3/1(2) F2/5(2) C3/1(2) | G2/5(2) D3/1(2) B2/2(2) D3/1(2) G2/5(2) D3/1(2) | G2/5(2) E3/1(2) C3/2(2) E3/1(2) G2/5(2) E3/1(2) | A2/5(2) F3/1(2) C3/2(2) F3/1(2) A2/5(2) F3/1(2) | B2/5(2) F3/1(2) D3/2(2) F3/1(2) B2/5(2) F3/1(2) | C3+E3+G3/5-2-1(12)"
+ },
+ {
+  "seed": 21912,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 8,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "rh": "R(12) | R(12) | D4/1(6) A4/4(6) | E5/1(6) G#5/3(2) E5/1(2) G#5/3(2) | R(12) | R(12) | D5/1(2) F5/3(2) G#5/4(2) E5/2(2) C5/1(2) D5/2(2) | A4/1(6) R(6)",
+  "lh": "E2/4(6) E2/4(2) G#2/2(2) E2/4(2) | F2/3(2) G#2/2(2) E2/4(2) A2/1(6) | R(12) | R(12) | C3/3(6) E3/1(2) C3/3(2) A2/5(2) | B2/4(2) D3/2(2) B2/4(2) D3/2(2) F3/1(2) D3/2(2) | R(12) | A2/5(12)"
+ },
+ {
+  "seed": 21938,
+  "params": {
+   "grade": 6,
+   "meter": "2/4",
+   "keyId": "D-dur",
+   "minorForm": "auto",
+   "gapMode": "train",
+   "bars": 12,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  },
+  "rh": "R(8) | R(8) | A4/4(6) E4/1(2) | C#5/5(4) E4/1(4) | D5/3(6) B4/1(2) | G5/5(2) F#5/4(2) A4/1(2) G4/3(2) | E5/1(1) F#5/2(1) E5/1(1) G5/3(1) F#5/2(4) | C#5/1(4) D5/2(4) | R(8) | R(8) | E4/1(6) C#5/5(2) | D4/1(4) R(4)",
+  "lh": "A3/1(6) D3/5(2) | G3/2(6) E3/4(2) | R(8) | R(8) | B2/5(2) F#3/1(2) D3/3(2) F#3/1(2) | G2/5(2) D3/1(2) B2/3(2) D3/1(2) | G2/5(2) E3/1(2) B2/3(2) E3/1(2) | A2/5(2) E3/1(2) C#3/3(2) E3/1(2) | F#3/3(4) A3/1(4) | E3/2(6) B2/5(2) | R(8) | D3/5(8)"
+ }
+]

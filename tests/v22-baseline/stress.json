@@ -1,0 +1,5402 @@
+[
+ {
+  "seed": 90001,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90002,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90003,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90004,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90005,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90006,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90007,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90008,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90009,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90010,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90011,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90012,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90013,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90014,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90015,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90016,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90017,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90018,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90019,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90020,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90021,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90022,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90023,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90024,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90025,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90026,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90027,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90028,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90029,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90030,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90031,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90032,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90033,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90034,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90035,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90036,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90037,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90038,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90039,
+  "params": {
+   "grade": 1,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90040,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90041,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90042,
+  "params": {
+   "grade": 1,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90043,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90044,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90045,
+  "params": {
+   "grade": 1,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "long",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90046,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90047,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90048,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90049,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90050,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90051,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90052,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90053,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90054,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90055,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90056,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90057,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90058,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90059,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90060,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90061,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90062,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90063,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90064,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90065,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90066,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90067,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90068,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90069,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90070,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90071,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90072,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90073,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90074,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90075,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90076,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90077,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90078,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90079,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90080,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90081,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90082,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90083,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90084,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90085,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90086,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90087,
+  "params": {
+   "grade": 3,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90088,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90089,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90090,
+  "params": {
+   "grade": 3,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90091,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90092,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90093,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90094,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90095,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90096,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90097,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90098,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90099,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90100,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90101,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90102,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90103,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90104,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90105,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90106,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90107,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90108,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90109,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90110,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90111,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90112,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90113,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90114,
+  "params": {
+   "grade": 4,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90115,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90116,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90117,
+  "params": {
+   "grade": 4,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90118,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90119,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90120,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90121,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90122,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90123,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90124,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90125,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90126,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90127,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90128,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90129,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90130,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90131,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90132,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90133,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90134,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90135,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90136,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90137,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90138,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90139,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90140,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90141,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90142,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90143,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90144,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90145,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90146,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90147,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90148,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90149,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90150,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90151,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90152,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90153,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90154,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90155,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90156,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90157,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90158,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90159,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90160,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90161,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90162,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90163,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90164,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90165,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90166,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90167,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90168,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90169,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90170,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90171,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90172,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90173,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90174,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90175,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90176,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90177,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90178,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90179,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90180,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90181,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90182,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90183,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90184,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90185,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90186,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90187,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90188,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90189,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90190,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90191,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90192,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90193,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90194,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90195,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90196,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90197,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90198,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90199,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90200,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90201,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90202,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90203,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90204,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90205,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90206,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90207,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90208,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90209,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90210,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90211,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90212,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90213,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90214,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90215,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90216,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90217,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90218,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90219,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90220,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90221,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90222,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90223,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90224,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90225,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90226,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90227,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90228,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90229,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90230,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90231,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90232,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90233,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90234,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90235,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90236,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90237,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90238,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90239,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90240,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90241,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90242,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90243,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90244,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90245,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90246,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90247,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90248,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90249,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90250,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90251,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90252,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "ais-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90253,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90254,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90255,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90256,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90257,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90258,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90259,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90260,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90261,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90262,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90263,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90264,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90265,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90266,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90267,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "auto",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90268,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90269,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90270,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "rests",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90271,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90272,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90273,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90274,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90275,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90276,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90277,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90278,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90279,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90280,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90281,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90282,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "es-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "rests",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90283,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90284,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90285,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "sync",
+   "texture": "alberti",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90286,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90287,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90288,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90289,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90290,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90291,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "two",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90292,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90293,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90294,
+  "params": {
+   "grade": 6,
+   "meter": "4/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "auto",
+   "texture": "alberti",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90295,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90296,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90297,
+  "params": {
+   "grade": 6,
+   "meter": "3/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 1,
+   "rhythm": "dotted",
+   "texture": "alberti",
+   "dialogueKind": "auto",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ },
+ {
+  "seed": 90298,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "accomp"
+  }
+ },
+ {
+  "seed": 90299,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  }
+ },
+ {
+  "seed": 90300,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "gis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "auto",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "dialogue"
+  }
+ }
+]

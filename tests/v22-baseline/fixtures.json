@@ -1,0 +1,286 @@
+[
+ {
+  "name": "mixed LH V VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed RH V VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed LH VI VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed overlapAt false",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed overlapAt true",
+  "actual": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "melodic LH V VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "melodic RH V VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "melodic LH VI VI | VII I",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "melodic overlapAt false",
+  "actual": [
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ {
+  "name": "melodic overlapAt true",
+  "actual": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "mixed VII VI V LH turn=true",
+  "actual": [
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed VII VI V LH turn=false",
+  "actual": [
+   1,
+   0
+  ]
+ },
+ {
+  "name": "mixed VII VI V RH turn=true",
+  "actual": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "mixed VII VI V RH turn=false",
+  "actual": [
+   1,
+   0
+  ]
+ },
+ {
+  "name": "gapInfo LH VI | VII",
+  "actual": false
+ },
+ {
+  "name": "gapInfo LH VI VII",
+  "actual": true
+ },
+ {
+  "name": "gapInfo RH VI | VII",
+  "actual": true
+ },
+ {
+  "name": "repeat 1 legato",
+  "actual": "Infinity"
+ },
+ {
+  "name": "shift 1 legato",
+  "actual": 78
+ },
+ {
+  "name": "repeat 1 phraseEnd",
+  "actual": "3"
+ },
+ {
+  "name": "shift 1 phraseEnd",
+  "actual": 22
+ },
+ {
+  "name": "repeat 1 staccato",
+  "actual": "3"
+ },
+ {
+  "name": "shift 1 staccato",
+  "actual": 22
+ },
+ {
+  "name": "expected/repriseOf 1",
+  "actual": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "restart after rest 1",
+  "actual": true
+ },
+ {
+  "name": "no degree 1",
+  "actual": "NaN"
+ },
+ {
+  "name": "span 5 1",
+  "actual": "1,5"
+ },
+ {
+  "name": "span 6 1",
+  "actual": "undefined"
+ },
+ {
+  "name": "span 7 1",
+  "actual": "undefined"
+ },
+ {
+  "name": "repeat -1 legato",
+  "actual": "Infinity"
+ },
+ {
+  "name": "shift -1 legato",
+  "actual": 78
+ },
+ {
+  "name": "repeat -1 phraseEnd",
+  "actual": "Infinity"
+ },
+ {
+  "name": "shift -1 phraseEnd",
+  "actual": 22
+ },
+ {
+  "name": "repeat -1 staccato",
+  "actual": "Infinity"
+ },
+ {
+  "name": "shift -1 staccato",
+  "actual": 22
+ },
+ {
+  "name": "expected/repriseOf -1",
+  "actual": [
+   8,
+   4
+  ]
+ },
+ {
+  "name": "restart after rest -1",
+  "actual": true
+ },
+ {
+  "name": "no degree -1",
+  "actual": "3"
+ },
+ {
+  "name": "span 5 -1",
+  "actual": "5,1"
+ },
+ {
+  "name": "span 6 -1",
+  "actual": "TypeError"
+ },
+ {
+  "name": "span 7 -1",
+  "actual": "TypeError"
+ },
+ {
+  "name": "ending accomp",
+  "actual": [
+   12,
+   12,
+   8,
+   16,
+   8,
+   12,
+   16
+  ]
+ },
+ {
+  "name": "ending mixed",
+  "actual": [
+   12,
+   12,
+   8,
+   16,
+   8,
+   12,
+   16
+  ]
+ },
+ {
+  "name": "ending dialogue",
+  "actual": [
+   12,
+   12,
+   8,
+   16,
+   8,
+   12,
+   16
+  ]
+ },
+ {
+  "name": "rest vs phraseEnd vs staccato RH",
+  "actual": [
+   true,
+   false,
+   false
+  ]
+ },
+ {
+  "name": "rest vs phraseEnd vs staccato LH",
+  "actual": [
+   true,
+   false,
+   false
+  ]
+ }
+]

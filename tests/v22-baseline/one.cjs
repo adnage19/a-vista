@@ -1,0 +1,5 @@
+const {play,run}=require('./run.cjs')
+const n=Number(process.argv[2])
+const c=[...require('./base.json'),...require('./stress.json'),...Object.values(require('./controls.json')),...require('./witness.json').map(x=>({seed:x.witness.seed,params:x.params}))].find(x=>x.seed===n)
+if(!c)throw Error('Nieznany seed')
+console.log(JSON.stringify({result:run(c),score:play(c)},null,2))

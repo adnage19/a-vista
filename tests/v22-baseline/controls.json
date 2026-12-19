@@ -1,0 +1,72 @@
+{
+ "impossible": {
+  "seed": 211,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 4,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "progression": [
+   "I",
+   "ii",
+   "V7",
+   "I"
+  ]
+ },
+ "gapInfo": {
+  "seed": 500001,
+  "params": {
+   "grade": 4,
+   "meter": "2/4",
+   "keyId": "a-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "gap": [
+   {
+    "bar": 12,
+    "h": "lh",
+    "tick": 0,
+    "cross": true,
+    "mel": true
+   }
+  ],
+  "ui": false,
+  "progression": [
+   "I",
+   "ii",
+   "V",
+   "V",
+   "I",
+   "ii",
+   "V7",
+   "I",
+   "IV",
+   "I",
+   "ii",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "I"
+  ]
+ }
+}

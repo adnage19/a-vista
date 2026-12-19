@@ -1,0 +1,362 @@
+[
+ {
+  "seed": 21524,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "f-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 12,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "vary",
+   "triad": "531",
+   "handMode": "mixed"
+  },
+  "progression": [
+   "I",
+   "IV",
+   "V",
+   "V",
+   "IV",
+   "V",
+   "vi",
+   "V",
+   "I",
+   "ii",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 4228601,
+   "kind": "imitation",
+   "gap": {
+    "bar": 4,
+    "h": "rh",
+    "tick": 4,
+    "cross": false,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 22010,
+  "params": {
+   "grade": 6,
+   "meter": "2/4",
+   "keyId": "f-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 4,
+   "style": 0,
+   "rhythm": "dotted",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": "one",
+   "triad": "auto",
+   "handMode": "mixed"
+  },
+  "progression": [
+   "I",
+   "vi",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 4301501,
+   "kind": "imitation",
+   "gap": {
+    "bar": 3,
+    "h": "rh",
+    "tick": 6,
+    "cross": false,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90057,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "dis-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "imitation",
+   "endRest": false,
+   "triad": "521",
+   "handMode": "dialogue"
+  },
+  "progression": [
+   "I",
+   "V",
+   "I",
+   "V",
+   "I",
+   "vi",
+   "V7",
+   "I",
+   "IV",
+   "V",
+   "vi",
+   "V",
+   "I",
+   "IV",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 14508554,
+   "kind": "imitation",
+   "gap": {
+    "bar": 8,
+    "h": "rh",
+    "tick": 4,
+    "cross": false,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90083,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "mixed"
+  },
+  "progression": [
+   "I",
+   "ii",
+   "V",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "I",
+   "vi",
+   "IV",
+   "ii",
+   "V",
+   "I",
+   "ii",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 14512451,
+   "kind": "alternate",
+   "gap": {
+    "bar": 12,
+    "h": "rh",
+    "tick": 0,
+    "cross": true,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90084,
+  "params": {
+   "grade": 3,
+   "meter": "2/4",
+   "keyId": "e-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 0,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": false,
+   "triad": "531",
+   "handMode": "dialogue"
+  },
+  "progression": [
+   "I",
+   "V",
+   "I",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "vi",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "I"
+  ],
+  "witness": {
+   "seed": 14512607,
+   "kind": "alternate",
+   "gap": {
+    "bar": 12,
+    "h": "rh",
+    "tick": 0,
+    "cross": true,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90119,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "mixed"
+  },
+  "progression": [
+   "I",
+   "IV",
+   "V",
+   "V",
+   "I",
+   "IV",
+   "V7",
+   "I",
+   "IV",
+   "V",
+   "vi",
+   "V",
+   "I",
+   "ii",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 14517851,
+   "kind": "alternate",
+   "gap": {
+    "bar": 15,
+    "h": "rh",
+    "tick": 0,
+    "cross": true,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90120,
+  "params": {
+   "grade": 4,
+   "meter": "6/8",
+   "keyId": "as-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "alternate",
+   "endRest": "one",
+   "triad": "521",
+   "handMode": "dialogue"
+  },
+  "progression": [
+   "I",
+   "ii",
+   "V",
+   "V",
+   "I",
+   "IV",
+   "V7",
+   "I",
+   "IV",
+   "V",
+   "vi",
+   "V",
+   "I",
+   "ii",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 14518004,
+   "kind": "alternate",
+   "gap": {
+    "bar": 12,
+    "h": "rh",
+    "tick": 0,
+    "cross": true,
+    "mel": true
+   }
+  }
+ },
+ {
+  "seed": 90228,
+  "params": {
+   "grade": 6,
+   "meter": "6/8",
+   "keyId": "c-moll",
+   "minorForm": "harmonic",
+   "gapMode": "train",
+   "bars": 16,
+   "style": 2,
+   "rhythm": "pulse",
+   "texture": "dyads",
+   "dialogueKind": "auto",
+   "endRest": "two",
+   "triad": "auto",
+   "handMode": "dialogue"
+  },
+  "progression": [
+   "I",
+   "vi",
+   "IV",
+   "V",
+   "I",
+   "IV",
+   "V",
+   "I",
+   "vi",
+   "IV",
+   "ii",
+   "V",
+   "I",
+   "IV",
+   "V7",
+   "I"
+  ],
+  "witness": {
+   "seed": 14534201,
+   "kind": "imitation",
+   "gap": {
+    "bar": 2,
+    "h": "lh",
+    "tick": 6,
+    "cross": false,
+    "mel": true
+   }
+  }
+ }
+]
