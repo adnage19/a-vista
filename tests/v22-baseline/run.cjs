@@ -26,8 +26,15 @@ function audit(ex,c){
  if(F.length!==ns.length||F.some((x,i)=>!Number.isInteger(x)||x<1||x>5||i&&(x-F[i-1])*dir<=0||i&&ns[i].step<=ns[i-1].step))fail('finger',F)
  for(let q of ns){
  const p=q.step
- if(![p,q.acc,q.midi].every(Number.isInteger)||q.midi!==12*(1+Math.floor(p/7))+[0,2,4,5,7,9,11][mod(p)]+q.acc||mod(p-idx)!==q.degree)fail('pitch',q)
- if(abs(q.acc)>1)fail('double',q)
+ const matchesMidi=[p,q.acc,q.midi].every(Number.isInteger)&&q.midi===12*(1+Math.floor(p/7))+[0,2,4,5,7,9,11][mod(p)]+q.acc
+ if(!matchesMidi||mod(p-idx)!==q.degree)fail('pitch',q)
+ if(!matchesMidi||abs(q.acc)>2)fail('invalidAccidental',q)
+ else if(abs(q.acc)===2){
+ const tonal=q.acc===2&&q.degree===mod(p-idx)&&
+   (q.degree===6&&['gis-moll','dis-moll','ais-moll'].includes(k.id)||q.degree===5&&k.id==='ais-moll')
+ if(tonal)flags.push({code:'doubleSharpTonal',bar:b+1,h,tick:e.tick,data:q})
+ else fail('invalidAccidental',q)
+ }
  if(dir===1?(p<lo||p>hi):p<14||p>27)fail('range',p)
  if(dir<0&&mel&&g>1){
  const r=p-idx-((g===2?idx<=3:idx<=2)?21:14)
