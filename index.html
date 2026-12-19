@@ -2427,9 +2427,29 @@ const Studio = (()=>{
     return list;
   }
 
+  // Two short gestures in four bars, otherwise one arc per harmonic phrase.
+  function phrasePlan(prog,lo,hi){
+    const size=prog.length===4?2:4
+    return Array.from({length:prog.length/size},(_,i)=>{
+      const start=i*size,contrast=prog.length>=12&&start===prog.length-8
+      const peak=.55+.2*Math.random()
+      const open=prog[start+size-1]!=='I'
+      const onset=contrast ? .7 : .3,top=.72+.18*Math.random(),end=open ? .55 : .22
+      const phrase={ceiling:false,
+        target(bar,beat){
+          const t=(bar-start+beat)/size
+          // The middle phrase dips before rising back to the dominant.
+          const wave=contrast ? .36*Math.sin(Math.PI*Math.min(1,t/peak)) : 0
+          const level=t<peak?onset+(top-onset)*t/peak-wave:top+(end-top)*(t-peak)/(1-peak)
+          return lo+(hi-lo)*level
+        }}
+      return Array(size).fill(phrase)
+    }).flat()
+  }
+
   // Plan the whole melody backwards. A pitch is eligible only when it can
   // reach the cadence through the intervening notes within the class limit.
-  function melody(key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns){
+  function melody(key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns,enhanced){
     const events=[],len=prog.length
     const patterns=rhythmPlan(meter,spec.grade,len,rhythm,style)
     const shapeMinor=key.mode==='minor'&&form!=='natural'
@@ -2549,10 +2569,10 @@ const Studio = (()=>{
       }
       train=planTraining(true)||planTraining(false)
     }
-    const contour={}
+    const contour={},phrases=enhanced&&phrasePlan(prog,lo,hi)
     // Only penalise continuing an established alternating figure, never
     // forbid a cadence, a limited range or a requested interval drill.
-    let alternating=0
+    let alternating=0,lastAccent
     const contiguous=i=>i>0&&i<events.length&&events[i].bar*METERS[meter].barTicks+events[i].tick===
       events[i-1].bar*METERS[meter].barTicks+events[i-1].tick+events[i-1].dur16
     events.forEach((ev,i)=>{
@@ -2560,6 +2580,8 @@ const Studio = (()=>{
       if(!contiguous(i))alternating=0
       const echo=contour[(ev.bar%4)+'/'+ev.tick]
       const reprise=ev.bar>=4&&ev.bar%4<2&&!(len>=12&&ev.bar>=len-8&&ev.bar<len-4)
+      const phrase=enhanced&&phrases[ev.bar]
+      const target=enhanced&&phrase.target(ev.bar,ev.tick/METERS[meter].barTicks)
       const beforeRest=bars[ev.bar].events.some(n=>n.isRest&&n.tick===ev.tick+ev.dur16)
       const closing=beforeRest||events[i+1]?.bar!==ev.bar&&ev.bar%4===3
       let eligible=train?ev.options.filter(d=>ev.reachable.has(d)||joins(i,prev,d)):ev.options
@@ -2615,15 +2637,32 @@ const Studio = (()=>{
         prefer(d=>d===prev-1)
       if(i>1&&events[i-2].degree===prev)
         prefer(d=>d!==prev&&difficult(last,prev,ev,d)<2)
+      // In the five-finger window two successive dominant accents
+      // can force the same pitch. Vary the approach while we still can.
+      const next=events[i+1],after=events[i+2]
+      if(enhanced&&i&&contiguous(i+1)&&next.accent){
+        const fixed=(e,d)=>e.options.every(q=>q===d||Math.abs(q-d)>leap)
+        const triple=d=>fixed(next,d)&&(contiguous(i)&&prev===d||
+          contiguous(i+2)&&after.accent&&fixed(after,d))
+        if(eligible.some(triple))prefer(d=>!triple(d)&&!difficult(last,prev,ev,d))
+      }
+      // Give each available tonic triad member one share across octaves.
+      const openings=enhanced&&!i&&spec.grade>1
       for(const d of eligible){
         const distance=i?Math.abs(d-prev):0
         let w=i?(distance===1?(style===1?15:7):[1,7,4,3,2,1,1][distance]):(d===0?10:4)
+        if(openings)w=6/eligible.filter(p=>mod(p)===mod(d)).length
         if(ev.dur16===1&&distance===1)w+=15
         const chordTone=CHORD_DEFS[ev.chord].tones.includes(mod(d))
         if(style===2&&!ev.accent&&chordTone&&distance)w*=3
         if(i>1){
           const jump=prev-events[i-2].degree
-          if(Math.abs(jump)>=2&&d===prev-Math.sign(jump))w+=8
+          if(Math.abs(jump)>=(enhanced?3:2)&&d===prev-Math.sign(jump))w+=enhanced?20:8
+          if(enhanced&&contiguous(i)&&contiguous(i-1)){
+            const forward=(d-prev)*jump>0
+            if(distance===1&&forward)w+=style===1?10:6
+            if(Math.abs(jump)===2&&forward&&distance===2&&style===2&&chordTone)w+=12
+          }
           if(!ev.accent&&distance===1&&events[i+1]?.options.includes(2*d-prev))w+=3
         }
         // At the lower edge favour the other octave if both are within
@@ -2631,7 +2670,28 @@ const Studio = (()=>{
         if(d===lo+7&&mod(lo)===3&&events[i+1]&&inner(ev,events[i+1])&&
            Math.abs(prev-lo)<=leap&&!bars[6].events.some(e=>e.notes[0]?.degree===3))w+=15
         if(i===events.length-2&&[1,6].includes(mod(d)))w+=18
-        if(reprise&&echo===d)w+=ev.bar%4===0?48:18
+        if(enhanced&&i){
+          if(distance===1)w+=spec.grade===1?7:3
+          if(distance&&distance<=2)w+=Math.max(0,9-3*Math.abs(d-target))
+          if(distance>=3)w*=.7
+          if(reprise&&echo){
+            const head=ev.bar%4===0
+            const sameChord=ev.chord===prog[ev.bar%4]
+            if(d===echo.degree&&(chordTone||sameChord))w+=head?144:50
+            else if(!ev.tick&&mod(d)===mod(echo.degree)&&chordTone)w+=32
+            if(echo.delta!=null&&distance&&contiguous(i)){
+              const delta=d-prev
+              if(delta===echo.delta)w+=head?120:65
+              else if(delta*echo.delta>0)w+=head?12:7
+            }
+          }
+          // The bass often states the root. Avoid doubling two successive
+          // roots in similar motion, especially on the way to the cadence.
+          if(spec.grade>1&&!ev.tick&&lastAccent&&parallel(lastAccent,lastAccent.degree,ev,d))w/=3
+          if(ev.accent&&ev.dur16>=4&&ev.chord==='V7'&&mod(d)===3)w/=2
+          if(d===hi&&phrase.ceiling)w/=3
+          w=Math.max(1,Math.round(w))
+        }else if(!enhanced&&reprise&&echo===d)w+=ev.bar%4===0?48:18
         // Land on a chord tone before a breath or at the end of a question.
         if(closing&&CHORD_DEFS[ev.chord].tones.includes(mod(d)))w+=12
         if(i&&distance===0&&!closing&&(ev.dur16<=4||ev.tick>0))w=1
@@ -2654,7 +2714,12 @@ const Studio = (()=>{
             if(harmonicGap&&gapMode==='train'&&events[i-2]?.degree!==d)w+=60
           }
         }
-        if(alternating>=4&&d===events[i-2].degree&&!(form==='harmonic'&&shapeMinor&&gapMode==='train')){
+        if(enhanced){
+          if(i&&!distance&&contiguous(i))w=1
+          if(alternating>=2&&d===events[i-2].degree&&!(train&&joins(i,prev,d))){
+            w=Math.max(1,Math.round(w/(alternating===2?2:alternating===3?10:24)))
+          }
+        }else if(alternating>=4&&d===events[i-2].degree&&!(form==='harmonic'&&shapeMinor&&gapMode==='train')){
           w=Math.max(1,Math.round(w/(style===1?10:style===2?4:7)))
         }
         // With a fixed five-finger bass, influence the soprano instead.
@@ -2677,7 +2742,10 @@ const Studio = (()=>{
       if(train&&joins(i,prev,ev.degree))train=false
       delete ev.reachable
       ev.notes=[degreeToPitch(key,ev.degree,base)]
-      if(ev.bar<2)contour[ev.bar+'/'+ev.tick]=ev.degree
+      if(enhanced&&ev.accent)lastAccent=ev
+      if(enhanced&&ev.degree===hi)phrase.ceiling=true
+      if(ev.bar<2)contour[ev.bar+'/'+ev.tick]=enhanced?
+        {degree:ev.degree,delta:contiguous(i)?ev.degree-prev:null}:ev.degree
       delete ev.options
     })
     return bars
@@ -3534,7 +3602,7 @@ const Studio = (()=>{
     if(handMode!=='accomp')return generateHandDialogue({keyId,keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,dialogueKind,progression})
     let rhBars,lhBars,rawRH=null
     function arrange(allowTurns){
-      rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns)
+      rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns,!rawLegacy)
       if(rawLegacy)rawRH=JSON.parse(JSON.stringify(rhBars))
       spelling(keyObj,rhBars,minorForm,meter,false)
       lhBars=generateLeftHand(keyObj,progression,rhBars,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns)
