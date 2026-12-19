@@ -634,9 +634,19 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp .nt-answer.is-wrong{background:repeating-linear-gradient(135deg,#fff3e5 0,#fff3e5 8px,#ffe8d0 8px,#ffe8d0 11px);border-color:#cd8a58;color:#7a4421;box-shadow:0 2px 0 #efd6bd}
 #noteApp .nt-answer:disabled{cursor:default}
 #noteApp .nt-answer:disabled:not(.is-correct){opacity:.52}
-#noteApp .nt-answer:focus-visible,#noteApp .nt-next:focus-visible,#noteApp .nt-restart:focus-visible,#noteApp .nt-end-round:focus-visible,#noteApp .nt-note-chip:focus-visible,#noteApp .nt-preset:focus-visible{outline:3px solid #bc7a22;outline-offset:3px;position:relative;z-index:2}
+#noteApp .nt-answer:focus-visible,#noteApp .nt-replay:focus-visible,#noteApp .nt-next:focus-visible,#noteApp .nt-restart:focus-visible,#noteApp .nt-end-round:focus-visible,#noteApp .nt-note-chip:focus-visible,#noteApp .nt-preset:focus-visible{outline:3px solid #bc7a22;outline-offset:3px;position:relative;z-index:2}
 #noteApp .nt-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
 #noteApp .nt-mini-tip{margin:0;color:#627970;font-size:12px;line-height:1.4}
+#noteApp .nt-action-row{display:contents}
+#noteApp .nt-action-row:has(.nt-replay:not([hidden])){display:flex;align-items:center;gap:8px;flex:none}
+#noteApp .nt-replay{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;height:52px;padding:0 12px;border:1px solid #87aa9d;border-radius:26px;background:#eef6ef;color:#125b4d;font:700 14px system-ui,sans-serif;cursor:pointer}
+#noteApp .nt-replay[hidden]{display:none}
+#noteApp .nt-replay:disabled{opacity:.55;cursor:default}
+#noteApp .nt-replay:enabled:hover{background:#dce7df}
+@media(max-width:380px){
+ #noteApp .nt-replay-label{display:none}
+ #noteApp .nt-replay{width:52px;padding:0}
+}
 #noteApp .nt-next{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;height:52px;padding:0 24px;border:0;border-radius:28px;background:var(--nt-green);color:#fff;font:750 16px/1.1 system-ui,sans-serif;box-shadow:0 3px 0 #0d4438}
 #noteApp .nt-next .nt-next-arrow{font-family:Georgia,serif;font-size:22px;line-height:.8;margin-top:-1px}
 #noteApp .nt-next:not(:disabled):hover{background:#0e4e42}
@@ -738,6 +748,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-actions{flex-direction:column;align-items:stretch;gap:7px}
  #noteApp .nt-mini-tip{text-align:center;font-size:12px}
  #noteApp .nt-next{width:100%}
+ #noteApp .nt-replay:not([hidden]) + .nt-next{width:auto;flex:1 1 auto;min-width:44px;padding-inline:10px}
  #noteApp .nt-results{gap:7px}
  #noteApp .nt-result{padding:10px 7px}
  #noteApp .nt-result dt{font-size:11px}
@@ -821,6 +832,14 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-answer.is-correct::after{top:2px;right:5px;font-size:10px}
  #noteApp .nt-actions{flex-direction:row;align-items:center;gap:8px;min-height:44px}
  #noteApp .nt-mini-tip{display:none}
+ #noteApp .nt-replay{height:44px}
+ @media (min-width:640px) and (max-height:460px){
+  #noteApp .nt-play:not([hidden]):has(.nt-replay:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+  #noteApp .nt-play> *{grid-column:1 / -1}
+  #noteApp .nt-play .nt-staff-wrap{grid-column:1;grid-row:4}
+  #noteApp .nt-play .nt-actions{grid-column:2;grid-row:4;align-self:center}
+  #noteApp .nt-replay:not([hidden]) + .nt-next,#noteApp .nt-action-row .nt-replay{padding-inline:9px;font-size:13px}
+ }
  #noteApp .nt-next{width:auto;min-height:44px;height:44px;padding:0 18px;font-size:14px}
  #noteApp .nt-summary h2{font-size:clamp(22px,3.4vw,29px)}
  #noteApp .nt-summary-lead{margin-bottom:6px;font-size:12px;line-height:1.35}
@@ -1097,6 +1116,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
      </select>
     </label>
     <label class="nt-toggle"><input type="checkbox" id="ntAnim" checked><span><b>Animacje postaci</b><small>Wyłącz, jeśli ruch nie jest potrzebny. Wyraz twarzy i kolory odpowiedzi zostaną.</small></span></label>
+    <label class="nt-toggle"><input type="checkbox" id="ntSound"><span><b>Dźwięk rozpoznanej nuty</b><small>Odtwarza właściwą wysokość po poprawnej odpowiedzi. Domyślnie wyłączony — wygodnie przy fortepianie.</small></span></label>
     <p class="nt-panel-foot">Ustawienia zapisują się lokalnie, tylko w tej przeglądarce.</p>
    </div>
   </details>
@@ -1192,7 +1212,13 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
       <div id="ntAnswers" class="nt-answers" data-view="tiles" role="group" aria-labelledby="ntPrompt"></div>
       <div class="nt-actions">
        <p class="nt-mini-tip">Bez pośpiechu. Możesz próbować kilka razy.</p>
-       <button id="ntNext" class="nt-next" type="button" disabled><span id="ntNextLabel">Następna nuta</span><span class="nt-next-arrow" aria-hidden="true">→</span></button>
+       <div class="nt-action-row">
+        <button id="ntReplay" class="nt-replay" type="button" aria-label="Posłuchaj jeszcze raz" hidden>
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+         <span class="nt-replay-label">Posłuchaj</span>
+        </button>
+        <button id="ntNext" class="nt-next" type="button" disabled><span id="ntNextLabel">Następna nuta</span><span class="nt-next-arrow" aria-hidden="true">→</span></button>
+       </div>
       </div>
      </div>
      <div id="ntSummary" class="nt-summary" hidden role="region" aria-labelledby="ntSummaryTitle">
@@ -5685,12 +5711,12 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   return Object.freeze({step,clef:safeClef,y,kind,zone,side,ordinal,label,hint});
  }
  function defaultSettings(){
-  return {clef:'treble',range:'first3',answerCount:3,roundLength:10,animations:true,accidentals:'none',answerView:'tiles',
+  return {clef:'treble',range:'first3',answerCount:3,roundLength:10,animations:true,sound:false,accidentals:'none',answerView:'tiles',
    custom:{treble:[...DEFAULT_CUSTOM.treble],bass:[...DEFAULT_CUSTOM.bass],grand:copyGrand(DEFAULT_CUSTOM.grand)}};
  }
  function cloneSettings(s){
   return {clef:s.clef,range:s.range,answerCount:s.answerCount,roundLength:s.roundLength,
-   animations:s.animations,accidentals:ACCIDENTAL_MODES.includes(s.accidentals)?s.accidentals:'none',
+   animations:s.animations,sound:s.sound,accidentals:ACCIDENTAL_MODES.includes(s.accidentals)?s.accidentals:'none',
    answerView:ANSWER_VIEWS.includes(s.answerView)?s.answerView:'tiles',
    custom:{treble:s.custom.treble.slice(),bass:s.custom.bass.slice(),grand:copyGrand(s.custom.grand)}};
  }
@@ -5704,6 +5730,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   const length=Number(raw.roundLength);
   if(length===0||length===5||length===10||length===20)out.roundLength=length;
   if(typeof raw.animations==='boolean')out.animations=raw.animations;
+  out.sound=raw.sound===true;
   if(ACCIDENTAL_MODES.includes(raw.accidentals))out.accidentals=raw.accidentals;
   if(ANSWER_VIEWS.includes(raw.answerView))out.answerView=raw.answerView;
   for(const clef of ['treble','bass']){
@@ -5823,7 +5850,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    const wanted=Math.min(settings.answerCount,distinct.length);
    const others=shuffle(distinct.filter(n=>n!==target.name));
    const options=shuffle([target.name,...others.slice(0,Math.max(0,wanted-1))]);
-   return {id:target.id,clef:target.clef,step:target.step,name:target.name,options,attempts:0,solved:false,wrongNames:[],hintShown:false,
+   return {id:target.id,clef:target.clef,step:target.step,name:target.name,midi:target.midi,options,attempts:0,solved:false,wrongNames:[],hintShown:false,
     acc:0,pitchClass:pitchClass(target.step,0),baseId:target.id};
   }
   function makeQuestionAccidental(id,pool){
@@ -5846,7 +5873,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    const rest=shuffle(pool.filter(n=>n.id!==target.id));
    for(const candidate of rest){if(names.length>=wanted)break;add(candidate);}
    const options=shuffle(names.slice());
-   return {id:target.id,clef:target.clef,step:target.step,name:target.name,acc:target.acc,
+   return {id:target.id,clef:target.clef,step:target.step,name:target.name,midi:target.midi,acc:target.acc,
     pitchClass:target.pitchClass,baseId:target.baseId,options,attempts:0,solved:false,wrongNames:[],hintShown:false};
   }
   function alteredAccFor(step,variants){
@@ -6041,7 +6068,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
     questionNumber:phase==='playing'?roundIndex+1:null,questionIndex:roundIndex,
     solved:solvedCount,firstTry:firstTryCount,stars:starsCount,
     maxStars:effective>0?effective*2:null,wrongAttempts:wrongTotal,
-    current:current?{id:current.id,clef:current.clef,step:current.step,name:current.name,options:current.options.slice(),attempts:current.attempts,
+    current:current?{id:current.id,clef:current.clef,step:current.step,name:current.name,midi:current.midi,options:current.options.slice(),attempts:current.attempts,
      solved:current.solved,wrongNames:current.wrongNames.slice(),hintShown:current.hintShown,
      acc:current.acc,pitchClass:current.pitchClass,baseId:current.baseId}:null,
     material:notes.map(n=>({id:n.id,clef:n.clef,step:n.step,name:n.name,octave:n.octave,midi:n.midi,
@@ -6256,7 +6283,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   for(const [key,id] of Object.entries({
    app:'noteApp',game:'ntGame',panel:'ntPanel',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
    customPresets:'ntCustomPresets',customGrid:'ntCustomGrid',customHelp:'ntCustomHelp',rangeNow:'ntRangeNow',choices:'ntChoices',view:'ntView',
-   round:'ntRound',anim:'ntAnim',mascot:'ntMascot',feedback:'ntFeedback',progressLabel:'ntProgressLabel',
+   round:'ntRound',anim:'ntAnim',sound:'ntSound',replay:'ntReplay',mascot:'ntMascot',feedback:'ntFeedback',progressLabel:'ntProgressLabel',
    endRound:'ntEndRound',progress:'ntProgress',progressFill:'ntProgressFill',promptBadge:'ntPromptBadge',staff:'ntStaff',
    answers:'ntAnswers',next:'ntNext',nextLabel:'ntNextLabel',play:'ntPlay',summary:'ntSummary',
    summaryKicker:'ntSummaryKicker',summaryTitle:'ntSummaryTitle',summaryLead:'ntSummaryLead',resSolved:'ntResSolved',resFirst:'ntResFirst',
@@ -6293,6 +6320,8 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.view.value=settings.answerView;
   el.round.value=String(settings.roundLength);
   el.anim.checked=settings.animations;
+  el.sound.checked=settings.sound;
+  el.replay.hidden=!settings.sound;
   el.app.dataset.answerView=settings.answerView;
   el.answers.dataset.view=settings.answerView;
   applyAnimationSetting();
@@ -6300,7 +6329,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function readFormSettings(){
   return normalizeSettings({
    clef:el.clef.value,range:el.range.value,answerCount:el.choices.value,
-   roundLength:el.round.value,animations:el.anim.checked,accidentals:el.acc.value,answerView:el.view.value,custom:settings.custom
+   roundLength:el.round.value,animations:el.anim.checked,sound:el.sound.checked,accidentals:el.acc.value,answerView:el.view.value,custom:settings.custom
   });
  }
  function renderCustomGrid(){
@@ -6369,6 +6398,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   refreshPanel();
   const after=engine.configure(settings);
   if(after.roundId!==before.roundId){
+   stopNote();
    renderAll(after,{celebrate:false,focus:false});
    setMood('idle');
   }else{
@@ -6443,6 +6473,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   }
  }
  function nextState(s){
+  el.replay.disabled=!s.current.solved;
   el.next.disabled=!s.current.solved;
   el.nextLabel.textContent=s.effectiveRoundLength>0&&s.questionIndex+1>=s.effectiveRoundLength?'Zobacz wynik':'Następna nuta';
  }
@@ -6641,7 +6672,25 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.restart.textContent=hasReview||review?'Pełna runda od nowa':'Zagraj jeszcze raz';
   if(review)el.endRound.hidden=true;
  }
+ function stopNote(){
+  if(!active)return;
+  try{
+   if(typeof sharedAudio!=='undefined')sharedAudio?.cancel();
+  }catch{}
+ }
+ function playNote(s){
+  if(!active||!settings.sound||s.phase!=='playing'||!s.current?.solved)return;
+  try{
+   if(typeof sharedAudio!=='undefined'&&sharedAudio&&typeof sharedAudio.ensureContext==='function'&&typeof sharedAudio.schedulePianoNote==='function'){
+    stopNote();
+    sharedAudio.ensureContext();
+    sharedAudio.schedulePianoNote(s.current.midi,sharedAudio.ctx.currentTime+0.02,0.9,0.72,null);
+   }
+  }catch{}
+ }
  function showSummary(s,celebrate,focusTitle){
+  stopNote();
+  el.replay.disabled=true;
   el.play.hidden=true;el.summary.hidden=false;
   el.answers.dataset.key='';
   fillSummary(s);
@@ -6663,6 +6712,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   const s=result.snapshot;
   reflectAnswers(s);syncPositionHint(s);progressState(s);nextState(s);
   if(result.kind==='correct'){
+   playNote(s);
    setFeedback(result.praise,'happy');
    setMood('happy');
    if(active){
@@ -6684,6 +6734,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function onNextClick(){
   const result=engine.next();if(result.ignored)return;
   if(result.kind==='finish'){showSummary(result.snapshot,true,true);return;}
+  stopNote();
   renderAll(result.snapshot,{celebrate:false,focus:false});
   setMood('idle');
   focusFirstAnswer();
@@ -6694,6 +6745,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   }
  }
  function onRestartClick(){
+  stopNote();
   const s=engine.reset();
   renderAll(s,{celebrate:false,focus:false});
   setMood('idle');
@@ -6702,6 +6754,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  function onReviewClick(){
   const result=engine.startReview();if(result.ignored)return;
+  stopNote();
   renderAll(result.snapshot,{celebrate:false,focus:false});
   setMood('idle');
   focusFirstAnswer();
@@ -6745,6 +6798,11 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   el.view.addEventListener('change',onSelectChange);
   el.round.addEventListener('change',onSelectChange);
   el.anim.addEventListener('change',()=>commitSettings(readFormSettings()));
+  el.sound.addEventListener('change',()=>{
+   if(!el.sound.checked)stopNote();
+   commitSettings(readFormSettings());
+  });
+  el.replay.addEventListener('click',()=>playNote(engine.snapshot()));
   el.customPresets.addEventListener('click',onPresetClick);
   el.customGrid.addEventListener('click',onCustomClick);
   el.answers.addEventListener('click',onAnswerClick);
@@ -6770,6 +6828,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  function leave(){
   if(!active)return;
+  stopNote();
   active=false;
   el.app.dataset.paused='true';
   setMood('idle');
@@ -6788,9 +6847,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  initUi();
 
  // Publiczny, niewielki punkt zaczepienia dla przyszłych rozszerzeń:
- // np. dźwięk po zdarzeniu 'correct', statystyki po 'answer'/'finish'.
+ // np. statystyki po 'answer'/'finish'.
  const api={
-  version:'N2d',storageKey:STORAGE_KEY,
+  version:'N2e',storageKey:STORAGE_KEY,
   answerViews:ANSWER_VIEWS,
   labels:Object.freeze({letters:LETTERS,ranges:RANGE_LABELS,accidentals:ACCIDENTAL_LABELS,answerViews:ANSWER_VIEW_LABELS}),
   accidentals:Object.freeze({modes:ACCIDENTAL_MODES,labels:ACCIDENTAL_LABELS,
