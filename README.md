@@ -7,3 +7,5 @@ W module **Poznaj nuty** możesz ćwiczyć rozpoznawanie nut w kluczu wiolinowym
 Przełącznik **Kafelki / Klawiatura** pozwala odpowiadać na kafelkach lub na jednooktawowej klawiaturze fortepianowej. Widok możesz zmienić w trakcie rundy bez utraty postępów.
 
 Możesz też ćwiczyć rozpoznawanie nut ze znakami przygodnymi. Wybierz **Krzyżyki (♯)**, **Bemole (♭)** lub tryb mieszany **Krzyżyki i bemole (♯, ♭)**.
+
+Po rundzie z błędami w module **Poznaj nuty** możesz wybrać **Poćwicz trudne nuty**. W dogrywce odpowiesz na 4–7 pytań, żeby powtórzyć do pięciu nut, które sprawiły Ci najwięcej trudności. Wynik głównej rundy pozostanie bez zmian.
