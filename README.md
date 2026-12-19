@@ -8,4 +8,6 @@ Przełącznik **Kafelki / Klawiatura** pozwala odpowiadać na kafelkach lub na j
 
 Możesz też ćwiczyć rozpoznawanie nut ze znakami przygodnymi. Wybierz **Krzyżyki (♯)**, **Bemole (♭)** lub tryb mieszany **Krzyżyki i bemole (♯, ♭)**.
 
+Włącz **Dźwięk rozpoznanej nuty**, aby po poprawnej odpowiedzi usłyszeć nutę na właściwej wysokości. Przycisk **Posłuchaj** pozwala odtworzyć ją ponownie. Domyślnie dźwięk jest wyłączony.
+
 Po rundzie z błędami w module **Poznaj nuty** możesz wybrać **Poćwicz trudne nuty**. W dogrywce odpowiesz na 4–7 pytań, żeby powtórzyć do pięciu nut, które sprawiły Ci najwięcej trudności. Wynik głównej rundy pozostanie bez zmian.
