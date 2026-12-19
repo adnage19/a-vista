@@ -11,3 +11,5 @@ Możesz też ćwiczyć rozpoznawanie nut ze znakami przygodnymi. Wybierz **Krzy�
 Włącz **Dźwięk rozpoznanej nuty**, aby po poprawnej odpowiedzi usłyszeć nutę na właściwej wysokości. Przycisk **Posłuchaj** pozwala odtworzyć ją ponownie. Domyślnie dźwięk jest wyłączony.
 
 Po rundzie z błędami w module **Poznaj nuty** możesz wybrać **Poćwicz trudne nuty**. W dogrywce odpowiesz na 4–7 pytań, żeby powtórzyć do pięciu nut, które sprawiły Ci najwięcej trudności. Wynik głównej rundy pozostanie bez zmian.
+
+W zakładce **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 8 lub 10 pięciolinii. Śledź całą ścieżkę w trybie **Pełna linia** lub odkrywaj kolejne nuty w trybie **Krok po kroku**. Możesz obrócić planszę o 180°, zmienić klucz bez losowania nowej planszy i posłuchać pojedynczej nuty lub całej ścieżki.
