@@ -49,7 +49,7 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ## Poznaj nuty
 
-W wydaniu v20.3 `window.PoznajNuty.version === 'N2c'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
+W wydaniu v20.4 `window.PoznajNuty.version === 'N2d'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
 
 W widoku `keyboard` funkcja `nameToPitchClass()` mapuje odpowiedzi na klawisze jednej oktawy SVG (700×216). Przyciski i skróty 1–7 są uporządkowane według `pitchClass`. Element `.nt-kb-blocker` zasłania cały prostokąt nieaktywnego czarnego klawisza, także gdy sąsiedni biały klawisz ma fokus. Pseudoelement `::before` aktywnego czarnego klawisza obejmuje jego narożniki. Funkcja `reflectAnswers()` synchronizuje stany `.is-wrong` i `.is-correct` z opisem odpowiedzi w `aria-label`.
 
@@ -60,6 +60,12 @@ Selektor `#ntAcc` zapisuje pole `accidentals` w `avista.n1.v1` (`none`, `sharps`
 W `createEngine()` losowanie i blokada powtórzeń używają identyfikatora pozycji bazowej (`baseId`), więc w strefie wspólnej `treble:28` i `bass:28` to osobne zadania. Dla `grand` funkcja `drawBaseId()` używa dwóch worków przy równych liczbach pozycji w obu kluczach. Przy nierównych liczbach korzysta ze wspólnego worka `bag.mixed`, dynamicznego limitu serii `maxStreak` i zapewnia oba klucze w każdej rundzie o ustalonej długości.
 
 Znaki dobiera `pickAccidental()`. Materiał określają `notesFor()` i `materialNotes()`, pytanie buduje `makeQuestion()`, a stan rundy zwraca `snapshot()`. Odpowiedzi i przejścia obsługują `onAnswerClick()`, `onNextClick()` oraz `showSummary()`.
+
+### Dobrowolna dogrywka „Poćwicz trudne nuty” (N2d)
+
+Rejestr błędów rozróżnia pełne `id` nuty, łącznie ze znakiem przygodnym. Po rundzie przycisk `#ntReviewBtn` uruchamia jedną serię 4–7 pytań dla maksymalnie pięciu najtrudniejszych pozycji. Plan uwzględnia kontrasty i ogranicza liczbę wystąpień jednej bazy (`baseId`) do `ceil(len/2)`, gdzie `len` to długość serii. Dogrywka zachowuje niezmienne `originalSummary`, nie zmienia zwykłego losowania ani zapisu `avista.n1.v1`.
+
+Lista dla nauczyciela (`#ntReviewDetails`) jest domyślnie zwinięta, aby nie zdradzać odpowiedzi przed powtórką. Na niskich ekranach w poziomie `#ntPromptBadge` mieści oznaczenie dogrywki w wierszu pytania. Po rozpoczęciu dogrywki lub nowej rundy `scrollToGameIfNeeded()` przywraca widok gry, jeśli po przewinięciu podsumowania początek zadania pozostał ponad ekranem.
 
 ## Tonacje
 
@@ -79,7 +85,7 @@ Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualiza
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v20.3 jest to `avista-v20-3-n2c`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v20.4 jest to `avista-v20-4-n2d`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
