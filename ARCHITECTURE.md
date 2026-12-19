@@ -21,6 +21,7 @@ Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:applicati
 | Ruchome nuty | `avista-v2` | `pref`, `saved`, `save()` |
 | Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
+| Labirynt | `avista.maze.v1` | `loadSettings()`, `normalizeSettings()`, `configure()` |
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
 
@@ -49,7 +50,7 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ## Poznaj nuty
 
-W wydaniu v20.5 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
+W wydaniu v21.0 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
 
 W widoku `keyboard` funkcja `nameToPitchClass()` mapuje odpowiedzi na klawisze jednej oktawy SVG (700×216). Przyciski i skróty 1–7 są uporządkowane według `pitchClass`. Element `.nt-kb-blocker` zasłania cały prostokąt nieaktywnego czarnego klawisza, także gdy sąsiedni biały klawisz ma fokus. Pseudoelement `::before` aktywnego czarnego klawisza obejmuje jego narożniki. Funkcja `reflectAnswers()` synchronizuje stany `.is-wrong` i `.is-correct` z opisem odpowiedzi w `aria-label`.
 
@@ -77,6 +78,14 @@ Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź
 
 Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualizację kolejności znaków na klawiaturze (`piano()`) oraz pobieranie osadzonego kompendium PDF (`#bookPDF`, `ensurePdfUrl()`).
 
+## Labirynt (v21.0, S1a)
+
+Piąta zakładka `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Nagłówek z pięcioma zakładkami zajmuje dwa wiersze przy szerokości do 420 px włącznie oraz przy 550–635 px i wysokości do 520 px. Skrypt oznaczony komentarzem `maze-s1a.js` w `index.html` udostępnia `window.Labirynt.version === 'S1a'`. Wejście wywołuje `enter()`, a `leave()` zatrzymuje odsłuch.
+
+`renderBoard()` rysuje 4, 6, 8 lub 10 pięciolinii oraz oba klucze u góry i tę samą parę obróconą o 180° na dole. Zmiana klucza zachowuje planszę. Po obrocie o 180° `snapshot()` odwraca kolejność ścieżki, a `pitch()` zmienia znak przesunięcia diatonicznego względem środka pięciolinii.
+
+`pathMode` wybiera pełną linię (`full`) lub tryb „Krok po kroku” (`step`). Zmiana kroku ukrywa nazwę odsłoniętą przez „Pokaż nazwę”. `listen(single)` odtwarza nutę lub ścieżkę przez `sharedAudio.schedulePianoNote()` z `isLH = null`. Funkcja `screenLock()` wywołuje `syncScreenLock()` przy zmianach stanu odsłuchu.
+
 ## Testy dobrane do zmiany
 
 | Zmiana | Minimalna kontrola |
@@ -91,7 +100,7 @@ Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualiza
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v20.5 jest to `avista-v20-5-n2e`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v21.0 jest to `avista-v21-0-labirynt-s1a`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
