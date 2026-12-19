@@ -2328,7 +2328,8 @@ const Studio = (()=>{
       }
     }
     // A rest or detached attack ends legato, even inside a measure.
-    for(let b=0;b<bars;b+=2){
+    const accomp=handMode==='accomp'
+    for(let b=0;b<bars;b+=accomp?4:2){
       let run=[]
       function close(){
         if(run.length>1){
@@ -2340,11 +2341,14 @@ const Studio = (()=>{
         run=[]
       }
       const separate=style!==1&&spec.grade>=3&&b%4===0&&Math.random()<.35
-      for(let j=b;j<b+2;j++){
-        if(j>b&&separate)close()
+      // Only the first pair of each four-bar phrase draws "separate".
+      // In accomp it divides the phrase into two halves instead of single bars.
+      const halves=bars===4||spec.grade<=2||energetic||separate
+      for(let j=b;j<b+(accomp?4:2);j++){
+        if(accomp?halves&&j===b+2:separate&&j===b+1)close()
         rhBars[j].events.forEach((ev,idx)=>{
           if(ev.isRest){close();return}
-          if(energetic&&j%4===0&&ev.dur16<=4){
+          if(accomp&&ev.staccato||energetic&&j%4===0&&ev.dur16<=4){
             close();ev.staccato=true
           }else run.push({ev,idx,bar:j})
         })
@@ -2829,14 +2833,22 @@ const Studio = (()=>{
   // Finger arrays follow the notes from low to high, in either hand.
   const singles=[[1],[2],[3],[4],[5]]
   const dyads={2:[[1,3],[2,4],[3,5],[1,2]],3:[[1,4],[2,5],[1,3]],4:[[1,5],[1,4]],5:[[1,5]]}
+  function triadShape(low,middle,high,left,triad){
+    const second=triad==='521'||triad==='auto'&&(left?middle-low:high-middle)>=3
+    return left?[5,second?2:3,1]:[1,second?2:3,5]
+  }
   function fingerShapes(e,left,grade,triad){
     const notes=e.notes
-    if(grade===1)return [[left?5-notes[0].degree:e.degree+1]]
+    if(grade===1){
+      const deg=Number.isInteger(e.degree)?e.degree:notes[0].degree
+      if(!Number.isInteger(deg)||deg<0||deg>4)throw Error('Nieprawidłowy stopień dla klasy I: ' + deg)
+      return [[left?5-deg:deg+1]]
+    }
     if(notes.length===1)return singles
+    if(notes.length===3)return [triadShape(notes[0].step,notes[1].step,notes[2].step,left,triad)]
     const span=notes.at(-1).step-notes[0].step
-    // In the left hand a fourth below a third favours 5–2–1.
-    const alternate=triad==='521'||(triad==='auto'&&left&&notes[1].step-notes[0].step>=3)
-    const shapes=notes.length===3?[alternate?[1,2,5]:[1,3,5]]:dyads[span]
+    const shapes=dyads[span]
+    if(!shapes)throw Error('Nieobsługiwana rozpiętość dwudźwięku: ' + span)
     return left?shapes.map(fs=>fs.slice().reverse()):shapes
   }
   function shapeCost(e,fs){
@@ -2866,9 +2878,11 @@ const Studio = (()=>{
       return cost
     }
     const p=old[0],q=now[0],f=from[0],g=to[0]
-    if(p.midi===q.midi)return f===g?0:dir===1&&grade>=3&&(a.phraseEnd||a.staccato&&b.tick===0)?3:Infinity
-    if(f===g)return Infinity
+    const detached=a.staccato&&a.dur16>=4
+    if(p.midi===q.midi)return f===g?0:grade>=3&&(a.phraseEnd||detached&&b.tick===0)?3:Infinity
     const span=Math.abs(q.step-p.step),semitones=Math.abs(q.midi-p.midi)
+    // A real release permits a new position, but favour walking on nearby keys.
+    if(f===g)return a.phraseEnd||detached?(span<=1?12:7):Infinity
     const outward=(q.midi-p.midi)*dir>0
     const inner=outward?f:g,outer=outward?g:f
     if(outer<inner){
@@ -2879,7 +2893,7 @@ const Studio = (()=>{
       if(outer!==1||inner===5||span>2){
         if(span<3)return Infinity
         const slurred=a.legato&&!a.phraseEnd&&!a.staccato
-        const shiftBase=slurred?(outer===1?26:75):(b.tick===0?19:27)
+        const shiftBase=a.phraseEnd?6:slurred?(outer===1?26:75):(b.tick===0?19:27)
         return shiftBase+3*(outer-1)+(inner===5?3:0)
       }
       return (inner===3?3.5:inner===4?4.3:6)+(span-1)*6+
@@ -2908,8 +2922,12 @@ const Studio = (()=>{
     // Recognise the actual pitches of each broken chord regardless of their order.
     // Prefer a stable position, but allow a different landing at a change of harmony.
     const expected=new Map(),repriseOf=new Map()
-    if(left&&grade>=3)for(const bar of bars){
-      if(bar.melodic)continue
+    const melodic=[]
+    for(const bar of bars){
+      const isMelodic=bar.melodic??!left
+      const isAccompaniment=!isMelodic
+      melodic.push(isMelodic)
+      if(!(isAccompaniment&&grade>=3))continue
       const es=bar.events
       if(es.some(e=>e.isRest||e.notes.length!==1))continue
       // Match the corresponding notes even when the previous note
@@ -2925,16 +2943,32 @@ const Studio = (()=>{
       }
       const pitches=[...new Set(es.map(e=>e.notes[0].step))].sort((a,b)=>a-b)
       if(pitches.length!==3||pitches[2]-pitches[0]>5)continue
-      const second=triad==='521'||triad==='auto'&&pitches[1]-pitches[0]>=3
-      const shape=second?[5,2,1]:[5,3,1]
+      const shape=triadShape(pitches[0],pitches[1],pitches[2],left,triad)
       for(const e of es)expected.set(e,shape[pitches.indexOf(e.notes[0].step)])
     }
-    let phrase=[]
-    function plan(){
-      if(!phrase.length)return
-      // Dynamic programming: keep the cheapest path to each hand shape.
+    // Only rests disconnect the DP. A slur boundary still has an arrival cost.
+    const phrases=[],reference=new Map()
+    let current=null
+    for(const bar of bars)for(const e of bar.events){
+      if(e.isRest){current=null;continue}
+      if(!current){current=[];phrases.push(current)}
+      if(left&&(bar.melodic||bar.dialogFinale))e.__lhSinglePreferred=true
+      current.push(e)
+    }
+    const motifBudget=.02
+    function plan(phrase,base){
+      // Freeze the opening and retain the actual approach to a continuous return.
+      const start=base?phrase.findIndex(e=>reference.has(e)):0
+      if(start<0)return
       let states=[]
-      for(let i=0;i<phrase.length;i++){
+      if(start){
+        let prior=base
+        for(let i=phrase.length;i>start;i--)prior=prior.prev
+        states=[prior]
+      }
+      // Even the entire motif weighs less than a single 0.05 cost step.
+      const penalty=base ? motifBudget/phrase.length : 0
+      for(let i=start;i<phrase.length;i++){
         const e=phrase[i]
         // Preserve the hand shape in short repeated figures (e.g. Alberti).
         let repeat=0
@@ -2943,8 +2977,10 @@ const Studio = (()=>{
           if(back.length!==1||Math.abs(back[0].midi-e.notes[0].midi)>8)break
           if(back[0].midi===e.notes[0].midi){repeat=k;break}
         }
+        const model=reference.get(e)
         states=fingerShapes(e,left,grade,triad).map(fs=>{
           let own=shapeCost(e,fs)+(expected.has(e)&&fs[0]!==expected.get(e)?65:0)
+          if(model&&fs[0]!==model)own+=penalty
           if(left&&phrase.length===1&&e.__lhSinglePreferred&&fs[0]!==5)own+=100
           let cost=i?Infinity:own,prev=null,strain=i?Infinity:0
           for(const prior of states){
@@ -2988,34 +3024,56 @@ const Studio = (()=>{
         })
       }
       let best=states.reduce((a,b)=>a.strain<b.strain||a.strain===b.strain&&a.cost<=b.cost?a:b)
+      // Short-range repeat costs depend on path history. Keep the first pass
+      // if breaking a tie earlier would worsen the final path.
+      if(base&&(best.strain>base.strain||best.strain===base.strain&&best.cost>base.cost+motifBudget+1e-8))return
       if(!Number.isFinite(best.cost))throw Error('Brak palcowania frazy')
-      for(let i=phrase.length-1;i>=0;i--){
-        phrase[i].fingering=best.fs.slice()
-        best=best.prev
+      let state=best
+      for(let i=phrase.length-1;i>=start;i--){
+        phrase[i].fingering=state.fs.slice()
+        state=state.prev
       }
+      return best
+    }
+    const paths=phrases.map(phrase=>plan(phrase))
+    // Compare corresponding attacks in the two opening bars of each reprise.
+    // A rest, chord, role change or missing attack interrupts a match.
+    const returns=bars.length===16?[4,12]:bars.length===12?[8]:bars.length===8?[4]:[]
+    for(const start of returns){
+      let run=[]
+      for(let i=0;i<2;i++){
+        if(!melodic[i]||!melodic[start+i]){run=[];continue}
+        const a=bars[i].events,b=bars[start+i].events
+        for(let j=0;j<Math.max(a.length,b.length);j++){
+          const p=a[j],q=b[j]
+          if(!p||!q||p.isRest||q.isRest||p.notes.length!==1||q.notes.length!==1||
+             p.notes[0].midi!==q.notes[0].midi){run=[];continue}
+          run.push([q,p.fingering[0]])
+          if(run.length===3)for(const [e,f] of run)reference.set(e,f)
+          if(run.length>3)reference.set(q,p.fingering[0])
+        }
+      }
+    }
+    if(reference.size)phrases.forEach((phrase,i)=>plan(phrase,paths[i]))
+    for(const phrase of phrases){
       for(let i=0;i<phrase.length;i++){
         const e=phrase[i],prev=phrase[i-1]
         const changed=!prev||e.notes.length!==prev.notes.length||e.notes.some((n,k)=>
           n.step-prev.notes[k].step!==dir*(e.fingering[k]-prev.fingering[k]))
-        const repeated=changed&&e.notes.length===1&&phrase.slice(Math.max(0,i-4),i).some(p=>
+        const repeated=changed&&expected.has(e)&&phrase.slice(Math.max(0,i-4),i).some(p=>
           p.notes.length===1&&p.notes[0].midi===e.notes[0].midi&&p.fingering[0]===e.fingering[0])
-        const model=repriseOf.get(e)
-        const differentFinger=model&&model.fingering[0]!==e.fingering[0]||
+        const model=reference.get(e)??repriseOf.get(e)?.fingering[0]
+        const differentFinger=model&&model!==e.fingering[0]||
           prev?.notes.length===1&&e.notes.length===1&&prev.notes[0].midi===e.notes[0].midi&&prev.fingering[0]!==e.fingering[0]
-        e.finger=(differentFinger||changed&&!repeated)?e.fingering.join('–'):null
+        const opening=!prev||prev.phraseEnd||prev.staccato&&e.legato
+        e.finger=(opening||differentFinger||changed&&!repeated)?e.fingering.join('–'):null
         if(prev&&prev.notes.length===1&&e.notes.length===1&&
            (e.notes[0].midi-prev.notes[0].midi)*dir*(e.fingering[0]-prev.fingering[0])<0){
           prev.finger=String(prev.fingering[0])
           e.finger=String(e.fingering[0])
         }
       }
-      phrase=[]
     }
-    for(const bar of bars)for(const e of bar.events){
-      if(e.isRest)plan()
-      else{if(bar.melodic||bar.dialogFinale)e.__lhSinglePreferred=true;phrase.push(e)}
-    }
-    plan()
   }
   const tempi=[
     ['Andante','Andantino','Andante con moto','Moderato','Moderato grazioso','Allegretto'],
