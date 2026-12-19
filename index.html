@@ -3480,6 +3480,28 @@ const Studio = (()=>{
         if(plan[b-1]==='A')glideBackward(voice,seq,pos+1)
         else glideForward(voice,seq,pos)
       }
+      // Domknij ostatnie A po wygładzeniu, uwzględniając obie krawędzie akordów.
+      if(voice!=='lh'||plan[bars-1]!=='A')return
+      const {ev,b}=seq.at(-1),end=arr[bars-1].events.find(e=>!e.isRest)
+      const prev=adjacentNotes(seq,seq.length-1,-1),current=ev.notes.map(n=>n.step)
+      const goal=end.notes.map(n=>n.step),bassLimit=[4,4,4,4,5,6][grade-1]
+      if(plan[b]!=='A'||bassJump(current,goal)<=bassLimit)return
+      const fits=(bar,e,p)=>rhBars[bar].events.every(r=>r.isRest||r.tick>=e.tick+e.dur16||
+        e.tick>=r.tick+r.dur16||r.notes.every(n=>n.step>=p+2))
+      const choices=smoothCandidates('lh',b).filter(({note:n})=>{
+        const p=n.step
+        if(arr[b].chord==='V7'&&n.degree===3&&!goal.includes(p-1))return false
+        if(CHORD_DEFS[arr[b].chord].raise7&&n.degree===6&&!goal.includes(p+1))return false
+        return bassJump(prev,[p])<=bassLimit&&bassJump([p],goal)<=bassLimit&&fits(b,ev,p)
+      })
+      const q=choices.sort((a,z)=>bassJump(current,[a.note.step])-bassJump(current,[z.note.step]))[0]
+      if(q){ev.notes=[q.note];ev.degree=q.degree;return}
+      // Gdy dwa skoki nie wystarczą, przenieś pojedynczą tonikę o oktawę.
+      if(goal.length===1){
+        const p=goal[0]+Math.sign(current[0]-goal[0])*7
+        if(p>=14&&p<=27&&bassJump(current,[p])<=bassLimit&&fits(bars-1,end,p))
+          end.notes=[degreeToPitch(keyObj,p-tIdx,0)]
+      }
     }
     smoothVoice('rh');smoothVoice('lh')
     // Twarda bramka po korektach brzegowych: przywróć dany takt A, jeżeli
@@ -4539,8 +4561,15 @@ const Duet=(()=>{
         prev=n
       }
       if(!found&&ex.handMode&&ex.handMode!=='accomp'){
-        for(const bar of ex.lhBars){let last=null;if(!bar.melodic)continue
-          for(const e of bar.events){const n=e.notes[0];if(n&&last&&Math.abs(n.step-last.step)===1&&Math.abs(n.midi-last.midi)===3)found=true;last=n}
+        let last=null
+        for(const bar of ex.lhBars){
+          if(!bar.melodic){last=null;continue}
+          for(const e of bar.events){
+            const n=e.notes[0]
+            if(e.isRest||!n){last=null;continue}
+            if(last&&Math.abs(n.step-last.step)===1&&Math.abs(n.midi-last.midi)===3)found=true
+            last=n
+          }
         }
       }
      if(!found)$('gapInfo').textContent='W tym układzie brakuje miejsca na sekundę zwiększoną. Wybierz nowe nuty lub dłuższe ćwiczenie.'
