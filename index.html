@@ -6254,7 +6254,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  }
  function cacheElements(){
   for(const [key,id] of Object.entries({
-   app:'noteApp',panel:'ntPanel',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
+   app:'noteApp',game:'ntGame',panel:'ntPanel',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
    customPresets:'ntCustomPresets',customGrid:'ntCustomGrid',customHelp:'ntCustomHelp',rangeNow:'ntRangeNow',choices:'ntChoices',view:'ntView',
    round:'ntRound',anim:'ntAnim',mascot:'ntMascot',feedback:'ntFeedback',progressLabel:'ntProgressLabel',
    endRound:'ntEndRound',progress:'ntProgress',progressFill:'ntProgressFill',promptBadge:'ntPromptBadge',staff:'ntStaff',
@@ -6688,17 +6688,24 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   setMood('idle');
   focusFirstAnswer();
  }
+ function scrollToGameIfNeeded(){
+  if(active&&window.scrollY>0&&el.play.getBoundingClientRect().top<0&&typeof el.game.scrollIntoView==='function'){
+   el.game.scrollIntoView({block:'start'});
+  }
+ }
  function onRestartClick(){
   const s=engine.reset();
   renderAll(s,{celebrate:false,focus:false});
   setMood('idle');
   focusFirstAnswer();
+  scrollToGameIfNeeded();
  }
  function onReviewClick(){
   const result=engine.startReview();if(result.ignored)return;
   renderAll(result.snapshot,{celebrate:false,focus:false});
   setMood('idle');
   focusFirstAnswer();
+  scrollToGameIfNeeded();
  }
  function onEndRoundClick(){
   const result=engine.endRound();if(result.ignored)return;
