@@ -1,4 +1,4 @@
-const CACHE_NAME = 'avista-v20-4-n2d';
+const CACHE_NAME = 'avista-v20-5-n2e';
 const PRECACHE = [
   './',
   './index.html',
