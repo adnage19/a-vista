@@ -526,7 +526,7 @@ body.stand #studio .tools{justify-content:flex-end}
 @media screen and (max-width:420px), screen and (min-width:550px) and (max-width:635px) and (max-height:520px){
  body header{flex-wrap:wrap;justify-content:flex-end}
  body header nav{flex:1 0 100%;order:1}
- body header>.row:has(#help[hidden]):has(#focusBtn[hidden]){display:none}
+ body header>.row{flex-shrink:0}
 }
 #mazeApp{margin:12px 0 24px;color:#143d34;--mz-rule:#d7dfd7;--mz-mint:#e9f2ec;--mz-green:#125b4d}
 #mazeApp .mz-intro,#mazeApp .mz-toolbar,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout,#mazeApp .mz-check{display:flex;align-items:center;gap:6px}
@@ -1017,8 +1017,38 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  html{scrollbar-gutter:stable}
  header>.row{flex:0 0 160px;justify-content:flex-end}
 }
+/* Wspólny panel brzmienia i pomocy */
+@media screen{
+ body.stand header{display:flex!important;justify-content:flex-end;padding:2px 0}
+ body.stand header .brand{display:none}
+ body.stand header>.row{flex:none}
+ header #help,#mazeApp #mazeHelp,#guide button,#guide a{
+   min-width:44px;min-height:44px;height:auto;white-space:normal;
+   color:var(--accent);background:white;border:2px solid var(--accent);line-height:1.2
+ }
+ header #help{width:74px;padding:3px;font-size:13px}
+ #guide{width:520px;max-width:94vw;max-height:92vh;max-height:92dvh;padding:0;overflow:hidden;background:white}
+ #guide[open]{display:flex;flex-direction:column}
+ .guideTop{display:flex;flex:none;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--soft)}
+ .guideBody{overflow:auto;overscroll-behavior:contain;padding:16px;line-height:1.45}
+ #pianoSettings{font-size:15px;margin-bottom:24px}
+ #guide fieldset{margin:0 0 16px;padding:10px 0;border:none;min-width:0}
+ #guide legend{font-weight:700;font-size:18px;padding:0}
+ #guide p{margin:6px 0 10px;color:#173c36}
+ #guide button,#guide a{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;font:600 15px/1.25 system-ui;border-radius:12px}
+ #pianoModes{display:grid;gap:8px}
+ #pianoModes button[aria-pressed=true]{background:var(--accent);color:white}
+ #pianoModes button[aria-pressed=true]::before{content:"✓";margin-right:5px}
+ .bankActions{display:flex;gap:8px;flex-wrap:wrap}
+ .bankActions>*{flex:1 1 190px}
+ #guide button:disabled{opacity:1;color:#40524c;background:#eef0ef;border:2px dashed #53665e;cursor:not-allowed}
+ #guide :focus-visible,header #help:focus-visible,#mazeApp #mazeHelp:focus-visible{outline:3px solid #883700;outline-offset:2px}
+ #pianoNotice:not(:empty){position:fixed;bottom:12px;left:5%;width:90%;z-index:1000;pointer-events:none;text-align:center;padding:10px;border-radius:12px;background:#173c36;color:white}
+}
+@media (prefers-reduced-motion:reduce){#guide *,#pianoNotice{transition:none;animation:none;scroll-behavior:auto}}
+@media print{#guide,#pianoNotice,#mazeHelp,#help{display:none!important}}
 </style>
-<body><main><header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#125b4d"/><path stroke="white" stroke-width="6" d="M11 11v19M20 11v19M29 11v19"/><path stroke="#125b4d" stroke-width="5" d="M15.5 9v13M24.5 9v13"/></svg>A vista</div><nav aria-label="Tryb ćwiczenia"><button id="moving" class="active" aria-current="page">W ruchu</button><button id="duet">Dwie ręce</button><button id="learn">Tonacje</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button></nav><div class="row"><button id="help" aria-label="Jak grać?">Jak grać?</button><button id="focusBtn" aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div></header>
+<body><main><header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#125b4d"/><path stroke="white" stroke-width="6" d="M11 11v19M20 11v19M29 11v19"/><path stroke="#125b4d" stroke-width="5" d="M15.5 9v13M24.5 9v13"/></svg>A vista</div><nav aria-label="Tryb ćwiczenia"><button id="moving" class="active" aria-current="page">W ruchu</button><button id="duet">Dwie ręce</button><button id="learn">Tonacje</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button></nav><div class="row"><button id="help" aria-label="Dźwięk i pomoc — jak grać?" aria-haspopup="dialog" aria-controls="guide">Dźwięk i pomoc</button><button id="focusBtn" aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div></header>
 
 <div id="practice"><div class="row heading"><h1 id="title">Czytanie w ruchu</h1><div class="row headingActions">
 <button id="panelSwitch" aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Ustawienia</button>
@@ -1170,6 +1200,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
     <button id="mazeQuick" title="Zmień klucz">𝄞<span class="mz-long"></span></button>
     <button id="mazeTransportToggle" aria-expanded="false" aria-controls="mazeTransport">Odsłuch ▾</button>
     <button id="mazeFsPlay" class="mz-only-fs" aria-label="Odsłuchaj" aria-pressed="false">▶︎</button>
+    <button id="mazeHelp" class="mz-only-fs" aria-label="Dźwięk i pomoc" aria-haspopup="dialog" aria-controls="guide">♫</button>
     <button id="mazeFsBtn" aria-label="Tryb pełnoekranowy" aria-pressed="false">⛶<span class="mz-long">Pełny ekran</span></button>
    </div>
    <div class="mz-bar" id="mazeTransport" hidden>
@@ -1392,11 +1423,42 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 </div></main>
 
 <dialog id="drawer" aria-label="Ustawienia ćwiczenia"><div class="row drawerTitle"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
-<dialog id="guide"><h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
+<div id="pianoNotice" aria-live="polite"></div>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="guideTop"><strong id="guideTitle">Brzmienie fortepianu</strong><button id="closeHelp" autofocus>Zamknij</button></div>
+ <div class="guideBody">
+  <div id="pianoSettings">
+   <fieldset>
+    <legend>Brzmienie</legend>
+    <div id="pianoModes">
+     <button value="synthetic">Fortepian syntetyczny</button>
+     <button value="sampled">Fortepian akustyczny (Salamander)</button>
+    </div>
+    <p id="pianoStatus" aria-live="polite"></p>
+    <button id="pianoRetry" hidden>Ponów próbę</button>
+   </fieldset>
+   <fieldset>
+    <legend>Próbki do pracy offline</legend>
+    <p>19 próbek, ok. 1,4 MB. Aby grać bez internetu na fortepianie akustycznym, pobierz próbki osobno.</p>
+    <p id="bankStatus" aria-live="polite"></p>
+    <div class="bankActions">
+     <button id="bankDownload" disabled>Pobierz próbki offline</button>
+     <button id="bankCancel" hidden>Anuluj</button>
+     <button id="bankRemove" disabled>Usuń bank offline</button>
+    </div>
+   </fieldset>
+   <p>Próbki fortepianu: Salamander Grand Piano — Alexander Holm (CC BY 3.0), dystrybucja Tonejs/audio.</p>
+   <p>Pliki MP3 są niezmodyfikowanymi kopiami. Licencja nagrań jest odrębna od licencji aplikacji.</p>
+   <div class="bankActions">
+    <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/">Licencja CC BY 3.0</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/Tonejs/audio/tree/efd8296360f9526e379bfbe5c1698ff54d6a1d34/salamander">Źródło Tonejs/audio</a>
+   </div>
+  </div>
+  <h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
 <p>W trybie „Dwie ręce” dotknij proponowanego tempa, aby je przywrócić. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
 <p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. Od I do V uwzględnia odpowiednio do 1, 2, 3, 4 lub 5 znaków, a w VI wszystkie tonacje. Pulę możesz później zmienić.</p>
 <p>W „Zapisie i odsłuchu” możesz włączyć znaki ostrzegawcze i przygaszenie wyciszonej ręki. Aby ćwiczyć czytanie z wyprzedzeniem, włącz ukrywanie nut. W połowie taktu spójrz już na następny. Po zatrzymaniu odsłuchu zobaczysz cały zapis.</p>
-<p>Graj na dowolnym instrumencie. Aplikacja nie nagrywa ani nie ocenia gry.</p><p>W „Dwóch rękach” nowy „Układ rąk” pozwala wybrać „Dialog” albo „Mieszany”. W dialogu ręce rozmawiają: „Naprzemiennie” to pytania i odpowiedzi z pauzą drugiej ręki, a „Imitacja” to powtarzanie motywu przez drugą rękę — w wyższych klasach z nakładaniem głosów i wymianą ról. Tryb mieszany łączy takie odcinki z akompaniamentem wybranej lewej ręki, a miniaturę zawsze wieńczy wspólna tonika.</p><button id="closeHelp">Rozumiem</button></dialog>
+<p>Graj na dowolnym instrumencie. Aplikacja nie nagrywa ani nie ocenia gry.</p><p>W „Dwóch rękach” nowy „Układ rąk” pozwala wybrać „Dialog” albo „Mieszany”. W dialogu ręce rozmawiają: „Naprzemiennie” to pytania i odpowiedzi z pauzą drugiej ręki, a „Imitacja” to powtarzanie motywu przez drugą rękę — w wyższych klasach z nakładaniem głosów i wymianą ról. Tryb mieszany łączy takie odcinki z akompaniamentem wybranej lewej ręki, a miniaturę zawsze wieńczy wspólna tonika.</p></div></dialog>
 <!-- glyph.js -->
 <script>
 const paths={"\ud834\udd1e": "M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493 -91Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91 530Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383Z", "\ud834\udd22": "M50 123Q216 231 288 301Q336 348 373.0 408.5Q410 469 431.5 536.0Q453 603 453 669Q453 728 435.0 773.5Q417 819 383.0 845.0Q349 871 302 871Q284 871 264.5 867.0Q245 863 224 855Q181 839 158.0 813.5Q135 788 135 765Q135 756 143.0 752.0Q151 748 158 748Q168 748 183 752Q190 754 196.5 755.0Q203 756 210 756Q248 756 272.0 733.5Q296 711 296 674Q296 638 266.0 612.0Q236 586 195 586Q146 586 111.0 617.0Q76 648 76 697Q76 756 109.0 802.0Q142 848 198.5 874.0Q255 900 324 900Q400 900 460.0 867.0Q520 834 555.5 776.5Q591 719 591 646Q591 551 538 464Q511 419 476.5 379.0Q442 339 389.0 297.5Q336 256 256.0 208.0Q176 160 57 101ZM687 809Q710 809 726.0 793.0Q742 777 742 754Q742 731 726.0 715.5Q710 700 687 700Q664 700 648.0 715.5Q632 731 632 754Q632 777 648.0 793.0Q664 809 687 809ZM687 589Q710 589 726.0 573.0Q742 557 742 534Q742 511 726.0 495.5Q710 480 687 480Q664 480 648.0 495.5Q632 511 632 534Q632 557 648.0 573.0Q664 589 687 589Z", "\u266f": "M502 82 404 39V-135H357V20L196 -58V-233H149V-77L51 -124V-46L149 0V245L51 198V276L149 323V482H196V342L357 420V590H404V439L502 485V408L404 361V116L502 160ZM357 97V342L196 264V19Z", "\u266d": "M51 524H88V179Q117 220 148.0 243.5Q179 267 209 267Q250 267 273.0 242.0Q296 217 296 173Q296 115 263 70Q241 40 208.0 19.0Q175 -2 138.5 -13.5Q102 -25 69 -25H51ZM88 141V3Q115 3 153 25Q192 47 215.5 83.0Q239 119 239 162Q239 191 230.5 206.5Q222 222 199 222Q171 222 140.5 198.0Q110 174 88 141Z", "\ud834\udd2a": "M224 0V45Q224 64 211.5 75.0Q199 86 181 86Q162 86 149.0 75.0Q136 64 136 47V0H50V86H105Q119 86 127.5 100.0Q136 114 136 131Q136 147 126.5 161.5Q117 176 111 176H50V262H136V209Q136 195 149.0 185.5Q162 176 181 176Q196 176 210.0 185.0Q224 194 224 207V262H310V176H259Q246 176 235.0 160.5Q224 145 224 131Q224 114 233.5 100.0Q243 86 259 86H310V0Z", "\u266e": "M306 -213H259V-59L51 -156V404H98V264L306 361ZM259 19V261L98 186V-57Z"}
@@ -4590,7 +4652,10 @@ return renderGrandStaffSVG
         return 'sampled'
       }catch(error){
         this.unpin(s.token)
-        if(this.session===s)this.fallbackReason=error.message
+        if(this.session===s){
+          this.fallbackReason=error.message
+          this.onPianoFallback?.(s,error.message)
+        }
         return 'synthetic'
       }
     }
@@ -4647,6 +4712,7 @@ return renderGrandStaffSVG
         if(ctx.state!=='running')throw new Error('resume')
         s.mode=mode
         s.state='playing'
+        this.onPianoState?.(s)
         return s
       }catch{
         if(this.session===s)this.fail(s)
@@ -4658,6 +4724,7 @@ return renderGrandStaffSVG
       if(s.mode==='sampled'){
         this.latched=true
         this.fallbackReason='runtime'
+        this.onPianoState?.(s)
       }
       this.cancel()
       s.failed?.()
@@ -5591,6 +5658,174 @@ keys.forEach((list,m)=>{let g=document.createElement('optgroup');g.label=m?'Molo
 $('key').value=7
 ;['I','II','III','IV','V','VI'].forEach((v,i)=>$('level').add(new Option(v,i)))
 const sharedAudio=new PianoAudioEngine()
+
+// Preferencja instrumentu i bank offline są niezależne od pamięci PCM silnika.
+const pianoSettings=(()=>{
+ const key='avista-audio-v1',bank='avista-audio-salamander-19-v1'
+ // audio/salamander/manifest.json, MIDI 33–87
+ const files=[
+   ['A1.mp3',115061,'17fa1e363f9fad67c3357be54a6defc4fca5a5c2aada21de84b30254f9cb2f5b'],
+   ['C2.mp3',110357,'7029a9e84f748433bc33d067ee13d37d0b866768f09ae6c7dac8e2e98e1e53ca'],
+   ['Ds2.mp3',110796,'a106cdec93aa4e767e36809fc9cdaa6b92453fb9f18d5fc28ac4eb0f9f239ecd'],
+   ['Fs2.mp3',102320,'dd34c708274eeba35da1fd99fc31ef904e390ff02f6864aefe8a13261f8a8327'],
+   ['A2.mp3',81678,'20601d890f44a3c22499c7b61f52e571795df1fe5a01fac553dded7b6379e1d4'],
+   ['C3.mp3',78036,'bb70dd921d81b3dda561c19b5c029292ae5a6fba1947e364bf274218ce19a9d1'],
+   ['Ds3.mp3',78717,'4fe73ea3f2c59a1dbfb35cff1d9d8a9e38cb12ef39a91a13083729544cdafed5'],
+   ['Fs3.mp3',77933,'960fefd90f56608b7edf958dadfeca893cff5744ab9034d61e419401fe45ce9c'],
+   ['A3.mp3',74526,'8e108fe228e34e32f6b4e61efff732eec53058a9e6f05a8d8e719598b132c4f9'],
+   ['C4.mp3',78718,'689eaa4c2fd7f29a2cc0e386eec462156d523a87d701269e5e2458e66056f4f6'],
+   ['Ds4.mp3',73519,'663e8bb3e2d0fa23a30526dcd7ab0e42609c193c07025647ef46badcf81ec211'],
+   ['Fs4.mp3',68219,'613652f5c96e35736ce6a46bc4ddb6ba1076d1fb16a35a4c22c14e67efdde57c'],
+   ['A4.mp3',61148,'a62df24a2c84cea8d18c1fa8aca7c18c877ba2b76a00a591256fa74d3ce54ac3'],
+   ['C5.mp3',68920,'2f5b0f7422063010fb379e684bfdf2daa3911dcd2251413d79fa2a53029fdc30'],
+   ['Ds5.mp3',58179,'bf71096e653ab7ceca3914b9fd44d8c27fe83c162564c5db34bd06b94eb14b8c'],
+   ['Fs5.mp3',51597,'ed2fdf543274ea72ddd4eb634a16356531a5f4040b2a60d34fb12a5c72cbf22f'],
+   ['A5.mp3',45747,'9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6'],
+   ['C6.mp3',28065,'0d3232edd13ba69fd5caf4a295060ae0fd533b8a1433ae0a038644d70715c907'],
+   ['Ds6.mp3',31395,'eb643014d9f926f1a5f9f51fc4a1ed8c07c6da36ce164d5b221d7b878a53f142']
+ ]
+ const samples=files.map(([name,size,hash])=>({
+   url:new URL('./audio/salamander/'+name,document.baseURI).href,size,hash
+ }))
+ try{if(localStorage.getItem(key)==='sampled')sharedAudio.requestedMode='sampled'}catch{}
+
+ const modes=$('pianoModes').querySelectorAll('button'),notice=$('pianoNotice')
+ let reason='',noticeTimer
+ function reflect(){
+   const {requestedMode,activeMode,latched}=sharedAudio
+   for(const button of modes)button.setAttribute('aria-pressed',String(button.value===requestedMode))
+   const acoustic=requestedMode==='sampled',cold=reason==='cache miss'
+   const alarm=acoustic&&(latched||Boolean(reason&&!cold))
+   const message=alarm?(latched?'Awaria odtwarzania. Następny odsłuch będzie syntetyczny.':
+     'Próbki niedostępne. Tryb awaryjny — fortepian syntetyczny.'):
+     acoustic&&cold?'Pierwszy odsłuch syntetyczny — próbka jest przygotowywana.':''
+   $('pianoRetry').hidden=!alarm
+   $('pianoStatus').textContent=message||(activeMode?
+     'Teraz gra fortepian '+(activeMode==='sampled'?'akustyczny.':'syntetyczny.'):
+     acoustic?'Próbki zostaną użyte przy kolejnym odsłuchu.':'Wybrano fortepian syntetyczny.')
+   clearTimeout(noticeTimer)
+   notice.textContent=$('guide').open?'':message
+   if(notice.textContent)noticeTimer=setTimeout(()=>{notice.textContent=''},6000)
+ }
+ // fallbackReason w diagnostyce A2 pozostaje historią także po retry().
+ const fallbacks=new WeakMap()
+ sharedAudio.onPianoFallback=(session,message)=>fallbacks.set(session,message)
+ sharedAudio.onPianoState=session=>{
+   reason=fallbacks.get(session)||''
+   queueMicrotask(reflect)
+ }
+ function select(mode,retry=false){
+   if(retry)sharedAudio.retry()
+   else sharedAudio.requestedMode=mode
+   reason=''
+   try{localStorage.setItem(key,mode)}catch{}
+   reflect()
+ }
+ for(const button of modes)button.onclick=()=>select(button.value)
+ $('pianoRetry').onclick=()=>{select('sampled',true);modes[1].focus()}
+ reflect()
+
+ const status=$('bankStatus'),download=$('bankDownload'),remove=$('bankRemove'),cancel=$('bankCancel')
+ let generation=0,operation=null
+ function controls(text,{ready=false,partial=false,exists=false}={}){
+   status.textContent=text
+   download.disabled=!ready
+   download.textContent=partial?'Dokończ pobieranie':'Pobierz próbki offline'
+   remove.disabled=!exists
+   cancel.hidden=!operation?.controller
+   cancel.disabled=Boolean(operation?.controller?.signal.aborted)
+ }
+ async function valid(response,sample){
+   if(response?.status!==200||/html/i.test(response.headers.get('Content-Type')))return false
+   const bytes=await response.arrayBuffer()
+   if(bytes.byteLength!==sample.size)return false
+   const digest=await crypto.subtle.digest('SHA-256',bytes)
+   return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')===sample.hash
+ }
+ async function missing(){
+   const checked=await Promise.all(samples.map(async sample=>
+     await valid(await caches.match(sample.url,{cacheName:bank}),sample)?null:sample))
+   return checked.filter(Boolean)
+ }
+ async function refresh(error=''){
+   if(operation)return
+   const id=++generation
+   controls('Sprawdzanie banku…')
+   try{
+     if(location.protocol==='file:')return controls('Bank offline wymaga otwarcia aplikacji przez HTTPS lub localhost.')
+     if(!window.crypto?.subtle)return controls('Nie można zweryfikować integralności próbek (SHA-256).')
+     if(!window.caches||!navigator.serviceWorker)return controls('Pamięć offline jest niedostępna w tej przeglądarce.')
+     const exists=await caches.has(bank)
+     const count=exists?samples.length-(await missing()).length:0
+     if(id!==generation)return
+     const complete=count===samples.length
+     const text=complete?'Dostępny offline (19/19)':exists?
+       'Niepełny bank offline ('+count+'/19)':'Bank niepobrany.'
+     controls(text+(error?' '+error:''),{ready:!complete,partial:exists&&!complete,exists})
+   }catch{
+     if(id===generation)controls('Brak dostępu do pamięci offline.')
+   }
+ }
+ async function fill(id,signal){
+   const queue=await missing()
+   if(id!==generation||!queue.length)return
+   const cache=await caches.open(bank)
+   let count=samples.length-queue.length
+   async function worker(){
+     while(queue.length&&id===generation){
+       const sample=queue.shift()
+       // Usuń uszkodzony wpis, żeby odczyt cache-first nie zwrócił go ponownie.
+       await cache.delete(sample.url)
+       if(id!==generation)return
+       const response=await fetch(sample.url,{signal,cache:'reload'})
+       if(!await valid(response.clone(),sample))throw new Error('sample')
+       if(id!==generation)return
+       await cache.put(sample.url,response)
+       if(id!==generation){
+         await cache.delete(sample.url)
+         return
+       }
+       status.textContent='Pobieranie próbek ('+(++count)+'/19)…'
+     }
+   }
+   // Cache.put nie obsługuje AbortSignal. Poczekaj także na trwające zapisy.
+   const results=await Promise.allSettled(Array.from({length:4},worker))
+   const failure=results.find(r=>r.status==='rejected')
+   if(failure)throw failure.reason
+ }
+ async function change(deleting){
+   if(operation)return
+   const id=++generation,controller=deleting?null:new AbortController()
+   operation={controller}
+   controls(deleting?'Usuwanie banku…':'Pobieranie próbek…')
+   let error=''
+   const run=()=>{
+     if(id!==generation)return
+     return deleting?caches.delete(bank):fill(id,controller.signal)
+   }
+   try{
+     if(navigator.locks)await navigator.locks.request(bank,run)
+     else await run()
+   }catch(e){
+     if(id===generation)error=deleting?'Nie udało się usunąć banku.':e.name==='QuotaExceededError'?
+       'Brak miejsca na próbki.':'Nie udało się pobrać lub zweryfikować próbek. Spróbuj ponownie.'
+   }finally{
+     operation=null
+     await refresh(error)
+   }
+ }
+ cancel.onclick=()=>{
+   if(!operation?.controller)return
+   generation++
+   operation.controller.abort()
+   controls('Anulowanie pobierania…')
+ }
+ download.onclick=()=>change(false)
+ remove.onclick=()=>change(true)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+ return {refresh,reflect}
+})()
+
 // One screen lock for both players and the active analysis timer.
 const syncScreenLock=(()=>{
  let lock=null,pending=false,wanted=false,retried=false,revision=0
@@ -6034,7 +6269,6 @@ function switchTo(t){
  document.body.classList.toggle('both',t==='duet')
  $('practice').hidden=t==='learn'||t==='notes'||t==='maze';$('theory').hidden=t!=='learn';$('noteApp').hidden=t!=='notes'
  $('focusBtn').hidden=t!=='moving'
- $('help').hidden=t==='notes'||t==='maze'
  $('mazeApp').hidden=t!=='maze'
  for(const [id,mode] of Object.entries(tabButtons)){
   const on=mode===t
@@ -6048,7 +6282,18 @@ function switchTo(t){
 }
 for(const [id,mode] of Object.entries(tabButtons))$(id).onclick=()=>switchTo(mode)
 $('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));layout()}
-$('help').onclick=()=>{pause();Duet.pause();$('guide').showModal()};$('closeHelp').onclick=()=>$('guide').close()
+$('help').onclick=$('mazeHelp').onclick=event=>{
+ const opener=event.currentTarget,guide=$('guide')
+ window.Labirynt?.stopPlayback()
+ pause();Duet.pause()
+ if(sharedAudio.session?.owner==='Note')sharedAudio.cancel()
+ guide.onclose=()=>opener.focus({preventScroll:true})
+ guide.showModal()
+ guide.querySelector('.guideBody').scrollTop=0
+ pianoSettings.reflect()
+ pianoSettings.refresh()
+}
+$('closeHelp').onclick=()=>$('guide').close()
 function hidePlayback(){window.Labirynt?.stopPlayback?.();pause();Duet.pause();sharedAudio.silence();sharedAudio.suspend()}
 document.onvisibilitychange=()=>{if(document.hidden)hidePlayback();syncScreenLock()}
 window.addEventListener('pageshow',syncScreenLock)
@@ -8210,7 +8455,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   else if(!fullscreen())document.exitFullscreen().catch(()=>{});
  });
  document.addEventListener('keydown',event=>{
-  if(!fullscreen())return;
+  if(!fullscreen()||document.getElementById('guide').open)return;
   if(event.key==='Escape'){
    event.preventDefault();
    setFullscreen(false);

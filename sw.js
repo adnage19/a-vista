@@ -1,4 +1,10 @@
 const CACHE_NAME = 'avista-v22-0-lh-melody';
+const AUDIO_CACHE = 'avista-audio-salamander-19-v1';
+const AUDIO_DIR = new URL('audio/salamander/', self.registration.scope);
+const AUDIO_URLS = new Set([
+  'A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4',
+  'Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6'
+].map(name => new URL(name + '.mp3', AUDIO_DIR).href));
 const PRECACHE = [
   './',
   './index.html',
@@ -20,7 +26,8 @@ const CACHE_FIRST = new Set([
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE))
+      .then(cache => cache.addAll(PRECACHE.map(url =>
+        new Request(new URL(url, self.registration.scope), { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -28,7 +35,9 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith('avista-') && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys
+        .filter(key => key.startsWith('avista-') && key !== CACHE_NAME && key !== AUDIO_CACHE)
+        .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -65,6 +74,16 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Only the explicit download in the page writes samples. Never treat
+  // navigation inside this directory (even a 404) as an app document.
+  if (url.pathname.startsWith(AUDIO_DIR.pathname)) {
+    if (!request.headers.has('Range') && AUDIO_URLS.has(url.href)) {
+      event.respondWith(caches.match(request, { cacheName: AUDIO_CACHE })
+        .catch(() => undefined)
+        .then(hit => hit || fetch(request)));
+    }
+    return;
+  }
   if (request.mode === 'navigate' || url.pathname === new URL(INDEX_URL).pathname) {
     event.respondWith(networkFirstIndex(request));
     return;
