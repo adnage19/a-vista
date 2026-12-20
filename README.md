@@ -1,6 +1,22 @@
 # A vista
 
-A vista to aplikacja do treningu fortepianowego.
+A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowaniu i zapisaniu zasobów przez przeglądarkę możesz ćwiczyć również offline.
+
+## Nowości w v22.0
+
+- W wariancie **Melodia w lewej** prawa ręka akompaniuje. Podczas odsłuchu melodia jest wyeksponowana, a na wydruku A4 znajdziesz nazwę wariantu.
+- W melodii prawej ręki motywy wracają na różnych wysokościach. Rzadziej powtarza się ten sam dźwięk, a łuki mogą obejmować nawet cztery takty.
+- Palcowanie uwzględnia granice fraz i powroty motywów. W układzie mieszanym bas płynniej dochodzi do końcowego akordu.
+
+## Jak ćwiczyć
+
+W zakładce **W ruchu** czytaj przesuwające się nuty w wybranym tempie.
+
+W zakładce **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament.
+
+Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
+
+W zakładce **Tonacje** sprawdź znajomość znaków przykluczowych, prześledź ich kolejność na klawiaturze lub pobierz kompendium PDF.
 
 W module **Poznaj nuty** możesz ćwiczyć rozpoznawanie nut w kluczu wiolinowym, basowym lub w obu kluczach jednocześnie. Wybierz tryb **Wielka pięciolinia**, aby ćwiczyć na dwóch pięcioliniach połączonych klamrą.
 

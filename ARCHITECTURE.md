@@ -35,10 +35,15 @@ Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domy�
 
 W module `Duet` zacznij od `preparePiece()` i `make()`. Ta ostatnia przekazuje wybory z interfejsu do `Studio.generateExercise()`. Sprawdź mapowanie poziomu na `grade`, tonacji na `keyId` oraz oddzielne pole metrum `pieceMeter`.
 
-- **Akompaniament** (`handMode === 'accomp'`). Wewnętrzne `arrange()` tworzy prawą rękę przez `melody()`, stosuje `spelling()`, a następnie przekazuje `rhBars` i progresję do `generateLeftHand()`. Zmiana melodii może więc wpłynąć też na lewą rękę.
-- **Tryby mixed i dialogue**. `generateExercise()` kieruje je do `generateHandDialogue()`. Funkcja korzysta również z generatora akompaniamentu. Przy zmianie rozgałęzienia sprawdź wewnętrzne wywołanie `generateExercise()` i opcję `rawLegacy`.
+- **Akompaniament** (`handMode === 'accomp'`). Wewnętrzne `arrange()` tworzy prawą rękę przez `melody()`, stosuje `spelling()`, a następnie przekazuje `rhBars` i progresję do `generateLeftHand()`. Plan fraz (`phrasePlan()`) wyznacza kontur melodii i pozwala wracać do motywów w transpozycji. Dobór dźwięków ogranicza repetycje i zawracanie po tercji oraz równoważy otwarcia na stopniach II–VI.
+- **Melodia w lewej** (`handMode: 'lh_melody'`). `generateBassMelody()` buduje najpierw melodię LH. W `generateRightAccompaniment()` funkcja `upperAttacksFit()` porównuje każdy atak RH z nutami LH brzmiącymi w jego przedziale czasu. `spelling()` uwzględnia zamianę ról. `assignExpression()` prowadzi łuki melodii w LH, a `setEnding()` umieszcza tam opcjonalną pauzę.
+- **Tryby mixed i dialogue**. `generateExercise()` kieruje je do `generateHandDialogue()`. Funkcja korzysta również z generatora akompaniamentu. W `mixed` od klasy II `smoothVoice()` sprawdza dojście basu z przedostatniego taktu sekcji A do końcowej toniki. Dla pojedynczej nuty, dwudźwięku i trójdźwięku zachowuje tonikę w basie. Wyszukiwanie sekundy zwiększonej dla `#gapInfo` pamięta poprzednią nutę przez kreskę taktową między melodycznymi taktami LH. Pauza przerywa ciąg. Przy zmianie rozgałęzienia sprawdź wewnętrzne wywołanie `generateExercise()` i opcję `rawLegacy`.
 - **Rytm i trudność**. Punkty wejścia to `GRADE_LEVELS`, `METERS`, `getRhRhythmTemplates()`, `rhythmAllowed()` i `rhythmPlan()`. Zachowaj zgodność długości obu partii z metrum, także w 6/8.
 - **Ekspresja, znaki i palcowanie**. Po wygenerowaniu obu rąk ćwiczenie domykają `resolveMeasureAccidentals()`, `assignExpression()` (łuki, dynamika, widełki), `fingers()` oraz `setEnding()` (pauza na końcu melodii).
+
+W `accomp` łuki mogą obejmować 3–4 takty. Palcowanie metodą programowania dynamicznego (`fingers()`) korzysta z `fingerShapes()`, które sprawdza stopnie w klasie I i rozpiętość dwudźwięków oraz dobiera lustrzane układy trójdźwięków dla obu rąk. `moveCost()` uwzględnia oddech między frazami i zmianę palca w obu rękach. Pierwszy przebieg ustala palcowanie, drugi preferuje zapamiętany układ przy powrocie motywu.
+
+Siatka 2×2 odpowiada polu `#handMode`. `syncHandUi()` zmienia etykiety rytmu, faktury i trójdźwięków zgodnie z rolami RH/LH. Zmiana `#triad` przelicza palcowanie RH w `lh_melody`, a LH w pozostałych trybach. `paper()` dodaje do nagłówka ćwiczenia A4 dopisek „Melodia w lewej” w tym wariancie.
 
 ## Rytownictwo i audio
 
@@ -46,11 +51,11 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 - **Partytura SVG**. `renderGrandStaffSVG()` składa zapis obu pięciolinii. Rozstaw sprawdzaj w `measurePlan()`, grupowanie belek w `buildBeamGroups()`, znaki w `signLayout()`, a rysowanie w `renderMeasureEvents()`. Po zmianie geometrii sprawdź też wydruk i zmianę szerokości okna.
 - **Czas**. Ruchome nuty używają ósemek, Studio szesnastek, a zegar uderzeń. Przeliczenia dla 6/8 znajdziesz w `movingBar`, `movingBeat`, `movingCount` i `Studio.METERS`.
-- **Web Audio**. `unlockAudio()` korzysta z `sharedAudio.unlock()`. W trybie ruchomym sprawdź `schedule()`, `planClicks()` i `frame()`. W Studio `DuetPlayer` planuje dźwięki przez `schedulePianoNote()`. `hidePlayback()` zatrzymuje oba tryby i usypia audio.
+- **Web Audio**. `unlockAudio()` korzysta z `sharedAudio.unlock()`. W trybie ruchomym sprawdź `schedule()`, `planClicks()` i `frame()`. W Studio `DuetPlayer` planuje dźwięki przez `schedulePianoNote()`. W module `sound.js` parametr `roleGain` dla `lh_melody` wynosi 1.0 dla LH i 0.74 dla RH. Szyny nadal odpowiadają fizycznym rękom, a `isLH === null` kieruje sygnał do `master`. `hidePlayback()` zatrzymuje oba tryby i usypia audio.
 
 ## Poznaj nuty
 
-W wydaniu v21.1 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
+W wydaniu v22.0 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
 
 W widoku `keyboard` funkcja `nameToPitchClass()` mapuje odpowiedzi na klawisze jednej oktawy SVG (700×216). Przyciski i skróty 1–7 są uporządkowane według `pitchClass`. Element `.nt-kb-blocker` zasłania cały prostokąt nieaktywnego czarnego klawisza, także gdy sąsiedni biały klawisz ma fokus. Pseudoelement `::before` aktywnego czarnego klawisza obejmuje jego narożniki. Funkcja `reflectAnswers()` synchronizuje stany `.is-wrong` i `.is-correct` z opisem odpowiedzi w `aria-label`.
 
@@ -78,7 +83,7 @@ Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź
 
 Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualizację kolejności znaków na klawiaturze (`piano()`) oraz pobieranie osadzonego kompendium PDF (`#bookPDF`, `ensurePdfUrl()`).
 
-## Labirynt (v21.1 / S1b)
+## Labirynt (v22.0 / S1b)
 
 Piąta zakładka `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Nagłówek z pięcioma zakładkami zajmuje dwa wiersze przy szerokości do 420 px włącznie oraz przy 550–635 px i wysokości do 520 px. Skrypt oznaczony komentarzem `maze-s1a.js` w `index.html` udostępnia `window.Labirynt.version === 'S1b'`. Wejście wywołuje `enter()`, a `leave()` zatrzymuje odsłuch i zamyka pełny ekran.
 
@@ -106,7 +111,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v21.1 jest to `avista-v21-1-labirynt-ux`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v22.0 jest to `avista-v22-0-lh-melody`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
