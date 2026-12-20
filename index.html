@@ -2328,13 +2328,15 @@ const Studio = (()=>{
       }
     }
     // A rest or detached attack ends legato, even inside a measure.
-    const accomp=handMode==='accomp'
+    const bassMelody=handMode==='lh_melody'
+    const accomp=handMode==='accomp'||bassMelody
+    const lead=bassMelody?lhBars:rhBars
     for(let b=0;b<bars;b+=accomp?4:2){
       let run=[]
       function close(){
         if(run.length>1){
           const a=run[0],z=run.at(-1)
-          slurs.push({hand:'rh',startBar:a.bar,startIdx:a.idx,endBar:z.bar,endIdx:z.idx})
+          slurs.push({hand:bassMelody?'lh':'rh',startBar:a.bar,startIdx:a.idx,endBar:z.bar,endIdx:z.idx})
           for(const p of run.slice(0,-1))p.ev.legato=true
           z.ev.phraseEnd=true
         }
@@ -2346,7 +2348,7 @@ const Studio = (()=>{
       const halves=bars===4||spec.grade<=2||energetic||separate
       for(let j=b;j<b+(accomp?4:2);j++){
         if(accomp?halves&&j===b+2:separate&&j===b+1)close()
-        rhBars[j].events.forEach((ev,idx)=>{
+        lead[j].events.forEach((ev,idx)=>{
           if(ev.isRest){close();return}
           if(accomp&&ev.staccato||energetic&&j%4===0&&ev.dur16<=4){
             close();ev.staccato=true
@@ -2355,7 +2357,7 @@ const Studio = (()=>{
       }
       close()
     }
-    if(lhBars&&handMode!=='accomp'){
+    if(lhBars&&!accomp){
       // IVe.2/M4: łuk frazowy LH obejmuje cały slurGroup (np. dwa takty
       // alternate), lecz nigdy nie przekracza pauzy, zmiany roli ani pary
       // imitacyjnej. Artykulacja staccato jest wspólna dla całej frazy/roli.
@@ -2453,15 +2455,21 @@ const Studio = (()=>{
 
   // Plan the whole melody backwards. A pitch is eligible only when it can
   // reach the cadence through the intervening notes within the class limit.
-  function melody(key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns,enhanced){
+  function melody(key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns,enhanced,upperTexture){
     const events=[],len=prog.length
     const patterns=rhythmPlan(meter,spec.grade,len,rhythm,style)
     const shapeMinor=key.mode==='minor'&&form!=='natural'
-    // Shift the available degrees, keeping the tonic in octave 4.
-    const base=4,tIdx=LETTERS.indexOf(key.tonic),first=28+tIdx
-    const shift=spec.grade>=3&&tIdx>=4?Math.min(spec.grade-1,tIdx-3):0
-    const lo=Math.max(27-first,spec.rangeDegrees[0]-shift)
-    const hi=Math.min(spec.rangeDegrees[1]-shift,42-first)
+    const tIdx=LETTERS.indexOf(key.tonic)
+    const base=upperTexture?(spec.grade===1?beginnerBassOctave(tIdx):tIdx<=3?3:2):4
+    const first=7*base+tIdx
+    const shift=!upperTexture&&spec.grade>=3&&tIdx>=4?Math.min(spec.grade-1,tIdx-3):0
+    // Leave room for a third and the full upper position, even on held notes.
+    const ceiling=!upperTexture?42:brokenUpperPart(upperTexture)?28:29
+    const hi=Math.min(spec.rangeDegrees[1]-shift,ceiling-first)
+    // If the upper VII no longer fits, relocate the window to include VI–VII
+    // below the tonic without increasing the class ambitus.
+    const lower=upperTexture&&spec.grade>=3&&hi<6?Math.min(-2,spec.rangeDegrees[0]):spec.rangeDegrees[0]
+    const lo=Math.max((upperTexture?(spec.grade<=4?17:16):27)-first,lower-shift)
     const leap=spec.maxLeap
     const bars=prog.map((chord,b)=>{
       const final=b===len-1,pattern=patterns[b]
@@ -2474,6 +2482,7 @@ const Studio = (()=>{
           const accent=!ev.tick||meter==='4/4'&&ev.tick===8||meter==='6/8'&&ev.tick===6
           ev.accent=accent
           for(let d=lo;d<=hi;d++){
+            if(upperTexture&&!events.length&&d!==0)continue
             if(final&&mod(d)!==0)continue
             if(accent&&!CHORD_DEFS[chord].tones.includes(mod(d)))continue
             ev.options.push(d)
@@ -2494,7 +2503,7 @@ const Studio = (()=>{
     // propagating reachability, so earlier notes already see this limit.
     const penult=events.at(-2)
     if(penult?.chord==='V7'&&events.at(-1).bar===len-1){
-      const other=penult.options.filter(d=>mod(d)!==3)
+      const other=penult.options.filter(d=>upperTexture?[1,4,6].includes(mod(d)):mod(d)!==3)
       if(other.length)penult.options=other
     }
     const variable=shapeMinor&&(form==='mixed'||form==='melodic')
@@ -2519,13 +2528,13 @@ const Studio = (()=>{
     // including the actual last note before each barline.
     const roots=prog.map(c=>CHORD_DEFS[c].tones[0])
     function parallel(a,p,b,q){
-      if(!a||a.bar===b.bar||b.tick)return 0
+      if(upperTexture||!a||a.bar===b.bar||b.tick)return 0
       const x=roots[a.bar],y=roots[b.bar],interval=mod(p-x)
       return (p-q)*(x-y)>0&&interval===mod(q-y)?interval===0?75:interval===4?55:0:0
     }
     // At the internal V7–I the seventh needs the third in this octave.
     const inner=(a,b)=>len===16&&spec.grade>=3&&a.bar===6&&b.bar===7&&
-      a.chord==='V7'&&b.chord==='I'&&a.tick+a.dur16===METERS[meter].barTicks&&!b.tick
+      a.chord==='V7'&&b.chord==='I'&&(upperTexture||a.tick+a.dur16===METERS[meter].barTicks&&!b.tick)
     if(spec.grade===1)events.at(-1).cost=new Map([[0,0]])
     for(let i=events.length-2;i>=0;i--){
       const n=events[i],next=events[i+1]
@@ -2539,7 +2548,7 @@ const Studio = (()=>{
           bars[n.bar].seventhAtEdge=true
         }
       }
-      if(shift||lo>spec.rangeDegrees[0]){
+      if(!upperTexture&&(shift||lo>spec.rangeDegrees[0])){
         // In the relocated window the top note may no longer have its
         // former continuation. Prefer a path without a forced tritone.
         const safe=n.options.filter(p=>next.options.some(q=>
@@ -2590,6 +2599,7 @@ const Studio = (()=>{
       const closing=beforeRest||events[i+1]?.bar!==ev.bar&&ev.bar%4===3
       let eligible=train?ev.options.filter(d=>ev.reachable.has(d)||joins(i,prev,d)):ev.options
       eligible=eligible.filter(d=>!i||Math.abs(d-prev)<=leap)
+      if(upperTexture&&i&&inner(last,ev)&&mod(prev)===3)eligible=eligible.filter(d=>d===prev-1)
       function prefer(test){
         const subset=eligible.filter(test)
         if(subset.length)eligible=subset
@@ -2729,6 +2739,7 @@ const Studio = (()=>{
         // With a fixed five-finger bass, influence the soprano instead.
         if(spec.grade===1&&!ev.tick&&ev.bar===len-2&&d!==0&&mod(d)===CHORD_DEFS[ev.chord].tones[0])w=1
         if(spec.grade===2&&parallel(last,prev,ev,d))w=Math.ceil(w/12)
+        if(upperTexture&&key.mode==='minor'&&ev.chord==='ii'&&ev.accent&&mod(d)===3)w+=36
         const risk=i?difficult(last,prev,ev,d):0
         for(let t=0;t<w;t++)choicesFallback.push(d)
         if(risk===2)continue
@@ -2756,7 +2767,10 @@ const Studio = (()=>{
   }
   // Harmony determines the bass spelling. Melodic accidentals are local
   // to a gesture in the soprano and never get copied to the other hand.
-  function spelling(key,bars,form,meter,left,otherBars){
+  function spelling(key,bars,form,meter,left,otherBars,handMode){
+    // In the inverted duet only, the full melodic pass follows the LH.
+    // Keep the separate dialogue pass below for changes of role within a line.
+    if(handMode==='lh_melody')left=!left
     const minor=key.mode==='minor',variable=minor&&(form==='melodic'||form==='mixed')
     const line=[],ticks=METERS[meter].barTicks
     for(const [b,bar] of bars.entries())for(const e of bar.events){
@@ -3085,8 +3099,8 @@ const Studio = (()=>{
   }
   function autoMinor(grade){return grade===1?'natural':grade<=3?'harmonic':'mixed'}
   function setEnding(ex,rest){
-    // Release only the melody. The bass continues to the end of the bar.
-    const bar=ex.rhBars.at(-1),{barTicks,beatTicks}=ex.meterInfo
+    // Always reconstruct the release from the full measure and its first attack.
+    const bar=(ex.handMode==='lh_melody'?ex.lhBars:ex.rhBars).at(-1),{barTicks,beatTicks}=ex.meterInfo
     const tonic=bar.events[0]
     const beats=rest==='vary'?randItem(ex.meter==='4/4'?[0,1,2]:[0,1]):
       !rest?0:rest==='two'&&ex.meter==='4/4'?2:1
@@ -3649,6 +3663,164 @@ const Studio = (()=>{
     return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
       style,texture:legacy.texture,gapMode,handMode,dialogueKind:resolved,handSections:plan.slice(),...tempoFor(grade,style)},o.endRest)
   }
+  function brokenUpperPart(texture){
+    return ['alberti','compound','broken_quarters','broken_eighths','walking_bass'].includes(texture)
+  }
+
+  // Plan the upper part in sounding pitches. Materialise unaltered notes only
+  // on the winning path, so spelling applies the key changes exactly once.
+  function generateRightAccompaniment(o,lh,texture,extended){
+    const {keyObj:key,grade,meter,progression,minorForm}=o
+    const limit=[4,4,4,4,5,6][grade-1],ticks=METERS[meter].barTicks
+    const tonic=LETTERS.indexOf(key.tonic),degree=p=>mod(p-tonic)
+    const first=grade===1?28+tonic:extended?27:28,last=grade===1?first+4:extended?41:39
+    const broken=brokenUpperPart(texture)
+    const figures=broken?figurePatterns(texture,ticks):[]
+    const pitch=p=>degreeToPitch(key,p-tonic,0)
+    let states=[]
+    for(const [b,chord] of progression.entries()){
+      const {tones,raise7}=CHORD_DEFS[chord]
+      const melody=lh[b].events.flatMap(e=>e.notes)
+      const floor=Math.max(first,...melody.map(n=>n.step+2))
+      const pitches=[],sounds=[],next=[]
+      for(let p=floor;p<=last;p++){
+        if(!tones.includes(degree(p)))continue
+        const n=degreeToPitch(key,p-tonic,0,{raise7:raise7&&minorForm!=='natural'})
+        if(melody.some(m=>m.midi>=n.midi||m.degree===n.degree&&m.acc!==n.acc))continue
+        sounds[p]=n.midi
+        pitches.push(p)
+      }
+      const end=b===progression.length-1
+      const half=grade>=3&&grade<=4&&b%4===3&&!end&&chord==='V'
+      const held=end||half
+      const hit=(ps,dur16=ticks,staccato=false)=>({ps,dur16,staccato})
+      function offer(ps,attacks,extra=0){
+        const start=attacks[0].ps.length?attacks[0].ps:attacks[1].ps
+        const finish=attacks.at(-1).ps
+        const top=ps.at(-1),bass=melody[0].midi
+        const parts=new Set([melody[0].degree,...ps.map(degree)])
+        const seventh=chord==='V7'&&ps.find(p=>degree(p)===3)
+        if(seventh&&!finish.includes(seventh))return
+        let cost=extra+Math.abs(top-35)*.45+Math.max(0,top-38)*2
+        for(const d of tones)if(!parts.has(d))cost+=d===tones[1]?7:3
+        if(ps.some(p=>degree(p)===melody[0].degree))cost+=4
+        if(chord==='V7'&&!parts.has(3))cost+=5
+        let best=b?Infinity:cost,prev=null
+        const treble=sounds[top],interval=(treble-bass)%12
+        for(const prior of states){
+          const jump=bassJump(prior.finish,start)
+          if(jump>limit||prior.seventh&&!start.includes(prior.seventh-1))continue
+          // The outer voice of a broken chord is the top of its position,
+          // not the sequence of interior attacks in the figure.
+          const parallel=prior.interval===interval&&(interval===0||interval===7)&&
+            (treble-prior.treble)*(bass-prior.bass)>0
+          const total=prior.cost+cost+jump+Number(parallel)*36
+          if(total<best){best=total;prev=prior}
+        }
+        if(Number.isFinite(best))next.push({cost:best,prev,attacks,finish,seventh,treble,bass,interval})
+      }
+      for(const a of pitches){
+        if(texture==='long_root'){
+          offer([a],[hit([a])])
+          continue
+        }
+        for(const c of pitches){
+          const span=c-a
+          if(span<2||span>(grade===2?4:5)||sounds[c]-sounds[a]>9)continue
+          const pair=[a,c]
+          if(texture==='half_root_fifth'||texture==='open_fifth'){
+            if(span!==4||degree(a)!==tones[0])continue
+          }
+          if(broken){
+            for(const middle of pitches){
+              if(middle-a<2||c-middle<2)continue
+              const position=[a,middle,c]
+              if(held){offer(position,[hit(position)]);continue}
+              for(const {roles,duration,cost} of figures){
+                const line=Array.from(roles,k=>position[k])
+                if(line.some((p,i)=>i&&Math.abs(line[i-1]-p)>limit))continue
+                // Exhaust all inversions of the base pattern before paying
+                // for a legal turn. Two-beat fragments can omit a member.
+                const used=[...new Set(line)].sort((x,y)=>x-y)
+                offer(used,line.map(p=>hit([p],duration)),cost?1000+cost:0)
+              }
+            }
+          }else if(held)offer(pair,[hit(pair)])
+          else if(texture==='waltz')offer(pair,[hit([],4),hit(pair,4,true),hit(pair,4,true)])
+          else if(texture==='half_root_fifth'){
+            const d=ticks===8?4:8
+            offer(pair,[hit([a],d),hit([c],ticks-d)])
+            offer(pair,[hit([c],d),hit([a],ticks-d)],2)
+          }else if(meter==='4/4'||meter==='6/8')offer(pair,[hit(pair,ticks/2),hit(pair,ticks/2)])
+          else offer(pair,[hit(pair)])
+        }
+      }
+      if(!next.length)return null
+      states=next
+    }
+    let path=states.reduce((a,b)=>a.cost<=b.cost?a:b)
+    const bars=[]
+    for(let b=progression.length-1;b>=0;b--){
+      let tick=0
+      const events=path.attacks.map(({ps,dur16,staccato})=>{
+        const notes=ps.map(pitch)
+        const e={tick,dur16,staccato,isRest:!notes.length,notes}
+        if(grade===1)e.degree=notes[0].degree
+        tick+=dur16
+        return e
+      })
+      bars[b]={chord:progression[b],events}
+      path=path.prev
+    }
+    return bars
+  }
+
+  function clearUpperPart(rh,lh){
+    for(const [b,bar] of rh.entries())for(const r of bar.events)for(const l of lh[b].events){
+      if(r.tick>=l.tick+l.dur16||l.tick>=r.tick+r.dur16)continue
+      for(const high of r.notes)for(const low of l.notes){
+        if(high.step-low.step<2||high.midi<=low.midi||
+           high.degree===low.degree&&high.acc!==low.acc)return false
+      }
+    }
+    return true
+  }
+
+  function generateBassMelody(o){
+    const {keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,progression}=o
+    const resolvedTexture=accompaniment(grade,meter,style,texture)
+    // Resolve auto only once. First exhaust the available positions and turns.
+    // Retry the melody without an optional descending VII over the dominant.
+    // Finally fit the same figures in a wider treble window, still checking
+    // every transition and sounding overlap before accepting the result.
+    let lhBars,rhBars
+    for(let attempt=0;attempt<5;attempt++){
+      lhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,attempt===0,true,resolvedTexture)
+      for(const bar of lhBars){
+        bar.melodic=true
+        delete bar.seventhAtEdge
+      }
+      spelling(keyObj,lhBars,minorForm,meter,true,null,handMode)
+      rhBars=generateRightAccompaniment(o,lhBars,resolvedTexture,attempt===4)
+      if(!rhBars)continue
+      for(const bar of rhBars)bar.melodic=false
+      spelling(keyObj,rhBars,minorForm,meter,false,lhBars,handMode)
+      if(clearUpperPart(rhBars,lhBars))break
+      rhBars=null
+    }
+    if(!rhBars)throw Error('Brak harmonizacji RH: '+JSON.stringify({...o,resolvedTexture}))
+    resolveMeasureAccidentals(rhBars,lhBars,keyObj)
+    const expression=assignExpression(rhBars,gradeSpec,style,lhBars,handMode)
+    fingers(lhBars,true,grade)
+    fingers(rhBars,false,grade,triad)
+    for(const hp of expression.hairpins){
+      const onsets=[rhBars,lhBars].flatMap(part=>part[hp.endBar].events.filter(e=>!e.isRest).map(e=>e.tick))
+      hp.endTick=Math.max(0,...onsets)
+    }
+    return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
+      style,texture,resolvedTexture,gapMode,handMode,melodyHand:'lh',...tempoFor(grade,style)},endRest)
+  }
+
   function generateExercise({keyId='C-dur',grade=2,meter='4/4',bars=8,minorForm='harmonic',style=0,rhythm='auto',texture='auto',gapMode='limit',endRest=false,triad='auto',handMode='accomp',dialogueKind='auto',forcedProgression=null,rawLegacy=false}={}){
     if(minorForm==='auto')minorForm=autoMinor(grade)
     const keyObj=KEY_BY_ID[keyId],gradeSpec=GRADE_LEVELS[grade-1]
@@ -3657,7 +3829,9 @@ const Studio = (()=>{
     if(!textureAllowed(texture,grade,meter))texture='auto'
     const modal=keyObj.mode==='minor'&&minorForm==='natural'
     const progression=forcedProgression?[...forcedProgression]:buildProgression(bars,grade).map(c=>modal&&c==='V7'?'V':c)
-    if(handMode!=='accomp')return generateHandDialogue({keyId,keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,dialogueKind,progression})
+    if(handMode==='lh_melody')return generateBassMelody({keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,progression})
+    if(handMode==='mixed'||handMode==='dialogue')return generateHandDialogue({keyId,keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,dialogueKind,progression})
+    handMode='accomp'
     let rhBars,lhBars,rawRH=null
     function arrange(allowTurns){
       rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns,!rawLegacy)
