@@ -19,6 +19,7 @@ Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:applicati
 | Obszar | Klucz localStorage | Odczyt i zapis |
 | --- | --- | --- |
 | Ruchome nuty | `avista-v2` | `pref`, `saved`, `save()` |
+| Brzmienie fortepianu | `avista-audio-v1` | `pianoSettings`, domyślnie `synthetic` |
 | Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
 | Labirynt | `avista.maze.v1` | `loadSettings()`, `normalizeSettings()`, `configure()` |
@@ -53,9 +54,19 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 - **Czas**. Ruchome nuty używają ósemek, Studio szesnastek, a zegar uderzeń. Przeliczenia dla 6/8 znajdziesz w `movingBar`, `movingBeat`, `movingCount` i `Studio.METERS`.
 - **Web Audio**. `unlockAudio()` korzysta z `sharedAudio.unlock()`. W trybie ruchomym sprawdź `schedule()`, `planClicks()` i `frame()`. W Studio `DuetPlayer` planuje dźwięki przez `schedulePianoNote()`. W module `sound.js` parametr `roleGain` dla `lh_melody` wynosi 1.0 dla LH i 0.74 dla RH. Szyny nadal odpowiadają fizycznym rękom, a `isLH === null` kieruje sygnał do `master`. `hidePlayback()` zatrzymuje oba tryby i usypia audio.
 
+### Fortepian i bank offline w v22.1
+
+Globalny panel „Dźwięk i pomoc” (`#guide`) pozwala wybrać `synthetic` lub `sampled`. Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
+
+`PianoAudioEngine` korzysta z 19 próbek bazowych (`pianoRoots`, MIDI 33–87 co trzy półtony). `pianoSample()` dobiera najbliższą próbkę i transponuje ją najwyżej o półton. `load()` ładuje na żądanie, łączy równoległe żądania tej samej próbki w `inFlight` i przez `drain()` ogranicza liczbę równoczesnych pobrań z dekodowaniem do 4. Pamięć PCM ma miękki limit LRU 48 MiB. `trim()` omija przypięte próbki i te używane przez głosy, więc limit może być czasowo przekroczony. Dotyczy zdekodowanych buforów. Około 1,4 MB to rozmiar MP3 na dysku, a pamięć całego procesu obejmuje też pozostałe zasoby przeglądarki.
+
+`prepareSession()` wybiera silnik atomowo dla całej sesji. Nuta poza zakresem lub niedostępna próbka powoduje przejście całej sesji na syntezę. `retime()` dostosowuje wybrzmiewanie do tempa bez ponownego ataku. `cancel()` unieważnia sesję, zatrzymuje zaplanowane źródła i wygasza grające głosy. Przy pojedynczej nucie `playSingle(midi, owner, dur, failed)` wewnętrznie przekazuje do `prepareSession()` opcję `{ instant: true }`. Jeśli brakuje PCM, nuta od razu brzmi syntetycznie, a próbka ładuje się do kolejnego odsłuchu.
+
+Jedynym właścicielem zapisu i usuwania banku `AUDIO_CACHE` (`avista-audio-salamander-19-v1`) jest menedżer strony `pianoSettings`. Przy pobieraniu i sprawdzaniu banku porównuje rozmiary i SHA-256 z tabelą `files`. Service worker dla kanonicznych adresów z `AUDIO_URLS` bez nagłówka Range odczytuje bank lub pobiera z sieci. Nie zapisuje tych odpowiedzi w banku ani nie liczy ich skrótów. Cały katalog audio jest wyłączony z obsługi nawigacji przez `networkFirstIndex()`.
+
 ## Poznaj nuty
 
-W wydaniu v22.0 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
+W wydaniu v22.1 `window.PoznajNuty.version === 'N2e'`. Selektor `#ntView` zapisuje pole `answerView` w `avista.n1.v1`. API udostępnia `answerViews` (domyślne `tiles` oraz `keyboard`). Pole pozostaje poza `gameplaySignature()`, więc przełączenie widoku zachowuje pytanie, `roundId` i `wrongNames`.
 
 W widoku `keyboard` funkcja `nameToPitchClass()` mapuje odpowiedzi na klawisze jednej oktawy SVG (700×216). Przyciski i skróty 1–7 są uporządkowane według `pitchClass`. Element `.nt-kb-blocker` zasłania cały prostokąt nieaktywnego czarnego klawisza, także gdy sąsiedni biały klawisz ma fokus. Pseudoelement `::before` aktywnego czarnego klawisza obejmuje jego narożniki. Funkcja `reflectAnswers()` synchronizuje stany `.is-wrong` i `.is-correct` z opisem odpowiedzi w `aria-label`.
 
@@ -77,13 +88,13 @@ Lista dla nauczyciela (`#ntReviewDetails`) jest domyślnie zwinięta, aby nie zd
 
 Pole `midi` w `snapshot().current` określa wysokość wraz z oktawą i znakiem przygodnym. Przełącznik `#ntSound` zapisuje `sound` w `avista.n1.v1` (domyślnie `false`, również dla starszych zapisów). Pole pozostaje poza `gameplaySignature()`, więc zmiana zachowuje stan rundy i dogrywki.
 
-Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź i ponowny odsłuch wywołują w geście użytkownika `sharedAudio.ensureContext()` i `sharedAudio.schedulePianoNote(midi, t0, 0.9, 0.72, null)`, gdzie `t0` to bieżący czas kontekstu plus 20 ms. Sygnał trafia do `master` niezależnie od wyciszenia rąk. Tylko aktywny moduł wywołuje `sharedAudio.cancel()` przed kolejnym dźwiękiem, przy zmianie pytania lub rundy, na podsumowaniu, po wyłączeniu dźwięku i w `leave()`. Awaria audio nie blokuje ćwiczenia.
+Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź i ponowny odsłuch wywołują w geście użytkownika `sharedAudio.playSingle(s.current.midi, 'Note', .9, failed)`. Sygnał trafia do `master` niezależnie od wyciszenia rąk. Tylko aktywny moduł wywołuje `sharedAudio.cancel()` przed kolejnym dźwiękiem, przy zmianie pytania lub rundy, na podsumowaniu, po wyłączeniu dźwięku i w `leave()`. Awaria audio nie blokuje ćwiczenia.
 
 ## Tonacje
 
 Zakładka `#theory` obsługuje quiz znaków przykluczowych (`quiz()`), wizualizację kolejności znaków na klawiaturze (`piano()`) oraz pobieranie osadzonego kompendium PDF (`#bookPDF`, `ensurePdfUrl()`).
 
-## Labirynt (v22.0 / S1b)
+## Labirynt (v22.1 / S1b)
 
 Piąta zakładka `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Nagłówek z pięcioma zakładkami zajmuje dwa wiersze przy szerokości do 420 px włącznie oraz przy 550–635 px i wysokości do 520 px. Skrypt oznaczony komentarzem `maze-s1a.js` w `index.html` udostępnia `window.Labirynt.version === 'S1b'`. Wejście wywołuje `enter()`, a `leave()` zatrzymuje odsłuch i zamyka pełny ekran.
 
@@ -95,7 +106,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `renderBoard()` rysuje 4, 6, 8 lub 10 pięciolinii oraz oba klucze u góry i tę samą parę obróconą o 180° na dole. Zmiana klucza zachowuje planszę. Po obrocie o 180° `snapshot()` odwraca kolejność ścieżki, a `pitch()` zmienia znak przesunięcia diatonicznego względem środka pięciolinii.
 
-`pathMode` wybiera pełną linię (`full`) lub tryb „Krok po kroku” (`step`). Zmiana kroku ukrywa nazwę odsłoniętą przez „Pokaż nazwę”. `listen(single)` odtwarza nutę lub ścieżkę przez `sharedAudio.schedulePianoNote()` z `isLH = null`. Funkcja `screenLock()` wywołuje `syncScreenLock()` przy zmianach stanu odsłuchu.
+`pathMode` wybiera pełną linię (`full`) lub tryb „Krok po kroku” (`step`). Zmiana kroku ukrywa nazwę odsłoniętą przez „Pokaż nazwę”. `listen(single)` dla kroku używa `sharedAudio.playSingle(midis[0], 'Maze', duration, failed)`. Dla całej trasy najpierw wywołuje `sharedAudio.prepareSession(midis, 'Maze', {failed})`, potem planuje nuty przez `schedulePianoNote()` z `isLH = null`. Funkcja `screenLock()` wywołuje `syncScreenLock()` przy zmianach stanu odsłuchu.
 
 ## Testy dobrane do zmiany
 
@@ -111,7 +122,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v22.0 jest to `avista-v22-0-lh-melody`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w v22.1 jest to `avista-v22-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
-3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` o nazwie różnej od `CACHE_NAME` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
+3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.

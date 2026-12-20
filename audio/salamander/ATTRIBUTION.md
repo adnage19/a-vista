@@ -23,16 +23,13 @@ dotyczy oryginalnego instrumentu. README nie rozstrzyga, z której wersji ani
 z której warstwy pochodzą poszczególne MP3. Tutaj na każdą wysokość bazową
 przypada jedno nagranie.
 
-A vista zawiera niezmodyfikowane kopie MP3 z tej dystrybucji. Odtwarzacz zmienia
+A vista v22.1 korzysta z 19 z 30 plików MP3 tej dystrybucji (MIDI 33–87).
+Pliki skopiowano bez zmian. Bank zawiera jedną warstwę dynamiczną. Odtwarzacz zmienia
 wysokość przez prędkość odtwarzania i reguluje wzmocnienie tylko podczas gry.
 Poniższe sumy SHA-256 obliczono bezpośrednio z bajtów plików.
 
 | MIDI | Plik | Bajty | SHA-256 |
 | ---: | --- | ---: | --- |
-| 21 | A0.mp3 | 113969 | f62d50bd977679e1316063866ece754604b8c214d73b7e3033372c75d9064c03 |
-| 24 | C1.mp3 | 110199 | caba05f0be4d9f6030adcc033208b49ac54e47d58edc57b743085b095b4ea395 |
-| 27 | Ds1.mp3 | 120625 | 1c02b816b85d2fa938815fdf04d7d327ff20068f1aadc3c97052144c735afa0c |
-| 30 | Fs1.mp3 | 115010 | 5cbb51d2a0a55a9ef3656671ca72e336856813949055bb6c189cf990655335cf |
 | 33 | A1.mp3 | 115061 | 17fa1e363f9fad67c3357be54a6defc4fca5a5c2aada21de84b30254f9cb2f5b |
 | 36 | C2.mp3 | 110357 | 7029a9e84f748433bc33d067ee13d37d0b866768f09ae6c7dac8e2e98e1e53ca |
 | 39 | Ds2.mp3 | 110796 | a106cdec93aa4e767e36809fc9cdaa6b92453fb9f18d5fc28ac4eb0f9f239ecd |
@@ -52,14 +49,7 @@ Poniższe sumy SHA-256 obliczono bezpośrednio z bajtów plików.
 | 81 | A5.mp3 | 45747 | 9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6 |
 | 84 | C6.mp3 | 28065 | 0d3232edd13ba69fd5caf4a295060ae0fd533b8a1433ae0a038644d70715c907 |
 | 87 | Ds6.mp3 | 31395 | eb643014d9f926f1a5f9f51fc4a1ed8c07c6da36ce164d5b221d7b878a53f142 |
-| 90 | Fs6.mp3 | 26478 | c584d2b4e96a37b12c920ed3212d149abedf25342389bfdc557b2fac847ab11c |
-| 93 | A6.mp3 | 30013 | b6064a657592c63c03561d2ce1092607c14e1d8091445d50065d0ec819ff6fbc |
-| 96 | C7.mp3 | 18963 | 694b512fac99ba7f7290c045d9c18e94724a7ebcc319b937baabc62125814283 |
-| 99 | Ds7.mp3 | 22136 | d51f4c51bed719f51e75ad22d5b9ac4b4d1a4749d02ef31ea03696de46fa5e77 |
-| 102 | Fs7.mp3 | 22709 | e9ce71e0f7dc39c1d0033d656cf57e3aa8b303127147f194cc92b04e2b648a9f |
-| 105 | A7.mp3 | 18730 | 751c0a0acd00bad6e52749063dac56a0def9870242b053c68ab45cbe8d083fc1 |
-| 108 | C8.mp3 | 18914 | b4b5f321751b544ee7f0d6d3e3f1ef52873dd4a6aee91ba41e6c8e61e17a084c |
 
-## Propozycja do interfejsu A4
+## Informacja w panelu „Dźwięk i pomoc”
 
 Próbki fortepianu: Salamander Grand Piano — Alexander Holm (CC BY 3.0), dystrybucja Tonejs/audio.

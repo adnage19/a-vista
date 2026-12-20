@@ -2,6 +2,15 @@
 
 A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowaniu i zapisaniu zasobów przez przeglądarkę możesz ćwiczyć również offline.
 
+## Nowości w v22.1
+
+- W panelu **Dźwięk i pomoc** wybierz **Fortepian akustyczny (Salamander)**, aby usłyszeć nagrania fortepianu Yamaha C5. Aplikacja zapamięta wybór. Domyślnie gra **Fortepian syntetyczny**.
+- Aby korzystać z nagrań bez internetu, wybierz **Pobierz próbki offline** i poczekaj na komunikat **Dostępny offline (19/19)**. Bank zajmuje około 1,4 MB. Przycisk **Usuń bank offline** zwalnia miejsce i zachowuje wybrane brzmienie.
+
+Podczas pracy online aplikacja pobiera potrzebne próbki na żądanie. Jeśli którejś zabraknie lub nuta wykracza poza zakres banku, całe ćwiczenie zabrzmi syntetycznie. W **Poznaj nuty** i przy pojedynczym kroku **Labiryntu** pierwszy dźwięk może być syntetyczny. Po załadowaniu próbki odsłuchaj tę samą nutę ponownie.
+
+Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licencja nagrań CC BY 3.0](audio/salamander/ATTRIBUTION.md).
+
 ## Nowości w v22.0
 
 - W wariancie **Melodia w lewej** prawa ręka akompaniuje. Podczas odsłuchu melodia jest wyeksponowana, a na wydruku A4 znajdziesz nazwę wariantu.
