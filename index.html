@@ -3669,6 +3669,25 @@ const Studio = (()=>{
 
   // Plan the upper part in sounding pitches. Materialise unaltered notes only
   // on the winning path, so spelling applies the key changes exactly once.
+  // Compare only sounding notes, using the predicted spelling of each RH pitch.
+  function upperAttacksFit(attacks,events,sounds){
+    let start=0
+    for(const {ps,dur16} of attacks){
+      const end=start+dur16
+      for(const e of events){
+        if(e.tick>=end)break
+        if(e.tick+e.dur16<=start)continue
+        for(const p of ps)for(const low of e.notes){
+          const high=sounds[p]
+          if(p-low.step<2||high.midi<=low.midi||
+             high.degree===low.degree&&high.acc!==low.acc)return false
+        }
+      }
+      start=end
+    }
+    return true
+  }
+
   function generateRightAccompaniment(o,lh,texture,extended){
     const {keyObj:key,grade,meter,progression,minorForm}=o
     const limit=[4,4,4,4,5,6][grade-1],ticks=METERS[meter].barTicks
@@ -3680,14 +3699,12 @@ const Studio = (()=>{
     let states=[]
     for(const [b,chord] of progression.entries()){
       const {tones,raise7}=CHORD_DEFS[chord]
-      const melody=lh[b].events.flatMap(e=>e.notes)
-      const floor=Math.max(first,...melody.map(n=>n.step+2))
+      const events=lh[b].events,initial=events.find(e=>e.notes.length).notes[0]
       const pitches=[],sounds=[],next=[]
-      for(let p=floor;p<=last;p++){
+      for(let p=first;p<=last;p++){
         if(!tones.includes(degree(p)))continue
         const n=degreeToPitch(key,p-tonic,0,{raise7:raise7&&minorForm!=='natural'})
-        if(melody.some(m=>m.midi>=n.midi||m.degree===n.degree&&m.acc!==n.acc))continue
-        sounds[p]=n.midi
+        sounds[p]=n
         pitches.push(p)
       }
       const end=b===progression.length-1
@@ -3695,18 +3712,19 @@ const Studio = (()=>{
       const held=end||half
       const hit=(ps,dur16=ticks,staccato=false)=>({ps,dur16,staccato})
       function offer(ps,attacks,extra=0){
+        if(!upperAttacksFit(attacks,events,sounds))return
         const start=attacks[0].ps.length?attacks[0].ps:attacks[1].ps
         const finish=attacks.at(-1).ps
-        const top=ps.at(-1),bass=melody[0].midi
-        const parts=new Set([melody[0].degree,...ps.map(degree)])
+        const top=ps.at(-1),bass=initial.midi
+        const parts=new Set([initial.degree,...ps.map(degree)])
         const seventh=chord==='V7'&&ps.find(p=>degree(p)===3)
         if(seventh&&!finish.includes(seventh))return
         let cost=extra+Math.abs(top-35)*.45+Math.max(0,top-38)*2
         for(const d of tones)if(!parts.has(d))cost+=d===tones[1]?7:3
-        if(ps.some(p=>degree(p)===melody[0].degree))cost+=4
+        if(ps.some(p=>degree(p)===initial.degree))cost+=4
         if(chord==='V7'&&!parts.has(3))cost+=5
         let best=b?Infinity:cost,prev=null
-        const treble=sounds[top],interval=(treble-bass)%12
+        const treble=sounds[top].midi,interval=(treble-bass)%12
         for(const prior of states){
           const jump=bassJump(prior.finish,start)
           if(jump>limit||prior.seventh&&!start.includes(prior.seventh-1))continue
@@ -3726,7 +3744,7 @@ const Studio = (()=>{
         }
         for(const c of pitches){
           const span=c-a
-          if(span<2||span>(grade===2?4:5)||sounds[c]-sounds[a]>9)continue
+          if(span<2||span>(grade===2?4:5)||sounds[c].midi-sounds[a].midi>9)continue
           const pair=[a,c]
           if(texture==='half_root_fifth'||texture==='open_fifth'){
             if(span!==4||degree(a)!==tones[0])continue
