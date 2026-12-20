@@ -4443,24 +4443,244 @@ return renderGrandStaffSVG
     }
     return a
   }
+  function sampleLevel(v,now){
+    const [[release,peak],[end]]=v.points
+    return now<=release?peak:peak*Math.max(0,(end-now)/(end-release))
+  }
+  function holdGain(gain,now,level){
+    if(gain.cancelAndHoldAtTime)gain.cancelAndHoldAtTime(now)
+    else{
+      gain.cancelScheduledValues(now)
+      gain.setValueAtTime(level,now)
+    }
+  }
+
+  // Roots 33..87 in manifest order. The deployment may live under /a-vista/.
+  const pianoRoots = ['A1','C2','Ds2','Fs2','A2','C3','Ds3','Fs3','A3','C4',
+                      'Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6','Ds6']
+  const sampleGain = 1.1298828125
+  const chimeNotes = [72,76,79]
+  function pianoSample(midi){
+    if(!Number.isInteger(midi)||midi<33||midi>87)return null
+    const root=Math.round(midi/3)*3
+    return {root,url:'./audio/salamander/'+pianoRoots[(root-33)/3]+'.mp3',rate:2**((midi-root)/12)}
+  }
+  function within(promise,ms,reason){
+    let timer
+    const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(reason)),ms)})
+    return Promise.race([promise,timeout]).finally(()=>clearTimeout(timer))
+  }
+
   class PianoAudioEngine {
-    constructor() { this.ctx = null; this.master = null; this.activeNodes = new Set(); }
-    // Both transports unlock this clock directly from the user gesture.
+    constructor(){
+      this.ctx=this.master=this.session=null
+      this.activeNodes=new Set()
+      this.generation=0
+      this.latched=false
+      this.requestedMode='synthetic'
+      this.fallbackReason=null
+      this.cacheLimit=48*1024*1024
+      this.evictions=0
+      this.queue=[]
+      this.loading=0
+      this.resetBank()
+    }
+    resetBank(){
+      this.cache=new Map()
+      this.cacheBytes=0
+      this.inFlight=new Map()
+      this.pins=new Map()
+    }
+    get requestedMode(){return this.request}
+    set requestedMode(mode){
+      if(mode!=='synthetic'&&mode!=='sampled')throw new RangeError('Piano mode')
+      this.request=mode
+      if(mode==='sampled')this.latched=false
+    }
+    retry(){this.requestedMode='sampled'}
+    get activeMode(){return this.session?.mode??null}
+    diagnostics(){
+      const s=this.session, sources=[...this.activeNodes].filter(n=>n.voice)
+      return {requestedMode:this.requestedMode,activeMode:this.activeMode,fallbackReason:this.fallbackReason,
+        latched:this.latched,owner:s?.owner??null,token:s?.token??null,
+        state:s?.state??(sources.length?'releasing':'idle'),
+        cacheBytes:this.cacheBytes,roots:[...this.cache.keys()],pinned:[...this.protectedRoots()],
+        inFlight:[...this.inFlight.keys()],evictions:this.evictions,
+        voices:new Set(sources.map(n=>n.voice)).size,sources:sources.length,clicks:this.activeNodes.size-sources.length}
+    }
+    protectedRoots(){
+      const roots=new Set()
+      for(const group of this.pins.values())for(const root of group)roots.add(root)
+      for(const src of this.activeNodes)if(src.voice?.root)roots.add(src.voice.root)
+      return roots
+    }
+    trim(){
+      if(this.cacheBytes<=this.cacheLimit)return
+      const keep=this.protectedRoots()
+      for(const [root,buffer] of this.cache){
+        if(keep.has(root))continue
+        this.cache.delete(root)
+        this.cacheBytes-=buffer.length*buffer.numberOfChannels*4
+        this.evictions++
+        if(this.cacheBytes<=this.cacheLimit)break
+      }
+    }
+    unpin(token){
+      this.pins.delete(token)
+      this.trim()
+    }
+    cached(root){
+      const buffer=this.cache.get(root)
+      if(buffer){
+        this.cache.delete(root)
+        this.cache.set(root,buffer)
+      }
+      return buffer
+    }
+    // A queued job belongs to the context, never to the first waiter.
+    load(root){
+      const buffer=this.cached(root)
+      if(buffer)return Promise.resolve(buffer)
+      const jobs=this.inFlight,ctx=this.ctx
+      if(!jobs.has(root)){
+        const job=new Promise((resolve,reject)=>{
+          this.queue.push(async()=>{
+            const controller=new AbortController()
+            const timer=setTimeout(()=>controller.abort(),15000)
+            try{
+              if(ctx!==this.ctx)throw new Error('context')
+              const response=await fetch(pianoSample(root).url,{signal:controller.signal})
+              if(!response.ok)throw new Error('HTTP '+response.status)
+              const pcm=await ctx.decodeAudioData(await response.arrayBuffer())
+              if(ctx!==this.ctx||ctx.state==='closed'||pcm.sampleRate!==ctx.sampleRate)throw new Error('context')
+              this.cache.set(root,pcm)
+              this.cacheBytes+=pcm.length*pcm.numberOfChannels*4
+              this.trim()
+              resolve(pcm)
+            }catch(error){reject(error)}
+            finally{clearTimeout(timer)}
+          })
+        })
+        jobs.set(root,job.finally(()=>jobs.delete(root)))
+        this.drain()
+      }
+      return jobs.get(root)
+    }
+    drain(){
+      while(this.loading<4&&this.queue.length){
+        this.loading++
+        this.queue.shift()().finally(()=>{this.loading--;this.drain()})
+      }
+    }
+    async choose(s,midis,instant){
+      if(this.requestedMode!=='sampled'||!midis.length)return 'synthetic'
+      try{
+        if(this.latched)return 'synthetic'
+        if(location.protocol==='file:')throw new Error('file')
+        const roots=new Set(midis.map(m=>pianoSample(m)?.root))
+        if(roots.has(undefined))throw new Error('range')
+        this.pins.set(s.token,roots)
+        if(instant&&[...roots].some(root=>!this.cache.has(root))){
+          if(s.owner!=='Chime')this.load([...roots][0]).catch(()=>{})
+          throw new Error('cache miss')
+        }
+        const deadline=performance.now()+5000
+        await within(Promise.all([...roots].map(root=>this.load(root))),5000,'timeout')
+        if(performance.now()>deadline)throw new Error('timeout')
+        return 'sampled'
+      }catch(error){
+        this.unpin(s.token)
+        if(this.session===s)this.fallbackReason=error.message
+        return 'synthetic'
+      }
+    }
+    // Keep unlock synchronous for the scrolling exercise. Piano owners await
+    // the same attempt, including failures, without losing the user gesture.
     unlock() {
       requestPlayback()
       clearTimeout(this.idleTimer)
       if(!this.ctx||this.ctx.state==='closed'){
-        if(this.ctx)for(const src of this.activeNodes)this.release(src)
+        if(this.ctx){
+          this.silence()
+          this.resetBank()
+        }
         const AC=window.AudioContext||window.webkitAudioContext
         this.ctx=new AC()
-        this.master=this.hands=null
+        this.master=this.hands=this.suspending=null
       }
       const ctx=this.ctx
-      if(ctx.state!=='running'||this.suspending){
+      if(!this.resuming&&(ctx.state!=='running'||this.suspending)){
         this.suspending=null
-        ctx.resume().catch(()=>{})
+        let result
+        try{result=ctx.resume()}catch(e){result=Promise.reject(e)}
+        const attempt=this.resuming=within(result,1500,'resume timeout').then(()=>{
+          if(ctx.state!=='running')throw new Error('resume')
+        })
+        const done=()=>{if(this.resuming===attempt)this.resuming=null}
+        attempt.then(done,done)
       }
       return ctx
+    }
+    silence(){
+      this.disarmChime()
+      this.resuming=null
+      this.cancel()
+      this.cancel(false,this.ctx?.currentTime,true)
+      // A frozen clock cannot finish a fade or deliver ended on pagehide.
+      for(const src of this.activeNodes){
+        try{src.stop()}catch{}
+        this.release(src)
+      }
+    }
+    async prepareSession(midis,owner='DuetPlayer',{instant=false,timer=false,failed}={}){
+      this.cancel()
+      try{
+        if(timer){
+          if(this.ctx?.state!=='running'||this.suspending||this.resuming)throw new Error('timer')
+        }else this.ensureContext()
+      }catch{failed?.();return null}
+      const s=this.session={token:++this.generation,owner,state:'pending',mode:null,failed}
+      const ctx=this.ctx
+      try{
+        const [mode]=await Promise.all([this.choose(s,midis,instant),this.resuming])
+        if(this.session!==s)return null
+        if(ctx.state!=='running')throw new Error('resume')
+        s.mode=mode
+        s.state='playing'
+        return s
+      }catch{
+        if(this.session===s)this.fail(s)
+        return null
+      }
+    }
+    fail(s){
+      if(!s||this.session!==s)return
+      if(s.mode==='sampled'){
+        this.latched=true
+        this.fallbackReason='runtime'
+      }
+      this.cancel()
+      s.failed?.()
+    }
+    finishSession(s){
+      if(!s||this.session!==s)return
+      s.state='releasing'
+      if([...this.activeNodes].some(n=>n.token===s.token))return
+      this.session=null
+      this.unpin(s.token)
+      this.idle()
+    }
+    async playSingle(midi,owner,dur,failed){
+      const pending=this.prepareSession([midi],owner,{instant:true,failed})
+      const start=this.ctx?.currentTime
+      const s=await pending
+      if(!s||s!==this.session)return null
+      const t0=Math.max(start+.02,this.ctx.currentTime)
+      try{
+        this.schedulePianoNote(midi,t0,dur,.72,null)
+        if(owner==='Note')this.finishSession(s)
+        return {s,t0}
+      }catch{this.fail(s);return null}
     }
     suspend(){
       clearTimeout(this.idleTimer)
@@ -4472,9 +4692,9 @@ return renderGrandStaffSVG
     }
     idle(){
       clearTimeout(this.idleTimer)
-      if(!this.ctx?.suspend||this.ctx.state==='closed'||this.activeNodes.size||this.busy?.())return
+      if(!this.ctx?.suspend||this.ctx.state==='closed'||this.session||this.activeNodes.size||this.busy?.())return
       this.idleTimer=setTimeout(()=>{
-        if(!this.activeNodes.size&&!this.busy?.())this.suspend()
+        if(!this.session&&!this.activeNodes.size&&!this.busy?.())this.suspend()
       },12000)
     }
     ensureContext() {
@@ -4500,7 +4720,51 @@ return renderGrandStaffSVG
         bus.gain.setTargetAtTime(value,now,.008)
       })
     }
+    scheduleSample(midi,t0,dur,vel,isLH,roleGain){
+      const {root,rate}=pianoSample(midi)
+      const buffer=this.cached(root)
+      if(!buffer)throw new Error('Missing piano buffer')
+      const ctx=this.ctx,src=ctx.createBufferSource(),out=ctx.createGain()
+      src.buffer=buffer
+      src.playbackRate.value=rate
+      const peak=sampleGain*vel*roleGain
+      const naturalEnd=t0+buffer.duration/rate
+      const end=Math.min(naturalEnd,t0+dur+.22)
+      const release=Math.max(t0,Math.min(t0+dur,end-.02))
+      out.gain.setValueAtTime(peak,t0)
+      out.gain.setValueAtTime(peak,release)
+      out.gain.linearRampToValueAtTime(0,end)
+      src.connect(out)
+      out.connect(isLH===null?this.master:this.hands[Number(isLH)])
+      this.track(src,t0)
+      src.voice={kind:'sampled',root,naturalEnd,gate:t0+dur,end,release,remaining:1,sources:[src],
+        outputs:[out],gain:out.gain,points:[[release,peak],[end,0]]}
+      src.start(t0)
+      src.stop(end)
+    }
+    retimeSample(v,now,ratio){
+      if(now>=v.end)return
+      const level=sampleLevel(v,now)
+      // Preserve the written duration separately from a truncated sample.
+      // Once release begins, only stretch its remaining slope.
+      let release=now,end
+      if(now<v.release){
+        v.gate=now+(v.gate-now)*ratio
+        end=Math.min(v.naturalEnd,v.gate+.22)
+        release=Math.min(v.gate,end-.02)
+      }else end=Math.min(v.naturalEnd,now+Math.max(.02,(v.end-now)*ratio))
+      holdGain(v.gain,now,level)
+      v.gain.setValueAtTime(level,release)
+      v.gain.linearRampToValueAtTime(0,end)
+      v.release=release
+      v.end=end
+      v.points=[[release,level],[end,0]]
+      v.sources[0].stop(end)
+    }
     schedulePianoNote(midi, t0, dur, vel = 0.72, isLH = false, roleGain = isLH ? 0.78 : 1.0) {
+      if(this.session?.state==='playing'&&this.activeMode==='sampled'){
+        return this.scheduleSample(midi,t0,dur,vel,isLH,roleGain)
+      }
       const ctx = this.ctx, freq = midiToFreq(midi), peak = 0.24 * vel * roleGain;
       const ng = ctx.createGain(), flt = ctx.createBiquadFilter();
       flt.type = 'lowpass';
@@ -4522,7 +4786,7 @@ return renderGrandStaffSVG
       flt.connect(ng); ng.connect(isLH===null?this.master:this.hands[Number(isLH)]);
       o1.start(t0); o2.start(t0); o3.start(t0);
       o1.stop(stopT + 0.02); o2.stop(stopT + 0.02); o3.stop(stopT + 0.02);
-      const voice={outputs:[g2,g3,flt,ng],remaining:3,sources:[o1,o2,o3],gain:ng.gain,release:t0+dur,points:[[t0+.011,peak],[decay,sustain],[stopT,.0001]]}
+      const voice={kind:'synthetic',outputs:[g2,g3,flt,ng],remaining:3,sources:[o1,o2,o3],gain:ng.gain,release:t0+dur,points:[[t0+.011,peak],[decay,sustain],[stopT,.0001]]}
       for(const source of voice.sources){this.track(source,t0);source.voice=voice}
     }
     // Keep an already sounding piano note aligned when the teacher moves
@@ -4530,7 +4794,12 @@ return renderGrandStaffSVG
     retime(ratio,now=this.ctx.currentTime){
       for(const src of this.activeNodes){
         const voice=src.voice
-        if(!voice||voice.stopping||voice.sources[0]!==src||src.when>now||voice.release<=now)continue
+        if(!voice||voice.stopping||voice.sources[0]!==src||src.when>now)continue
+        if(voice.kind==='sampled'){
+          this.retimeSample(voice,now,ratio)
+          continue
+        }
+        if(voice.release<=now)continue
         voice.release=now+(voice.release-now)*ratio
         const gain=voice.gain
         const from=Math.max(now,src.when+.011)
@@ -4558,16 +4827,40 @@ return renderGrandStaffSVG
       o.connect(g); g.connect(this.master); o.start(t0); o.stop(t0 + 0.055);
       this.track(o,t0,g,accent ? .30:.18,.045);
     }
-    playChime() {
-      this.ensureContext();
-      const now = this.ctx.currentTime + 0.02;
-      this.schedulePianoNote(72, now, 0.45, 0.55, null);
-      this.schedulePianoNote(76, now + 0.12, 0.55, 0.55, null);
-      this.schedulePianoNote(79, now + 0.24, 0.75, 0.60, null);
+    armChime(failed){
+      this.disarmChime()
+      try{this.ensureContext()}catch{failed();return}
+      const arm=this.timerArm={ready:!this.resuming}
+      this.resuming?.then(()=>{arm.ready=true},()=>{
+        if(this.timerArm===arm){this.disarmChime();failed()}
+      })
+      if(this.requestedMode==='sampled'&&!this.latched&&location.protocol!=='file:'){
+        const roots=new Set(chimeNotes.map(m=>pianoSample(m).root))
+        this.pins.set(arm,roots)
+        Promise.all([...roots].map(root=>this.load(root))).catch(()=>{})
+      }
+    }
+    disarmChime(){
+      if(this.timerArm)this.unpin(this.timerArm)
+      this.timerArm=null
+    }
+    async playChime(failed,timer=false){
+      if(timer&&!this.timerArm?.ready){this.disarmChime();return}
+      const pending=this.prepareSession(chimeNotes,'Chime',{timer,instant:timer,failed})
+      if(timer)this.disarmChime()
+      const s=await pending
+      if(!s||s!==this.session)return
+      const now=this.ctx.currentTime+.02
+      try{
+        chimeNotes.forEach((m,i)=>this.schedulePianoNote(m,now+i*.12,[.45,.55,.75][i],i===2 ? .60 : .55,null))
+        this.finishSession(s)
+      }catch{this.fail(s)}
     }
     track(source,time,output,peak,decay){
       if(!this.activeNodes.size)clearTimeout(this.idleTimer)
       source.when=time
+      source.token=source.solo?null:this.session?.token
+      if(output)source.kind='click'
       source.output=output
       if(output)source.clickPoints=[[time+.003,peak],[time+decay,.0001]]
       this.activeNodes.add(source)
@@ -4581,12 +4874,20 @@ return renderGrandStaffSVG
       const v=src.voice
       if(v&&--v.remaining===0)for(const node of v.outputs)node.disconnect?.()
       src.voice=src.output=null
+      if(this.session?.state==='releasing'&&src.token===this.session.token)this.finishSession(this.session)
+      if(v?.root)this.trim()
       if(!this.activeNodes.size)this.idle()
     }
     cancel(futureOnly=false,now=this.ctx?.currentTime,solo=false){
+      if(!futureOnly&&!solo&&this.session){
+        const {token}=this.session
+        this.session=null
+        this.unpin(token)
+        this.idle()
+      }
       for(const src of this.activeNodes){
         if(Boolean(src.solo)!==solo||src.fading||futureOnly&&src.when<=now)continue
-        if(src.when>=now){
+        if(src.when>=now||this.ctx.state!=='running'){
           // A source stopped before start may never fire ended in WebKit.
           src.onended=null
           try{src.stop(now)}catch{}
@@ -4597,21 +4898,20 @@ return renderGrandStaffSVG
         src.fading=true
         const v=src.voice
         if(!v||!v.stopping){
+          if(v?.end<=now){this.release(src);continue}
           if(v)v.stopping=true
           const gain=v?v.gain:src.output?.gain
           if(gain){
-            if(gain.cancelAndHoldAtTime)gain.cancelAndHoldAtTime(now)
-            else{
-              const points=v?v.points:src.clickPoints
-              const attack=Math.min(1,(now-src.when)/(v ? .011 : .003))
-              const level=attack<1 ? .0001+(points[0][1]-.0001)*attack:envelopeAt(points,now)
-              gain.cancelScheduledValues(now)
-              gain.setValueAtTime(level,now)
-            }
-            gain.linearRampToValueAtTime(.0001,now+.015)
+            const sampled=v?.kind==='sampled'
+            const points=v?v.points:src.clickPoints
+            const attack=Math.min(1,(now-src.when)/(v ? .011 : .003))
+            const level=sampled?sampleLevel(v,now):attack<1?
+              .0001+(points[0][1]-.0001)*attack:envelopeAt(points,now)
+            holdGain(gain,now,level)
+            gain.linearRampToValueAtTime(sampled?0:.0001,sampled?Math.min(v.end,now+.015):now+.015)
           }
         }
-        try{src.stop(now+.018)}catch{}
+        try{src.stop(Math.min(now+.018,v?.end??Infinity))}catch{}
       }
     }
   }
@@ -4650,31 +4950,40 @@ class DuetPlayer{
     this.mode=''
     clearInterval(this.interval)
     cancelAnimationFrame(this.frameId)
-    if(!natural)this.audio.cancel()
+    if(natural)this.audio.finishSession(this.session)
+    else this.audio.cancel()
+    this.session=null
+    this.pending=false
     this.audio.idle?.()
     this.report(null)
   }
-  start(ex,mode,bpm,opt){
+  async start(ex,mode,bpm,opt){
     this.stop()
-    try{this.audio.ensureContext()}catch{this.report({error:true});return}
-    const ctx=this.audio.ctx
     this.ex=ex;this.mode=mode;this.opt=opt
-    this.audio.mix?.(opt)
     const m=ex.meterInfo
     this.rate=bpm*m.beatTicks/60
+    this.pending=true
+    this.report({starting:true})
+    // Even a muted hand can be enabled halfway through the score.
+    const midis=mode==='pulse'?[]:[...ex.rhBars,...ex.lhBars].flatMap(bar=>
+      bar.events.flatMap(e=>e.isRest?[]:e.notes.map(n=>n.midi)))
+    const failed=()=>{this.stop();this.report({error:true})}
+    const s=await this.audio.prepareSession(midis,'DuetPlayer',{failed})
+    if(!s||this.audio.session!==s)return
+    this.session=s
+    this.pending=false
+    const ctx=this.audio.ctx
+    try{this.audio.mix(this.opt)}catch{this.audio.fail(s);return}
     this.anchor=ctx.currentTime+.08
-    this.origin=mode==='song'&&opt.countIn?-m.barTicks:0
+    this.origin=mode==='song'&&this.opt.countIn?-m.barTicks:0
     this.next=this.origin
     this.end=mode==='song'?ex.bars*m.barTicks:Infinity
     this.lastShown=NaN
-    this.startDeadline=performance.now()+1500
-    this.hasRun=false
-    this.report({starting:true})
     this.interval=setInterval(()=>this.pump(),30)
     this.pump()
     if(!this.mode)return
     const paint=()=>{
-      if(!this.mode)return
+      if(!this.mode||this.session!==s)return
       let tick=Math.floor(this.position())
       if(tick>=this.end){this.stop(true);return}
       if(tick!==this.lastShown&&ctx.currentTime>=this.anchor){
@@ -4688,6 +4997,11 @@ class DuetPlayer{
   position(){return this.origin+(this.audio.ctx.currentTime-this.anchor)*this.rate}
   change(bpm,opt){
     if(!this.mode)return
+    if(this.pending){
+      this.opt=opt
+      this.rate=bpm*this.ex.meterInfo.beatTicks/60
+      return
+    }
     const now=this.audio.ctx.currentTime
     if(bpm*this.ex.meterInfo.beatTicks/60===this.rate&&
        (opt.hands==='click')===(this.opt.hands==='click')&&
@@ -4710,24 +5024,19 @@ class DuetPlayer{
     this.audio.mix?.(opt)
     this.audio.cancel(true,now)
     const rate=bpm*this.ex.meterInfo.beatTicks/60
-    if(rate!==this.rate)this.audio.retime?.(this.rate/rate,now)
+    try{if(rate!==this.rate)this.audio.retime(this.rate/rate,now)}
+    catch{this.audio.fail(this.session);return}
     this.rate=rate
     this.pump()
   }
   pump(){
+    if(!this.mode||this.pending)return
+    if(this.session!==this.audio.session){this.stop(true);return}
+    try{this.scheduleAhead()}catch{this.audio.fail(this.session)}
+  }
+  scheduleAhead(){
     const ex=this.ex,m=ex.meterInfo,ctx=this.audio.ctx
-    if(!this.mode)return
-    if(ctx.state&&ctx.state!=='running'){
-      // A context awaiting the first user gesture may need a moment to resume.
-      if(!this.hasRun&&ctx.state!=='closed'&&performance.now()<this.startDeadline)return
-      this.stop()
-      this.report({error:true})
-      return
-    }
-    if(!this.hasRun){
-      this.hasRun=true
-      this.anchor=Math.max(this.anchor,ctx.currentTime+.06)
-    }
+    if(ctx.state!=='running')throw new Error('Audio context')
     const position=this.position()
     this.next=Math.max(this.next,Math.ceil(position-.04*this.rate))
     while(this.next<this.end&&this.next<=position+.2*this.rate){
@@ -4997,26 +5306,27 @@ const Duet=(()=>{
  function reveal(chime){
    player.stop();solved=true;hints=2;quizPanel();render()
    analysis(true)
-   if(chime)try{player.audio.playChime()}catch{}
+   if(chime)player.audio.playChime(()=>report({error:true}))
  }
  function updateTimer(){
    $('remain').textContent=remaining>0?'Czas na analizę · '+Math.ceil(remaining/1000)+' s':'Czas na grę!'
    $('timePlay').textContent=clock!==null?'Pauza':remaining<=0?'Od nowa':remaining===1000*val('seconds')?'Zacznij':'Wznów'
  }
  function stopTimer(){
+   player.audio.disarmChime()
    if(clock!==null){remaining=Math.max(0,deadline-performance.now());clearInterval(clock);clock=null;syncScreenLock();player.audio.idle()}
    updateTimer()
  }
  function startTimer(){
    player.stop()
-   try{player.audio.ensureContext()}catch{}
+   player.audio.armChime(()=>report({error:true}))
    if(!remaining){remaining=1000*val('seconds');for(const box of $('analysis').querySelectorAll('input'))box.checked=false}
    deadline=performance.now()+remaining
    clock=setInterval(()=>{
      remaining=Math.max(0,deadline-performance.now());updateTimer()
      if(!remaining){
+       player.audio.playChime(()=>report({error:true}),true)
        stopTimer()
-       try{player.audio.playChime()}catch{}
      }
    },100)
    syncScreenLock()
@@ -5739,7 +6049,7 @@ function switchTo(t){
 for(const [id,mode] of Object.entries(tabButtons))$(id).onclick=()=>switchTo(mode)
 $('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));layout()}
 $('help').onclick=()=>{pause();Duet.pause();$('guide').showModal()};$('closeHelp').onclick=()=>$('guide').close()
-function hidePlayback(){window.Labirynt?.stopPlayback?.();pause();Duet.pause();sharedAudio.suspend()}
+function hidePlayback(){window.Labirynt?.stopPlayback?.();pause();Duet.pause();sharedAudio.silence();sharedAudio.suspend()}
 document.onvisibilitychange=()=>{if(document.hidden)hidePlayback();syncScreenLock()}
 window.addEventListener('pageshow',syncScreenLock)
 window.addEventListener('pagehide',hidePlayback)
@@ -7237,11 +7547,9 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function playNote(s){
   if(!active||!settings.sound||s.phase!=='playing'||!s.current?.solved)return;
   try{
-   if(typeof sharedAudio!=='undefined'&&sharedAudio&&typeof sharedAudio.ensureContext==='function'&&typeof sharedAudio.schedulePianoNote==='function'){
-    stopNote();
-    sharedAudio.ensureContext();
-    sharedAudio.schedulePianoNote(s.current.midi,sharedAudio.ctx.currentTime+0.02,0.9,0.72,null);
-   }
+   sharedAudio.playSingle(s.current.midi,'Note',.9,()=>{
+    if(active)setFeedback('Dźwięk niedostępny. Spróbuj ponownie.','try');
+   });
   }catch{}
  }
  function showSummary(s,celebrate,focusTitle){
@@ -7750,6 +8058,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  function screenLock(){
   try{if(typeof syncScreenLock==='function')syncScreenLock();}catch{}
  }
+ let mazeAudio=null;
  function finish(cancel){
   if(!playing)return;
   playing=false;
@@ -7757,12 +8066,17 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
   cancelAnimationFrame(frameId);
   try{
    if(cancel)sharedAudio.cancel();
+   else sharedAudio.finishSession(mazeAudio);
+   mazeAudio=null;
    sharedAudio.idle?.();
   }catch{}
   syncControls(engine.snapshot());
   screenLock();
  }
- function stopPlayback(){finish(true);}
+ function stopPlayback(){
+  if(!playing&&sharedAudio.session?.owner==='Maze')sharedAudio.cancel();
+  finish(true);
+ }
  async function listen(single){
   stopPlayback();
   el('Message').textContent='';
@@ -7777,18 +8091,19 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    el('Message').textContent='Dźwięk niedostępny. Możesz dalej czytać nuty.';
   }
   try{
-   sharedAudio.ensureContext();
-   const ctx=sharedAudio.ctx;
-   if(ctx.state==='suspended'||ctx.state==='interrupted')await ctx.resume();
-   if(token!==playSessionId)return;
-   if(ctx.state==='closed')throw new Error();
    const {order,current,settings,flipped}=engine.snapshot();
    const beatSec=60/settings.bpm,duration=single ? 0.85 : Math.max(0.25,beatSec*0.85);
-   const notes=single?[current]:order,t0=ctx.currentTime+.02;
-   notes.forEach((n,i)=>{
+   const notes=single?[current]:order;
+   const midis=notes.map(n=>pitch(n,settings.clef,flipped).midi);
+   const one=single?await sharedAudio.playSingle(midis[0],'Maze',duration,failed):null;
+   const session=single?one?.s:await sharedAudio.prepareSession(midis,'Maze',{failed});
+   if(!session||session!==sharedAudio.session||token!==playSessionId)return;
+   mazeAudio=session;
+   const ctx=sharedAudio.ctx,t0=single?one.t0:ctx.currentTime+.02;
+   if(!single)midis.forEach((midi,i)=>{
     const t=t0+i*beatSec;
-    sharedAudio.schedulePianoNote(pitch(n,settings.clef,flipped).midi,t,duration,.72,null);
-    if(!single&&settings.metronome)sharedAudio.scheduleClick(t,false);
+    sharedAudio.schedulePianoNote(midi,t,duration,.72,null);
+    if(settings.metronome)sharedAudio.scheduleClick(t,false);
    });
    // schedulePianoNote wygasza dźwięk przez 220 ms po końcu nuty.
    const end=t0+(notes.length-1)*beatSec+duration+.22;
@@ -7796,7 +8111,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    function tick(){
     if(token!==playSessionId)return;
     try{
-     if(ctx.state==='closed')return failed();
+     if(ctx.state!=='running')return sharedAudio.fail(session);
      const now=ctx.currentTime,index=Math.min(notes.length-1,Math.floor((now-t0)/beatSec));
      if(!single&&index>shown){shown=index;showStep(index);}
      if(now>=end)finish(false);
@@ -7804,7 +8119,10 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
     }catch{failed();}
    }
    tick();
-  }catch{failed();}
+  }catch{
+   if(mazeAudio)sharedAudio.fail(mazeAudio);
+   else failed();
+  }
  }
 
  function configure(change){
