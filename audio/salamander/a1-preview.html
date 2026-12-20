@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Odsłuch A/B · A vista</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ec;color:#162f2e;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1060px,94%);margin:2rem auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2rem,5vw,3.8rem)/1.2 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:1.04rem;margin-bottom:.6rem}
+small,footer,.hint,dt{font-size:.875rem;color:#48605b}
+header small{font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+section,aside{background:white;border:1px solid #d5ded6;border-radius:16px;padding:1.1rem}
+fieldset{padding:0;margin:1.25rem 0;border:none;min-width:0}
+button,select,.choice{font:inherit;border:1px solid #b4c6bf;color:inherit;background:#f9fbf8;border-radius:9px;padding:.65rem .85rem;min-height:46px;cursor:pointer}
+button:hover,.choice:hover{border-color:#006b64;background:#dcf2eb}
+:focus-visible{outline:3px solid #bc6e13;outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+#stop{background:#a93e2e;color:white;font-weight:bold;border:0;padding-inline:1.5rem}
+input{accent-color:#007268}
+.choice{flex-wrap:nowrap;flex:1;font-weight:600;min-width:min(100%,285px)}
+.choice:has(:checked),#test{background:#125550;color:white;border-color:#125550}
+#test:hover{background:#083e39}
+#state,#warning{margin-top:.85rem;padding:.8rem 1rem;border-radius:10px;background:#dceddf;overflow-wrap:anywhere}
+#state.warn,#warning{background:#ffe5c7;color:#772f08}
+.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:1rem;margin-top:1rem}
+.group+.group{margin-top:1rem;padding-top:1rem;border-top:1px solid #e0e5df}
+.buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+.buttons>*{flex:1;white-space:nowrap}
+.buttons button::before{content:'';display:inline-block;border:.32em solid transparent;border-left:.52em solid #007268;margin-right:.3em}
+label{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+#correction{width:100%;margin:1rem 0}
+dl{margin:0 0 1rem;font-variant-numeric:tabular-nums}
+dt{margin-top:.7rem}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+output{font-variant-numeric:tabular-nums;font-weight:bold}
+a{color:#00615b}
+footer{padding-bottom:1rem}
+.group:last-child .buttons button{flex-basis:40%}
+@media(max-width:780px){main{margin:1rem auto}.layout{grid-template-columns:1fr}.choice{min-width:100%}#stop{width:100%}button[data-hold]{flex-basis:36%}section,aside{padding:.85rem}}
+</style>
+<main>
+<header>
+  <div><small>A vista · Audio A1</small><h1>Odsłuch fortepianu</h1></div>
+  <small>Prototyp do usunięcia przed A5</small>
+</header>
+<div id="warning" role="alert" hidden>Aktywny Service Worker. Odsłuch zablokowany. Uruchom serwer z katalogu repozytorium na wolnym porcie, np. <code>python3 -m http.server 8765 --bind 127.0.0.1</code>. Otwórz bezpośrednio <code>http://127.0.0.1:8765/audio/salamander/a1-preview.html</code>. Nie otwieraj najpierw głównej aplikacji i zachowaj dane PWA.</div>
+<fieldset id="panel" disabled aria-label="Odsłuch A/B">
+<section>
+  <div class="row">
+    <label class="choice"><input type="radio" name="mode" id="synthetic" checked> A · Fortepian syntetyczny</label>
+    <label class="choice"><input type="radio" name="mode" id="sampled"> B · Fortepian akustyczny (Salamander)</label>
+    <button id="stop">■ Stop</button>
+  </div>
+  <p id="state" role="status">Wybrano syntezę. Uruchom przykład poniżej.</p>
+</section>
+<div class="layout">
+<section>
+  <div class="group">
+    <div class="row">
+      <h2>01 &nbsp; Pojedyncza nuta</h2>
+      <label>Dynamika <select id="velocity">
+        <option value="pp">pp · 0,25 (test)</option><option value="p">p · 0,42</option>
+        <option value="mp">mp · 0,56</option><option value="mf" selected>mf · 0,72</option>
+        <option value="f">f · 0,90</option><option value="ff">ff · 1,00 (test)</option>
+      </select></label>
+    </div>
+    <div class="buttons" style="margin-top:.65rem">
+      <button data-single="36">Bas · C2</button><button data-single="60">Środek · C4</button><button data-single="84">Góra · C6</button>
+    </div>
+  </div>
+  <div class="group">
+    <h2>02 &nbsp; Skale chromatyczne</h2>
+    <div class="buttons">
+      <button data-range="21,47">MIDI 21–47</button><button data-range="48,75">48–75</button><button data-range="76,108">76–108</button>
+    </div>
+  </div>
+  <div class="group">
+    <div class="row"><h2>03 &nbsp; Atak i wybrzmienie</h2>
+      <label>Rejestr <select id="register"><option value="36">C2</option><option value="60" selected>C4</option><option value="84">C6</option><option value="108">C8</option></select></label>
+    </div>
+    <div class="buttons" style="margin:.65rem 0">
+      <button data-hold="0">Staccato</button><button data-hold="3">3 s</button><button data-hold="5">5 s</button><button data-hold="12">11,28 s</button>
+    </div>
+    <p class="hint">Staccato trwa 44% ósemki. Przy 20 BPM cała nuta w 4/4 trwa 12 s, z bramką 0,94 w Studio brzmi 11,28 s. Krótsza próbka wygasa naturalnie.</p>
+  </div>
+  <div class="group">
+    <div class="row"><h2>04 &nbsp; Dwie ręce</h2>
+      <label>Tempo <input id="tempo" type="range" min="20" max="160" value="80"><output id="bpm">80 BPM</output></label>
+    </div>
+    <div class="buttons" style="margin:.7rem 0">
+      <button data-piece="dyad">Dwudźwięki</button><button data-piece="full">4 głosy</button>
+      <button data-piece="accomp">Melodia w prawej</button><button data-piece="lh_melody">Melodia w lewej</button>
+    </div>
+    <p class="hint">Obie melodie mają 4 takty w 4/4. Tempo dotyczy tej sekcji i staccato. Zmiany ustawień obowiązują od następnego odsłuchu. Zmiana instrumentu zatrzymuje grę.</p>
+  </div>
+</section>
+<aside>
+  <div class="group">
+    <h2>Wyrównanie głośności</h2>
+    <div class="row"><label for="correction">Korekta sampli</label><output id="db">0 dB</output></div>
+    <input type="range" id="correction" min="-9" max="6" step=".5" value="0">
+    <p class="hint">Kalibracja mf ×<span id="factor"></span> · MIDI 48, 60, 67, 72. Równy RMS nie gwarantuje tej samej odczuwanej głośności. Jedno MP3 na wysokość bazową nie odtwarza warstw dynamiki młoteczka. pp i ff służą diagnostyce.</p>
+  </div>
+  <div class="group">
+    <h2>Diagnostyka banku</h2>
+    <dl>
+      <dt>Gotowe próbki</dt><dd id="ready">0 / 30</dd>
+      <dt>MP3 · cały bank</dt><dd id="bytes">—</dd>
+      <dt>PCM · zdekodowane bufory</dt><dd id="pcm">0 B</dd>
+      <dt>Pobieranie / dekodowanie</dt><dd id="times">— / —</dd>
+      <dt>Aktywne głosy / źródła (w tym zaplanowane)</dt><dd id="counts">0 / 0</dd>
+    </dl>
+    <div class="row"><button id="test">Pobierz i sprawdź</button><button id="abort" disabled>Anuluj</button></div>
+  </div>
+</aside>
+</div>
+</fieldset>
+<footer>Próbki fortepianu · Salamander Grand Piano — Alexander Holm (CC BY 3.0), dystrybucja Tonejs/audio.
+<a href="ATTRIBUTION.md">Źródła i licencja</a></footer>
+</main>
+<script>
+'use strict'
+const CALIBRATION = 1.1298828125
+const dynamics = {pp:.25, p:.42, mp:.56, mf:.72, f:.90, ff:1}
+const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12)
+function mapping(midi) {
+  if (!Number.isInteger(midi) || midi < 21 || midi > 108) return null
+  const rootMidi = 21 + 3 * Math.round((midi - 21) / 3)
+  return {rootMidi, playbackRate: 2 ** ((midi - rootMidi) / 12)}
+}
+
+class Piano {
+  constructor(ctx, buffers, changed = () => {}) {
+    this.ctx = ctx
+    this.buffers = buffers
+    this.changed = changed
+    this.voices = new Set()
+    this.sources = new Set()
+    this.master = ctx.createGain()
+    this.master.gain.value = .82
+    this.hands = [ctx.createGain(), ctx.createGain()]
+    for (const bus of this.hands) bus.connect(this.master)
+    const comp = ctx.createDynamicsCompressor()
+    comp.threshold.value = -14
+    comp.knee.value = 18
+    comp.ratio.value = 3
+    this.master.connect(comp)
+    comp.connect(ctx.destination)
+  }
+
+  // sound.js z 35096a7. Oba instrumenty korzystają z tych samych szyn.
+  schedulePianoNote(midi, t0, dur, vel = 0.72, isLH = false, roleGain = isLH ? 0.78 : 1.0) {
+    const ctx = this.ctx, freq = midiToFreq(midi), peak = 0.24 * vel * roleGain;
+    const ng = ctx.createGain(), flt = ctx.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(Math.min(6200, freq * (4.2 + vel * 3.5)), t0);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(220, Math.min(2400, freq * 2.1)), t0 + Math.min(0.65, dur * 0.9));
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator();
+    o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, t0);
+    o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, t0);
+    o3.type = 'sine'; o3.frequency.setValueAtTime(freq * 3, t0);
+    const g2 = ctx.createGain(); g2.gain.value = midi < 48 ? 0.45 : 0.32;
+    const g3 = ctx.createGain(); g3.gain.value = midi < 48 ? 0.21 : 0.11;
+    const stopT = t0 + dur + 0.22;
+    ng.gain.setValueAtTime(0.0001, t0);
+    ng.gain.linearRampToValueAtTime(peak, t0 + 0.011);
+    const decay=t0+Math.max(.012,Math.min(.5,dur*.65)), sustain=Math.max(.0008,peak*.36)
+    ng.gain.exponentialRampToValueAtTime(sustain,decay);
+    ng.gain.exponentialRampToValueAtTime(0.0001, stopT);
+    o1.connect(flt); o2.connect(g2); g2.connect(flt); o3.connect(g3); g3.connect(flt);
+    flt.connect(ng); ng.connect(isLH===null?this.master:this.hands[Number(isLH)]);
+    const voice={outputs:[g2,g3,flt,ng],remaining:3,sources:[o1,o2,o3],gain:ng.gain,release:t0+dur,points:[[t0+.011,peak],[decay,sustain],[stopT,.0001]]}
+    this.track(voice, t0)
+    o1.start(t0); o2.start(t0); o3.start(t0);
+    o1.stop(stopT + 0.02); o2.stop(stopT + 0.02); o3.stop(stopT + 0.02);
+  }
+
+  sample(midi, t0, dur, vel, isLH, roleGain, gain) {
+    const {rootMidi, playbackRate} = mapping(midi)
+    const src = this.ctx.createBufferSource()
+    src.buffer = this.buffers.get(rootMidi)
+    src.playbackRate.value = playbackRate
+    const out = this.ctx.createGain()
+    const peak = gain * vel * roleGain
+    const end = t0 + Math.min(dur + .22, src.buffer.duration / playbackRate)
+    const release = Math.min(t0 + dur, end - .02)
+    out.gain.setValueAtTime(peak, t0)
+    out.gain.setValueAtTime(peak, release)
+    out.gain.linearRampToValueAtTime(0, end)
+    src.connect(out)
+    out.connect(isLH === null ? this.master : this.hands[Number(isLH)])
+    this.track({sources:[src], outputs:[out], remaining:1, gain:out.gain,
+                points:[[release, peak], [end, 0]], sampled:true}, t0)
+    src.start(t0)
+    src.stop(end)
+  }
+
+  schedule(events, engine, anchor, gain = CALIBRATION) {
+    for (const e of events) {
+      const args = [e.midi, anchor + e.t0, e.dur * e.gate, e.vel, e.isLH, e.roleGain]
+      if (engine === 'sampled') this.sample(...args, gain)
+      else this.schedulePianoNote(...args)
+    }
+    this.changed()
+  }
+
+  track(voice, t0) {
+    voice.t0 = t0
+    this.voices.add(voice)
+    for (const src of voice.sources) {
+      this.sources.add(src)
+      src.onended = () => this.release(voice, src)
+    }
+  }
+
+  release(voice, src) {
+    if (!this.sources.delete(src)) return
+    src.onended = null
+    src.disconnect()
+    if (--voice.remaining === 0) {
+      for (const node of voice.outputs) node.disconnect()
+      this.voices.delete(voice)
+    }
+    this.changed()
+  }
+
+  // Rekonstrukcja obwiedni dla przeglądarek bez cancelAndHoldAtTime.
+  level(v, now) {
+    let [t, a] = v.points[0]
+    if (now <= t) return v.sampled ? a : .0001 + (a - .0001) * (now - v.t0) / (t - v.t0)
+    for (const [next, b] of v.points.slice(1)) {
+      if (now <= next) {
+        const f = (now - t) / (next - t)
+        return v.sampled ? a * (1 - f) : a * (b / a) ** f
+      }
+      t = next
+      a = b
+    }
+    return a
+  }
+
+  stop(silent = false) {
+    const now = this.ctx.currentTime
+    for (const v of this.voices) {
+      const immediate = v.t0 >= now || silent
+      if (v.stopping && !immediate) continue
+      v.stopping = true
+      if (!immediate) {
+        const g = v.gain
+        if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now)
+        else g.cancelScheduledValues(now)
+        // Zakotwicz również stały poziom sampla przed rozpoczęciem rampy.
+        g.setValueAtTime(this.level(v, now), now)
+        g.linearRampToValueAtTime(0, now + .020)
+      }
+      for (const src of v.sources) {
+        try { src.stop(immediate ? now : now + .021) } catch {}
+        if (immediate) this.release(v, src)
+      }
+    }
+  }
+}
+function gateLength(e,art){
+  if(!art)return .94
+  if(e.staccato)return .44
+  if(e.legato)return 1
+  if(e.phraseEnd&&e.dur16<=8)return .84
+  return .94
+}
+const el = id => document.getElementById(id)
+const buffers = new Map()
+let piano, generation = 0, request, forced = '', blocked = false
+let fetched, decoded
+
+function makeNote(midi, t0 = 0, dur = .9, vel = .72, isLH = null, roleGain = 1, gate = 1) {
+  return {midi, t0, dur, vel, isLH, roleGain, gate}
+}
+
+function example({single, range, hold, piece}) {
+  const beat = 60 / Number(el('tempo').value)
+  if (single) return [makeNote(+single, 0, .9, dynamics[el('velocity').value])]
+  if (range) {
+    const [lo, hi] = range.split(',').map(Number)
+    return Array.from({length:hi-lo+1}, (_, i) => makeNote(lo+i, i*.25, .25, .72, null, 1, .94))
+  }
+  if (hold) {
+    const midi = Number(el('register').value)
+    if (hold === '0') return [makeNote(midi, 0, beat/2, .72, null, 1, gateLength({staccato:true}, true))]
+    return [makeNote(midi, 0, +hold, .72, null, 1, hold === '12' ? gateLength({dur16:16}, true) : 1)]
+  }
+
+  const leftLeads = piece === 'lh_melody'
+  const events = []
+  function add(notes, start, beats, left, vel, gate = .94) {
+    const weight = leftLeads ? (left ? 1 : .74) : (left ? .78 : 1)
+    for (const n of notes) events.push(makeNote(n, start*beat, beats*beat, vel, left, weight, gate))
+  }
+  if (piece === 'dyad' || piece === 'full') {
+    for (let i=0; i<4; i++) {
+      if (piece === 'full') add([60], i, 1, false, .72)
+      add(piece === 'full' ? [48,52,55] : [48,52], i, 1, true, .72)
+    }
+  } else {
+    const melody = [[64,67,69,67],[65,69,72,69],[67,65,64,62],[60]]
+    const chords = [[48,52,55],[48,53,57],[47,50,55],[48,52,55]]
+    melody.forEach((bar, i) => {
+      const vel = [.56,.72,.90,.72][i]
+      bar.forEach((n,j) => add([leftLeads ? n-12 : n], 4*i+j, 4/bar.length, leftLeads, vel,
+        gateLength({legato:j<bar.length-1, phraseEnd:true, dur16:16/bar.length}, true)))
+      add(chords[i].map(n => leftLeads ? n+24 : n), 4*i, 4, !leftLeads, vel)
+    })
+  }
+  return events
+}
+
+function status(message, warn = false) {
+  el('state').textContent = message
+  el('state').classList.toggle('warn', warn)
+}
+function size(n) {
+  return n.toLocaleString('pl-PL') + ' B · ' + (n/1048576).toFixed(3) + ' MiB'
+}
+function counts() {
+  el('counts').textContent = piano.voices.size + ' / ' + piano.sources.size
+}
+function progress() {
+  let bytes = 0
+  for (const b of buffers.values()) bytes += b.length * b.numberOfChannels * 4
+  el('ready').textContent = buffers.size + ' / 30'
+  el('pcm').textContent = size(bytes) + (piano ? ' · ' + piano.ctx.sampleRate + ' Hz' : '')
+  el('times').textContent = [fetched, decoded].map(t => t == null ? '—' : t.toFixed(1)+' ms').join(' / ')
+  el('abort').disabled = !request
+}
+
+function cancel() {
+  generation++
+  request?.abort()
+  request = null
+  if (piano) piano.stop(piano.ctx.state !== 'running')
+  progress()
+}
+function stop() {
+  cancel()
+  status('Zatrzymano. Wybrano ' + (el('sampled').checked ? 'Salamander.' : 'syntezę.'))
+}
+
+async function download(url, signal) {
+  const response = await fetch(url, {signal})
+  if (!response.ok) throw Error(url + ' · HTTP ' + response.status)
+  return response
+}
+
+async function loadBank(token) {
+  request = new AbortController()
+  const {signal} = request
+  fetched = decoded = null
+  progress()
+  let phase = 'fetch'
+  try {
+    status('Ładowanie banku · pobieranie MP3…')
+    const manifest = await (await download('manifest.json', signal)).json()
+    const files = manifest.samples
+    if (files.length !== 30 || files.some((s,i) => s.rootMidi !== 21 + 3*i ||
+        !/^(?:A|C|Ds|Fs)[0-8]\.mp3$/.test(s.filename))) throw Error('nieprawidłowa mapa banku')
+    if (token !== generation) return
+    const start = performance.now()
+    const raw = await Promise.all(files.map(async s => {
+      return (await download(s.filename, signal)).arrayBuffer()
+    }))
+    if (token !== generation) return
+    fetched = performance.now() - start
+    phase = 'decode'
+    status('Ładowanie banku · dekodowanie MP3…')
+    const begin = performance.now()
+    for (const [i,s] of files.entries()) {
+      if (token !== generation) return
+      phase = 'decode · ' + s.filename
+      const length = raw[i].byteLength
+      const buffer = await piano.ctx.decodeAudioData(raw[i])
+      if (token !== generation) return
+      if (length !== s.bytes) throw Error('niezgodny rozmiar MP3')
+      if (!buffer.length || !buffer.numberOfChannels) throw Error('pusty bufor')
+      buffers.set(s.rootMidi, buffer)
+      decoded = performance.now() - begin
+      progress()
+    }
+  } catch (error) {
+    if (token === generation) {
+      request.abort()
+      throw Error(phase + ' · ' + error.message)
+    }
+  } finally {
+    if (token === generation) {
+      request = null
+      progress()
+    }
+  }
+}
+
+function ensureAudio() {
+  if (!piano || piano.ctx.state === 'closed') {
+    buffers.clear()
+    piano = new Piano(new AudioContext(), buffers, counts)
+    const current = piano
+    piano.ctx.onstatechange = () => {
+      if (current === piano && piano.ctx.state !== 'running' && piano.voices.size) {
+        cancel()
+        forced = 'przerwanie AudioContext'
+        status('Przerwano grę. Następna fraza użyje syntezy.', true)
+      }
+    }
+  }
+  const resumed = piano.ctx.resume()
+  let timer
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Error('brak odpowiedzi')), 3000)
+  })
+  return Promise.race([resumed, deadline]).finally(() => clearTimeout(timer))
+}
+
+async function play(events) {
+  if (blocked) return
+  cancel()
+  const token = generation
+  const manual = !events
+  const sampled = el('sampled').checked
+  const gain = CALIBRATION * 10 ** (Number(el('correction').value) / 20)
+  let reason = manual ? '' : forced
+  try {
+    await ensureAudio() // resume() bezpośrednio w geście, przed pierwszym await i fetch
+    if (token !== generation) return
+    if (piano.ctx.state !== 'running') throw Error('kontekst zawieszony')
+  } catch (error) {
+    if (token !== generation) return
+    forced = 'resume · ' + error.message
+    status('Błąd ' + forced + '. Brak startu. Ponów gest, aby zagrać syntetycznie.', true)
+    return
+  }
+
+  if (manual) buffers.clear()
+  if (sampled && events?.some(e => !mapping(e.midi))) reason = 'zakres poza MIDI 21–108'
+  if (manual || (sampled && !reason && buffers.size < 30)) {
+    try { await loadBank(token) }
+    catch (error) { reason = error.message }
+  }
+  if (token !== generation) return
+  if (manual) {
+    status(reason ? 'Błąd banku · ' + reason : 'Bank gotowy · 30/30. Wybierz przykład.', !!reason)
+    return
+  }
+  if (piano.ctx.state !== 'running') {
+    forced = 'resume'
+    status('Kontekst zawieszony. Ponów gest, aby uruchomić syntezę.', true)
+    return
+  }
+  if (sampled && !reason && events.some(e => !buffers.has(mapping(e.midi).rootMidi))) {
+    reason = 'brak wymaganego bufora'
+  }
+  const engine = sampled && !reason ? 'sampled' : 'synthetic'
+  forced = ''
+  try {
+    piano.schedule(events, engine, piano.ctx.currentTime + .08, gain)
+    status(reason ? 'Fallback · cała fraza syntetycznie. Przyczyna · ' + reason :
+      engine === 'sampled' ? 'Salamander · bank gotowy, odsłuch akustyczny.' : 'Wybrano syntezę · odsłuch syntetyczny.', !!reason)
+  } catch (error) {
+    cancel()
+    forced = 'błąd gry · ' + error.message
+    status('Przerwano frazę. Następny odsłuch syntetyczny · ' + forced, true)
+  }
+}
+
+function guard() {
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+    blocked = true
+    cancel()
+    el('warning').hidden = false
+    el('panel').disabled = true
+    status('Odsłuch zablokowany przez kontroler Service Worker.', true)
+  }
+}
+guard()
+if (!blocked) {
+  navigator.serviceWorker?.addEventListener('controllerchange', guard)
+  el('panel').disabled = false
+  el('factor').textContent = CALIBRATION.toFixed(5).replace('.', ',')
+  el('bytes').textContent = size(2012677)
+  el('correction').oninput = e => el('db').textContent = e.target.value + ' dB'
+  el('tempo').oninput = e => el('bpm').textContent = e.target.value + ' BPM'
+  el('test').onclick = () => play(null)
+  el('stop').onclick = el('abort').onclick = stop
+  for (const mode of document.querySelectorAll('[name=mode]')) mode.onchange = stop
+  for (const button of document.querySelectorAll('.buttons button')) {
+    button.onclick = () => play(example(button.dataset))
+  }
+  window.addEventListener('pagehide', stop)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
+}
+</script>
+</html>
