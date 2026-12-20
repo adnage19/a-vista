@@ -1038,9 +1038,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 <label class="pair">Metrum<select id="pieceMeter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>6/8</option></select></label>
 <label class="pair">Liczba taktów<select id="bars"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label>
 <label class="pair"><span id="pieceRhythmLabel">Rytm prawej ręki</span><select id="pieceRhythm"><option value="auto">Według klasy</option><option value="pulse">Równy puls</option><option value="rests">Pauzy</option><option value="dotted">Punktowany</option><option value="sync">Synkopy</option></select></label>
-<label class="pair" id="handModeField">Układ rąk<select id="handMode"><option value="accomp">Akompaniament</option><option value="mixed">Mieszany</option><option value="dialogue">Dialog</option></select></label>
+<label class="pair" id="handModeField">Układ rąk<select id="handMode"><option value="accomp">Melodia w prawej</option><option value="lh_melody">Melodia w lewej</option><option value="mixed">Mieszany</option><option value="dialogue">Dialog</option></select></label>
 <label class="pair" id="dialogueField" hidden>Rodzaj dialogu<select id="dialogueKind"><option value="auto">Według klasy</option><option value="alternate">Naprzemiennie</option><option value="imitation">Imitacja</option></select></label>
-<label class="pair" id="textureField">Lewa ręka<select id="texture"><option value="auto">Według klasy</option><option value="long">Długie wartości</option><option value="dyads">Dwudźwięki</option><option value="broken">Akordy rozłożone</option><option value="waltz">Akompaniament walcowy</option><option value="alberti">Bas Albertiego</option></select></label>
+<label class="pair" id="textureField"><span id="textureFieldLabel">Lewa ręka</span><select id="texture"><option value="auto">Według klasy</option><option value="long">Długie wartości</option><option value="dyads">Dwudźwięki</option><option value="broken">Akordy rozłożone</option><option value="waltz">Akompaniament walcowy</option><option value="alberti">Bas Albertiego</option></select></label>
 <label class="pair">Charakter<select id="style"><option>Mieszany</option><option>Melodyczny</option><option>Techniczny</option></select></label>
 </div>
 <details id="settings" class="solo"><summary>Wielkość nut, odstępy, zakres i interwały</summary>
@@ -1075,14 +1075,14 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
      <option value="all">Każda nuta</option>
     </select>
    </label>
-   <label class="inline wrap" id="triadWrap">Trójdźwięki lewej ręki
+   <label class="inline wrap" id="triadWrap"><span id="triadLabel">Trójdźwięki lewej ręki</span>
     <select id="triad"><option value="auto">Automatycznie</option><option value="531">5–3–1</option><option value="521">5–2–1</option></select></label>
    <label><input id="endRest" type="checkbox"> Pauza na końcu melodii</label>
    <label id="releaseWrap" class="inline wrap">Długość pauzy<select id="release"><option value="one">1 uderzenie</option><option value="two">2 uderzenia w 4/4</option><option value="vary">Losowo, także bez pauzy</option></select></label>
    <label><input id="countIn" checked type="checkbox"> Takt wstępny</label>
    <label><input id="clickSong" type="checkbox"> Metronom przy odsłuchu</label>
   </div>
-  <p>W trybie „Najważniejsze miejsca” cyfry wskazują początek frazy, zmiany pozycji i przełożenia palców. W akordach czytaj je od dołu do góry. Wybrane palcowanie trójdźwięku dotyczy też akordów rozłożonych i basu Albertiego. Dopasuj palcowanie do dłoni ucznia. Pauza skraca ostatni dźwięk melodii. Lewa ręka gra do końca taktu.</p>
+  <p>W trybie „Najważniejsze miejsca” cyfry wskazują początek frazy, zmiany pozycji i przełożenia palców. W akordach czytaj je od dołu do góry. Wybrane palcowanie trójdźwięku dotyczy też akordów rozłożonych i figury Albertiego. Dopasuj palcowanie do dłoni ucznia. Pauza skraca ostatni dźwięk melodii. Akompaniament gra do końca taktu. W wariancie „Melodia w lewej” pauza przypada lewej ręce.</p>
   <p>Rytm punktowany możesz wybrać od klasy III. Od klasy IV dostępne są też synkopy w metrach ćwierćnutowych oraz metrum 6/8. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką.</p>
  </details>
  <details id="config">
@@ -1392,7 +1392,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 </div></main>
 
 <dialog id="drawer" aria-label="Ustawienia ćwiczenia"><div class="row drawerTitle"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
-<dialog id="guide"><h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament lewej ręki dobierzesz do klasy i metrum. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
+<dialog id="guide"><h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
 <p>W trybie „Dwie ręce” dotknij proponowanego tempa, aby je przywrócić. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
 <p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. Od I do V uwzględnia odpowiednio do 1, 2, 3, 4 lub 5 znaków, a w VI wszystkie tonacje. Pulę możesz później zmienić.</p>
 <p>W „Zapisie i odsłuchu” możesz włączyć znaki ostrzegawcze i przygaszenie wyciszonej ręki. Aby ćwiczyć czytanie z wyprzedzeniem, włącz ukrywanie nut. W połowie taktu spójrz już na następny. Po zatrzymaniu odsłuchu zobaczysz cały zapis.</p>
@@ -4452,8 +4452,8 @@ return renderGrandStaffSVG
         bus.gain.setTargetAtTime(value,now,.008)
       })
     }
-    schedulePianoNote(midi, t0, dur, vel = 0.72, isLH = false) {
-      const ctx = this.ctx, freq = midiToFreq(midi), peak = 0.24 * vel * (isLH ? 0.78 : 1.0);
+    schedulePianoNote(midi, t0, dur, vel = 0.72, isLH = false, roleGain = isLH ? 0.78 : 1.0) {
+      const ctx = this.ctx, freq = midiToFreq(midi), peak = 0.24 * vel * roleGain;
       const ng = ctx.createGain(), flt = ctx.createBiquadFilter();
       flt.type = 'lowpass';
       flt.frequency.setValueAtTime(Math.min(6200, freq * (4.2 + vel * 3.5)), t0);
@@ -4694,7 +4694,9 @@ class DuetPlayer{
         const e=bars[bar].events.find(n=>n.tick===tick)
         if(!e||e.isRest)continue
         const dur=e.dur16/this.rate*gateLength(e,this.opt.art)
-        for(const n of e.notes)this.audio.schedulePianoNote(n.midi,at,dur,vel,bars===ex.lhBars)
+        const isLH=bars===ex.lhBars
+        const roleGain=ex.handMode==='lh_melody'?(isLH?1.0:0.74):(isLH?0.78:1.0)
+        for(const n of e.notes)this.audio.schedulePianoNote(n.midi,at,dur,vel,isLH,roleGain)
       }
     }
   }
@@ -4806,10 +4808,18 @@ const Duet=(()=>{
  }
   function candidates(){return $('randomize').checked?[...pool]:[val('key')]}
   function syncHandUi(){
-    const hm=$('handMode').value
+    const hm=$('handMode').value,leftMelody=hm==='lh_melody'
     $('textureField').hidden=hm==='dialogue'
-    $('dialogueField').hidden=hm==='accomp'
-    $('pieceRhythmLabel').textContent=hm==='accomp'?'Rytm prawej ręki':'Rytm melodii'
+    $('textureFieldLabel').textContent=leftMelody?'Prawa ręka':'Lewa ręka'
+    $('texture').querySelector('[value="alberti"]').text=leftMelody?'Figura Albertiego':'Bas Albertiego'
+    $('dialogueField').hidden=hm==='accomp'||leftMelody
+    $('pieceRhythmLabel').textContent=leftMelody?'Rytm lewej ręki':hm==='accomp'?'Rytm prawej ręki':'Rytm melodii'
+    $('triadLabel').textContent=leftMelody?'Trójdźwięki prawej ręki':'Trójdźwięki lewej ręki'
+    $('triad').querySelector('[value="531"]').text=leftMelody?'1–3–5':'5–3–1'
+    $('triad').querySelector('[value="521"]').text=leftMelody?'1–2–5':'5–2–1'
+  }
+  function handSuffix(hm){
+    return hm==='lh_melody'?' · Melodia w lewej':hm==='mixed'?' · Mieszany':hm==='dialogue'?' · Dialog':''
   }
   function make(avoid){
    const ids=candidates()
@@ -4838,8 +4848,9 @@ const Duet=(()=>{
     $('textureHelp').textContent=hm==='dialogue'?'Dialog rąk. '+dialogueInfo+' Ostatni takt obie ręce kończą wspólnie na tonice.':
       hm==='mixed'?(fallback?'Przywrócono akompaniament według klasy. ':'')+'Mieszany: wyraźne odcinki dialogu ('+(dk==='auto'?'według klasy':dk==='alternate'?'naprzemiennie':'imitacja')+') przeplatają się z odcinkami akompaniamentu lewej ręki. Na granicach sekcji pilnujemy wspólnego pulsu i płynnych połączeń.':
       (fallback?'Przywrócono akompaniament według klasy. ':'')+
+      (hm==='lh_melody'?'Lewa ręka prowadzi melodię, a prawa akompaniuje. ':'')+
       (l<1?'Od klasy II dostępne są dwudźwięki.':l<2?'Od klasy III możesz wybrać akordy rozłożone i walc.':
-       'Walc wymaga metrum 3/4. Bas Albertiego jest dostępny od klasy IV w 2/4, 3/4 i 4/4.')
+       'Walc wymaga metrum 3/4. '+texture.querySelector('[value="alberti"]').text+' od klasy IV w 2/4, 3/4 i 4/4.')
    for(const o of $('release').options)o.disabled=o.value==='two'&&meter.value!=='4/4'
    if(meter.value!=='4/4'&&$('release').value==='two')$('release').value='one'
     const next=JSON.stringify([texture.value,$('gapMode').value,meter.value,rhythm.value,val('bars'),l,mixed,$('style').selectedIndex,hm,dk])
@@ -4873,7 +4884,7 @@ const Duet=(()=>{
    gapVisibility($('minor').hidden)
    if(!hidden&&ex.keyObj.mode==='minor'&&ex.minorForm==='harmonic'&&ex.grade>=3&&ex.gapMode==='train'){
      let prev=null,found=false
-      for(const bar of ex.rhBars)for(const e of bar.events){
+      if(ex.handMode!=='lh_melody')for(const bar of ex.rhBars)for(const e of bar.events){
         const n=e.notes[0]
         if(n&&prev&&Math.abs(n.step-prev.step)===1&&Math.abs(n.midi-prev.midi)===3)found=true
         prev=n
@@ -4893,7 +4904,7 @@ const Duet=(()=>{
      if(!found)$('gapInfo').textContent='W tym układzie brakuje miejsca na sekundę zwiększoną. Wybierz nowe nuty lub dłuższe ćwiczenie.'
    }
    $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z 30':'Pula tonacji'
- $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+(ex.handMode==='mixed'?' · Mieszany':ex.handMode==='dialogue'?' · Dialog':'')
+ $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
    showPool()
    showKeyNames('duetSigns',ex.keyObj.acc,hidden)
    $('releaseWrap').hidden=!$('endRest').checked
@@ -5056,7 +5067,7 @@ const Duet=(()=>{
    let html='',perPage=scoreData.bars<=8?2:1
    pieces.forEach((ex,i)=>{
      if(i%perPage===0)html+='<article class="printPage"><h2>A vista · '+ex.gradeSpec.label+'</h2><p>Imię i nazwisko ___________________________________　 '+new Date().toLocaleDateString('pl-PL')+'</p>'
-      html+='<h3>'+(i+1)+'. '+(blind?'Tonacja ____________________':ex.keyObj.name+' · '+(ex.keyObj.acc?Studio.getAccBadgeLabel(ex.keyObj.acc):'brak znaków')+($('showSigns').checked&&ex.keyObj.acc?' · '+Studio.getKeySignatureTextPl(ex.keyObj.acc):''))+'　'+ex.meter+'　'+beatIcon(ex.meter)+' = '+(printSuggested?ex.suggestedBpm:val('songTempo'))+(ex.rhythm==='auto'?'':'　'+Studio.rhythmModes[ex.rhythm])+'　'+ex.bars+(ex.bars===4?' takty':' taktów')+(ex.handMode==='mixed'?' · Mieszany':ex.handMode==='dialogue'?' · Dialog':'')+'</h3>'+markup(ex,true)
+      html+='<h3>'+(i+1)+'. '+(blind?'Tonacja ____________________':ex.keyObj.name+' · '+(ex.keyObj.acc?Studio.getAccBadgeLabel(ex.keyObj.acc):'brak znaków')+($('showSigns').checked&&ex.keyObj.acc?' · '+Studio.getKeySignatureTextPl(ex.keyObj.acc):''))+'　'+ex.meter+'　'+beatIcon(ex.meter)+' = '+(printSuggested?ex.suggestedBpm:val('songTempo'))+(ex.rhythm==='auto'?'':'　'+Studio.rhythmModes[ex.rhythm])+'　'+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)+'</h3>'+markup(ex,true)
      if(i%perPage===perPage-1||i===pieces.length-1)html+='<p>□ Rozpoznaj tonację.　 □ Sprawdź rytm.　 □ Zaplanuj palcowanie.　 □ Utrzymaj puls.</p></article>'
    })
    $('paper').innerHTML=html
@@ -5098,7 +5109,8 @@ const Duet=(()=>{
    $('triad').value=['521','531'].includes(prefs.triad)?prefs.triad:'auto'
    $('triad').onchange=()=>{
      persist()
-     Studio.fingers(scoreData.lhBars,true,scoreData.grade,triadChoice())
+     if(scoreData.handMode==='lh_melody')Studio.fingers(scoreData.rhBars,false,scoreData.grade,triadChoice())
+     else Studio.fingers(scoreData.lhBars,true,scoreData.grade,triadChoice())
      render()
    }
    $('suggest').onclick=()=>{
@@ -5327,7 +5339,7 @@ function clickState(on){
 for(let id of params)if(saved[id]!=null){
  let old=$(id).value;$(id).value=saved[id];if($(id).value==='')$(id).value=old
 }
-if(![...$('handMode').options].some(o=>o.value===$('handMode').value))$('handMode').value='accomp'
+if(![...$('handMode').options].some(o=>o.value===saved.handMode))$('handMode').value='accomp'
 if(![...$('dialogueKind').options].some(o=>o.value===$('dialogueKind').value))$('dialogueKind').value='auto'
 custom=Array.isArray(saved.custom)&&saved.custom.every(d=>Number.isInteger(d)&&d>=1&&d<=7)?[...new Set(saved.custom)]:null
 clickState(saved.click!=='false')
@@ -5752,7 +5764,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  const narrow=matchMedia('(max-width: 999px)')
  const specs={
    level:['Klasa',3], meter:['Metrum',3],pieceMeter:['Metrum',4],
-   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',3]
+   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2]
  }
  for(const [id,[title,cols]] of Object.entries(specs)){
    const select=$(id),label=select.parentNode
