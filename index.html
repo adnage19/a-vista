@@ -3731,7 +3731,7 @@ const Studio = (()=>{
       }
       // Sprawdzaj brzmienie i palcowanie na kopii. Właściwe nuty pozostają
       // bez alteracji aż do wspólnego przebiegu spelling po wygładzeniu.
-      function legal(ps,q){
+      function legal(ps,q,melody=[]){
         const from=q?(q.notes||[q.note]):ev.notes,steps=from.map(n=>n.step)
         if(bassJump(prev,steps)>bassLimit||bassJump(steps,ps)>bassLimit)return false
         if([...steps,...ps].some(p=>p<14||p>27)||mod(ps[0]-tIdx)!==0||
@@ -3743,6 +3743,7 @@ const Studio = (()=>{
         const [left,right]=JSON.parse(JSON.stringify([arr,rhBars]))
         const attack=left[b].events[arr[b].events.indexOf(ev)]
         if(q)setAttack(attack,q)
+        for(const [idx,pitch] of melody)setAttack(right[b].events[idx],pitch)
         left.at(-1).events.find(e=>!e.isRest).notes=ps.map(p=>degreeToPitch(keyObj,p-tIdx,0))
         left.at(-1).dialogFinale=true
         spelling(keyObj,right,minorForm,meter,false)
@@ -3766,13 +3767,28 @@ const Studio = (()=>{
             prior=e;group=id
           }
         }
-        try{fingers(left,true,grade,o.triad)}catch{return false}
+        if(melody.length){
+          // W mixed finałowa para taktów tworzy grupę RH. Sprawdź również
+          // wersję legato bez losowania artykulacji.
+          let previous=null
+          for(const bar of right.slice(b))for(const e of bar.events){
+            if(previous){if(e.isRest)previous.phraseEnd=true;else previous.legato=true}
+            previous=e.isRest?null:e
+          }
+          if(previous)previous.phraseEnd=true
+          if(!playable(right,false))return false
+        }
+        return playable(left,true)
+      }
+      function playable(part,left){
+        try{fingers(part,left,grade,left?o.triad:undefined)}catch{return false}
+        const dir=left?-1:1
         let last=null
-        for(const bar of left)for(const e of bar.events){
+        for(const bar of part)for(const e of bar.events){
           if(e.isRest){last=null;continue}
           if(last?.legato&&!last.phraseEnd&&!last.staccato&&last.notes.length===1&&e.notes.length===1){
             const f=last.fingering[0],g=e.fingering[0],d=e.notes[0].midi-last.notes[0].midi
-            if(f>1&&g>1&&(d*(g-f)>0||Math.abs(g-f)===1&&Math.abs(d)>4))return false
+            if(f>1&&g>1&&(d*dir*(g-f)<0||Math.abs(g-f)===1&&Math.abs(d)>4))return false
           }
           last=e
         }
@@ -3783,9 +3799,17 @@ const Studio = (()=>{
       const shifted=goal.map(p=>p+7),targets=[goal,shifted,goal.map(p=>p-7)]
       if(goal.length===2)for(const [root] of [shifted,goal,targets[2]])
         targets.push([root,root+(goal[1]-goal[0]===4?2:4)])
+      function applyBass(ps,q){
+        if(q)setAttack(ev,q)
+        if(ps!==goal)end.notes=ps.map(p=>degreeToPitch(keyObj,p-tIdx,0))
+      }
+      const bassPlans=[]
+      const nearPrevious=q=>(q?(q.notes||[q.note]):ev.notes).every(n=>
+        !prev.length||Math.abs(n.step-prev.at(-1))<=maxLeap)
       let repair=lost
       for(const ps of targets)for(let q of ps===goal?choices:[null,...choices]){
         if(!legal(ps,q))continue
+        if(protect)bassPlans.push({ps,q})
         // Dopiero gdy zwykły wybór usuwa ostatnią prymę lub tercję,
         // sprawdź dwudźwięk z zachowaną nutą przed dwu- lub trójdźwiękiem toniki.
         if(protect&&!hasDominant(ev,q?[q.note]:ev.notes)){
@@ -3796,10 +3820,57 @@ const Studio = (()=>{
           q={notes:[ev.notes[0],q.note].sort((a,z)=>a.step-z.step)}
           if(!legal(ps,q))continue
         }
-        if(repair&&q&&(q.notes||[q.note]).some(n=>Math.abs(n.step-prev.at(-1))>maxLeap))continue
-        if(q)setAttack(ev,q)
-        if(ps!==goal)end.notes=ps.map(p=>degreeToPitch(keyObj,p-tIdx,0))
+        if(repair&&q&&!nearPrevious(q))continue
+        applyBass(ps,q)
         return
+      }
+      if(!protect)return
+
+      // W razie braku pozycji LH prymę lub tercję może przejąć RH.
+      // Zmieniamy najwyżej dwa sąsiednie ataki w takcie dominanty.
+      const upper=rhBars[b].events,attacks=upper.map((e,i)=>e.isRest?-1:i).filter(i=>i>=0)
+      const before=rhBars.slice(0,b).flatMap(bar=>bar.events).reverse().find(e=>!e.isRest)
+      const after=rhBars[b+1].events.find(e=>!e.isRest)
+      const essential=smoothCandidates("rh",b).filter(q=>dominant.tones.slice(0,2).includes(q.note.degree))
+      function fitsMelody(edits){
+        const notes=[before?.notes,...attacks.map(i=>{
+          const pitch=edits.find(([idx])=>idx===i)?.[1]
+          return pitch?[pitch.note]:upper[i].notes
+        }),after?.notes].filter(Boolean).map(ns=>ns.map(n=>n.step))
+        return notes.slice(1).every((ns,i)=>bassJump(notes[i],ns)<=maxLeap)
+      }
+      function* melodyChoices(){
+        const pairs=[]
+        for(const [pos,i] of attacks.entries())for(const pitch of essential){
+          const edits=[[i,pitch]]
+          if(fitsMelody(edits)){yield edits;continue}
+          for(const j of [attacks[pos-1],attacks[pos+1]]){
+            if(j===undefined)continue
+            const tick=upper[j].tick
+            const strong=!tick||meter==="4/4"&&tick===8||meter==="6/8"&&tick===6
+            for(let degree=lo;degree<=hi;degree++){
+              const bridge=pitchFor("rh",degree)
+              if(bridge.note.step===upper[j].notes[0].step||
+                strong&&!harmony.tones.includes(bridge.note.degree))continue
+              const pair=[...edits,[j,bridge]]
+              if(fitsMelody(pair))pairs.push(pair)
+            }
+          }
+        }
+        yield* pairs
+      }
+      const closePlans=bassPlans.filter(({q})=>nearPrevious(q))
+      if(closePlans.length)for(const melody of melodyChoices())for(const {ps,q} of closePlans){
+        if(!legal(ps,q,melody))continue
+        for(const [idx,pitch] of melody)setAttack(upper[idx],pitch)
+        applyBass(ps,q)
+        return
+      }
+      // Jeśli ochrona funkcji jest niewykonalna, zachowujemy pierwszy
+      // legalny ruch basu z pierwotnego doboru kadencji.
+      if(bassJump(current,goal)>bassLimit&&bassPlans.length){
+        const {ps,q}=bassPlans[0]
+        applyBass(ps,q)
       }
     }
     smoothVoice('rh');smoothVoice('lh')
