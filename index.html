@@ -3787,10 +3787,10 @@ const Studio = (()=>{
       for(const ps of targets)for(let q of ps===goal?choices:[null,...choices]){
         if(!legal(ps,q))continue
         // Dopiero gdy zwykły wybór usuwa ostatnią prymę lub tercję,
-        // sprawdź dwudźwięk z zachowaną nutą i obie krawędzie ruchu.
+        // sprawdź dwudźwięk z zachowaną nutą przed dwu- lub trójdźwiękiem toniki.
         if(protect&&!hasDominant(ev,q?[q.note]:ev.notes)){
           repair=true
-          if(!q||current.length!==1||goal.length!==2||!hasDominant())continue
+          if(!q||current.length!==1||goal.length<2||!hasDominant())continue
           const span=Math.abs(q.note.step-current[0])
           if(span<2||span>4)continue
           q={notes:[ev.notes[0],q.note].sort((a,z)=>a.step-z.step)}
