@@ -1456,7 +1456,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
   </div>
   <h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
 <p>W trybie „Dwie ręce” dotknij proponowanego tempa, aby je przywrócić. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
-<p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. Od I do V uwzględnia odpowiednio do 1, 2, 3, 4 lub 5 znaków, a w VI wszystkie tonacje. Pulę możesz później zmienić.</p>
+<p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. W klasach I–IV uwzględnia odpowiednio do 1, 2, 3 lub 4 znaków, a w V i VI do 5 znaków. Pulę możesz później zmienić.</p>
 <p>W „Zapisie i odsłuchu” możesz włączyć znaki ostrzegawcze i przygaszenie wyciszonej ręki. Aby ćwiczyć czytanie z wyprzedzeniem, włącz ukrywanie nut. W połowie taktu spójrz już na następny. Po zatrzymaniu odsłuchu zobaczysz cały zapis.</p>
 <p>Graj na dowolnym instrumencie. Aplikacja nie nagrywa ani nie ocenia gry.</p><p>W „Dwóch rękach” nowy „Układ rąk” pozwala wybrać „Dialog” albo „Mieszany”. W dialogu ręce rozmawiają: „Naprzemiennie” to pytania i odpowiedzi z pauzą drugiej ręki, a „Imitacja” to powtarzanie motywu przez drugą rękę — w wyższych klasach z nakładaniem głosów i wymianą ról. Tryb mieszany łączy takie odcinki z akompaniamentem wybranej lewej ręki, a miniaturę zawsze wieńczy wspólna tonika.</p></div></dialog>
 <!-- glyph.js -->
@@ -1473,6 +1473,8 @@ function scale(v){
  for(let i=0;i<Math.abs(f);i++)alter[mod(f<0?6-4*i:3+4*i)]=Math.sign(f)
  return {f,t,alter,minor:v>=15,name:keys[+(v>=15)][v%15]+(v>=15?'-moll':'-dur')}
 }
+// Practice modes stop at five signs; the Studio engine and the theory tab keep all keys.
+const UI_KEYS=Array.from({length:30},(_,v)=>v).filter(v=>Math.abs(v%15-7)<=5)
 function pitchName(p,k){
  let n=mod(p),o=Math.floor(p/7)
  return ('C D E F G A H'.split(' ')[n]+(k.alter[n]===1?'is':k.alter[n]===-1?'es':'')).replace('Hes','B').replace('Ees','Es').replace('Aes','As')
@@ -2593,7 +2595,7 @@ const Studio = (()=>{
     // Every signature has both modes, so the presence of a pair gives no clue.
     const signatures = new Set([target.acc]);
     const nearby = ALL_KEY_PAIRS.map(p => p.acc).filter(acc =>
-      acc !== target.acc && acc * target.acc >= 0 &&
+      acc !== target.acc && Math.abs(acc) <= 5 && acc * target.acc >= 0 &&
       Math.abs(acc - target.acc) <= (target.acc === 0 ? 1 : 2));
     while (signatures.size < 3 && nearby.length) {
       signatures.add(nearby.splice(Math.floor(Math.random() * nearby.length), 1)[0]);
@@ -5449,11 +5451,11 @@ const Duet=(()=>{
    b.textContent=title;b.onclick=action;$(parent).append(b);return b
  }
  function showPool(){
-   for(let v=0;v<30;v++)$('pick'+v).setAttribute('aria-pressed',String(pool.has(v)))
-   $('poolCount').textContent=pool.size+' z 30'
+   for(const v of UI_KEYS)$('pick'+v).setAttribute('aria-pressed',String(pool.has(v)))
+   $('poolCount').textContent=pool.size+' z '+UI_KEYS.length
    for(const {b,filter,current} of presets){
      b.disabled=current&&!solved
-     const match=!b.disabled&&Array.from({length:30},(_,v)=>v).every(id=>pool.has(id)===filter(id))
+     const match=!b.disabled&&UI_KEYS.every(id=>pool.has(id)===filter(id))
      b.setAttribute('aria-pressed',String(match))
    }
  }
@@ -5577,7 +5579,7 @@ const Duet=(()=>{
       }
      if(!found)$('gapInfo').textContent='W tym układzie brakuje miejsca na sekundę zwiększoną. Wybierz nowe nuty lub dłuższe ćwiczenie.'
    }
-   $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z 30':'Pula tonacji'
+   $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z '+UI_KEYS.length:'Pula tonacji'
  $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
    showPool()
    showKeyNames('duetSigns',ex.keyObj.acc,hidden)
@@ -5761,7 +5763,10 @@ const Duet=(()=>{
    sharedAudio.busy=()=>run||Boolean(player.mode)||clock!==null||Boolean(window.Labirynt?.isPlaying?.())
    let prefs={}
    try{prefs=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
-   if(Array.isArray(prefs.pool)&&prefs.pool.length&&prefs.pool.every(v=>Number.isInteger(v)&&v>=0&&v<30))pool=new Set(prefs.pool)
+   if(Array.isArray(prefs.pool)&&prefs.pool.length&&prefs.pool.every(v=>Number.isInteger(v)&&v>=0&&v<30)){
+     const kept=prefs.pool.filter(v=>UI_KEYS.includes(v))
+     if(kept.length)pool=new Set(kept)
+   }
    $('hands').value=['both','left','right','click'].includes(prefs.hands)?prefs.hands:'both'
    for(const side of ['left','right']){
      const level=prefs[side+'Level'],slider=$(side+'Volume')
@@ -5778,7 +5783,7 @@ const Duet=(()=>{
    quizOn=prefs.quizOn===true
    const previous=prefs.quizReturn
    if(quizOn&&Number.isInteger(previous?.key)&&previous.key>=0&&previous.key<30)
-     quizReturn={key:previous.key,randomize:previous.randomize===true}
+     quizReturn={key:UI_KEYS.includes(previous.key)?previous.key:7,randomize:previous.randomize===true}
    manualTempo=prefs.manualTempo??(saved.songTempo!=null&&val('songTempo')!==Studio.grade[val('level')].defaultBpm)
    defaultTempo()
    $('triad').value=['521','531'].includes(prefs.triad)?prefs.triad:'auto'
@@ -5818,11 +5823,11 @@ const Duet=(()=>{
      }
    }
    mixLabels()
-   for(const [title,filter] of [['Wszystkie',()=>true],['Bez znaków',v=>v%15===7],['Krzyżyki',v=>v%15>7],['Bemole',v=>v%15<7],['Dur',v=>v<15],['Moll',v=>v>=15],['Według klasy',v=>Math.abs(v%15-7)<=[1,2,3,4,5,7][val('level')]],['Tylko obecna',v=>scale(v).name===scoreData?.keyObj.id]]){
-     const b=button('presets',title,()=>usePool(Array.from({length:30},(_,v)=>v).filter(filter)))
+   for(const [title,filter] of [['Wszystkie',()=>true],['Bez znaków',v=>v%15===7],['Krzyżyki',v=>v%15>7],['Bemole',v=>v%15<7],['Dur',v=>v<15],['Moll',v=>v>=15],['Według klasy',v=>Math.abs(v%15-7)<=[1,2,3,4,5,5][val('level')]],['Tylko obecna',v=>scale(v).name===scoreData?.keyObj.id]]){
+     const b=button('presets',title,()=>usePool(UI_KEYS.filter(filter)))
      presets.push({b,filter,current:title==='Tylko obecna'})
    }
-   for(const f of [0,1,2,3,4,5,6,7,-1,-2,-3,-4,-5,-6,-7]){
+   for(const f of [0,1,2,3,4,5,-1,-2,-3,-4,-5]){
      let row=document.createElement('div')
      row.id='keyRow'+f;row.innerHTML='<small>'+Studio.getAccBadgeLabel(f)+'</small>';$('pool').append(row)
      for(const id of [f+7,f+22]){
@@ -5904,7 +5909,7 @@ const Duet=(()=>{
 <!-- main.js -->
 <script>
 const $=id=>document.getElementById(id),svg=$('score'),val=id=>+$(id).value
-keys.forEach((list,m)=>{let g=document.createElement('optgroup');g.label=m?'Molowe':'Durowe';list.forEach((n,i)=>g.append(new Option(n+(m?'-moll':'-dur'),15*m+i)));$('key').append(g)})
+keys.forEach((list,m)=>{let g=document.createElement('optgroup');g.label=m?'Molowe':'Durowe';list.forEach((n,i)=>{const v=15*m+i;if(UI_KEYS.includes(v))g.append(new Option(n+(m?'-moll':'-dur'),v))});$('key').append(g)})
 $('key').value=7
 ;['I','II','III','IV','V','VI'].forEach((v,i)=>$('level').add(new Option(v,i)))
 const sharedAudio=new PianoAudioEngine()
@@ -6563,8 +6568,9 @@ function quiz(f,reveal=false){
  let root=keys[0][f+7],minor=keys[1][f+7]
  let hint=f>0?'Od ostatniego krzyżyka ('+a[i]+') przejdź o pół tonu w górę. Otrzymasz '+root+'.':f<-1?'Przedostatni bemol to '+root+'. To tonika tonacji durowej.':f===-1?'Przy jednym bemolu zapamiętaj F-dur.':'C-dur i a-moll nie mają znaków przykluczowych.'
  $('answer').innerHTML='<h2>'+root+'-dur i '+minor+'-moll</h2><p>'+hint+'</p><p>Od '+root+' zejdź o tercję małą (trzy półtony) do '+minor[0].toUpperCase()+minor.slice(1)+'. Tonacje paralelne mają te same znaki przykluczowe.</p>'+
-   '<div class="practiceLinks">'+[['Major',root+'-dur'],['Minor',minor+'-moll']].map(([id,name])=>
-     '<strong>'+name+'</strong><button id="to'+id+'" aria-label="Ćwicz '+name+' w ruchu">W ruchu</button><button id="duet'+id+'" aria-label="Ćwicz '+name+' na dwie ręce">Dwie ręce</button>').join('')+'</div>'
+   (!UI_KEYS.includes(f+7)?'':'<div class="practiceLinks">'+[['Major',root+'-dur'],['Minor',minor+'-moll']].map(([id,name])=>
+     '<strong>'+name+'</strong><button id="to'+id+'" aria-label="Ćwicz '+name+' w ruchu">W ruchu</button><button id="duet'+id+'" aria-label="Ćwicz '+name+' na dwie ręce">Dwie ręce</button>').join('')+'</div>')
+ if(!UI_KEYS.includes(f+7))return
  for(const [suffix,offset] of [['Major',7],['Minor',22]])for(const target of ['moving','duet']){
    $((target==='moving'?'to':'duet')+suffix).onclick=()=>{
      $('key').value=f+offset
