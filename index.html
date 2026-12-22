@@ -403,6 +403,24 @@ body.stand #studio .tools{justify-content:flex-end}
 #exportBox small{color:#405e56;line-height:1.45}
 #exportBox .chips{margin-top:18px}
 
+#studio .codeBar{flex:1 1 100%;grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+#codeShown{display:flex;align-items:center;gap:8px}
+#codeShown small{font-size:13px;white-space:nowrap}
+#pieceCode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;-webkit-user-select:all;user-select:all}
+#studio .codeBar button{font-size:13px;padding:0 10px}
+#codeForm{flex:1 1 100%;display:flex;gap:8px;max-width:460px}
+#codeInput{flex:1;width:0;min-width:0;height:44px;margin:0;padding:0 10px;font:16px system-ui;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:10px}
+#codeStatus{flex:1 1 100%}
+#codeStatus:empty,#codeShown[hidden],#codeForm[hidden]{display:none}
+.printCode{display:block;font-size:7.5pt;font-weight:400;line-height:1.2}
+@media screen and (max-width:590px){
+ #studio .codeBar{gap:2px 6px}
+ #codeShown{gap:4px}
+ #studio .codeBar button{font-size:12px;padding:0 6px}
+ #studio #openCode{flex:0 1 96px;line-height:1.15}
+ #pieceCode{font-size:11px}
+}
+
 /* Playback aids apply only to the interactive score. */
 @media screen{
  #sheet.dim-rh .part-rh,#sheet.dim-lh .part-lh{opacity:.34}
@@ -1144,6 +1162,12 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  <div class="row deckMeta">
   <small id="pieceInfo"></small><button id="suggest" title="Ustaw sugerowane tempo"></button>
   <label class="listenChoice">Odsłuch<select id="hands" aria-label="Odsłuch"><option value="both">Obie ręce</option><option value="right">Tylko prawa</option><option value="left">Tylko lewa</option><option value="click">Sam metronom</option></select></label>
+  <div class="codeBar">
+   <span id="codeShown" hidden><small>Nr <span id="pieceCode"></span></small><button id="copyCode" aria-label="Kopiuj numer ćwiczenia">Kopiuj</button></span>
+   <button id="openCode" aria-expanded="false" aria-controls="codeForm">Odtwórz z numeru</button>
+   <form id="codeForm" hidden><input id="codeInput" type="text" aria-label="Numer ćwiczenia" aria-describedby="codeStatus" placeholder="Wklej numer AV…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button>Odtwórz</button></form>
+   <small id="codeStatus" role="status"></small>
+  </div>
  </div>
  <div id="deck">
   <div class="row wrap">
@@ -5414,7 +5438,7 @@ const Duet=(()=>{
  let pool=new Set([7,22,6,21,8,23]),quizOn=false,solved=true,choices=[],mistakes=new Set(),hints=0,config,stand=false
  let remaining=0,deadline=0,clock=null,afterDrawer=false
  let player,previousBar=-1,lastBeat=-1,manualTempo=false,blindPreference=false
- let renderedPiece,renderedFormat,position
+ let renderedPiece,renderedFormat,position,restoredFor=null
  const lit={rh:null,lh:null,bar:null}
  function light(slot,node){
    if(lit[slot]===node)return
@@ -5497,12 +5521,135 @@ const Duet=(()=>{
   function handSuffix(hm){
     return hm==='lh_melody'?' · Melodia w lewej':hm==='mixed'?' · Mieszany':hm==='dialogue'?' · Dialog':''
   }
-  function make(avoid){
+  function make(avoid,like){
    const ids=candidates()
    const selected=pick(ids.length>1?ids.filter(v=>scale(v).name!==avoid):ids)
-   return Studio.generateExercise({keyId:scale(selected).name,grade:l+1,meter:$('pieceMeter').value,rhythm:$('pieceRhythm').value,
+   return build({...(like||{grade:l+1,meter:$('pieceMeter').value,rhythm:$('pieceRhythm').value,
      gapMode:$('gapMode').value,bars:val('bars'),style:$('style').selectedIndex,minorForm:forms[mixed],triad:triadChoice(),endRest:restChoice(),texture:$('texture').value,
-     handMode:$('handMode').value,dialogueKind:$('dialogueKind').value})
+     handMode:$('handMode').value,dialogueKind:$('dialogueKind').value}),
+     keyId:scale(selected).name,seed:Math.floor(Math.random()*4294967296)})
+  }
+  // The generator is synchronous, so a seeded Math.random is visible only to it.
+  function build({seed,...params}){
+   const system=Math.random
+   let state=seed
+   Math.random=()=>{
+     let z=state=(state+0x6d2b79f5)>>>0
+     z=Math.imul(z^(z>>>15),z|1)
+     z^=z+Math.imul(z^(z>>>7),z|61)
+     return ((z^(z>>>14))>>>0)/4294967296
+   }
+   try{
+     const ex=Studio.generateExercise(params)
+     ex.recipe={seed,...params}
+     return ex
+   }finally{Math.random=system}
+  }
+  // Exercise number: AV<format>G<generator>-, then 16 base-32 digits: parameters (6),
+  // seed (7), fingerprint of the visible score (2), typing check (1).
+  // Raise codeGenerator whenever the same seed starts to give different notes.
+  // Raise codeFormat whenever codeFields or the layout of the digits changes.
+  const codeFormat=1,codeGenerator=1,codePrefix='AV'+codeFormat+'G'+codeGenerator
+  const codeDigits='0123456789ABCDEFGHJKMNPQRSTVWXYZ',restValues=[false,'one','two']
+  const codeFields=[
+   ['keyId',Array.from({length:30},(_,v)=>scale(v).name)],['grade',[1,2,3,4,5,6]],
+   ['meter',['2/4','3/4','4/4','6/8']],['bars',[4,8,12,16]],['rhythm',['auto','pulse','rests','dotted','sync']],
+   ['texture',['auto','long','dyads','broken','waltz','alberti']],['handMode',['accomp','lh_melody','mixed','dialogue']],
+   ['dialogueKind',['auto','alternate','imitation']],['gapMode',['limit','allow','train']],['style',[0,1,2]],
+   ['minorForm',['harmonic','mixed','natural','melodic']],['triad',['auto','531','521']],['endRest',restValues]
+  ]
+  const codeScore=['events','tick','dur16','isRest','notes','step','acc','midi','displayAcc','caution','fingering','finger','staccato',
+   'hand','bar','label','type','startBar','startIdx','startTick','endBar','endIdx','endTick']
+  function digits(n,length){
+   let out=''
+   while(length--){out=codeDigits[n%32]+out;n=Math.floor(n/32)}
+   return out
+  }
+  function number(text){return [...text].reduce((n,c)=>n*32+codeDigits.indexOf(c),0)}
+  function hash(text){
+   let h=2166136261
+   for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619)
+   h=Math.imul(h^(h>>>15),0x85ebca6b)
+   return (h^(h>>>13))>>>0
+  }
+  // One base-32 digit (a polynomial code over GF(32)). It detects every single
+  // wrong digit and every swap of two digits.
+  function checkDigit(body){
+   return codeDigits[[...body].reduce((sum,c)=>{sum^=codeDigits.indexOf(c);return sum<<1^(sum&16?37:0)},0)]
+  }
+  // The ending can change after generation, so read it from the score.
+  function recipeOf(ex){return {...ex.recipe,endRest:restValues[ex.restBeats]}}
+  function codeOf(ex){
+   const recipe=recipeOf(ex)
+   let n=0
+   for(const [name,values] of codeFields){
+     const i=values.indexOf(recipe[name])
+     if(i<0)return ''
+     n=n*values.length+i
+   }
+   const score=JSON.stringify([ex.rhBars,ex.lhBars,ex.slurs,ex.dynamics,ex.hairpins,ex.tempoMark,ex.suggestedBpm],codeScore)
+   const body=digits(n,6)+digits(recipe.seed,7)+digits(hash(score)%1024,2)
+   return [codePrefix,...(body+checkDigit(body)).match(/.{4}/g)].join('-')
+  }
+  // Accepts a number pasted with other text, e.g. „AV1G1-… takt 5”.
+  function readCode(text){
+   const bad={error:'Nieprawidłowy numer. Sprawdź, czy został wpisany w całości.'}
+   const found=/(?:^|[^0-9A-Z])(AV\d+G\d+)(?![0-9A-Z])(.*)/.exec(text.toUpperCase().replace(/[\s\u2010-\u2015\u2212-]+/g,'-'))
+   if(!found)return bad
+   if(found[1]!==codePrefix)return {error:otherVersion}
+   const typed=/^-((?:[0-9A-Z]-?){16})(?![0-9A-Z])/.exec(found[2])
+   if(!typed)return bad
+   const all=typed[1].replace(/-/g,'').replace(/O/g,'0').replace(/[IL]/g,'1')
+   if([...all].some(c=>!codeDigits.includes(c))||all[15]!==checkDigit(all.slice(0,15)))return bad
+   let n=number(all.slice(0,6))
+   const recipe={seed:number(all.slice(6,13))}
+   for(const [name,values] of [...codeFields].reverse()){
+     recipe[name]=values[n%values.length];n=Math.floor(n/values.length)
+   }
+   const {grade,meter}=recipe
+   if(n||recipe.seed>4294967295||!UI_KEYS.some(v=>scale(v).name===recipe.keyId)||
+      !Studio.grade[grade-1].meters.includes(meter)||!Studio.rhythmAllowed(recipe.rhythm,grade,meter)||
+      !Studio.textureAllowed(recipe.texture,grade,meter)||recipe.endRest==='two'&&meter!=='4/4')return bad
+   return {recipe,code:[codePrefix,...all.match(/.{4}/g)].join('-')}
+  }
+  const otherVersion='Ten numer pochodzi z innej wersji aplikacji. Nie da się z niego odtworzyć tych samych nut.'
+  // Shows the numbered exercise without touching any setting. It stays until the
+  // settings or the pool ask for new notes.
+  function restore(text){
+   const {error,recipe,code}=readCode(text)
+   if(error)return error
+   let ex
+   try{ex=build(recipe)}catch{return otherVersion}
+   if(codeOf(ex)!==code)return otherVersion
+   printRequest=null
+   show(ex);restoredFor=candidates().join()
+   quizPanel();render();tempoLabel()
+   return ''
+  }
+  function show(ex){
+   player.stop();stopTimer()
+   scoreData=ex
+   solved=!quizOn;hints=0;mistakes.clear()
+   choices=Studio.buildQuizChoices(ex.keyObj)
+   analysis(true)
+  }
+  function toggleCodeForm(open){
+   $('codeForm').hidden=!open
+   $('openCode').setAttribute('aria-expanded',String(open))
+   $('codeInput').value='';$('codeStatus').textContent=''
+   $(open?'codeInput':'openCode').focus()
+  }
+  function copyCode(){
+   const done=()=>{$('codeStatus').textContent='Skopiowano numer.'}
+   const fallback=()=>{
+     getSelection().selectAllChildren($('pieceCode'))
+     let copied=false
+     try{copied=document.execCommand('copy')}catch{}
+     if(copied)done()
+     else $('codeStatus').textContent='Zaznaczono numer. Skopiuj go ręcznie.'
+   }
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText($('pieceCode').textContent).then(done,fallback)
+   else fallback()
   }
   function preparePiece(reuse){
     printRequest=null
@@ -5531,13 +5678,10 @@ const Duet=(()=>{
    if(meter.value!=='4/4'&&$('release').value==='two')$('release').value='one'
     const next=JSON.stringify([texture.value,$('gapMode').value,meter.value,rhythm.value,val('bars'),l,mixed,$('style').selectedIndex,hm,dk])
    showPool();persist();save()
-   const eligible=scoreData&&candidates().some(v=>scale(v).name===scoreData.keyObj.id)
+   const eligible=scoreData&&(restoredFor===candidates().join()||candidates().some(v=>scale(v).name===scoreData.keyObj.id))
    if(!reuse||config!==next||!eligible){
-     player.stop();stopTimer()
-     scoreData=make(scoreData?.keyObj.id);config=next
-     solved=!quizOn;hints=0;mistakes.clear()
-     choices=Studio.buildQuizChoices(scoreData.keyObj)
-     analysis(true)
+     show(make(scoreData?.keyObj.id));config=next
+     restoredFor=null;$('codeStatus').textContent=''
    }
    quizPanel();render();tempoLabel();window.syncChoices?.()
  }
@@ -5581,6 +5725,8 @@ const Duet=(()=>{
    }
    $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z '+UI_KEYS.length:'Pula tonacji'
  $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
+   $('pieceCode').textContent=hidden?'':codeOf(ex)
+   $('codeShown').hidden=!$('pieceCode').textContent
    showPool()
    showKeyNames('duetSigns',ex.keyObj.acc,hidden)
    $('releaseWrap').hidden=!$('endRest').checked
@@ -5740,11 +5886,12 @@ const Duet=(()=>{
  function paper(count,blind,requestedPieces){
    if(!scoreData)return
    const pieces=requestedPieces||[scoreData]
-   while(pieces.length<count)pieces.push(make(pieces.at(-1).keyObj.id))
+   // A set started from a restored exercise keeps its class, metre and length.
+   while(pieces.length<count)pieces.push(make(pieces.at(-1).keyObj.id,restoredFor===null?null:recipeOf(scoreData)))
    let html='',perPage=scoreData.bars<=8?2:1
    pieces.forEach((ex,i)=>{
      if(i%perPage===0)html+='<article class="printPage"><h2>A vista · '+ex.gradeSpec.label+'</h2><p>Imię i nazwisko ___________________________________　 '+new Date().toLocaleDateString('pl-PL')+'</p>'
-      html+='<h3>'+(i+1)+'. '+(blind?'Tonacja ____________________':ex.keyObj.name+' · '+(ex.keyObj.acc?Studio.getAccBadgeLabel(ex.keyObj.acc):'brak znaków')+($('showSigns').checked&&ex.keyObj.acc?' · '+Studio.getKeySignatureTextPl(ex.keyObj.acc):''))+'　'+ex.meter+'　'+beatIcon(ex.meter)+' = '+(printSuggested?ex.suggestedBpm:val('songTempo'))+(ex.rhythm==='auto'?'':'　'+Studio.rhythmModes[ex.rhythm])+'　'+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)+'</h3>'+markup(ex,true)
+      html+='<h3>'+(i+1)+'. '+(blind?'Tonacja ____________________':ex.keyObj.name+' · '+(ex.keyObj.acc?Studio.getAccBadgeLabel(ex.keyObj.acc):'brak znaków')+($('showSigns').checked&&ex.keyObj.acc?' · '+Studio.getKeySignatureTextPl(ex.keyObj.acc):''))+'　'+ex.meter+'　'+beatIcon(ex.meter)+' = '+(printSuggested?ex.suggestedBpm:val('songTempo'))+(ex.rhythm==='auto'?'':'　'+Studio.rhythmModes[ex.rhythm])+'　'+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)+(solved?'<span class="printCode">Nr '+codeOf(ex)+'</span>':'')+'</h3>'+markup(ex,true)
      if(i%perPage===perPage-1||i===pieces.length-1)html+='<p>□ Rozpoznaj tonację.　 □ Sprawdź rytm.　 □ Zaplanuj palcowanie.　 □ Utrzymaj puls.</p></article>'
    })
    $('paper').innerHTML=html
@@ -5788,10 +5935,19 @@ const Duet=(()=>{
    defaultTempo()
    $('triad').value=['521','531'].includes(prefs.triad)?prefs.triad:'auto'
    $('triad').onchange=()=>{
-     persist()
+     persist();scoreData.recipe.triad=triadChoice()
      if(scoreData.handMode==='lh_melody')Studio.fingers(scoreData.rhBars,false,scoreData.grade,triadChoice())
      else Studio.fingers(scoreData.lhBars,true,scoreData.grade,triadChoice())
      render()
+   }
+   $('copyCode').onclick=copyCode
+   $('openCode').onclick=()=>toggleCodeForm($('codeForm').hidden)
+   $('codeInput').oninput=()=>{$('codeStatus').textContent=''}
+   $('codeForm').onsubmit=e=>{
+     e.preventDefault()
+     const error=restore($('codeInput').value)
+     if(!error)toggleCodeForm(false)
+     $('codeStatus').textContent=error||'Odtworzono ćwiczenie. Ustawienia pozostały bez zmian, „Nowe nuty” z nich skorzystają.'
    }
    $('suggest').onclick=()=>{
      $('songTempo').value=scoreData.suggestedBpm
