@@ -1,4 +1,4 @@
-const CACHE_NAME = 'avista-v23-b1-1-salamander-audio';
+const CACHE_NAME = 'avista-v23-keys-max5-salamander-audio';
 const AUDIO_CACHE = 'avista-audio-salamander-19-v1';
 const AUDIO_DIR = new URL('audio/salamander/', self.registration.scope);
 const AUDIO_URLS = new Set([
