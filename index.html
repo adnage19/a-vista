@@ -2104,7 +2104,7 @@ const Studio = (()=>{
 
   // Find complete playable bars, then choose a route through their actual
   // first/last attacks. Every jump (including across a barline) is a hard limit.
-  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry){
+  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry,calmer){
     const grade=spec.grade,limit=[4,4,4,4,5,6][grade-1]
     const ticks=METERS[meter].barTicks,texture=accompaniment(grade,meter,style,mode)
     const tonic=LETTERS.indexOf(key.tonic)
@@ -2144,6 +2144,85 @@ const Studio = (()=>{
       Math.abs(a[0]-b[0])===1&&degree(Math.min(a[0],b[0]))===5?24:0
     const shapes=figurePatterns(texture,ticks)
     const longFirst=meter==='3/4'&&texture==='half_root_fifth'&&Math.random()<.75
+    // Accented attacks that sound a complete 6/4 with the melody. An
+    // incomplete V7 and the minor ii have their own rules in offer().
+    // In a bar already marked shaky, dropping the third is not a remedy.
+    const accents=strong?[0,strong]:[0],shaky=new Set()
+    let heard=()=>true
+    // V7 bars are left to offer() while searching; review() asks for them
+    // separately (onV7) to compare finished versions.
+    function sixFours(bar,b,part,onV7=false){
+      const hits=[]
+      if(!heard(b)||(prog[b]==='V7')!==onV7||prog[b]==='ii'&&minor)return hits
+      let tick=0
+      bar.attacks.forEach(({ps,dur16},i)=>{
+        for(const t of accents){
+          if(t<tick||t>=tick+dur16||!ps.length)continue
+          const top=part[b].events.find(e=>e.tick<=t&&t<e.tick+e.dur16)?.notes[0]
+          if(!top)continue
+          const notes=[...ps.map(p=>[p,pitch(p,b)]),[top.step,top.midi]]
+          const [low,bass]=notes[0],over=new Set(notes.map(([p])=>mod(p-low)))
+          if((over.size===3&&over.has(5)||shaky.has(b)&&!over.has(4))&&
+            notes.some(([p,midi])=>mod(p-low)===3&&(midi-bass)%12===5))hits.push({i,t,top:top.step})
+        }
+        tick+=dur16
+      })
+      return hits
+    }
+    // Count those that are neither cadential, passing nor over a pedal.
+    // The next bass must be known, so bar b-1 is judged on entering bar b.
+    function unprepared(prior,first,b,part=rh,onV7=false){
+      prior.hits??=sixFours(prior,b-1,part,onV7)
+      const bass=prior.attacks.map(a=>a.ps[0]),root=k=>CHORD_DEFS[prog[k]]?.tones[0]
+      return prior.hits.filter(({i,t,top})=>{
+        const low=bass[i]
+        let from=i,to=i
+        while(bass[from-1]===low)from--
+        while(bass[to+1]===low)to++
+        const before=from?bass[from-1]:prior.prev?.last[0]
+        const last=to===bass.length-1,after=last?first[0]:bass[to+1]
+        if(degree(low)===4){
+          // The dominant may arrive in the next bar or in the melody above.
+          if(last&&CHORD_DEFS[prog[b]].raise7&&degree(after)===4)return false
+          const held=prior.attacks.slice(0,to+1).reduce((n,a)=>n+a.dur16,0)
+          if(part[b-1].events.some(e=>e.tick>t&&e.tick<held&&e.notes[0]?.step===top-1&&
+            [1,6].includes(degree(top-1))))return false
+        }
+        if(Math.abs(after-low)===1&&low-before===after-low)return false
+        return !(before===low&&after===low&&root(b-2)===degree(low)&&root(b)===degree(low))
+      }).length
+    }
+    // Judge finished bars: shaky and prepared 6/4 bars, and on the accents
+    // parallels with the bass and sharp clashes. Also count what a calmer
+    // version must not add: single-note attacks and 6/4 in V7 bars.
+    function review([part,left]){
+      const bad=[],good=[],faults=[]
+      let prev=null,old=null,count=0,single=0,onV7=0
+      left.forEach((bar,b)=>{
+        const attacks=bar.events.map(e=>({ps:e.isRest?[]:e.notes.map(n=>n.step),dur16:e.dur16}))
+        const s={attacks,last:attacks.at(-1).ps,prev}
+        if(heard(b))single+=attacks.filter(a=>a.ps.length===1).length
+        if(prev){
+          // Its own hits cache, so the other counts are not touched.
+          onV7+=unprepared({...prev,hits:null},attacks[0].ps,b,part,true)
+          const n=unprepared(prev,attacks[0].ps,b,part)
+          count+=n
+          if(n)bad.push(b-1)
+          else if(prev.hits.length)good.push(b-1)
+        }
+        prev=s
+        for(const t of accents){
+          const x=at(part[b],t),e=bar.events.find(e=>e.tick<=t&&t<e.tick+e.dur16),y=e?.notes[0]?.midi
+          if(x==null||y==null){old=null;continue}
+          const same=(x-y)%12
+          if(old&&(x-old.x)*(y-old.y)>0&&same===old.same&&[0,7].includes(same))faults.push(same+'at'+b+'/'+t)
+          if(e.notes.some(n=>[1,2,6,10,11].includes((x-n.midi)%12)))faults.push('clash'+b+'/'+t)
+          old={x,y,same}
+        }
+      })
+      return {bad,good,faults,count,single,onV7}
+    }
+    function route(sixFourCost){
     let states=[]
     for(let b=0;b<prog.length;b++){
       const chord=prog[b],tones=CHORD_DEFS[chord].tones
@@ -2251,6 +2330,7 @@ const Studio = (()=>{
           let motion=parallels(oldTop,top,prior.last,first,b-1,b)
           if(strong&&oldMid!==oldTop)motion+=parallels(oldMid,top,prior.mid,first,b-1,b)
           total+=motion
+          if(sixFourCost)total+=sixFourCost*unprepared(prior,first,b)
           if(melodic){
             const gap=k=>{
               const a=prior.last.at(k),z=first.at(k)
@@ -2348,7 +2428,9 @@ const Studio = (()=>{
       states=[...next.values()]
       if(!states.length)throw Error('Brak pozycji basu w takcie '+(b+1))
     }
-    let choice=states.reduce((a,b)=>a.cost<=b.cost?a:b)
+    return states.reduce((a,b)=>a.cost<=b.cost?a:b)
+    }
+    function build(choice,canRetry){
     const bars=[]
     for(let b=prog.length-1;b>=0;b--){
       let tick=0
@@ -2363,6 +2445,32 @@ const Studio = (()=>{
       choice=choice.prev
     }
     return bars
+    }
+    // Only the plain route may ask for a retry.
+    const choice=route(0),plain=build(choice,canRetry)
+    // The caller knows which bars will be heard and how they are finished.
+    // Take a calmer bass if the finished piece has fewer unprepared 6/4, no
+    // new fault, and keeps every bar whose 6/4 was prepared.
+    if(plain&&calmer&&grade>=3&&texture==='harmonic_dyads')calmer.pick=(isHeard,finish)=>{
+      heard=isHeard
+      const was=finish(plain),before=review(was)
+      if(!before.count)return
+      for(const b of before.bad)shaky.add(b)
+      const chain=s=>s?[...chain(s.prev),s]:[]
+      const marks=s=>chain(s).flatMap((s,b)=>heard(b)?[s.conflict&&'turn'+b,
+        s.parallelCost&&s.parallelCost+'@'+b].filter(Boolean):[])
+      const last=route(2),known=marks(choice)
+      if(marks(last).every(f=>known.includes(f))){
+        const now=finish(build(last)),after=review(now)
+        const line=(bars,b)=>JSON.stringify(bars[1][b].events.map(e=>e.notes.map(n=>n.step)))
+        if(after.count<before.count&&after.single<=before.single&&after.onV7<=before.onV7&&
+          after.faults.every(f=>before.faults.includes(f))&&
+          after.bad.every(b=>before.bad.includes(b))&&
+          before.good.every(b=>line(now,b)===line(was,b)))return
+      }
+      finish(plain)
+    }
+    return plain
   }
 
   function assignExpression(rhBars, spec, style, lhBars, handMode='accomp') {
@@ -3587,11 +3695,14 @@ const Studio = (()=>{
       const retry=make(resolved,mask,!dlg.startRH)
       if(retry)dlg=retry
     }
-    const rhBars=[],lhBars=[]
+    const rhBars=[],lhBars=[],copy=x=>JSON.parse(JSON.stringify(x)),upper=copy(legacy.rhBars)
+    function lay(){
+    rhBars.length=lhBars.length=0
     for(let b=0;b<bars;b++){
       const d=plan[b]==='D'||plan[b]==='S'
       rhBars.push(d?dlg.rhBars[b]:legacy.rhBars[b]);lhBars.push(d?dlg.lhBars[b]:legacy.lhBars[b])
       if(!d&&lhBars[b].melodic)delete lhBars[b].melodic
+    }
     }
     // Finał A pozostaje w całości oryginalnym finałem legacy (także rozwiązanie
     // septymy dominanty). Nigdy nie podmieniamy go pojedynczą toniką dialogową.
@@ -3672,7 +3783,7 @@ const Studio = (()=>{
       return [rhBars,lhBars].some(part=>part[penult].events.some(e=>!e.isRest&&
         (e===replace?notes:e.notes).some(n=>n.degree===dominant.tones[0]||n.degree===dominant.tones[1])))
     }
-    const protect=plan[penult]==='A'&&['V','V7'].includes(progression[penult])&&hasDominant()
+    let protect
     // W pozycji pięciopalcowej nie ma VII stopnia. Do prymy V prowadzi
     // III stopień. Przy imitacji zmieniamy zakończenie obu głosów razem.
     function prepareRoot(ev){
@@ -3873,6 +3984,10 @@ const Studio = (()=>{
         applyBass(ps,q)
       }
     }
+    function finish(left){
+    if(left){legacy.rhBars=copy(upper);legacy.lhBars=legacy.plainAcc(copy(left))}
+    lay()
+    protect=plan[penult]==='A'&&['V','V7'].includes(progression[penult])&&hasDominant()
     smoothVoice('rh');smoothVoice('lh')
     // Twarda bramka po korektach brzegowych: przywróć dany takt A, jeżeli
     // wytworzyłby krzyżowanie rąk.
@@ -3883,6 +3998,14 @@ const Studio = (()=>{
         if(r.tick<l.tick+l.dur16&&l.tick<r.tick+r.dur16&&Math.min(...r.notes.map(n=>n.step))<Math.max(...l.notes.map(n=>n.step))+2)bad=true
       if(bad){rhBars[b]=JSON.parse(JSON.stringify(legacy.rhBars[b]));lhBars[b]=JSON.parse(JSON.stringify(legacy.lhBars[b]));delete lhBars[b].melodic}
     }
+    if(!left)return
+    const sounding=copy([rhBars,lhBars])
+    spelling(keyObj,sounding[0],minorForm,meter,false)
+    spelling(keyObj,sounding[1],minorForm,meter,true,sounding[0])
+    return sounding
+    }
+    if(legacy.calmer.pick)legacy.calmer.pick(b=>plan[b]==='A',finish)
+    else finish()
     spelling(keyObj,rhBars,minorForm,meter,false)
     spelling(keyObj,lhBars,minorForm,meter,true,rhBars)
     resolveMeasureAccidentals(rhBars,lhBars,keyObj)
@@ -4080,13 +4203,13 @@ const Studio = (()=>{
     if(handMode==='lh_melody')return generateBassMelody({keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,progression})
     if(handMode==='mixed'||handMode==='dialogue')return generateHandDialogue({keyId,keyObj,gradeSpec,grade,meter,bars,style,rhythm,texture,minorForm,gapMode,endRest,triad,handMode,dialogueKind,progression})
     handMode='accomp'
-    let rhBars,lhBars,rawRH=null
+    let rhBars,lhBars,rawRH=null,calmer
     function arrange(allowTurns){
       rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns,!rawLegacy)
       if(rawLegacy)rawRH=JSON.parse(JSON.stringify(rhBars))
       spelling(keyObj,rhBars,minorForm,meter,false)
-      lhBars=generateLeftHand(keyObj,progression,rhBars,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns)
-      if(rhBars[6]?.seventhAtEdge)delete rhBars[6].seventhAtEdge
+      calmer={}
+      lhBars=generateLeftHand(keyObj,progression,rhBars,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns,calmer)
     }
     arrange(true)
     // In a lower window the fixed cadence can leave fewer bass positions.
@@ -4095,9 +4218,16 @@ const Studio = (()=>{
     if(!lhBars)arrange(false)
     if(rawLegacy){
       const sig=getKeySigMap(keyObj.acc)
-      for(const n of lhBars.flatMap(bar=>bar.events.flatMap(e=>e.isRest?[]:e.notes))){const letter=stepToParts(n.step).letter;n.acc=sig[letter];n.midi=pitchToMidi(n.step,n.acc)}
-      return {rhBars:rawRH,lhBars,texture,style,progression,minorForm,bars,meter,keyObj,gradeSpec}
+      const plainAcc=part=>{for(const n of part.flatMap(bar=>bar.events.flatMap(e=>e.isRest?[]:e.notes))){const letter=stepToParts(n.step).letter;n.acc=sig[letter];n.midi=pitchToMidi(n.step,n.acc)};return part}
+      return {rhBars:rawRH,lhBars:plainAcc(lhBars),texture,style,progression,minorForm,bars,meter,keyObj,gradeSpec,calmer,plainAcc}
     }
+    calmer.pick?.(()=>true,left=>{
+      lhBars=left
+      const part=JSON.parse(JSON.stringify(left))
+      spelling(keyObj,part,minorForm,meter,true)
+      return [rhBars,part]
+    })
+    if(rhBars[6]?.seventhAtEdge)delete rhBars[6].seventhAtEdge
     spelling(keyObj,lhBars,minorForm,meter,true)
     resolveMeasureAccidentals(rhBars,lhBars,keyObj)
     const expression=assignExpression(rhBars,gradeSpec,style)
