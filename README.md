@@ -2,6 +2,10 @@
 
 A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowaniu i zapisaniu zasobów przez przeglądarkę możesz ćwiczyć również offline.
 
+## Nowości w v22.2
+
+- W klasach III–VI dwudźwięki w lewej ręce rzadziej tworzą z melodią nieuzasadniony akord kwartsekstowy (z kwintą w basie) na akcentowanej części taktu.
+
 ## Nowości w v22.1
 
 - W panelu **Dźwięk i pomoc** wybierz **Fortepian akustyczny (Salamander)**, aby usłyszeć nagrania fortepianu Yamaha C5. Aplikacja zapamięta wybór. Domyślnie gra **Fortepian syntetyczny**.
