@@ -28,18 +28,15 @@
  --focus:var(--orange);--focus-on-navy:var(--go);
  --font:Onest,system-ui,sans-serif;--display:Unbounded,system-ui,sans-serif
 }
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,.brand,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);padding:21px 0;border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}.brand{font:800 21px var(--display);letter-spacing:-.03em}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}.heading{margin:34px 0 25px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:700 16px var(--display)}#play:hover{background:var(--go-hover)}#click[aria-pressed=true]{border-color:var(--line)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus .settings,body.focus .heading,body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
-@media(max-width:780px){.controls{padding:13px;gap:10px}.pace{order:3;justify-content:center;width:100%}input{width:34vw}.settings{grid-template-columns:repeat(2,1fr)}header{padding:10px 0}.heading{margin:17px 0}section{margin-top:14px}button{padding:0 11px;font-size:14px}.heading button{font-size:13px}section .row{padding:10px 14px}#score{height:195px}.brand{font-size:18px}#play{min-width:122px}.settings{gap:9px}select{margin-top:3px}}
-@media(max-height:520px) and (orientation:landscape){body.focus header{padding:3px 0}body.focus section{margin:4px 0}body.focus #score{height:calc(100dvh - 185px);min-height:110px}.controls{flex-wrap:nowrap;padding:6px}.pace{order:0;width:auto}input{width:10vw}section .row{padding:4px 14px}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:700 16px var(--display)}#play:hover{background:var(--go-hover)}#click[aria-pressed=true]{border-color:var(--line)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus .settings,body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
+@media(max-width:780px){.controls{padding:13px;gap:10px}.pace{order:3;justify-content:center;width:100%}input{width:34vw}.settings{grid-template-columns:repeat(2,1fr)}section{margin-top:14px}button{padding:0 11px;font-size:14px}section .row{padding:10px 14px}#score{height:195px}#play{min-width:122px}.settings{gap:9px}select{margin-top:3px}}
+@media(max-height:520px) and (orientation:landscape){body.focus section{margin:4px 0}body.focus #score{height:calc(100dvh - 185px);min-height:110px}.controls{flex-wrap:nowrap;padding:6px}.pace{order:0;width:auto}input{width:10vw}section .row{padding:4px 14px}}
 </style><style>
-[hidden],.pair,.both .solo,.focus nav,.focus details,.focus #info,.focus #stage>p{display:none!important}
+[hidden],.pair,.both .solo,.focus details,.focus #info,.focus #stage>p{display:none!important}
 .both .pair{display:block!important}
-nav button[aria-current=page],button.active,button[aria-checked=true],button[aria-pressed=true]:not(#click){background:var(--navy);color:white;border-color:var(--navy)}
-nav,#steps{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}
-nav button{background:transparent;border:none;height:40px}
-nav button[aria-current=page],header button[aria-pressed=true]:not(#click){background:var(--card);color:var(--navy)}
-nav button:not(.active):hover{background:var(--navy-hover)}
-.heading{margin:18px 0 23px}details{margin:16px 0;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
+button.active,button[aria-checked=true],button[aria-pressed=true]:not(#click){background:var(--navy);color:white;border-color:var(--navy)}
+#steps{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}
+details{margin:16px 0;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600}details .settings,details .row{margin-top:20px}
 details input{width:100%;display:block;margin:16px 0}output{color:var(--navy)}
 #message{font-weight:600;color:var(--warn);background:var(--warn-bg);box-shadow:0 0 0 5px var(--warn-bg);border-radius:4px;margin-top:8px}
@@ -47,14 +44,13 @@ details input{width:100%;display:block;margin:16px 0}output{color:var(--navy)}
 #steps button{padding:0 12px;height:40px}
 a{color:var(--navy)}main{padding-bottom:20px}
 #score{height:clamp(210px,32vh,355px)}
-@media(max-width:650px){nav{gap:0;justify-content:space-between}nav button{padding:0 8px}h1{font-size:21px}.heading button{gap:4px;padding:0 7px}.heading{gap:4px;margin:10px 0}details{padding:11px;font-size:14px}#score{height:185px}#pieceInfo{max-width:60%}#sheet svg{min-width:0}.controls{justify-content:space-around}#play{min-width:104px}#click{padding:0 7px;gap:4px}#practice .row{gap:6px}}
-@media print{body,main{width:100%;padding:0;margin:0;background:white;color:black}header,nav,.settings,.heading,#print,#message,dialog{display:none!important}#sheet{overflow:visible}#sheet svg{width:100%;break-inside:avoid;min-width:0}#pieceInfo{font-size:15pt}@page{size:A4 portrait;margin:14mm}}
+@media(max-width:650px){h1{font-size:21px}details{padding:11px;font-size:14px}#score{height:185px}#pieceInfo{max-width:60%}#sheet svg{min-width:0}.controls{justify-content:space-around}#play{min-width:104px}#click{padding:0 7px;gap:4px}#practice .row{gap:6px}}
+@media print{body,main{width:100%;padding:0;margin:0;background:white;color:black}header,.settings,#print,#message,dialog{display:none!important}#sheet{overflow:visible}#sheet svg{width:100%;break-inside:avoid;min-width:0}#pieceInfo{font-size:15pt}@page{size:A4 portrait;margin:14mm}}
 @media print{body.both #sheet svg{max-height:60mm}body.both #sheet svg:nth-last-child(2):first-child,body.both #sheet svg:nth-last-child(2):first-child+svg{max-height:105mm}#pieceInfo{max-width:100%}}
 #soundWarning{margin:0 18px 12px;color:var(--warn);background:var(--warn-bg);box-shadow:0 0 0 5px var(--warn-bg);border-radius:4px}
 .settings>*{min-width:0}
 [aria-pressed=true]:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:385px){
-  header .row{gap:5px}
   .controls .row{gap:4px}
   #play{min-width:92px;font-size:14px}
   #click{font-size:13px}
@@ -84,7 +80,7 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 4px 0
 #sheet svg{min-width:0;width:100%;height:auto;max-height:none}
 .bar-highlight.active{fill:#12845517}
 .score-event.playing .notehead{fill:#d35818}
-.stand header,.stand .heading{display:none!important}
+.stand header{display:none!important}
 .stand main{width:98%}
 #paper{display:none}
 @media(max-width:780px){
@@ -111,15 +107,7 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 4px 0
 /* Practice space and collapsible teacher's panel */
 :root{--accent:var(--navy);--rule:var(--line)}
 main{width:min(1360px,94%)}
-header{padding:16px 0}
-nav{margin:0;padding:4px;border-radius:15px;background:var(--navy-2);gap:3px}
-nav button{height:42px}
 h1{font-size:clamp(23px,2.7vw,34px)}
-.heading{margin:22px 0}
-#newSeq{background:var(--accent);color:white;border-color:var(--accent)}
-#newSeq:hover{background:var(--navy-2)}
-.headingActions button{gap:8px}
-#panelSwitch[aria-expanded=true]{border-color:var(--navy);background:var(--soft)}
 .workspace{display:grid;grid-template-columns: minmax(0,1fr);gap:18px}
 #panel{align-self:start;min-width:0;background:var(--card);padding:18px;border:1px solid var(--rule);border-radius:18px}
 .gradeNote{margin:0 0 15px;padding:0 0 13px;border-bottom:1px solid var(--rule)}
@@ -179,11 +167,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  .workspace{gap:14px}
 }
 @media(max-width:780px){
- header{padding:10px 0;flex-wrap:wrap;gap:10px}
- nav{order:3;flex:1 0 100%;justify-content:center}
- nav button{flex:1;white-space:nowrap}
- .heading{margin:16px 0}
- .headingActions{gap:6px}
  #panel{padding:14px}
  #panel .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
  #stage .controls{padding:12px}
@@ -192,11 +175,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 @media(max-width:590px){
  #panel .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  #panel select{font-size:16px}
- .heading{flex-wrap:wrap;gap:10px}
- .headingActions{flex:1;min-width:min(100%,252px);justify-content:flex-end}
- .headingActions button{font-size:14px;padding:0 9px}
- #practice .headingActions{gap:6px}
- .heading h1{font-size:22px}
  .beats{gap:4px}
  .beats i{width:26px;height:25px;font-size:12px}
  #stage .controls{padding:10px;gap:8px}
@@ -206,14 +184,10 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  #stage>section>.row{flex-wrap:wrap;padding:10px}
 }
 @media(max-width:480px){
- .headingActions{flex-basis:100%}
- .headingActions button{flex:1}
  #stage .controls .pace input{flex:1;min-width:40px}
  #panel select{font-size:14px}
 }
 @media(max-width:360px){
- .headingActions button{gap:4px;font-size:13px}
- nav button{padding:0 5px;font-size:13px}
  #panel{padding:10px}
  #panel .settings{gap:7px}
  #stage .controls .row{gap:4px}
@@ -335,17 +309,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 }
 @media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
  main{width:96%}
- header{gap:2px;flex-wrap:nowrap;padding:2px 0}
- header .brand{display:none}
- header nav{order:0;flex:1 1 auto;padding:2px;gap:1px;flex-wrap:nowrap}
- header nav button{flex:1 1 auto;font-size:12px;padding:0 2px;white-space:nowrap}
- header>.row{gap:2px}
- header #help,header #focusBtn{width:44px;height:44px;padding:0}
- header #help{font-size:12px;line-height:1.1;white-space:normal}
- #practice .heading{margin:3px 0}
- .heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #practice .headingActions{gap:4px;min-width:0;flex:1 1 auto}
- .headingActions button{height:44px;padding:0 6px;font-size:13px;gap:4px}
  .folded:not(.both):not(.focus) #soloBrief{font-size:12px;line-height:1.25;margin:3px 0}
  #stage>section.solo>.row{padding:3px 6px;gap:3px}
  #stage .controls{gap:4px;padding:5px}
@@ -370,15 +333,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  #stage .controls .pace{flex:1 1 172px;width:auto;order:0}
  #stage .controls #click,#stage .controls #play{padding:0 6px;font-size:13px}
 }
-@media screen and (min-width:550px) and (max-width:999px) and (max-height:520px) and (orientation:landscape){
- main{position:relative}
- body:not(.focus) header{padding-right:222px}
- #practice .heading{position:absolute;top:4px;right:0;margin:0;width:218px}
- #practice .headingActions button{flex:1;font-size:12px;padding:0 2px}
- body:not(.both) .heading{--focus:var(--focus-on-navy)}
- body:not(.both) #practice .headingActions button{color:white;background:var(--navy-2);border-color:var(--navy-2)}
- #practice .headingActions svg{display:none}
-}
 @media screen{
  #panel .row.wrap>label:has(input[type=checkbox]){display:inline-flex;align-items:center}
  #exportBox label{min-height:44px}
@@ -386,25 +340,10 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 @media screen and (max-width:365px){
  #stage .controls #play,#stage .controls #click{padding:0 4px;font-size:13px}
 }
-@media screen and (max-height:520px) and (orientation:landscape){
- body:has(#practice[hidden]) header{padding-right:0}
-}
 
-/* S1a — pięć zakładek */
-@media screen and (max-width:999px),screen and (max-height:520px) and (orientation:landscape){
- body header nav{gap:2px;flex-wrap:nowrap}
- body header nav button{min-width:44px;flex:1 1 0;white-space:normal;line-height:1.1;padding-inline:1px;font-size:12px}
- body header nav #mazeTab{flex-grow:1.12}
-}
-@media screen and (max-width:420px), screen and (min-width:550px) and (max-width:635px) and (max-height:520px){
- body header{flex-wrap:wrap;justify-content:flex-end}
- body header nav{flex:1 0 100%;order:1}
- body header>.row{flex-shrink:0}
-}
 #mazeApp{margin:12px 0 24px;color:var(--navy);--mz-rule:var(--line);--mz-mint:var(--soft);--mz-green:var(--navy)}
 #mazeApp .mz-intro,#mazeApp .mz-toolbar,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout,#mazeApp .mz-check{display:flex;align-items:center;gap:6px}
 #mazeApp .mz-intro{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-#mazeApp h1{font-size:clamp(19px,2.3vw,26px);line-height:1.1;margin:0}
 #mazeApp p{margin:0;color:var(--muted);font-size:14px}
 #mazeApp .mz-work{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
 #mazeApp #mazePanel,#mazeApp .mz-practice{margin:0;padding:0;background:var(--card);border:1px solid var(--mz-rule);border-radius:18px;min-width:0}
@@ -508,8 +447,6 @@ body.mz-fs-lock{overflow:hidden}
 body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp h1,#noteApp h2{color:var(--nt-ink)}
 #noteApp .nt-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 30px;margin:0 0 14px}
-#noteApp .nt-intro h1{font-size:clamp(23px,2.8vw,32px);line-height:1.04;letter-spacing:-.035em;margin:0}
-#noteApp .nt-eyebrow{margin:0 0 5px;color:var(--nt-muted);font:700 11px/1.3 var(--font);letter-spacing:.13em;text-transform:uppercase}
 #noteApp .nt-intro-copy{max-width:560px;margin:0;color:var(--nt-muted);font-size:15px;line-height:1.52}
 #noteApp .nt-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 #noteApp .nt-panel{margin:0;padding:0;background:var(--card);border:1px solid var(--nt-line);border-radius:18px;box-shadow:0 6px 20px rgba(23,21,63,.045);overflow:hidden;min-width:0;color:var(--nt-ink)}
@@ -688,7 +625,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 @media (max-width:700px){
  #noteApp .nt-intro{margin-bottom:10px}
- #noteApp .nt-intro h1{font-size:clamp(21px,5vw,28px)}
  #noteApp .nt-intro-copy{display:none}
  #noteApp .nt-card{grid-template-columns:minmax(0,1fr);gap:0;padding:15px 14px 15px;border-radius:21px}
  #noteApp .nt-hero{flex-direction:row;justify-content:center;align-items:center;gap:10px;padding-top:0;margin:0 0 5px}
@@ -885,10 +821,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-summary-actions{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:8px}
  #noteApp .nt-summary-actions .nt-restart{flex:0 1 auto;width:auto;min-width:0;min-height:44px;height:44px;padding:0 14px;font-size:13px;line-height:1.15;white-space:nowrap}
 }
-/* B3: stała szerokość prawej kolumny nagłówka niezależnie od #help/#focusBtn. */
+/* B3: stała szerokość strony niezależnie od paska przewijania. */
 @media (min-width:781px) and (min-height:521px){
  html{scrollbar-gutter:stable}
- header>.row{flex:0 0 160px;justify-content:flex-end}
 }
 /* Wspólny panel brzmienia i pomocy */
 @media screen{
@@ -898,7 +833,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  }
  header #help,header #focusBtn:not([aria-pressed=true]){color:white;background:var(--navy-2);border-color:var(--navy-2)}
  header :is(#help,#focusBtn):not([aria-pressed=true]):hover{background:var(--navy-hover)}
- header #help{width:74px;padding:3px;font-size:13px}
  #guide{width:520px;max-width:94vw;max-height:92vh;max-height:92dvh;padding:0;overflow:hidden;background:var(--card)}
  #guide[open]{display:flex;flex-direction:column}
  .guideTop{display:flex;flex:none;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--soft)}
@@ -928,12 +862,6 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .both #stage{display:flex;flex-direction:column}
  .both #studio{display:flex!important;flex-direction:column;flex:1 0 auto}
 
- .both #practice .heading{margin:8px 0;flex-wrap:nowrap}
- .both #practice .headingActions{flex:1 1 0;min-width:0;gap:8px;justify-content:flex-end}
- .both .headingActions button{flex:none;height:46px;padding:0 14px;font-size:14px;white-space:nowrap}
- .both .headingActions #panelSwitch{flex:0 1 auto;min-width:0;justify-content:flex-start;text-align:left}
- .headingActions svg{flex:none}
- .both .switchText{display:flex;align-items:baseline;gap:10px;min-width:0}
  #pieceBrief{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
  .briefShort{display:none}
 
@@ -1001,25 +929,15 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  }
 }
 @media screen and (min-width:591px){#moreHelp{display:none}#print{grid-column:1/-1}}
-@media screen and (max-width:999px){
- .both .heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .both #stand{margin-left:auto}
-}
 @media screen and (min-width:1000px){
- .both #practice .heading{margin:16px 0}
  .both:not(.stand) #deck{margin-inline:0;padding-inline:12px;border:1px solid var(--navy);border-bottom:0;border-radius:14px 14px 0 0}
 }
 @media screen and (max-width:760px),screen and (max-height:520px) and (orientation:landscape){
- .both .switchText{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}
- #pieceBrief{font-size:12px}
  #studio #deck #listen,#studio #deck #pulse{min-width:0}
 }
 @media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
  .briefLong{display:none}
  .briefShort{display:inline}
- .both #practice .heading{margin:4px 0}
- .both #practice .headingActions{gap:6px}
- .both .headingActions button{height:48px;padding:0 10px}
  #scoreBar{gap:0 8px}
  #scoreBar #duetSigns{padding:4px 0 4px 10px;font-size:12px}
  #scoreBar .beats{gap:3px;padding:3px 7px 3px 0}
@@ -1028,19 +946,12 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #deck{--bleed:2.0833%;margin-top:6px;gap:6px;padding-block:6px}
 }
 @media screen and (max-width:590px){
- .both header>.row,.both #stand span{display:none}
- .both #practice .headingActions #stand{width:48px;height:48px;padding:0}
- .both .headingActions #panelSwitch{flex:1 1 0;gap:8px}
  #songBeats:not([hidden])~#songStatus{display:none}
  #scoreBar[data-status=start] #songBeats{visibility:hidden}
  #scoreBar[data-status=start] #songBeats:not([hidden])~#songStatus{display:block;position:absolute;right:0}
  #scoreBar[data-status=error] #songBeats~#songStatus{display:block}
  #moreBox{inset:auto 0 0;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0 14px 14px;border-radius:18px 18px 0 0}
  .moreTop{margin:0 -14px;padding-inline:14px}
-}
-@media screen and (max-width:380px){
- .both #panelSwitch svg{display:none}
- .both .headingActions button{padding:0 8px;gap:5px}
 }
 /* Narrow columns: tighter buttons leave at least 100 px for the tempo. */
 @media screen and (min-width:591px) and (max-width:669px),screen and (min-width:1000px) and (max-width:1089px){
@@ -1075,10 +986,6 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 @media screen and (max-width:350px){.stand #deck{flex-wrap:wrap}}
 @media screen and (max-height:520px) and (orientation:landscape){
  #scoreBar{position:relative}
- .both #practice .headingActions svg{display:none}
- .both #practice .headingActions button{flex:none;height:44px;padding:0 8px;font-size:13px}
- .both #practice .headingActions #panelSwitch{flex:1 1 0}
- .both #practice .headingActions #stand svg{display:block}
  #studio #deck button{height:44px;padding:0 10px;font-size:13px}
  #deck{padding-block:3px}
 }
@@ -1088,28 +995,119 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #songBpm{min-width:26px}
  .bpmUnit,#more svg,#listen svg,#pulse svg{display:none!important}
 }
-@media screen and (min-width:550px) and (max-width:699px) and (max-height:520px) and (orientation:landscape){
- .both:not(.focus) header{padding-right:0}
- .both #practice .heading{position:static;width:auto}
-}
-@media screen and (min-width:700px) and (max-width:999px) and (max-height:520px) and (orientation:landscape){
- .both:not(.focus) header{padding-right:346px}
- .both #practice .heading{--focus:var(--focus-on-navy);width:342px;margin:0}
- .both #practice .headingActions button,.both #practice #pieceBrief{color:white}
- .both #practice .headingActions button{background:var(--navy-2);border-color:var(--navy-2)}
- .both #practice .headingActions #stand svg{display:none}
-}
 @media screen and (prefers-reduced-motion:no-preference){
  #moreBox[open]{animation:raiseMore .18s ease-out}
  @keyframes raiseMore{from{transform:translateY(20px);opacity:.6}}
 }
-/* „Tonacje”: planeta i quiz. Położenie elementów wylicza layout() w planet.js. */
+/* Górny pasek w trybach. Ciasnotę rozpoznaje fitBar(): klasy fit1–fit4. */
+@media screen{
+ header{gap:8px;justify-content:flex-start;flex:none;height:64px;padding:0;margin-bottom:8px}
+ body.planet header{display:none}
+ header h1{flex:none;margin:0 auto 0 4px;font:800 22px/1.2 var(--display);letter-spacing:-.03em;white-space:nowrap}
+ header h1:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+ header button{flex:none;gap:8px;height:48px;padding:0 14px;font-size:14px;white-space:nowrap;color:white;background:var(--navy-2);border-color:var(--navy-2);border-radius:14px}
+ header button:hover{background:var(--navy-hover)}
+ header button svg{flex:none}
+ header #learn{width:48px;padding:0;border:0;border-radius:24px;background:var(--card)}
+ header #learn span{display:none}
+ header :is(#learn,#newSeq){color:var(--navy)}
+ header #newSeq{background:var(--card);border-color:var(--card)}
+ header :is(#learn,#newSeq):hover{background:var(--soft)}
+ header button[aria-pressed=true]:not(#click){background:var(--card);color:var(--navy);border-color:var(--card)}
+ header #panelSwitch[aria-expanded=true]{background:var(--navy-2);border-color:var(--navy-2)}
+ header #panelSwitch[aria-expanded=true]:hover{background:var(--navy-hover)}
+ header>#panelSwitch{flex:0 1 auto;min-width:132px;margin-left:auto;justify-content:flex-start;text-align:left}
+ header>#focusBtn{width:48px;padding:0}
+ header>#help{gap:6px;border:2px solid var(--navy-2);line-height:1.2}
+ .switchText{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;max-width:100%;line-height:1.2}
+ #pieceBrief{width:100%;color:#d6d3f5;font-size:12px}
+ #help .helpMark{display:none}
+ header #help .helpSound{display:none}
+ /* W obu trybach ćwiczeń znak „?”, na szerokim ekranie także napis. */
+ body:is([data-mode=moving],[data-mode=duet]) header #help{width:48px;min-width:48px;padding:0}
+ body:is([data-mode=moving],[data-mode=duet]) header #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body:is([data-mode=moving],[data-mode=duet]) header #help .helpMark{display:block}
+ body.focus header{justify-content:flex-end;height:49px;margin-bottom:0}
+ body.focus header>#focusBtn{height:44px;width:44px}
+ body.focus header :is(#learn,h1,#panelSwitch,#newSeq){display:none}
+ header.fit1 :is(#newSeq,#panelSwitch)>svg{display:none}
+ header.fit1>#panelSwitch{min-width:104px}
+ header.fit2 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+ header.fit3 #stand{width:48px;min-width:48px;padding:0}
+ header.fit3 #stand span{display:none}
+ header.fit4>#panelSwitch{min-width:48px;width:48px;padding:0;justify-content:center}
+ header.fit4>#panelSwitch>svg{display:block}
+ header.fit4 .switchText{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media screen and (orientation:portrait) and (max-width:599px){
+ header{gap:6px}
+ header h1{font-size:20px}
+ body:is([data-mode=moving],[data-mode=duet]) header h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+ header :is(#newSeq,#panelSwitch)>svg{display:none}
+ header>#panelSwitch{flex:1 1 auto;min-width:0;padding:0 9px}
+ header #newSeq{padding:0 11px}
+ body[data-mode=duet] header>#panelSwitch{min-width:104px}
+ header #stand{width:48px;min-width:48px;padding:0}
+ header #stand span{display:none}
+}
+/* Ukryty wizualnie tytuł dostaje fokus po wejściu z klawiatury, więc wtedy widać go pod paskiem. */
+@media screen{
+ body[data-keys] header.fit2 h1:focus-visible{position:absolute;z-index:30;left:8px;top:58px;width:auto;height:auto;clip-path:none;padding:10px 12px;outline-offset:-5px;background:var(--navy);border-radius:10px}
+}
+@media screen and (orientation:portrait) and (max-width:599px){
+ body[data-keys]:is([data-mode=moving],[data-mode=duet]) header h1:focus-visible{position:absolute;z-index:30;left:8px;top:70px;width:auto;height:auto;overflow:visible;clip-path:none;padding:10px 12px;outline-offset:-5px;background:var(--navy);border-radius:10px}
+}
+@media screen and (orientation:portrait) and (max-width:379px){
+ header{gap:4px}
+ header button{height:44px;padding:0 8px;font-size:13px}
+ header #learn{width:44px;border-radius:22px;padding:0}
+ header>#focusBtn,header #stand,body:is([data-mode=moving],[data-mode=duet]) header #help{width:44px;min-width:44px;padding:0}
+ header h1{font-size:18px}
+ header.fit4>#panelSwitch{min-width:44px;width:44px;flex:none}
+}
+@media screen and (max-width:590px) and (orientation:portrait){
+ body[data-mode=duet] header #help{display:none}
+}
+@media screen and (orientation:portrait) and (min-width:600px){
+ header{height:72px;margin-bottom:10px;gap:10px}
+ body.focus header{height:64px;margin-bottom:0}
+}
+@media screen and (orientation:landscape) and (min-height:521px){
+ header{height:72px;margin-bottom:12px;gap:10px}
+ body.focus header{height:64px;margin-bottom:0}
+ header h1{font-size:24px}
+ header #learn{width:auto;padding:0 18px 0 8px;font-size:15px}
+ header #learn span{display:inline}
+ body:is([data-mode=moving],[data-mode=duet]) header #help{width:auto;padding:0 14px}
+ body:is([data-mode=moving],[data-mode=duet]) header #help span{position:static;width:auto;height:auto;clip-path:none}
+}
+@media screen and (orientation:landscape) and (max-height:520px){
+ header{height:52px;margin-bottom:4px}
+ body.focus header{height:48px;margin-bottom:0}
+ header h1{font-size:18px}
+ header button{height:44px;padding:0 10px;font-size:13px}
+ header #learn{width:44px;border-radius:22px;padding:0}
+ header>#focusBtn,body:is([data-mode=moving],[data-mode=duet]) header #help{width:44px;min-width:44px;padding:0}
+ header #stand>svg{display:none}
+ header.fit3 #stand>svg{display:block}
+ .switchText{line-height:1.15}
+}
+@media print{header{display:none!important}}
+
+/* Ekran startowy („Tonacje”): planeta, tryby i quiz. Położenie elementów wylicza layout() w planet.js. */
 @media screen{
  body.planet{background:var(--sky);transition:background-color .8s}
  .planet main{position:static}
  #theory{position:absolute;left:0;right:0;overflow:hidden;overflow:clip}
  #theory>*{position:absolute;margin:0}
+ /* Przed pierwszym narysowaniem widać tylko tło. */
+ #theory:not([data-kind])>*{visibility:hidden}
  #theory>h1{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #theory[data-view=planet]>h1{width:auto;height:auto;overflow:visible;clip-path:none;transform:translateY(-50%);color:var(--navy);font:800 20px/1.2 var(--display);letter-spacing:-.03em;white-space:nowrap}
+ #theory[data-view=planet][data-sky=night]>h1{color:white}
+ #theory>#help{display:flex;height:44px;padding:0 16px;border-radius:22px;background:var(--card);color:var(--navy);font-size:14px;white-space:nowrap;z-index:1}
+ #theory>#help:hover{background:var(--soft)}
+ #theory:not([data-view=planet])>#help{display:none}
  #theory p{margin:0;font-size:inherit;line-height:inherit}
  #theory button{height:auto;gap:8px;border:0;font-weight:700}
  #planetSky{inset:0;width:100%;height:100%}
@@ -1133,26 +1131,29 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #planetMid{transform:translate(-50%,-50%);white-space:nowrap}
  #planetMid svg{width:1.7em;height:1.7em;margin:0 auto .15em}
  #planetMode{position:absolute;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:26px;background:var(--navy-2)}
- #theory #planetMode button{flex:1;padding:0;height:44px;border-radius:22px;font-size:16px;color:white;background:none}
+ #theory #planetMode button{flex:1;min-width:0;padding:0;gap:6px;height:44px;border-radius:22px;font-size:16px;color:white;background:none}
  #theory #planetMode button[aria-pressed=true]{color:var(--navy);background:var(--card)}
- #planetMenu{display:grid;gap:12px;grid-template-columns:1fr 1fr}
- #theory #planetMenu button{min-width:0;padding:0 6px;border-radius:20px;font-size:17px;background:var(--card)}
- #theory #planetMenu button:hover{background:var(--soft)}
- #theory #planetMenu #planetDuet{background:var(--go)}
- #theory #planetMenu #planetDuet:hover{background:var(--go-hover)}
- #theory #planetMenu #planetQuiz{grid-column:1/-1;justify-content:flex-start;gap:18px;padding:0 20px;border-radius:24px;text-align:left;color:white;background:var(--navy-2)}
- #theory #planetMenu #planetQuiz:hover{background:var(--navy-hover)}
- #planetQuiz svg{width:50px;flex:none}
- #planetQuiz small{display:block;margin-top:5px;font-size:14px;font-weight:500;color:inherit}
- #theory:is([data-kind=wide],[data-kind=low]) #planetMenu{grid-template-columns:1fr;grid-template-rows:1fr 1fr 1.28fr;gap:10px;padding:10px;border-radius:34px;background:var(--navy)}
- #theory:is([data-kind=wide],[data-kind=low]) #planetMenu button{justify-content:flex-start;gap:18px;padding:0 24px;border-radius:24px}
- #theory[data-kind=low] #planetMenu #planetQuiz{gap:12px;padding:0 16px}
- #theory[data-kind=low] #planetQuiz svg{width:44px}
- #theory[data-kind=low] #planetQuiz small{font-size:13px}
- #theory[data-kind=wide] #planetMenu{gap:14px;padding:14px}
- #theory[data-kind=wide] #planetMenu button{font-size:19px}
- #theory[data-kind=tablet] #planetMenu #planetQuiz{position:absolute;left:50%;transform:translateX(-50%);padding:0 28px;background:var(--navy)}
- #theory[data-kind=tablet] #planetMenu #planetQuiz:hover{background:var(--navy-hover)}
+ #planetPlayText{display:block;margin-top:3px;font:500 13px/1.25 var(--font);letter-spacing:0;color:inherit}
+ #planetMenu{display:grid;grid-template-columns:1fr 1fr}
+ #theory #planetMenu button{min-width:0;padding:0 12px;border-radius:18px;font-size:14px;color:white;background:var(--navy-2);justify-content:flex-start;text-align:left;gap:12px}
+ #theory #planetMenu button:hover{background:var(--navy-hover)}
+ #theory #planetMenu #planetPlay{grid-column:1/-1;justify-content:center;gap:16px;border-radius:24px;color:var(--navy);background:var(--go)}
+ #theory #planetMenu #planetPlay:hover{background:var(--go-hover)}
+ #planetPlay>svg{width:18px;height:20px;flex:none}
+ #planetPlay>span{display:block;min-width:0;font:800 24px/1.1 var(--display);letter-spacing:-.03em}
+ .homeIcon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;color:var(--navy)}
+ #theory #planetMenu #planetQuiz{grid-column:1/-1;gap:16px;padding:0 16px;border-radius:20px}
+ #planetQuiz svg{width:44px;flex:none}
+ #planetQuiz small{display:block;margin-top:4px;font-size:13px;font-weight:500;color:inherit}
+ #theory[data-compact] #planetMenu button{padding:0 6px;gap:6px;font-size:13px}
+ #theory[data-compact] .homeIcon{width:28px;height:28px;border-radius:9px}
+ #theory:is([data-kind=wide],[data-kind=low]) #planetMenu{border-radius:30px;background:var(--navy)}
+ #theory[data-kind=wide] #planetMenu button{font-size:16px}
+ #theory[data-kind=tablet] #planetMenu button{background:var(--navy);font-size:16px}
+ #theory[data-kind=tablet] #planetMenu button:hover{background:var(--navy-hover)}
+ #theory[data-kind=tablet] #planetMenu #planetPlay{position:absolute;left:50%;transform:translateX(-50%);color:var(--navy);background:var(--go);font-size:14px}
+ #theory[data-kind=tablet] #planetMenu #planetPlay:hover{background:var(--go-hover)}
+ #theory[data-kind=tablet] #planetMenu #planetQuiz{grid-column:span 2}
  #planetBar{display:flex;justify-content:space-between;align-items:center;gap:10px}
  #theory #planetExit{height:44px;padding:0 15px;border-radius:22px;font-size:15px}
  #planetSteps{display:flex;align-items:center;gap:10px;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1190,12 +1191,13 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #planetArt{width:160mm;height:auto;margin:5mm auto;transform:none!important}
 }
 </style>
-<body><main><header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#ffd23f"/><path stroke="#17153f" stroke-width="6" d="M11 11v19M20 11v19M29 11v19"/><path stroke="#ffd23f" stroke-width="5" d="M15.5 9v13M24.5 9v13"/></svg>A vista</div><nav aria-label="Tryb ćwiczenia"><button id="moving" class="active" aria-current="page">W ruchu</button><button id="duet">Dwie ręce</button><button id="learn">Tonacje</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button></nav><div class="row"><button id="help" aria-label="Dźwięk i pomoc — jak grać?" aria-haspopup="dialog" aria-controls="guide">Dźwięk i pomoc</button><button id="focusBtn" aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div></header>
-
-<div id="practice"><div class="row heading"><h1 id="title">Czytanie w ruchu</h1><div class="row headingActions">
-<button id="panelSwitch" aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
+<body class="planet" data-mode="learn"><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
+<button id="panelSwitch" hidden aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
 <button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
-<button id="newSeq"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button></div></div>
+<button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
+<button id="newSeq" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button></header>
+
+<div id="practice" hidden>
 <div class="solo" id="soloBrief"></div>
 <div class="workspace"><aside id="panel" aria-label="Ustawienia ćwiczenia">
 <div class="gradeNote"><strong id="levelName"></strong><p id="levelHelp"></p></div>
@@ -1322,10 +1324,12 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 <div class="controls"><div class="pace"><button id="down" class="icon" aria-label="Wolniej">−</button><input id="tempo" type="range" min="20" max="160" value="60" aria-label="Tempo"><button id="up" class="icon" aria-label="Szybciej">+</button><small id="bpm"></small></div>
 <div class="row"><button id="reset" class="icon" aria-label="Od początku" title="Od początku">↶</button><button id="play">▶︎　Start</button></div>
 <button id="click" aria-pressed="true"><svg width="21" height="22" viewBox="0 0 24 24"><path d="M5 21L9 3H14L18 21ZM10 18L21 5M15 8L19 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Metronom</span></button></div></section>
-<p class="solo" id="info"></p><p class="solo">Zagraj nutę, gdy dotrze do pomarańczowej linii. Po pomyłce graj dalej w tym samym pulsie.</p></div></div></div><div hidden id="theory"><h1>Tonacje</h1>
+<p class="solo" id="info"></p><p class="solo">Zagraj nutę, gdy dotrze do pomarańczowej linii. Po pomyłce graj dalej w tym samym pulsie.</p></div></div></div><div id="theory" data-view="planet">
 <svg id="planetSky" aria-hidden="true"></svg>
 <svg id="planetArt" viewBox="-510 -510 1020 1020" aria-hidden="true"></svg>
 <div id="planetFloor"></div>
+<h1>A vista</h1>
+<button id="help" aria-label="Dźwięk i pomoc — jak grać?" aria-haspopup="dialog" aria-controls="guide"><svg class="helpSound" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.500v-11L6 8zM13 7.500q2 2.500 0 5M15.500 5q4 5 0 10"/></svg><svg class="helpMark" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.500a3 3 0 1 1 4.500 2.600Q10 11 10 12.500M10 15.500v.1"/></svg><span>Dźwięk i pomoc</span></button>
 <div id="planetBar"><button id="planetExit"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>Zakończ</button><div id="planetSteps"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b id="planetCount"></b></div></div>
 <div id="planetCard">
  <div role="status"><h2 id="planetHead" tabindex="-1"></h2><p id="planetText"></p></div>
@@ -1335,12 +1339,11 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 <div id="planetMid" aria-hidden="true"></div>
 <div id="planetKeys" role="group" aria-label="Tonacje na planecie"></div>
 <div id="planetInfo"><div role="status"><h2 id="planetName"></h2><p id="planetSigns"></p></div>
- <div id="planetMode" role="group" aria-label="Tryb tonacji"><button id="planetMajor">Dur</button><button id="planetMinor">Moll</button></div></div>
-<div id="planetMenu"><button id="planetDuet">Dwie ręce</button><button id="planetMoving">W ruchu</button><button id="planetQuiz"><span>Quiz tonacji<small>Obudź wulkan: 8 pytań</small></span></button></div>
+ <div id="planetMode" role="group" aria-label="Tryb tonacji"><button id="planetMajor">Dur</button><button id="planetMinor">Moll</button><button id="planetRandom">Losuj</button></div></div>
+<div id="planetMenu"><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="planetQuiz"><span>Quiz tonacji<small>Obudź wulkan: 8 pytań</small></span></button></div>
 </div>
 <div id="mazeApp" hidden>
  <div class="mz-intro">
-  <h1>Labirynt</h1>
   <p>Podążaj za linią od góry. Obróć planszę, by przeczytać ją od drugiego końca.</p>
  </div>
  <div class="mz-work">
@@ -1402,7 +1405,6 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 </div>
 <div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
  <div class="nt-intro">
-  <div><p class="nt-eyebrow">Czytanie nut krok po kroku</p><h1>Poznaj nuty</h1></div>
   <p class="nt-intro-copy">Przyjrzyj się nutce, wybierz jej nazwę i ucz się we własnym tempie. Tu nie ma zegara ani punktów karnych.</p>
  </div>
  <div class="nt-workspace" id="ntWorkspace">
@@ -1555,7 +1557,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
      <div id="ntPlay" class="nt-play">
       <div class="nt-progress-head"><span id="ntProgressLabel" class="nt-progress-label">Nuta 1 z 10</span><button id="ntEndRound" class="nt-end-round" type="button" hidden>Zakończ rundę</button></div>
       <div id="ntProgress" class="nt-progress" role="progressbar" aria-label="Postęp rundy" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="ntProgressFill" class="nt-progress-fill"></div></div>
-      <h1 id="ntPrompt" class="nt-prompt"><span id="ntPromptBadge" class="nt-prompt-badge" aria-hidden="true" hidden></span>Jak nazywa się ta nuta?</h1>
+      <h2 id="ntPrompt" class="nt-prompt"><span id="ntPromptBadge" class="nt-prompt-badge" aria-hidden="true" hidden></span>Jak nazywa się ta nuta?</h2>
       <div class="nt-staff-wrap"><svg id="ntStaff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 304" role="img" aria-label="Pięciolinia z jedną nutą"></svg></div>
       <div id="ntAnswers" class="nt-answers" data-view="tiles" role="group" aria-labelledby="ntPrompt"></div>
       <div class="nt-actions">
@@ -1626,7 +1628,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
     <a target="_blank" rel="noopener noreferrer" href="https://github.com/Tonejs/audio/tree/efd8296360f9526e379bfbe5c1698ff54d6a1d34/salamander">Źródło Tonejs/audio</a>
    </div>
   </div>
-  <h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
+  <h2>Jak grać?</h2><p>Aplikacja otwiera się na ekranie startowym z planetą. Wybierz tonację i naciśnij „Graj” albo kafelek trybu; „Losuj” bierze tonacje z Twojej puli. Przycisk z planetą na górnym pasku oraz „Wstecz” wracają na ekran startowy.</p><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. W trybie „W ruchu” przycisk z czterema narożnikami na górnym pasku włącza tryb skupienia i ukrywa ustawienia.</p><p>W trybie „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
 <p>W trybie „Dwie ręce” proponowane tempo przywrócisz przyciskiem „Przywróć” w oknie „Więcej”. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
 <p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. W klasach I–IV uwzględnia odpowiednio do 1, 2, 3 lub 4 znaków, a w V i VI do 5 znaków. Pulę możesz później zmienić.</p>
 <p>W „Zapisie i odsłuchu” możesz włączyć znaki ostrzegawcze i przygaszenie wyciszonej ręki. Aby ćwiczyć czytanie z wyprzedzeniem, włącz ukrywanie nut. W połowie taktu spójrz już na następny. Po zatrzymaniu odsłuchu zobaczysz cały zapis.</p>
@@ -5809,6 +5811,16 @@ const Duet=(()=>{
    quizOn=false;solved=true;quizReturn=null
    $('randomize').checked=false;persist()
  }
+ // „Losuj” on the home screen. The pool is private, so the draw happens here.
+ function randomPractice(target){
+   if(!$('randomize').checked){
+     $('randomize').checked=true;persist()
+     // Newly switched on: „Dwie ręce” draws new notes, even if the old key is in the pool.
+     if(target==='duet')config=null
+   }
+   return pick([...pool])
+ }
+ const poolSize=()=>pool.size
  let quizReturn=null,printSuggested=false
  let pool=new Set([7,22,6,21,8,23]),quizOn=false,solved=true,choices=[],mistakes=new Set(),hints=0,config,stand=false
  let remaining=0,deadline=0,clock=null,afterDrawer=false
@@ -6498,7 +6510,7 @@ const Duet=(()=>{
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab==='duet'?'listen':'play').click()}
    })
  }
- return {init,setMix,singlePractice,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay}
+ return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay}
 })()
 
 </script>
@@ -6739,7 +6751,7 @@ function trimHistory(first){
  }
  if(drop)notes.splice(0,drop)
 }
-let tab='moving',k,bass,m,l,mixed,g,width,edge,custom=null,movingConfig,scoreData
+let tab='learn',k,bass,m,l,mixed,g,width,edge,custom=null,movingConfig,scoreData
 const params=['key','clef','level','duration','tempo','mode','size','gap','type','meter','manual','style','bars','pieceMeter','pieceRhythm','gapMode','texture','release','seconds','songTempo','handMode','dialogueKind']
 const pref='avista-v2'
 const forms=['harmonic','mixed','natural','melodic']
@@ -7109,32 +7121,82 @@ commonSettings.map($).forEach(e=>e.onchange=()=>{
  if(['level','style'].includes(e.id))Duet.defaultTempo()
  if(e.id==='level'&&tab==='moving'){custom=null;$('manual').value='0'}
  if(['clef','key','level','manual'].includes(e.id))changeRange(false,e.id==='clef'||(!val('manual')&&['level','key'].includes(e.id)))
+ // A key picked by hand in „W ruchu” ends drawing from the pool.
+ if(e.id==='key'&&tab==='moving')Duet.singlePractice()
  if(e.id==='duration'){reset();save()}else prepare()
 })
-const tabButtons={moving:'moving',duet:'duet',learn:'learn',notesTab:'notes',mazeTab:'maze'}
+// Modes opened from the planet. „Graj” repeats the last playing mode.
+const homeKey='avista-home-v1',topBar=document.querySelector('header')
+let homeMode='duet',homeOpener=null
+try{if(localStorage.getItem(homeKey)==='moving')homeMode='moving'}catch{}
+// The second of two quick taps must not hit a button of the next screen.
+let calmUntil=0,lastPointer=''
+const calmScreen=()=>{calmUntil=performance.now()+400}
+window.addEventListener('pointerdown',e=>{lastPointer=e.pointerType;delete document.body.dataset.keys},true)
+window.addEventListener('keydown',()=>{document.body.dataset.keys=''},true)
+window.addEventListener('click',e=>{
+ // Keyboard and element.click() report no click count and always work.
+ if(performance.now()>=calmUntil||!e.detail||lastPointer==='mouse'&&e.detail<2)return
+ e.preventDefault();e.stopImmediatePropagation()
+},true)
+// One „Dźwięk i pomoc” button: on the sky of the home screen or in the top bar.
+const phoneUpright=matchMedia('(orientation:portrait) and (max-width:599px)')
+function placeHelp(){
+ const help=$('help'),parent=tab==='learn'?$('theory'):topBar
+ const next=tab==='learn'?$('planetBar'):tab==='moving'&&phoneUpright.matches?$('focusBtn'):null
+ if(help.parentNode===parent&&help.nextElementSibling===next)return
+ const focused=document.activeElement===help
+ parent.insertBefore(help,next)
+ if(focused)help.focus({preventScroll:true})
+}
+// When the top bar is too narrow, give up one thing at a time.
+function fitBar(){
+ topBar.classList.remove('fit1','fit2','fit3','fit4')
+ if(tab==='learn')return
+ const brief=$('pieceBrief')
+ const tight=()=>topBar.scrollWidth>topBar.clientWidth||brief.scrollWidth>brief.clientWidth
+ for(let i=1;i<4&&tight();i++)topBar.classList.add('fit'+i)
+ const settings=$('panelSwitch')
+ if(tab==='moving'&&(topBar.scrollWidth>topBar.clientWidth||settings.scrollWidth>settings.clientWidth))topBar.classList.add('fit4')
+}
 function switchTo(t){
  if(t===tab)return
+ const from=tab
  if(tab==='notes')window.PoznajNuty?.leave()
  if(tab==='maze')window.Labirynt?.leave()
  pause();Duet.leave();document.body.classList.remove('focus');$('focusBtn').setAttribute('aria-pressed','false');tab=t
+ document.body.dataset.mode=t
  document.body.classList.toggle('both',t==='duet')
  document.body.classList.toggle('planet',t==='learn')
  $('practice').hidden=t==='learn'||t==='notes'||t==='maze';$('theory').hidden=t!=='learn';$('noteApp').hidden=t!=='notes'
  $('focusBtn').hidden=t!=='moving'
+ $('panelSwitch').hidden=$('newSeq').hidden=t!=='moving'&&t!=='duet'
  $('mazeApp').hidden=t!=='maze'
- for(const [id,mode] of Object.entries(tabButtons)){
-  const on=mode===t
-  $(id).classList.toggle('active',on);$(id).setAttribute('aria-current',on?'page':'false')
+ if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':'Labirynt'
+ placeHelp()
+ if(t==='duet'||t==='moving'){
+  homeMode=t
+  try{localStorage.setItem(homeKey,t)}catch{}
  }
- $('title').textContent=t==='moving'?'Czytanie w ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':'Tonacje'
- if(t==='maze'){window.Labirynt?.enter();return}
- if(t==='notes'){window.PoznajNuty?.enter();window.syncChoices?.();return}
- if(t==='learn')window.Tonacje.enter()
- else prepare(true)
- window.syncChoices?.()
+ calmScreen()
+ window.scrollTo(0,0)
+ if(t==='maze')window.Labirynt?.enter()
+ else if(t==='notes'){window.PoznajNuty?.enter();window.syncChoices?.()}
+ else{
+  // Coming back from a playing mode, the planet shows what was played.
+  if(t==='learn')window.Tonacje.enter(from==='duet'||from==='moving')
+  else prepare(true)
+  window.syncChoices?.()
+ }
+ fitBar()
+ if(t==='learn')homeOpener?.focus({preventScroll:true})
+ else $('title').focus({preventScroll:true})
 }
-for(const [id,mode] of Object.entries(tabButtons))$(id).onclick=()=>switchTo(mode)
-$('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));layout()}
+function openMode(t,opener){homeOpener=opener;switchTo(t)}
+$('learn').onclick=()=>switchTo('learn')
+$('notesTab').onclick=()=>openMode('notes',$('notesTab'))
+$('mazeTab').onclick=()=>openMode('maze',$('mazeTab'))
+$('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));fitBar();layout()}
 function openGuide(opener){
  const guide=$('guide')
  window.Labirynt?.stopPlayback()
@@ -7156,7 +7218,9 @@ window.addEventListener('pageshow',syncScreenLock)
 window.addEventListener('pagehide',hidePlayback)
 Duet.init();changeRange(true);prepare();tempo(0);zoom()
 new ResizeObserver(layout).observe(svg)
-window.addEventListener('resize',()=>{if(tab==='duet')Duet.render()})
+window.addEventListener('resize',()=>{if(tab==='duet')Duet.render();placeHelp();fitBar()})
+new MutationObserver(fitBar).observe($('pieceBrief'),{childList:true,subtree:true,characterData:true})
+document.fonts?.ready.then(fitBar)
 
 </script>
 <!-- controls.js -->
@@ -7362,6 +7426,16 @@ const PLANET=[
 const PLANET_WAVE='<path d="M-13 0q6.5-7 13 0t13 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55" stroke-linecap="round"/>' // miejsca 7, 8, 9: 4 fale, obrót i*30 + (-9, -3, 3, 9), r=318
 const PLANET_ERUPTION='<path d="M-14-84C-20-135-60-150-78-140M14-84C20-135 60-150 78-140M-6-84C-8-145-26-168-44-164M6-84C8-145 26-168 44-164M0-84V-168" fill="none" stroke="#ff6b4a" stroke-width="9" stroke-linecap="round"/><g fill="#ffd23f"><circle cx="-78" cy="-136" r="8"/><circle cx="78" cy="-136" r="8"/><circle cx="-46" cy="-162" r="9"/><circle cx="46" cy="-162" r="9"/><circle cx="0" cy="-172" r="10"/></g>' // układ współrzędnych jak land w miejscu 6, rysowane pod nim
 const PLANET_QUIZ_SKY='#c5c2f4',PLANET_END_SKY='#ffb199'
+// Ikony ekranu startowego i paska (z zaakceptowanej makiety).
+const HOME_ICONS={
+ move:'<path d="M2 6h9M2 10h12M2 14h9M13 6l4 4-4 4"/>',
+ two:'<path d="M3 4h14v12H3zM7.700 4v7M12.300 4v7"/>',
+ note:'<path d="M8 15V4l8-1.500v10"/><ellipse cx="5.800" cy="15" rx="2.400" ry="2"/><ellipse cx="13.800" cy="12.700" rx="2.400" ry="2"/>',
+ maze:'<path d="M3 3h14v14H7M3 3v14M7 7h6v6H7V9.500"/>'
+}
+const HOME_TILE={move:'#62cbf3',two:'#ffd23f',note:'#ff8fb1',maze:'#5fd9a0'}
+const HOME_DICE='<rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="6.800" cy="6.800" r="1.600"/><circle cx="13.200" cy="6.800" r="1.600"/><circle cx="10" cy="10" r="1.600"/><circle cx="6.800" cy="13.200" r="1.600"/><circle cx="13.200" cy="13.200" r="1.600"/></g>'
+const HOME_PLANET='<circle r="8" fill="#17153f"/><path d="M-10.500 0A10.500 10.500 0 0 1 0-10.500" stroke="#3dae74"/><path d="M0-10.500A10.500 10.500 0 0 1 10.500 0" stroke="#8a93d6"/><path d="M10.500 0A10.500 10.500 0 0 1 0 10.500" stroke="#2a7be0"/><path d="M0 10.500A10.500 10.500 0 0 1-10.500 0" stroke="#ffb84d"/>'
 // Wycinek skorupy dla miejsca i (z zakładką 0,3 stopnia, żeby nie było szpar).
 const planetArc=i=>{
  const p=(r,d)=>{const a=(i*30+d-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}
@@ -7401,7 +7475,7 @@ const Planet=(()=>{
  return {places,create}
 })()
 
-// Zakładka „Tonacje”: planeta i quiz.
+// Ekran startowy: planeta, przejście do trybów i quiz tonacji.
 window.Tonacje=(()=>{
  const root=$('theory'),art=$('planetArt'),drawing=Planet.create(art)
  const sun='<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
@@ -7410,7 +7484,11 @@ window.Tonacje=(()=>{
  const start='<svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 .8L12 7L1 13.2Z"/></svg>'
  $('planetMajor').insertAdjacentHTML('afterbegin',icon(sun))
  $('planetMinor').insertAdjacentHTML('afterbegin',icon(moon))
- for(const id of ['planetDuet','planetMoving'])$(id).insertAdjacentHTML('afterbegin',start)
+ $('planetPlay').insertAdjacentHTML('afterbegin',start)
+ $('planetRandom').insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">'+HOME_DICE+'</svg>')
+ for(const [id,name] of [['moving','move'],['duet','two'],['notesTab','note'],['mazeTab','maze']])
+  $(id).insertAdjacentHTML('afterbegin','<span class="homeIcon" style="background:'+HOME_TILE[name]+'"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOME_ICONS[name]+'</svg></span>')
+ $('learnIcon').innerHTML=HOME_PLANET
  $('planetQuiz').insertAdjacentHTML('afterbegin','<svg viewBox="-82 -142 164 156" aria-hidden="true">'+PLANET[6].land+'</svg>')
 
  // Miejsce na planecie i tryb wyznaczają indeks tonacji z #key.
@@ -7430,8 +7508,9 @@ window.Tonacje=(()=>{
   return f===-1?'Jeden bemol w tonacji durowej to zawsze '+name+'.':'Przedostatni bemol to '+list[-f-2]+', więc to '+name+'.'
  }
 
- // Stan żyje do zamknięcia aplikacji. Nie czytamy #key: w quizie „Dwóch rąk” zdradziłby odpowiedź.
- let view='planet',place=0,minor=false,turn=0,quiz=null
+ // Stan żyje do zamknięcia aplikacji. Przy starcie i po grze sync() czyta #randomize i #key.
+ // To nie zdradza odpowiedzi w „Rozpoznaj tonację”: ten quiz losuje z puli i nie zmienia #key.
+ let view='planet',place=0,minor=false,random=false,turn=0,quiz=null
  const angle=()=>quiz?quiz.top:place
  // Obrót narasta bez zawijania, dlatego przejście zawsze biegnie krótszą drogą.
  function rotate(){turn+=((-30*angle()-turn)%360+540)%360-180}
@@ -7457,7 +7536,7 @@ window.Tonacje=(()=>{
   let list
   do list=draw();while(!fair(list))
   quiz={list,at:0,top:0,found:[],first:0}
-  ask();$('planetHead').focus()
+  ask();$('planetHead').focus();calmScreen()
  }
  function ask(){
   Object.assign(quiz,{bass:Math.random()<.5,wrong:[],solved:false,won:false})
@@ -7480,7 +7559,7 @@ window.Tonacje=(()=>{
   render()
  }
  function closeQuiz(){
-  quiz=null;view='planet';render();$('planetQuiz').focus()
+  quiz=null;view='planet';render();$('planetQuiz').focus();calmScreen()
  }
  // Drugie z szybkich stuknięć może trafić w inny przycisk, dlatego karta chwilę po zmianie nie reaguje.
  let ready=0
@@ -7500,28 +7579,48 @@ window.Tonacje=(()=>{
  })
 
  function select(i,button){
-  if(i===place)return
+  if(i===place&&!random)return
   const way=(i-place+12)%12<6?1:-1,focused=document.activeElement===button
-  place=i;render()
+  place=i;random=false;render()
   // Na telefonie wybrana litera znika, więc fokus idzie dalej w kierunku obrotu.
   if(focused&&button.classList.contains('away'))letters[step(i,way)].focus({preventScroll:true})
  }
- for(const [id,value] of [['planetMajor',false],['planetMinor',true]])$(id).onclick=()=>{minor=value;render()}
- for(const [id,target] of [['planetDuet','duet'],['planetMoving','moving']])$(id).onclick=()=>{
-  $('key').value=keyAt(place,minor)
-  if(target==='duet')Duet.singlePractice()
-  changeRange()
-  switchTo(target)
+ for(const [id,value] of [['planetMajor',false],['planetMinor',true]])$(id).onclick=()=>{minor=value;random=false;render()}
+ $('planetRandom').onclick=()=>{random=true;minor=false;render()}
+ // Gra się to, co widać na planecie.
+ function play(target,opener){
+  if(random){
+   const v=Duet.randomPractice(target)
+   if(target==='moving'){$('key').value=v;changeRange(false,!val('manual'))}
+  }else{
+   $('key').value=keyAt(place,minor)
+   Duet.singlePractice()
+   changeRange(false,!val('manual'))
+  }
+  openMode(target,opener)
+ }
+ $('planetPlay').onclick=()=>play(homeMode,$('planetPlay'))
+ for(const id of ['moving','duet'])$(id).onclick=()=>play(id,$(id))
+ function sync(){
+  random=$('randomize').checked
+  if(random){minor=false;return}
+  const v=val('key')
+  place=placeOf(v);minor=scale(v).minor
+ }
+ function playText(){
+  const grade=Studio.grade[val('level')].label.replace('Klasa','klasa'),bars=val('bars')
+  const rest=random?'z puli':homeMode==='duet'?bars+(bars===4?' takty':' taktów'):'klucz '+($('clef').selectedIndex?'basowy':'wiolinowy')
+  setText('planetPlayText',(homeMode==='duet'?'Dwie ręce':'W ruchu')+', '+grade+', '+rest)
  }
 
  const flag=(el,name,on)=>on?el.setAttribute(name,'true'):el.removeAttribute(name)
  const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
  function render(){
   const v=quiz&&view==='quiz'?quiz.list[quiz.at]:keyAt(place,minor),k=scale(v),solved=view==='quiz'&&quiz.solved
-  const mode=view==='quiz'?k.minor:minor,open=view==='planet'||solved
+  const mode=view==='quiz'?k.minor:minor,open=view==='planet'||solved,roulette=view==='planet'&&random
   root.dataset.view=view
   root.dataset.sky=open&&k.minor?'night':'day'
-  document.documentElement.style.setProperty('--sky',open?PLANET[placeOf(v)][k.minor?'night':'day']:view==='end'?PLANET_END_SKY:PLANET_QUIZ_SKY)
+  document.documentElement.style.setProperty('--sky',roulette?PLANET_QUIZ_SKY:open?PLANET[placeOf(v)][k.minor?'night':'day']:view==='end'?PLANET_END_SKY:PLANET_QUIZ_SKY)
   drawing.paint(view==='planet'?{night:minor,lamps:minor}:
    {open:view==='end'?[...quiz.found,6]:solved?[...quiz.found,quiz.top]:quiz.found,back:true,night:solved&&k.minor,burst:view==='end'})
   $('planetInfo').hidden=$('planetMenu').hidden=view!=='planet'
@@ -7533,15 +7632,18 @@ window.Tonacje=(()=>{
    b.textContent=tonic(keyAt(i,mode))
    b.setAttribute('aria-label',name.name+(missed?', to nie ta':''))
    b.classList.toggle('miss',missed)
-   flag(b,'aria-current',i===(view==='planet'?place:solved?quiz.top:-1))
+   flag(b,'aria-current',i===(view==='planet'?(random?-1:place):solved?quiz.top:-1))
    flag(b,'aria-disabled',solved)
   })
   if(view==='planet'){
-   setText('planetName',k.name)
-   if($('planetSigns').textContent!==describe(k.f))
-    $('planetSigns').innerHTML='<span>'+describe(k.f).replace(': ',':</span> <span>')+'</span>'
-   $('planetMajor').setAttribute('aria-pressed',String(!minor))
-   $('planetMinor').setAttribute('aria-pressed',String(minor))
+   setText('planetName',random?'Losowa':k.name)
+   const n=Duet.poolSize(),signsText=random?'z '+n+(n===1?' wybranej':' wybranych')+' tonacji':describe(k.f)
+   if($('planetSigns').textContent!==signsText)
+    $('planetSigns').innerHTML='<span>'+signsText.replace(/: /,':</span> <span>')+'</span>'
+   $('planetMajor').setAttribute('aria-pressed',String(!random&&!minor))
+   $('planetMinor').setAttribute('aria-pressed',String(!random&&minor))
+   $('planetRandom').setAttribute('aria-pressed',String(random))
+   playText()
   }else card(v,k,solved)
   rotate();layout()
  }
@@ -7568,82 +7670,95 @@ window.Tonacje=(()=>{
  }
 
  // Wymiary z makiety przeliczone na inne okna. y liczymy od góry okna.
- function measure(W,H,top){
-  const across=matchMedia('(orientation:landscape)').matches,planet=view==='planet',room=H-top
+ function measure(W,H){
+  const across=matchMedia('(orientation:landscape)').matches,planet=view==='planet'
   const kind=across?(H<=520?'low':'wide'):W<600?'phone':'tablet'
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-  let k,s,r,cx=W/2,cy,L,info,menu,bar,cardY,cardH
+  let k,s,r,cx=W/2,cy,L,info,menu,bar,cardY,cardH,logo,help
   if(kind==='phone'){
    k=W/390
+   // t: od okna 640 do 844 px wysokości.
+   const t=clamp((H-640)/204,0,1)
+   logo={x:18,y:36,size:20};help={right:18,top:14}
    if(planet){
-    const u=clamp(k,1,1.2)
-    s=Math.max(.78*k,Math.min(k,(room-345*u)/175))
-    const disc=Math.max(top+175*s+4,Math.min(top+240*s,H-345*u))
+    const u=clamp(k,1,1.2),th=54+10*t,gap=8+2*t,gh=66+14*t
+    const h=gh+3*(th+gap),under=(155+15*t)*u
+    s=Math.min(k,1.2)
+    const disc=Math.max(92,H-26-34*t-h-under)
     cy=disc+301*s;r=284*s;L=clamp(50*s,46,60)
-    info={name:disc+38*u,size:clamp(36*k,28,43),signs:disc+75*u,wide:r-L-20,text:15,mode:disc+97*u,span:216}
-    const w=Math.min(W-36,460)
-    menu={x:cx-w/2,y:disc+169*u,w,h:160,rows:'64px 84px'}
+    info={name:disc+(32+6*t)*u,size:clamp(36*k,28,43),signs:disc+(71+4*t)*u,wide:r-L-20,text:15,mode:disc+97*u,span:Math.min(281*u,W-40)}
+    const w=Math.min(W-(W<380?24:36),460)
+    menu={x:cx-w/2,y:disc+under,w,h,gap,rows:[gh,th,th,th]}
    }else{
     const w=Math.min(W-24,480)
-    bar={x:cx-w/2,y:top+10,w};cardY=top+64;cardH=197
-    const under=cardY+cardH
-    s=Math.max(.366,Math.min(.42*k,(H-under)/741))
+    bar={x:cx-w/2,y:10+14*t,w};cardY=bar.y+54;cardH=197
+    const below=cardY+cardH
+    s=Math.max(.366,Math.min(.42*k,(H-below)/741))
     r=240.5*s;L=clamp(110*s,44,56)
-    cy=Math.max(under+301*s+10,Math.min(under+476*s,H-8-r-L/2))
+    cy=Math.max(below+301*s+10,Math.min(below+476*s+55*t,H-8-r-L/2))
    }
   }else if(kind==='tablet'){
+   logo={x:32,y:49,size:28};help={right:31,top:27}
    if(planet){
-    k=clamp(Math.min(W/820,room/1095),.73,1.35)
+    k=clamp(Math.min(W/820,H/1095),.73,1.35)
     s=.86*k;r=216*k;L=Math.max(46,54*k)
-    cy=top+427*k+Math.max(0,room-1095*k)*.4
-    info={name:cy-102*k,size:48*k,signs:cy-61*k,wide:320*k,text:clamp(17*k,15,20),mode:cy-32*k,span:216*clamp(k,.85,1.1)}
-    const y=Math.max(cy+40*k,info.mode+60),w=292*k
-    menu={x:cx-w/2,y,w,h:Math.max(48,60*k),font:clamp(17*k,14,20),quiz:{y:cy+464*k-y,w:Math.max(300,380*k),h:Math.max(84,100*k)}}
+    cy=466*k+Math.max(0,H-1095*k)*.4
+    info={name:cy-112*k,size:48*k,signs:cy-71*k,wide:320*k,text:clamp(17*k,15,20),mode:cy-44*k,span:290*clamp(k,.85,1.1)}
+    const th=Math.max(56,78*k),gap=Math.max(8,12*k),w=Math.min(700*k,W-32),h=2*th+gap
+    const y=Math.max(cy+320*k,Math.min(cy+456*k,H-h-12))
+    menu={x:cx-w/2,y,w,h,gap,rows:[th,th],play:{top:cy+32*k-y,width:286*k,height:Math.max(64,86*k)}}
    }else{
     const w=Math.min(W-48,480)
-    bar={x:cx-w/2,y:top+22,w};cardY=top+78;cardH=202
-    const under=cardY+cardH
-    s=Math.max(.42,Math.min(W/1000,(H-under)/995))
-    r=251*s;L=clamp(66*s,46,64);cy=under+474*s
+    bar={x:cx-w/2,y:22,w};cardY=78;cardH=202
+    const below=cardY+cardH
+    s=Math.max(.42,Math.min(W/976,(H-below)/995))
+    r=251*s;L=clamp(66*s,46,64);cy=below+487.5*s
    }
   }else if(kind==='wide'){
+   // Quiz zostaje tam, gdzie był pod nagłówkiem wysokości 85 px; planeta startowa liczy się od góry okna.
+   const top=planet?0:85,room=H-top
    k=clamp(Math.min(room/715,W/1280),.72,1.6)
-   cx=.328*W;cy=top+Math.max(361*k+(room-715*k)/2,room/2)
-   s=.74*k;r=186*k;L=Math.max(46,52*k)
-   const x=.625*W,w=Math.min(.328*W,planet?560:480)
+   logo={x:36,y:49,size:28};help={right:37,top:27}
+   cy=top+Math.max(361*k+(room-715*k)/2,room/2)
    if(planet){
-    info={name:cy-58*k,size:40*k,signs:cy-21*k,wide:270*k,text:clamp(16*k,14,20),mode:cy+5*k,span:Math.min(216,240*k)}
-    const h=332*clamp(k,.9,1.25)
-    menu={x,y:cy-14*k-h/2,w,h}
+    cx=.3203*W;cy+=21*k
+    s=.78*k;r=196*k;L=Math.max(46,52*k)
+    info={name:cy-61*k,size:40*k,signs:cy-25*k,wide:270*k,text:clamp(16*k,14,20),mode:cy+7*k,span:clamp(290*k,250,300)}
+    const c=clamp(k,.9,1.25),gap=12*c,pad=16*c,rows=[100*c,76*c,76*c,84*c]
+    const h=rows.reduce((a,b)=>a+b)+3*gap+2*pad
+    menu={x:.6172*W,y:Math.max(80,cy-12*k-h/2),w:Math.min(.3375*W,560),h,gap,pad,rows}
    }else{
+    cx=.328*W;s=.74*k;r=186*k;L=Math.max(46,52*k)
+    const x=.625*W,w=Math.min(.328*W,480)
     bar={x,y:Math.max(top+12,cy-93*Math.min(k,1)-133),w};cardY=bar.y+58;cardH=207
     // Wybuch sięga wyżej niż krajobrazy.
     if(view==='end')s*=.94
    }
   }else{
+   logo={x:19,y:34,size:19};help={right:16,top:12}
    if(planet){
-    k=clamp(Math.min(room/337,W/844),.9,1.2)
+    k=clamp(Math.min(H/337,W/844),.9,1.2)
     s=.8*k;r=227*k;L=46;cx=.2547*W
-    const disc=Math.min(top+.4807*room,H-60-76*k)
+    const disc=Math.min(.5*H,H-60-76*k)
     cy=disc+301*s
-    info={name:disc+20*k,size:30*k,signs:disc+52*k,wide:r-L-6,text:14,mode:disc+76*k,span:Math.min(216,.38*W)}
-    const x=.5213*W,h=Math.min(256,room-12)
-    menu={x,y:Math.max(top+6,top+.455*room-h/2),w:W-16-x,h}
+    info={name:disc+20*k,size:30*k,signs:disc+56*k,wide:r-L-6,text:14,mode:disc+84*k,span:Math.min(265,.38*W)}
+    const x=Math.max(.5213*W,280),th=clamp((H-188)/3,44,58),rows=[72,th,th,th]
+    menu={x,y:68,w:W-16-x,h:72+3*th+3*8+2*10,gap:8,pad:10,rows}
    }else{
-    r=clamp(94*room/337,88,125);s=.4*r/94;L=44
-    cx=Math.max(.243*W,r+L/2+10);cy=H-16-r-L/2
+    r=clamp(98*H/390,88,125);s=.42*r/98;L=44
+    cx=Math.max(.243*W,r+L/2+10);cy=Math.max(r+L/2+8,Math.min(.523*H,H-r-L/2-8))
     const x=Math.max(.4976*W,cx+r+L/2+12)
-    bar={x,y:top+8,w:Math.min(W-16-x,480)};cardY=top+62;cardH=188
+    bar={x,y:8,w:Math.min(W-16-x,480)};cardY=62;cardH=188
    }
   }
-  const bottom=planet?menu.y+(menu.quiz?menu.quiz.y+menu.quiz.h:menu.h)+16:Math.max(cy+r+L/2,cardY+cardH)+8
-  return {kind,W,H,top,k,s,r,cx,cy,L,info,menu,bar,cardY,cardH,height:Math.max(Math.floor(room),bottom-top)}
+  const bottom=planet?menu.y+menu.h+(kind==='low'?4:kind==='tablet'?12:16):Math.max(cy+r+L/2,cardY+cardH)+8
+  return {kind,W,H,k,s,r,cx,cy,L,info,menu,bar,cardY,cardH,logo,help,height:Math.max(Math.floor(H),bottom)}
  }
  const put=(el,box)=>{for(const [name,value] of Object.entries(box))el.style[name]=typeof value==='number'?value+'px':value}
  function layout(){
   if(root.hidden)return
-  const g=measure(root.clientWidth,innerHeight,root.getBoundingClientRect().top+scrollY)
-  const planet=view==='planet',low=y=>y-g.top,cy=low(g.cy)
+  const g=measure(root.clientWidth,innerHeight)
+  const planet=view==='planet',cy=g.cy
   root.dataset.kind=g.kind
   put(root,{height:g.height})
   put(art,{transform:'translate('+g.cx+'px,'+cy+'px) rotate('+turn+'deg) scale('+g.s+')'})
@@ -7651,18 +7766,22 @@ window.Tonacje=(()=>{
   put($('planetFloor'),{top:cy,height:Math.max(0,g.height-cy)})
   placeLetters(g,cy)
   if(planet){
+   put(root.querySelector('h1'),{left:g.logo.x,top:g.logo.y,fontSize:g.logo.size})
+   put($('help'),g.help)
    const {name,size,signs:line,wide,text,mode,span}=g.info
-   put($('planetInfo'),{left:g.cx,top:low(name)})
+   put($('planetInfo'),{left:g.cx,top:name})
    put($('planetName'),{fontSize:size})
    put($('planetSigns'),{top:line-name,maxWidth:wide,fontSize:text,lineHeight:text+2})
    put($('planetMode'),{top:mode-name,width:span})
-   const {x,y,w,h,rows='',font='',quiz:button}=g.menu
-   put($('planetMenu'),{left:x,top:low(y),width:w,height:h,gridTemplateRows:rows})
-   for(const id of ['planetDuet','planetMoving'])put($(id),{fontSize:font})
-   put($('planetQuiz'),button?{top:button.y,width:button.w,height:button.h}:{top:'',width:'',height:''})
+   const {x,y,w,h,gap,pad=0,rows,play}=g.menu
+   put($('planetMenu'),{left:x,top:y,width:w,height:h,gap,padding:pad,gridTemplateRows:rows.map(v=>v+'px').join(' '),gridTemplateColumns:g.kind==='tablet'?'repeat(3,minmax(0,1fr))':'repeat(2,minmax(0,1fr))'})
+   put($('planetPlay'),play||{top:'',width:'',height:''})
+   // Wąskie kafelki: mniejsze ikony i odstępy.
+   root.toggleAttribute('data-compact',g.kind!=='tablet'&&(w-2*pad-gap)/2<150)
   }else{
-   put($('planetBar'),{left:g.bar.x,top:low(g.bar.y),width:g.bar.w})
-   put($('planetCard'),{left:g.bar.x,top:low(g.cardY),width:g.bar.w,minHeight:view==='quiz'?g.cardH:''})
+   put(root.querySelector('h1'),{left:'',top:'',fontSize:''})
+   put($('planetBar'),{left:g.bar.x,top:g.bar.y,width:g.bar.w})
+   put($('planetCard'),{left:g.bar.x,top:g.cardY,width:g.bar.w,minHeight:view==='quiz'?g.cardH:''})
    $('planetCard').style.setProperty('--inner',g.bar.w-32+'px')
    put($('planetMid'),{left:g.cx,top:cy,fontSize:10+34*g.s})
   }
@@ -7686,8 +7805,9 @@ window.Tonacje=(()=>{
    if(clear){
     // Przezroczysty przycisk nad rysunkiem: nad literą sąsiada, do krawędzi okna.
     const right=place===5,end=right?Math.min(g.menu.x>g.cx?g.menu.x:g.W,g.cx+235*g.s):Math.max(0,g.cx-235*g.s)
-    const inner=g.cx+(right?1:-1)*100*g.s,y=cy-405*g.s,bottom=cy-g.r*Math.cos(Math.PI/6)-g.L/2-7
-    put(b,{left:0,top:0,width:Math.abs(end-inner),height:bottom-Math.max(0,y),fontSize:16,transform:'translate('+Math.min(inner,end)+'px,'+Math.max(0,y)+'px)'})
+    // Górna krawędź zostaje pod „Dźwięk i pomoc”.
+    const inner=g.cx+(right?1:-1)*100*g.s,y=Math.max(g.help.top+48,cy-405*g.s),bottom=cy-g.r*Math.cos(Math.PI/6)-g.L/2-7
+    put(b,{left:0,top:0,width:Math.abs(end-inner),height:bottom-y,fontSize:16,transform:'translate('+Math.min(inner,end)+'px,'+y+'px)'})
     return
    }
    put(b,{left:-g.L/2,top:-g.L/2,width:g.L,height:g.L,fontSize:g.L*[.36,.33,.26][b.textContent.length-1],
@@ -7699,10 +7819,10 @@ window.Tonacje=(()=>{
   let s=''
   if(view==='planet'){
    const [x,y,r,...clouds]={
-    phone:[W-68*k,61*k,42*k,[55*k,22*k,67*k,1],[190*k,29*k,42*k,.75]],
-    tablet:[W-96*k,85*k,66*k,[.127*W,47*k,108*k,1],[.105*W,848*k,92*k,.8],[.902*W,848*k,100*k,.8]],
-    wide:[.906*W,75*k,60*k,[.067*W,68*k,92*k,1],[.7*W,48*k,75*k,.8],[.89*W,.866*height,100*k,.8]],
-    low:[.45*W,43,30,[.046*W,25,50,1],[.161*W,10,33,.75]]
+    phone:[W-68*k,129*k,42*k,[60*k,88*k,67*k,1],[190*k,73*k,42*k,.75]],
+    tablet:[W-100*k,188*k,66*k,[.127*W,145*k,108*k,1],[.105*W,875*k,92*k,.8],[.902*W,866*k,100*k,.8]],
+    wide:[.75*W,120*k,60*k,[.065*W,144*k,92*k,1],[.57*W,91*k,75*k,.8],[.92*W,.866*height,100*k,.8]],
+    low:[.44*W,67,30,[.051*W,72,50,1],[.197*W,63,33,.75]]
    }[kind]
    if(minor){
     const deep=kind==='phone'?.42:1
@@ -7714,7 +7834,7 @@ window.Tonacje=(()=>{
   $('planetSky').innerHTML='<g fill="#ffffff">'+s+'</g>'
  }
 
- // Zmiana rozmiaru okna i wejście do zakładki przestawiają widok od razu, bez animacji.
+ // Zmiana rozmiaru okna i wejście na ekran startowy przestawiają widok od razu, bez animacji.
  function settle(draw){
   document.body.classList.add('planetStill')
   draw();void root.offsetWidth
@@ -7722,7 +7842,8 @@ window.Tonacje=(()=>{
   document.body.classList.remove('planetStill')
  }
  window.addEventListener('resize',()=>{if(tab==='learn')settle(layout)})
- return {enter:()=>settle(render)}
+ sync();settle(render)
+ return {enter:resync=>{if(resync)sync();settle(render)}}
 })()
 </script>
 <!-- note-n1.js: samowystarczalny moduł „Poznaj nuty” -->
@@ -9718,6 +9839,57 @@ if(location.protocol==='file:')document.querySelector('link[rel="manifest"]')?.r
 else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
   navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 }
+// „Wstecz” przeglądarki i telefonu. Każda otwarta warstwa ma jeden wpis w historii.
+// Warstwy liczymy ze stanu widoku, więc nie trzeba niczego dopisywać w miejscach, które je otwierają.
+const Back=(()=>{
+ const isOpen=id=>$(id).open
+ // Od najwyższej warstwy. Tryb i quiz są zawsze najniżej i wykluczają się.
+ const layers=[
+  [()=>isOpen('exportBox'),()=>$('exportBox').close()],
+  [()=>isOpen('guide'),()=>$('guide').close()],
+  [()=>isOpen('drawer'),()=>$('closeDrawer').click()],
+  [()=>isOpen('moreBox'),()=>$('closeMore').click()],
+  [()=>$('mazeApp').classList.contains('mz-fullscreen'),()=>$('mazeFsBtn').click()],
+  [()=>document.body.classList.contains('stand'),()=>$('standClose').click()],
+  [()=>document.body.classList.contains('focus'),()=>$('focusBtn').click()],
+  [()=>tab!=='learn',()=>switchTo('learn')],
+  [()=>['quiz','end'].includes($('theory').dataset.view),()=>$('planetExit').click()]
+ ]
+ const count=()=>layers.filter(([open])=>open()).length
+ const depth=()=>history.state?.avista??0
+ let own=0,queued=false,popped=false
+ // Bez tego przeglądarka po cofnięciu wpisu przewija stronę do dawnego miejsca.
+ try{history.scrollRestoration='manual'}catch{}
+ function sync(){
+  queued=false
+  const back=popped
+  popped=false
+  if(own)return
+  const want=count()
+  try{
+   // W reakcji na samo „Wstecz” nie dopisujemy wpisów: Chrome na Androidzie by je pominął.
+   if(!back)for(let i=depth()+1;i<=want;i++)history.pushState({avista:i},'')
+   if(want<depth()){
+    // Gdy historia jest krótsza niż zapisany stan, popstate nie nadejdzie.
+    own=setTimeout(()=>{own=0;try{history.replaceState({avista:count()},'')}catch{}},500)
+    history.go(want-depth())
+   }
+  }catch{}
+ }
+ // Zamknięcie jednego okna i otwarcie drugiego w tym samym zdarzeniu nie zmienia historii.
+ const later=()=>{if(!queued){queued=true;setTimeout(sync)}}
+ window.addEventListener('popstate',()=>{
+  popped=true
+  if(own){clearTimeout(own);own=0;popped=false}
+  else for(let i=0;i<layers.length&&count()>depth();i++)layers.find(([open])=>open())[1]()
+  later()
+ })
+ const watch=new MutationObserver(later)
+ for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],
+  ...['exportBox','guide','drawer','moreBox'].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
+ for(const id of ['practice','noteApp','mazeApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
+ later()
+})()
 </script>
 </body><!-- License.txt
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/

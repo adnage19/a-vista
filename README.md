@@ -23,13 +23,15 @@ Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licenc
 
 ## Jak ćwiczyć
 
-W zakładce **W ruchu** czytaj przesuwające się nuty w wybranym tempie.
+Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
 
-W zakładce **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament.
+W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie.
+
+W trybie **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament.
 
 Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
 
-W zakładce **Tonacje** obracasz planetę, na której każda para tonacji ma własny krajobraz. Dotknij litery, aby zobaczyć tonację i jej znaki, a przełącznikiem **Dur / Moll** zmień dzień w noc. Wybraną tonację od razu otworzysz w **Dwóch rękach** lub **W ruchu**. W **Quizie tonacji** rozpoznajesz tonację po znakach na pięciolinii i wskazujesz ją na planecie. Po ośmiu pytaniach budzi się wulkan.
+Na ekranie startowym obracasz planetę, na której każda para tonacji ma własny krajobraz. Dotknij litery, aby zobaczyć tonację i jej znaki, a przełącznikiem **Dur / Moll** zmień dzień w noc. **Graj**, **W ruchu** i **Dwie ręce** otwierają tonację widoczną na planecie. **Losuj** włącza losowanie z Twojej puli tonacji. W **Quizie tonacji** rozpoznajesz tonację po znakach na pięciolinii i wskazujesz ją na planecie. Po ośmiu pytaniach budzi się wulkan.
 
 W module **Poznaj nuty** możesz ćwiczyć rozpoznawanie nut w kluczu wiolinowym, basowym lub w obu kluczach jednocześnie. Wybierz tryb **Wielka pięciolinia**, aby ćwiczyć na dwóch pięcioliniach połączonych klamrą.
 
@@ -41,6 +43,6 @@ Włącz **Dźwięk rozpoznanej nuty**, aby po poprawnej odpowiedzi usłyszeć nu
 
 Po rundzie z błędami w module **Poznaj nuty** możesz wybrać **Poćwicz trudne nuty**. W dogrywce odpowiesz na 4–7 pytań, żeby powtórzyć do pięciu nut, które sprawiły Ci najwięcej trudności. Wynik głównej rundy pozostanie bez zmian.
 
-W zakładce **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 8 lub 10 pięciolinii. Śledź całą ścieżkę w trybie **Pełna linia** lub odkrywaj kolejne nuty w trybie **Krok po kroku**. Możesz obrócić planszę o 180°, zmienić klucz bez losowania nowej planszy i posłuchać pojedynczej nuty lub całej ścieżki.
+W trybie **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 8 lub 10 pięciolinii. Śledź całą ścieżkę w trybie **Pełna linia** lub odkrywaj kolejne nuty w trybie **Krok po kroku**. Możesz obrócić planszę o 180°, zmienić klucz bez losowania nowej planszy i posłuchać pojedynczej nuty lub całej ścieżki.
 
 Wybierz **Pełny ekran**, żeby powiększyć planszę. Wrócisz do zwykłego widoku przyciskiem **✕** lub klawiszem **Escape**. Przyciskiem **Odsłuch** możesz zwinąć lub rozwinąć sterowanie krokami i odsłuchem bez przerywania odtwarzania. Na ekranach węższych niż 900 px panel jest domyślnie zwinięty w trybie **Pełna linia** i rozwija się po przełączeniu na **Krok po kroku**.
