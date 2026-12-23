@@ -2277,10 +2277,13 @@ const Studio = (()=>{
   }
 
   // Find complete playable bars, then choose a route through their actual
-  // first/last attacks. Every jump (including across a barline) is a hard limit.
-  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry,calmer){
+  // first/last attacks. Every jump (including across a barline) is a hard limit,
+  // except in the solo waltz, whose bass follows its own costs across barlines.
+  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry,calmer,forced){
     const grade=spec.grade,limit=[4,4,4,4,5,6][grade-1]
-    const ticks=METERS[meter].barTicks,texture=accompaniment(grade,meter,style,mode)
+    // Mixed hands and dialogue keep the earlier accompaniment rules.
+    const solo=forced!=null,refined=solo&&grade>2
+    const ticks=METERS[meter].barTicks,texture=forced||accompaniment(grade,meter,style,mode)
     const tonic=LETTERS.indexOf(key.tonic)
     const degree=p=>mod(p-tonic)
     // Place all three roots inside a single five-finger position for the whole miniature.
@@ -2300,7 +2303,7 @@ const Studio = (()=>{
     const at=(bar,t)=>bar.events.find(e=>e.tick<=t&&t<e.tick+e.dur16)?.notes[0]?.midi
     const signature=getKeySigMap(key.acc)
     const baseNote=p=>pitchToMidi(p,signature[LETTERS[mod(p)]])
-    const base=Array.from({length:28},(_,p)=>baseNote(p))
+    const base=Array.from({length:29},(_,p)=>baseNote(p))
     const pitch=(p,b)=>base[p]+Number(minor&&tonal&&degree(p)===6&&
       (form==='harmonic'||CHORD_DEFS[prog[b]].raise7))
     function parallels(oldTop,top,from,to,oldBar,b){
@@ -2396,7 +2399,7 @@ const Studio = (()=>{
       })
       return {bad,good,faults,count,single,onV7}
     }
-    function route(sixFourCost){
+    function route(sixFourCost,opening){
     let states=[]
     for(let b=0;b<prog.length;b++){
       const chord=prog[b],tones=CHORD_DEFS[chord].tones
@@ -2409,7 +2412,8 @@ const Studio = (()=>{
       const melody=rh[b].events.filter(e=>!e.isRest)
       const turn=minor&&tonal&&chord==='V'&&melody.some(({notes:[n]})=>
         n.degree===6&&n.midi===baseNote(n.step))
-      const ceiling=Math.min(27,...melody.map(e=>e.notes[0].step-2))
+      const scheme=refined&&texture==='waltz'
+      const ceiling=Math.min(scheme?28:27,...melody.map(e=>e.notes[0].step-2))
       const pitches=[]
       for(let p=14;p<=ceiling;p++)if(tones.includes(degree(p)))pitches.push(p)
       const top=at(rh[b],0),oldTop=b?rh[b-1].events.filter(e=>!e.isRest).at(-1)?.notes[0].midi:null
@@ -2449,14 +2453,72 @@ const Studio = (()=>{
       function offer(position,attacks,cost){
         const first=attacks[0].ps,last=attacks.at(-1).ps
         for(let i=1;i<attacks.length;i++){
-          if(bassJump(attacks[i-1].ps,attacks[i].ps)>limit)return
+          if(bassJump(attacks[i-1].ps,attacks[i].ps)>(solo&&texture==='waltz'?Math.max(limit,chord==='V7'?6:5):limit))return
           cost+=gapCost(attacks[i-1].ps,attacks[i].ps)
         }
         if((b===0||end)&&degree(first[0])!==0)return
+        if(!b&&opening!=null&&first[0]!==opening)return
         // Prefer a stable register, common tones and small position changes.
         cost+=Math.abs(position[0]-19)*.55+Math.max(0,16-position[0])*1.8
-        if(degree(first[0])!==preferredBass)cost+=iiMinor?16:grade===2?6:2
+        let growl=0
+        if(refined)for(const {ps} of attacks)if(ps.length>1){
+          const short=(ps[1]-ps[0]<=3?45:43)-baseNote(ps[0])
+          if(short>0)growl=Math.max(growl,18+7*short)
+        }
+        cost+=growl
+        if(degree(first[0])!==preferredBass)cost+=iiMinor?16:grade===2?6:solo&&texture==='waltz'?6:2
+        if(refined&&!end){
+          // In a broken figure the bass is the lowest note, not the first one.
+          // Two single notes a bar are heard as bass and answer.
+          const figure=broken&&attacks.length>2
+          const low=degree(figure?Math.min(...attacks.map(a=>a.ps[0])):first[0]),before=prog[b-1]
+          // At a cadence the dominant stands on its root. A broken V7 has no
+          // room for root and seventh, so its third is the next best bass.
+          if(figure&&texture==='compound'&&first[0]===position.at(-1))cost+=9
+          if(chord[0]==='V'&&(b%4===3||b===prog.length-2&&prog[b+1]==='I')&&low!==4)
+            cost+=low!==6?55:figure&&chord==='V7'?14:45
+          // Tonic: no 6/4 opening a phrase; milder when it only resolves V.
+          if(chord==='I'&&low===tones[2])cost+=b&&b%4===0?60:before?.[0]==='V'?28:0
+          if(chord==='I'&&b&&b%4===0){
+            if(low===tones[1])cost+=40
+            if(figure&&first[0]!==position[0])cost+=20
+          }
+          if(chord==='IV'&&before==='vi'&&low===tones[2])cost+=20
+          // Dyads and figures: the supertonic does not stand on its fifth.
+          if((broken||texture==='harmonic_dyads')&&chord==='ii'&&low===tones[2]&&!iiMinor)cost+=80
+          // After I the sixth degree keeps the bass or takes its root.
+          if(chord==='vi'&&before==='I'&&low===tones[2])cost+=40
+          // An open fifth at the half close needs its third in the melody.
+          if(half&&chord[0]==='V'&&!attacks.some(a=>a.ps.some(p=>degree(p)===6))&&
+            !melody.some(e=>e.notes[0].degree===6))cost+=18
+          if(scheme&&opening!=null&&b&&b%4===0&&chord==='I'&&Math.abs(first[0]-opening)>6)cost+=80
+          if(scheme){
+            const bass=degree(first[0])
+            if(bass!==preferredBass)cost+=chord==='vi'&&before==='I'&&bass===0?25:
+              chord[0]==='V'&&bass===6?1500:3000
+            // A low bass sounds muddy: in classes III-IV rather a wider leap.
+            cost+=Math.max(0,17-first[0])*(grade<=4?300:36)+Math.max(0,first[0]-23)*25
+          }
+          if(figure){
+            cost+=Math.max(0,17-Math.min(...attacks.map(a=>a.ps[0])))*12
+            // Successive attacks moving in octaves with the melody.
+            let tick=0,was=null,doubled=0,moved=0
+            for(const a of attacks){
+              const e=melody.find(e=>e.tick===tick),n=e?.notes[0].step
+              const now=e&&mod(n-a.ps[0])===0?[n,a.ps[0]]:null
+              if(now&&was&&(now[0]-was[0])*(now[1]-was[1])>0)moved++
+              if(now)doubled++
+              if(e||!was)was=now
+              tick+=a.dur16
+            }
+            // One passing octave is harmless, a doubled line is not.
+            cost+=Math.max(0,moved-1)*25+Math.max(0,doubled-2)*8
+          }
+          if(texture==='waltz'&&attacks.length>1&&attacks.slice(1).some(a=>a.ps.length<2))cost+=1000
+        }
         if(iiMinor&&degree(position[0])!==3)cost+=20
+        if(refined&&iiMinor&&(broken||texture==='harmonic_dyads')&&
+          degree(Math.min(...attacks.map(a=>a.ps[0])))===5)cost+=70
         if(iiMinor&&attacks.some(a=>a.ps.length===2&&degree(a.ps[0])===1&&degree(a.ps[1])===5))return
         if(iiMinor&&degree(position[0])===1&&degree(position.at(-1))===5)cost+=10
         const conflict=turn&&attacks.some(a=>a.ps.some(p=>degree(p)===6))
@@ -2470,6 +2532,12 @@ const Studio = (()=>{
         if(viRoot){
           if(!melody.some(e=>e.notes[0].degree===5))cost+=18
           else if(exposed.length)cost+=4
+        }
+        if((chord==='V'||chord==='V7')&&refined&&simple){
+          const above=rh[b].events.find(e=>!e.isRest&&!e.tick)?.notes[0].degree
+          const low=first.map(degree)
+          if(!low.includes(4)&&above!==4)cost+=14
+          if(low.includes(6)&&above===6)cost+=14
         }
         if(chord==='V7'){
           const degrees=attacks.flatMap(a=>a.ps.map(degree))
@@ -2498,13 +2566,30 @@ const Studio = (()=>{
         let best=b?Infinity:cost,prev=null,parallelCost=0
         for(const prior of states){
           const jump=bassJump(prior.last,first)
-          if(jump>limit)continue
+          if(!scheme&&jump>limit)continue
           const move=bassJump(prior.position,position)
-          let total=prior.cost+cost+jump*.65+move*.55+gapCost(prior.last,first)
-          let motion=parallels(oldTop,top,prior.last,first,b-1,b)
+          const shift=Math.abs(first[0]-prior.attacks[0].ps[0])
+          let total=prior.cost+cost+(scheme?shift:jump)*.65+move*.55+gapCost(prior.last,first)+
+            (scheme?Math.max(0,shift-(grade<=4?4:5))*300:0)
+          let motion=scheme?0:parallels(oldTop,top,prior.last,first,b-1,b)
+          if(scheme)total+=parallels(at(rh[b-1],0),top,prior.attacks[0].ps.slice(0,1),first.slice(0,1),b-1,b)*.2
           if(strong&&oldMid!==oldTop)motion+=parallels(oldMid,top,prior.mid,first,b-1,b)
           total+=motion
           if(sixFourCost)total+=sixFourCost*unprepared(prior,first,b)
+          // Bare fifths moving in parallel within the left hand, worst by step.
+          if(refined&&texture==='harmonic_dyads'&&prior.last.length===2&&first.length===2&&first[0]!==prior.last[0]&&
+            pitch(first[1],b)-pitch(first[0],b)===7&&pitch(prior.last[1],b-1)-pitch(prior.last[0],b-1)===7)
+            total+=Math.abs(first[0]-prior.last[0])===1?40:14
+          // From the upper notes of the waltz back down to the next bass.
+          if(scheme)total+=Math.max(0,Math.abs(first[0]-prior.last[0])-(grade<=4?5:6))*250
+          // An augmented second in either voice of the left hand, also between
+          // dyads; melodic minor has its own rule below.
+          if(refined&&(limitGaps||minor&&form==='mixed')&&(first.length>1||prior.last.length>1)&&[0,-1].some(k=>
+            Math.abs(first.at(k)-prior.last.at(k))===1&&Math.abs(pitch(first.at(k),b)-pitch(prior.last.at(k),b-1))===3))total+=30
+          if(refined&&!end&&chord==='vi'&&prog[b-1]==='I'&&
+            Math.abs(first[0]-prior.attacks[0].ps[0])>3)total+=20
+          if(solo&&end&&texture==='waltz'&&prog[b-1]==='V7'&&position.length===2&&
+            !prior.attacks.some(a=>a.ps.includes(position[1]+1)))total+=350
           if(melodic){
             const gap=k=>{
               const a=prior.last.at(k),z=first.at(k)
@@ -2537,7 +2622,7 @@ const Studio = (()=>{
       }
       function position(ps){
         const size=ps.length,lo=ps[0],hi=ps.at(-1)
-        const cost=(targetSize-size)*(end?410:broken?140:70)+(!b&&degree(lo)!==0?7:0)
+        const cost=(targetSize-size)*(end?solo&&texture==='waltz'&&prog[b-1]==='V7'&&size===2&&degree(hi)===2?60:410:half&&refined?400:broken?140:70)+(!b&&degree(lo)!==0?7:0)
         const hit=(ps,dur16=ticks,staccato=false)=>({ps,dur16,staccato})
         if(held){
           const fifth=size===2&&chord==='I'&&degree(hi)===4
@@ -2556,14 +2641,13 @@ const Studio = (()=>{
         }else if(texture==='waltz'){
           const upper=size>1?ps.slice(1):ps
           offer(ps,[hit([lo],4),hit(upper,4,true),hit(upper,4,true)],cost)
-          // A different bass over the same pair can keep both beats reachable.
-          if(size===3){
+          if(!solo&&size===3){
             for(const i of [1,2]){
               const pair=ps.filter((_,k)=>k!==i)
               offer(ps,[hit([ps[i]],4),hit(pair,4,true),hit(pair,4,true)],cost+5)
             }
           }else if(size===2){
-            offer(ps,[hit([lo],4),hit(ps,4,true),hit(ps,4,true)],cost-3)
+            offer(ps,[hit([lo],4),hit(ps,4,true),hit(ps,4,true)],cost+(solo?400:-3))
           }
         }else if(texture==='harmonic_dyads'){
           const pair=size===3?[lo,hi]:ps
@@ -2590,13 +2674,14 @@ const Studio = (()=>{
       const broken=!held&&['compound','alberti','broken_eighths','broken_quarters','walking_bass'].includes(texture)
       // V7 includes two adjacent degrees. Play them successively only.
       const separation=broken&&chord==='V7'?1:2
+      const wide=solo&&chord==='V7'&&texture==='waltz'&&!held
       for(const a of pitches){
         position([a])
         if(targetSize<2)continue
         for(const c of pitches){
           if(c-a<separation||c-a>(grade<=2?4:5))continue
           if(c-a>=2)position([a,c])
-          if(targetSize===3)for(const d of pitches)if(d-c>=separation&&d-a<=5)position([a,c,d])
+          if(targetSize===3)for(const d of pitches)if((d-c>=separation||solo&&d-c===1&&chord==='V7'&&!held&&texture==='harmonic_dyads'&&meter==='4/4'&&degree(d)===4)&&d-a<=(wide&&degree(a)===4?6:5))position([a,c,d])
         }
       }
       states=[...next.values()]
@@ -2616,12 +2701,21 @@ const Studio = (()=>{
         return event
       })
       bars[b]={chord:prog[b],events}
+      if(solo&&texture==='waltz')bars[b].waltz=true
       choice=choice.prev
     }
     return bars
     }
+    if(calmer)calmer.review=review
     // Only the plain route may ask for a retry.
-    const choice=route(0),plain=build(choice,canRetry)
+    let choice=null
+    if(refined&&texture==='waltz')for(let p=14;p<=28;p++)if(degree(p)===0){
+      let found=null
+      try{found=route(0,p)}catch(e){if(!/^Brak pozycji/.test(e.message))throw e}
+      if(found&&(!choice||found.cost<choice.cost))choice=found
+    }
+    choice??=route(0)
+    const plain=build(choice,canRetry)
     // The caller knows which bars will be heard and how they are finished.
     // Take a calmer bass if the finished piece has fewer unprepared 6/4, no
     // new fault, and keeps every bar whose 6/4 was prepared.
@@ -2799,9 +2893,77 @@ const Studio = (()=>{
 
   // Plan the whole melody backwards. A pitch is eligible only when it can
   // reach the cadence through the intervening notes within the class limit.
-  function melody(key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns,enhanced,upperTexture){
+  // Several complete lines over one rhythm; keep the best shaped one.
+  function melody(...args){
+    const [key,prog,meter,spec,style,form,rhythm,,,enhanced]=args
+    const patterns=rhythmPlan(meter,spec.grade,prog.length,rhythm,style)
+    if(!enhanced)return melodyLine(patterns,...args)
+    const ranked=[];let failure
+    for(let k=0;k<12;k++){
+      let bars
+      try{bars=melodyLine(patterns,...args)}catch(e){
+        if(!/^(DEADEND|Brak połączenia)/.test(e.message))throw e
+        failure=e;continue
+      }
+      ranked.push({bars,s:lineFaults(bars,key,prog,meter,spec,form)})
+    }
+    if(!ranked.length)throw failure
+    ranked.sort((a,b)=>a.s-b.s)
+    const best=ranked[0].bars
+    return args[10]?best:Object.assign([...best],{ranked})
+  }
+  function lineFaults(bars,key,prog,meter,spec,form){
+    const ticks=METERS[meter].barTicks,len=bars.length,small=spec.grade<=2
+    const q=bars.flatMap((b,i)=>b.events.filter(e=>!e.isRest).map(e=>({d:e.degree,at:i*ticks+e.tick,dur:e.dur16,bar:i,tick:e.tick,chord:b.chord})))
+    const scale=key.mode==='minor'?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],pc=d=>scale[mod(d)]+Number(key.mode==='minor'&&form!=='natural'&&mod(d)===6)
+    const joined=i=>i>0&&q[i].at===q[i-1].at+q[i-1].dur
+    let s=0,turns=0,moves=0
+    for(let i=1;i<q.length;i++){
+      const d=q[i].d-q[i-1].d,p=i>1?q[i-1].d-q[i-2].d:0,z=q[i+1]?q[i+1].d-q[i].d:0
+      if(!d&&joined(i))s+=small?2.5:3
+      if(small&&!d&&i>1&&q[i-2].d===q[i].d)s+=15
+      if(d&&p){moves++;if(d*p<0)turns++}
+      if(Math.abs(d)>=3&&z&&(d*z>0||Math.abs(z)>2))s+=1.5
+      if(i>2&&d&&q[i].d===q[i-2].d&&q[i-1].d===q[i-3].d)s+=4
+      // a held non-chord tone a semitone from a chord tone
+      const tones=CHORD_DEFS[q[i].chord].tones
+      if(q[i].dur>=4&&!tones.includes(mod(q[i].d))&&tones.some(t=>[1,11].includes(((pc(q[i].d)-pc(t))%12+12)%12)))s+=2.5
+    }
+    if(moves)s+=Math.max(0,turns/moves-.55)*12
+    const opens=bars.map(b=>b.events.find(e=>!e.isRest)?.degree)
+    for(let i=1;i<len;i++)if(opens[i]===opens[i-1])s+=opens[i]===opens[i-2]?6:2
+    for(let b=0;b<len;b+=4){
+      const part=q.filter(n=>n.bar>=b&&n.bar<b+4),ds=part.map(n=>n.d)
+      const top=Math.max(...ds),low=Math.min(...ds),want=small?4:Math.min(6,spec.grade+2)
+      s+=Math.max(0,want-(top-low))*2.5
+      // one pitch must not take over; the summit is reached once, inside the phrase
+      const share=Math.max(...ds.map(d=>part.filter(n=>n.d===d).reduce((a,n)=>a+n.dur,0)))/part.reduce((a,n)=>a+n.dur,0)
+      s+=Math.max(0,share-.34)*20
+      const peaks=part.filter((n,i)=>n.d===top&&part[i-1]?.d!==top).length
+      s+=(peaks-1)*1.5
+      if(b+4<len){
+        // a half close should not double the bass
+        const end=part.at(-1);if(mod(end.d)===CHORD_DEFS[end.chord].tones[0])s+=2
+      }
+    }
+    // cadence by step, and keep the return of the opening idea
+    const [y,z]=q.slice(-2);if(Math.abs(z.d-y.d)!==1)s+=2.5
+    if(len>=8)for(let b=0;b<2;b++){
+      const line=k=>q.filter(n=>n.bar===k),u=line(b),v=line(b+4)
+      const same=u.length===v.length&&u.every((n,i)=>n.tick===v[i].tick)
+      if(!same)continue
+      const steps=x=>x.slice(1).map((n,i)=>n.d-x[i].d),x=steps(u),w=steps(v)
+      s+=x.length?2*x.filter((n,i)=>n!==w[i]).length/x.length*(b?1:2):0
+    }
+    return s
+  }
+  function melodyLine(patterns,key,prog,meter,spec,style,form,rhythm,gapMode,allowTurns,enhanced,upperTexture,acc){
     const events=[],len=prog.length
-    const patterns=rhythmPlan(meter,spec.grade,len,rhythm,style)
+    // In the five-finger window V offers only II and V, a leap too wide for
+    // class I. Off the beat a short seventh joins them, as over a V7, and a
+    // longer note may step to the sixth above the bass, a consonance.
+    const roomy=e=>enhanced&&spec.grade===1&&e.chord==='V'&&!e.accent&&!e.edge
+    const tonesOf=e=>roomy(e)&&e.dur16<=4?CHORD_DEFS.V7.tones:CHORD_DEFS[e.chord].tones
     const shapeMinor=key.mode==='minor'&&form!=='natural'
     const tIdx=LETTERS.indexOf(key.tonic)
     const base=upperTexture?(spec.grade===1?beginnerBassOctave(tIdx):tIdx<=3?3:2):4
@@ -2814,21 +2976,29 @@ const Studio = (()=>{
     // below the tonic without increasing the class ambitus.
     const lower=upperTexture&&spec.grade>=3&&hi<6?Math.min(-2,spec.rangeDegrees[0]):spec.rangeDegrees[0]
     const lo=Math.max((upperTexture?(spec.grade<=4?17:16):27)-first,lower-shift)
-    const leap=spec.maxLeap
+    const leap=spec.maxLeap,strict=enhanced
     const bars=prog.map((chord,b)=>{
       const final=b===len-1,pattern=patterns[b]
       let tick=0
-      return {chord,events:pattern.map(raw=>{
+      return {chord,events:pattern.map((raw,k)=>{
         const ev={tick,dur16:Math.abs(raw),notes:[],isRest:raw<0,bar:b,chord}
         tick+=ev.dur16
         if(!ev.isRest){
           ev.options=[]
           const accent=!ev.tick||meter==='4/4'&&ev.tick===8||meter==='6/8'&&ev.tick===6
+          const edge=pattern[k+1]<0||pattern.slice(k+1).every(r=>r<0)&&(b%4===3||b===len-2)
+          const onChord=acc==='waltz'&&ev.tick<=4&&4<ev.tick+ev.dur16
+          const needsTone=strict&&(!events.length||ev.dur16>(meter==='6/8'?2:4)||edge||onChord)
           ev.accent=accent
+          if(strict&&spec.grade===1)ev.edge=edge
+          if(strict)ev.needsTone=needsTone
           for(let d=lo;d<=hi;d++){
             if(upperTexture&&!events.length&&d!==0)continue
             if(final&&mod(d)!==0)continue
-            if(accent&&!CHORD_DEFS[chord].tones.includes(mod(d)))continue
+            if((accent||needsTone)&&!tonesOf(ev).includes(mod(d))&&!(roomy(ev)&&ev.dur16>4&&mod(d)===2))continue
+            // VII against II or IV is a bare tritone unless it only flashes by.
+            if(strict&&acc&&!upperTexture&&acc!=='waltz'&&spec.grade>2&&mod(d)===6&&ev.dur16>1&&
+              (chord==='ii'||chord==='IV')&&(key.mode==='major'||form==='harmonic'))continue
             ev.options.push(d)
           }
           // In shifted windows keep the leading note and the tonic
@@ -2868,6 +3038,23 @@ const Studio = (()=>{
       if(min<=6&&max>=6||max>=10)return spec.grade<=4?2:1
       return 0
     }
+    const bar16=METERS[meter].barTicks,at=e=>e.bar*bar16+e.tick
+    const isTone=(e,p)=>tonesOf(e).includes(mod(p))
+    function ok(a,p,b,q){
+      if(!strict)return true
+      const step=q-p,size=Math.abs(step),nA=!isTone(a,p),nB=!isTone(b,q)
+      if(at(b)===at(a)+a.dur16){if((nA||nB)&&size!==1)return false}
+      else if(nA||nB)return false
+      if(size===6)return false
+      if(size>=5&&(a.dur16===1||b.dur16===1))return false
+      const [x,X]=span(a,p),[y,Y]=span(b,q)
+      for(const u of [x,X])for(const v of [y,Y]){
+        const semi=Math.abs(v-u)
+        if(size===3&&(semi===6||semi===4)||size===4&&(semi===6||semi===8))return false
+      }
+      if(size===1&&gapMode==='limit'&&[x,X].every(u=>[y,Y].every(v=>Math.abs(v-u)===3)))return false
+      return true
+    }
     // With a fixed bass plan the cheapest five-finger continuation,
     // including the actual last note before each barline.
     const roots=prog.map(c=>CHORD_DEFS[c].tones[0])
@@ -2882,11 +3069,11 @@ const Studio = (()=>{
     if(spec.grade===1)events.at(-1).cost=new Map([[0,0]])
     for(let i=events.length-2;i>=0;i--){
       const n=events[i],next=events[i+1]
-      n.options=n.options.filter(p=>next.options.some(q=>Math.abs(p-q)<=leap))
+      n.options=n.options.filter(p=>next.options.some(q=>Math.abs(p-q)<=leap&&ok(n,p,next,q)))
       if(inner(n,next)){
         // next.options already includes the range and the path to the cadence.
         const resolving=n.options.filter(p=>mod(p)!==3||
-          next.options.includes(p-1)&&leap>=1&&!difficult(n,p,next,p-1))
+          next.options.includes(p-1)&&leap>=1&&!difficult(n,p,next,p-1)&&ok(n,p,next,p-1))
         if(resolving.length&&resolving.length<n.options.length){
           n.options=resolving
           bars[n.bar].seventhAtEdge=true
@@ -2896,13 +3083,13 @@ const Studio = (()=>{
         // In the relocated window the top note may no longer have its
         // former continuation. Prefer a path without a forced tritone.
         const safe=n.options.filter(p=>next.options.some(q=>
-          Math.abs(p-q)<=leap&&!difficult(n,p,next,q)&&
+          Math.abs(p-q)<=leap&&!difficult(n,p,next,q)&&ok(n,p,next,q)&&
           !(variable&&leading(n)&&mod(p)===6&&q===p-1)&&
           !(variable&&protectedSixth(n)&&mod(p)===5&&leading(next)&&q===p+1)))
         if(safe.length)n.options=safe
       }
       if(spec.grade===1)n.cost=new Map(n.options.map(p=>[p,Math.min(...next.options
-        .filter(q=>Math.abs(p-q)<=leap).map(q=>parallel(n,p,next,q)+next.cost.get(q)))]))
+        .filter(q=>Math.abs(p-q)<=leap&&ok(n,p,next,q)).map(q=>parallel(n,p,next,q)+next.cost.get(q)))]))
     }
     // A training request must contain a real VI–VII step if the selected
     // rhythm and hand range admit one. Never count a jump across a rest.
@@ -2917,7 +3104,7 @@ const Studio = (()=>{
         for(let i=events.length-1;i>=0;i--){
           const e=events[i],after=events[i+1]
           e.reachable=new Set(e.options.filter(p=>after?.options.some(q=>
-            Math.abs(q-p)<=leap&&(next.has(q)||joins(i+1,p,q))&&
+            Math.abs(q-p)<=leap&&ok(e,p,after,q)&&(next.has(q)||joins(i+1,p,q))&&
             (!inner(e,after)||mod(p)!==3||q===p-1)&&
             (!clean||difficult(e,p,after,q)<2))))
           next=e.reachable
@@ -2942,7 +3129,11 @@ const Studio = (()=>{
       const beforeRest=bars[ev.bar].events.some(n=>n.isRest&&n.tick===ev.tick+ev.dur16)
       const closing=beforeRest||events[i+1]?.bar!==ev.bar&&ev.bar%4===3
       let eligible=train?ev.options.filter(d=>ev.reachable.has(d)||joins(i,prev,d)):ev.options
-      eligible=eligible.filter(d=>!i||Math.abs(d-prev)<=leap)
+      eligible=eligible.filter(d=>!i||Math.abs(d-prev)<=leap&&ok(last,prev,ev,d))
+      // VII-VI-VII over the dominant keeps VI natural in spelling(): an augmented second
+      if(strict&&variable&&gapMode==='limit'&&i>1&&mod(prev)===5&&leading(ev))
+        eligible=eligible.filter(d=>d!==prev+1||events[i-2].degree!==d)
+      if(!eligible.length)throw Error('DEADEND')
       if(upperTexture&&i&&inner(last,ev)&&mod(prev)===3)eligible=eligible.filter(d=>d===prev-1)
       function prefer(test){
         const subset=eligible.filter(test)
@@ -2979,7 +3170,7 @@ const Studio = (()=>{
         }
         // A weak VII on the way back from VII#–I may descend naturally
         // over V if the accompaniment can leave this degree out.
-        const turning=allowTurns&&ev.chord==='V'&&!ev.accent&&i>=2&&
+        const turning=allowTurns&&ev.chord==='V'&&!ev.accent&&!ev.needsTone&&i>=2&&
           events[i-2].bar===ev.bar&&events[i-2].degree===prev-1&&mod(prev)===0&&
           contiguous(i-1)&&contiguous(i)
         if(i&&mod(prev)===6&&leading(last)&&!last.turn){
@@ -3004,6 +3195,11 @@ const Studio = (()=>{
           contiguous(i+2)&&after.accent&&fixed(after,d))
         if(eligible.some(triple))prefer(d=>!triple(d)&&!difficult(last,prev,ev,d))
       }
+      if(strict&&i>2&&events[i-3].degree===prev&&contiguous(i)&&contiguous(i-1)&&contiguous(i-2))
+        prefer(d=>d!==events[i-2].degree)
+      // Look one note ahead so a long chord tone cannot force the fourth note.
+      if(strict&&i>1&&contiguous(i)&&contiguous(i-1)&&contiguous(i+1))prefer(d=>d!==events[i-2].degree||d===prev||
+        events[i+1].options.some(q=>q!==prev&&Math.abs(q-d)<=leap&&ok(ev,d,events[i+1],q)))
       // Give each available tonic triad member one share across octaves.
       const openings=enhanced&&!i&&spec.grade>1
       for(const d of eligible){
@@ -3039,7 +3235,7 @@ const Studio = (()=>{
             else if(!ev.tick&&mod(d)===mod(echo.degree)&&chordTone)w+=32
             if(echo.delta!=null&&distance&&contiguous(i)){
               const delta=d-prev
-              if(delta===echo.delta)w+=head?120:65
+              if(delta===echo.delta&&(!strict||chordTone||sameChord))w+=head?120:65
               else if(delta*echo.delta>0)w+=head?12:7
             }
           }
@@ -3054,8 +3250,8 @@ const Studio = (()=>{
         if(closing&&CHORD_DEFS[ev.chord].tones.includes(mod(d)))w+=12
         if(i&&distance===0&&!closing&&(ev.dur16<=4||ev.tick>0))w=1
         const tonal=key.mode==='major'||shapeMinor
-        if(i&&tonal&&mod(prev)===6&&d===prev+1)w+=56
-        if(i&&last.chord==='V7'&&mod(prev)===3&&d===prev-1)w+=48
+        if(i&&tonal&&(!strict||ev.chord!==last.chord&&chordTone)&&mod(prev)===6&&d===prev+1)w+=56
+        if(i&&(!strict||ev.chord!==last.chord&&chordTone)&&last.chord==='V7'&&mod(prev)===3&&d===prev-1)w+=48
         if(shapeMinor&&i){
           const from=mod(prev),to=mod(d)
           const canResolve=to===6&&events[i+1]?.options.includes(d+1)
@@ -3190,7 +3386,7 @@ const Studio = (()=>{
   }
   // Finger arrays follow the notes from low to high, in either hand.
   const singles=[[1],[2],[3],[4],[5]]
-  const dyads={2:[[1,3],[2,4],[3,5],[1,2]],3:[[1,4],[2,5],[1,3]],4:[[1,5],[1,4]],5:[[1,5]]}
+  const dyads={1:[[1,2],[2,3]],2:[[1,3],[2,4],[3,5],[1,2]],3:[[1,4],[2,5],[1,3]],4:[[1,5],[1,4]],5:[[1,5]]}
   function triadShape(low,middle,high,left,triad){
     const second=triad==='521'||triad==='auto'&&(left?middle-low:high-middle)>=3
     return left?[5,second?2:3,1]:[1,second?2:3,5]
@@ -3280,8 +3476,10 @@ const Studio = (()=>{
     // Recognise the actual pitches of each broken chord regardless of their order.
     // Prefer a stable position, but allow a different landing at a change of harmony.
     const expected=new Map(),repriseOf=new Map()
-    const melodic=[]
+    const melodic=[],waltzBass=new Set()
     for(const bar of bars){
+      const [low,up]=bar.events
+      if(left&&bar.waltz&&low?.notes.length===1&&up?.notes.length===2&&low.notes[0].step<up.notes[0].step)waltzBass.add(low)
       const isMelodic=bar.melodic??!left
       const isAccompaniment=!isMelodic
       melodic.push(isMelodic)
@@ -3339,12 +3537,15 @@ const Studio = (()=>{
         states=fingerShapes(e,left,grade,triad).map(fs=>{
           let own=shapeCost(e,fs)+(expected.has(e)&&fs[0]!==expected.get(e)?65:0)
           if(model&&fs[0]!==model)own+=penalty
+          // The bass of a waltz lies under the outer side of the hand.
+          if(waltzBass.has(e))own+=(5-fs[0])*6
           if(left&&phrase.length===1&&e.__lhSinglePreferred&&fs[0]!==5)own+=100
           let cost=i?Infinity:own,prev=null,strain=i?Infinity:0
           for(const prior of states){
             if(!Number.isFinite(prior.cost))continue
             const a=phrase[i-1]
             let total=prior.cost+moveCost(a,e,prior.fs,fs,dir,grade)+own
+            if(waltzBass.has(a)&&prior.fs[0]<=fs[0])total+=90
             if(!Number.isFinite(total))continue
             // Prefer a complete unstrained path to a cheaper local shape.
             // Every finite alternative stays available for later notes.
@@ -4223,6 +4424,8 @@ const Studio = (()=>{
     const broken=brokenUpperPart(texture)
     const figures=broken?figurePatterns(texture,ticks):[]
     const pitch=p=>degreeToPitch(key,p-tonic,0)
+    // The setting concerns harmonic minor; the other forms avoid the step anyway.
+    const limitGaps=key.mode==='minor'&&minorForm!=='natural'&&(minorForm!=='harmonic'||o.gapMode==='limit')
     let states=[]
     for(const [b,chord] of progression.entries()){
       const {tones,raise7}=CHORD_DEFS[chord]
@@ -4259,10 +4462,12 @@ const Studio = (()=>{
           // not the sequence of interior attacks in the figure.
           const parallel=prior.interval===interval&&(interval===0||interval===7)&&
             (treble-prior.treble)*(bass-prior.bass)>0
-          const total=prior.cost+cost+jump+Number(parallel)*36
+          const gap=limitGaps&&[0,-1].some(k=>Math.abs(start.at(k)-prior.finish.at(k))===1&&
+            Math.abs(sounds[start.at(k)].midi-prior.ends.at(k))===3)
+          const total=prior.cost+cost+jump+Number(parallel)*36+Number(gap)*40
           if(total<best){best=total;prev=prior}
         }
-        if(Number.isFinite(best))next.push({cost:best,prev,attacks,finish,seventh,treble,bass,interval})
+        if(Number.isFinite(best))next.push({cost:best,prev,attacks,finish,ends:finish.map(p=>sounds[p].midi),seventh,treble,bass,interval})
       }
       for(const a of pitches){
         if(texture==='long_root'){
@@ -4340,7 +4545,7 @@ const Studio = (()=>{
     // every transition and sounding overlap before accepting the result.
     let lhBars,rhBars
     for(let attempt=0;attempt<5;attempt++){
-      lhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,attempt===0,true,resolvedTexture)
+      lhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,attempt===0,true,resolvedTexture,resolvedTexture)
       for(const bar of lhBars){
         bar.melodic=true
         delete bar.seventhAtEdge
@@ -4379,11 +4584,29 @@ const Studio = (()=>{
     handMode='accomp'
     let rhBars,lhBars,rawRH=null,calmer
     function arrange(allowTurns){
-      rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns,!rawLegacy)
+      const tex=rawLegacy?null:accompaniment(grade,meter,style,texture)
+      rhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,allowTurns,!rawLegacy,undefined,tex)
+      const ranked=rhBars.ranked;delete rhBars.ranked
+      if(ranked&&tex==='harmonic_dyads'&&grade>2&&progression.length>4){
+        let low=Infinity,pick=null
+        for(const {bars:line,s} of ranked.slice(0,6)){
+          const top=JSON.parse(JSON.stringify(line));spelling(keyObj,top,minorForm,meter,false)
+          const c={};let left=null
+          // One line that no bass fits must not end the whole search.
+          try{left=generateLeftHand(keyObj,progression,top,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns,c,tex)}
+          catch(e){if(!/^Brak pozycji/.test(e.message))throw e}
+          if(!left)continue
+          const part=JSON.parse(JSON.stringify(left));spelling(keyObj,part,minorForm,meter,true)
+          const bare=part.filter((b,i)=>b.chord[0]==='V'&&!top[i].events[0].isRest&&!b.events[0].notes.some(n=>mod(n.degree)===4)&&mod(top[i].events[0].notes[0].degree)!==4).length
+          const total=s+6*c.review([top,part]).count+6*bare
+          if(total<low){low=total;pick=line}
+        }
+        if(pick)rhBars=pick
+      }
       if(rawLegacy)rawRH=JSON.parse(JSON.stringify(rhBars))
       spelling(keyObj,rhBars,minorForm,meter,false)
       calmer={}
-      lhBars=generateLeftHand(keyObj,progression,rhBars,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns,calmer)
+      lhBars=generateLeftHand(keyObj,progression,rhBars,meter,gradeSpec,style,texture,minorForm,gapMode,allowTurns,calmer,rawLegacy?null:tex)
     }
     arrange(true)
     // In a lower window the fixed cadence can leave fewer bass positions.
@@ -5701,7 +5924,7 @@ const Duet=(()=>{
   // seed (7), fingerprint of the visible score (2), typing check (1).
   // Raise codeGenerator whenever the same seed starts to give different notes.
   // Raise codeFormat whenever codeFields or the layout of the digits changes.
-  const codeFormat=1,codeGenerator=1,codePrefix='AV'+codeFormat+'G'+codeGenerator
+  const codeFormat=1,codeGenerator=2,codePrefix='AV'+codeFormat+'G'+codeGenerator
   const codeDigits='0123456789ABCDEFGHJKMNPQRSTVWXYZ',restValues=[false,'one','two']
   const codeFields=[
    ['keyId',Array.from({length:30},(_,v)=>scale(v).name)],['grade',[1,2,3,4,5,6]],
