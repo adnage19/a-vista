@@ -29,7 +29,7 @@ W zakładce **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W g
 
 Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
 
-W zakładce **Tonacje** sprawdź znajomość znaków przykluczowych, prześledź ich kolejność na klawiaturze lub pobierz kompendium PDF.
+W zakładce **Tonacje** obracasz planetę, na której każda para tonacji ma własny krajobraz. Dotknij litery, aby zobaczyć tonację i jej znaki, a przełącznikiem **Dur / Moll** zmień dzień w noc. Wybraną tonację od razu otworzysz w **Dwóch rękach** lub **W ruchu**. W **Quizie tonacji** rozpoznajesz tonację po znakach na pięciolinii i wskazujesz ją na planecie. Po ośmiu pytaniach budzi się wulkan.
 
 W module **Poznaj nuty** możesz ćwiczyć rozpoznawanie nut w kluczu wiolinowym, basowym lub w obu kluczach jednocześnie. Wybierz tryb **Wielka pięciolinia**, aby ćwiczyć na dwóch pięcioliniach połączonych klamrą.
 
