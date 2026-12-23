@@ -26,6 +26,17 @@ Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:applicati
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
 
+### Widok „Dwie ręce”
+
+Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się komentarzem ze słowami „górny rząd, karta z nutami”.
+
+- **Góra**. `#panelSwitch` zawiera skrót ćwiczenia `#pieceBrief`, który wypełnia `Duet.render()`. Podczas nierozwiązanego quizu skrót nie podaje tonacji.
+- **Karta** `#scoreCard`. Pasek `#scoreBar` mieści `#duetSigns`, `#songBeats` i `#songStatus`. Funkcja `status()` zapisuje rodzaj komunikatu w `data-status` (`start`, `count`, `error`), a CSS decyduje, gdzie go pokazać.
+- **Pasek sterowania** `#deck` jest przyklejony do dołu (`position: sticky`). W układzie dwurzędowym `placePace()` przestawia tempo za „Więcej”, aby kolejność Tab odpowiadała widokowi. `report()` zmienia tylko teksty `#listenText` i `#pulseText`, ikony przełącza klasa `on`.
+- **„Więcej”** `#moreBox` to natywny `<dialog>`. Otwarcie i zamknięcie (`closeMore()`) nie zatrzymują odsłuchu. Przyciski „W odsłuchu zagra” powstają w `controls.js` z pola `#hands`, które pozostaje źródłem prawdy.
+- **Pulpit** (`setStand()`, `body.stand`). `fit()` zmniejsza systemy zmienną `--fit` do nie mniej niż 85% szerokości, jeśli dzięki temu całe ćwiczenie mieści się bez przewijania. Nie rytuje nut ponownie. Stanu pulpitu i „Więcej” nie zapisujemy.
+- **Przewijanie do granego taktu** wykonuje `report()`. Wolny obszar sięga od górnej krawędzi okna do górnej krawędzi `#deck`.
+
 ## Generatory i przepływ danych
 
 ### Ruchome nuty
@@ -58,7 +69,7 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ### Fortepian i bank offline w v22.1
 
-Globalny panel „Dźwięk i pomoc” (`#guide`) pozwala wybrać `synthetic` lub `sampled`. Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
+Globalny panel „Dźwięk i pomoc” (`#guide`) otwiera `openGuide()`. W „Dwóch rękach” do 590 px szerokości `#help` jest ukryty, a panel otwiera `#moreHelp` w „Więcej”. Panel pozwala wybrać `synthetic` lub `sampled`. Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
 
 `PianoAudioEngine` korzysta z 19 próbek bazowych (`pianoRoots`, MIDI 33–87 co trzy półtony). `pianoSample()` dobiera najbliższą próbkę i transponuje ją najwyżej o półton. `load()` ładuje na żądanie, łączy równoległe żądania tej samej próbki w `inFlight` i przez `drain()` ogranicza liczbę równoczesnych pobrań z dekodowaniem do 4. Pamięć PCM ma miękki limit LRU 48 MiB. `trim()` omija przypięte próbki i te używane przez głosy, więc limit może być czasowo przekroczony. Dotyczy zdekodowanych buforów. Około 1,4 MB to rozmiar MP3 na dysku, a pamięć całego procesu obejmuje też pozostałe zasoby przeglądarki.
 

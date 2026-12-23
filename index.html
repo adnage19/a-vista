@@ -59,37 +59,21 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 4px 0
 #pool button{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;padding:0 2px;height:36px;font-size:13px;border-radius:8px}
 #pool small{font-weight:bold}
 #studio #pool .flat[aria-pressed=true]{background:#665092;border-color:#665092}
-#quizPanel,#analysis,#deck{margin:12px 0;padding:16px;border-radius:16px;background:#fff;border:1px solid #dce1d7}
+#quizPanel,#analysis{margin:12px 0;padding:16px;border-radius:16px;background:#fff;border:1px solid #dce1d7}
 #quizPanel{background:#e5f1eb}#analysis{background:#fff4de}
 #hintText{line-height:1.55}#choices .wrong{background:#fce5d8;color:#832c11}
-#deck{position:sticky;top:3px;z-index:3;box-shadow:0 4px 12px #163c3208}
 #listen,#studio .on,#one{background:#125b4d;color:white}
-#deck>.row+.row{margin-top:12px}
-#deck .pace{gap:7px;order:0}
-#songBpm{min-width:76px;text-align:right}
-#songStatus{text-align:right}
 #sheet{background:white;border-radius:16px;overflow:hidden}
 #sheet svg{min-width:0;width:100%;height:auto;max-height:none}
 .bar-highlight.active{fill:#12845517}
 .score-event.playing .notehead{fill:#d35818}
-#studio .tools{gap:7px;justify-content:flex-start}
-.tools #print{margin-left:auto}
-.stand header,.stand nav,.stand .heading,.stand .settings,.stand #config,.stand .tools>*:not(#stand){display:none!important}
+.stand header,.stand .heading{display:none!important}
 .stand main{width:98%}
 #paper{display:none}
 @media(max-width:780px){
- #deck .pace{width:auto;flex:1;justify-content:center}
- #deck .pace input{min-width:58px;width:clamp(72px,23vw,180px)}
- #deck,#analysis,#quizPanel{padding:10px}
- #studio .tools{justify-content:center}
- .tools #print{margin-left:0}
- #deck>.row:first-child{justify-content:center}
+ #analysis,#quizPanel{padding:10px}
 }
 @media(max-width:530px){
- #deck .pace{flex-basis:100%}
- #deck .pace input{flex:1}
- #deck small{font-size:12px}
- #studio .tools>*{flex:1;justify-content:center;white-space:nowrap}
  #studio button{padding:0 8px;font-size:13px}
  #pool{grid-template-columns:repeat(2,minmax(0,1fr))}
  #pool div{grid-template-columns:22px 1fr 1fr}
@@ -126,7 +110,7 @@ h1{font-size:clamp(31px,3.8vw,48px)}
 .gradeNote strong{font-weight:700;color:var(--accent);font-size:14px}
 .gradeNote p{font-size:14px;margin:4px 0 0}
 #stage{min-width:0}
-#stage>section,.tools .inline{margin-top:0;margin-bottom:0}
+#stage>section{margin-top:0;margin-bottom:0}
 #message:empty{display:none}
 #message:not(:empty){margin:0 0 12px}
 #panel details{margin:12px 0 0;padding:0;border:0;border-radius:0;border-top:1px solid var(--rule)}
@@ -152,21 +136,7 @@ h1{font-size:clamp(31px,3.8vw,48px)}
 :is(#pool,#signs,#pairs) :is(.sharp,.flat,.natural){background:var(--tint);color:var(--ink);border-color:transparent}
 :is(#pool,#signs) button[aria-pressed=true]:not(#click){color:white;border-color:var(--ink);background:var(--ink)}
 :is(#pool,#signs,#pairs) button:hover{border-color:var(--ink)}
-#studio .tools{justify-content:flex-start;gap:8px}
-#studio .tools button,#studio .tools select,#studio #deck button{height:44px}
-#studio .tools label{flex:0 1 auto}
-#studio .tools #print{margin-left:auto}
-#deck{margin:14px 0;padding:14px 18px}
-#deck .pace{margin-left:auto;justify-content:flex-end}
-#deck .pace input{min-width:45px}
-.deckMeta{flex-wrap:wrap;gap:4px;margin-top:8px}
-#pieceInfo{max-width:none;color:#214c42;font-size:14px}
-#studio .deckMeta #suggest{color:var(--accent);font-weight:600;background:var(--soft);border:0;font-size:13px;height:36px;border-radius:9px}
-#studio .deckMeta #suggest:hover{background:#d7e9df}
-#deck .progressRow{margin-top:8px;gap:6px}
-#deck .progressRow:has([hidden]):has(#songStatus:empty){display:none}
-#songStatus{margin-left:auto}
-#sheet{border:1px solid var(--rule);padding:10px 0}
+#sheet{padding:10px 0}
 #sheet svg+svg{margin-top:5px}
 .beats{display:flex;gap:7px;align-items:center;font-variant-numeric:tabular-nums}
 .beats i{display:grid;place-items:center;width:34px;height:29px;font:700 14px system-ui;color:#506960;border-radius:9px;background:#edf2ee}
@@ -181,7 +151,6 @@ h1{font-size:clamp(31px,3.8vw,48px)}
 #theory .study{padding:24px}
 .focus #panel,.stand #panel{display:none}
 body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template-columns:minmax(0,1fr)}
-body.stand #studio .tools{justify-content:flex-end}
 @media(min-width:1000px){
  .workspace{grid-template-columns:clamp(306px,25vw,348px) minmax(0,1fr);gap:22px}
  #panel{position:sticky;top:10px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;scrollbar-width:thin}
@@ -189,7 +158,6 @@ body.stand #studio .tools{justify-content:flex-end}
  #panel #settings .row{flex-wrap:wrap}
  #stage .controls .pace input{width:clamp(86px,10vw,155px)}
  body:not(.focus) #stage #score{height:clamp(300px,40vh,470px)}
- #studio .tools button{padding:0 10px}
 }
 @media(max-width:999px){
  #panel .settings{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -204,9 +172,6 @@ body.stand #studio .tools{justify-content:flex-end}
  .headingActions{gap:6px}
  #panel{padding:14px}
  #panel .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
- #deck{padding:12px}
- #deck .pace{justify-content:center}
- #studio .tools #print{margin-left:0}
  #stage .controls{padding:12px}
  #stage .controls .pace{width:100%}
 }
@@ -218,16 +183,6 @@ body.stand #studio .tools{justify-content:flex-end}
  .headingActions button{font-size:14px;padding:0 9px}
  #practice .headingActions{gap:6px}
  .heading h1{font-size:29px}
- #deck .pace{flex-basis:100%}
- #deck .pace input{flex:1}
- #studio .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #studio .tools button,#studio .tools .inline{width:100%;font-size:13px;padding:0 3px;white-space:normal;gap:4px}
- #studio .tools select{min-width:0;flex:1;font-size:13px;padding:0}
- #studio .tools .inline{padding:0}
- #pieceInfo{font-size:13px}
- #deck .progressRow{margin-top:5px}
- .deckMeta{margin-top:6px}
- #deck{padding:9px;margin:9px 0}
  .beats{gap:4px}
  .beats i{width:26px;height:25px;font-size:12px}
  #stage .controls{padding:10px;gap:8px}
@@ -249,27 +204,15 @@ body.stand #studio .tools{justify-content:flex-end}
  nav button{padding:0 5px;font-size:13px}
  #panel{padding:10px}
  #panel .settings{gap:7px}
- #studio .tools .inline{font-size:12px}
  #stage .controls .row{gap:4px}
  .beats i{width:21px}
 }
 @media(max-height:520px) and (orientation:landscape){
  #stage .controls{padding:6px}
  #stage .controls .pace{width:auto}
- #deck{padding:5px 10px}
- .deckMeta,#deck .progressRow{margin-top:2px}
- #studio .deckMeta #suggest{height:30px}
 }
 #soloBrief{display:none}
 .folded:not(.both):not(.focus) #soloBrief{display:block;color:#385d53;font-size:14px;font-weight:600;line-height:1.55;margin-bottom:12px}
-#deck .pace{flex:1;min-width:0}
-#deck #songBpm{min-width:56px}
-#studio #deck #pulse{min-width:103px}
-#studio #deck #listen{min-width:118px}
-#deck .pace input{width:min(14vw,200px);min-width:0;flex:0 1 auto}
-#deck .pace button{flex:none}
-#deck .progressRow:has([hidden]){margin-top:0}
-#deck .progressRow:has([hidden]) #songStatus:not(:empty){margin-top:4px}
 #panel summary{min-height:44px}
 #panel .settings select{max-width:100%}
 @media(min-width:1000px) and (max-width:1150px){
@@ -279,13 +222,7 @@ body.stand #studio .tools{justify-content:flex-end}
  #stage .controls #play{min-width:116px}
  #stage .controls .row{gap:7px}
 }
-@media(max-width:590px){
- #deck .pace{flex-basis:100%}
- #deck .pace input{flex:1}
- #studio .deckMeta #suggest{font-size:12px;padding:0 6px}
-}
 @media(max-width:380px){
- #studio .deckMeta{justify-content:center}
  #stage .controls .icon{width:38px;height:40px}
  #stage .controls{gap:6px}
 }
@@ -293,10 +230,6 @@ body.stand #studio .tools{justify-content:flex-end}
 @media print{
  .printPage svg{max-height:53mm}
  .printPage{break-inside:avoid}
-}
-@media (max-height:520px) and (orientation:landscape){
- .stand .deckMeta,.stand #deck .progressRow:has([hidden]){display:none}
- .stand #sheet{padding-top:2px}
 }
 
 /* Lesson controls */
@@ -324,11 +257,8 @@ body.stand #studio .tools{justify-content:flex-end}
 #choices .wrong{opacity:.85;text-decoration:line-through}
 #panel #presets button[aria-pressed=true]{background:#184e46;color:white}
 .keyNames{font-size:14px;font-weight:600;line-height:1.55;text-align:center;padding:9px 14px;color:var(--ink);background:var(--tint)}
-#duetSigns{border-radius:11px;margin:0 0 11px}
 .focus .keyNames,.stand .keyNames{display:none}
 .beatIcon{display:inline-block;vertical-align:middle;flex-shrink:0}
-#studio .deckMeta #suggest{gap:4px}
-#songBpm{white-space:nowrap;min-width:61px}
 .printPage h3 .beatIcon{height:14px;width:auto;vertical-align:text-bottom}
 .drawerOpen{overflow:hidden}
 #drawer{padding:0;margin:0;border-radius:0 18px 18px 0;width:min(410px,96vw);max-width:100%;height:100%;max-height:100dvh;overscroll-behavior:contain}
@@ -356,46 +286,8 @@ body.stand #studio .tools{justify-content:flex-end}
 .practiceLinks{display:grid;gap:8px;align-items:center;grid-template-columns:auto 1fr 1fr;max-width:480px;margin:18px auto 0}
 .practiceLinks button{padding:0 6px}
 .practiceLinks button:nth-child(3n){background:#125b4d;color:white}
-#studio .deckMeta{gap:6px 12px;flex-wrap:wrap;margin:15px 0 8px}
-#studio .deckMeta #suggest{margin-right:auto;white-space:nowrap;min-height:40px}
-.listenChoice{display:flex;gap:8px;align-items:center;white-space:nowrap}
-.listenChoice select{margin:0;width:auto;height:42px}
-#deck .progressRow{margin-top:7px}
 @media(max-width:590px){
- #studio .deckMeta{display:grid;grid-template-columns:1fr auto;gap:5px 8px;margin:10px 0 6px}
- #studio .deckMeta #pieceInfo{grid-column:1/-1;font-size:14px}
- #studio .deckMeta #suggest{font-size:12px;padding:0 7px;gap:3px;min-height:40px}
- #studio .listenChoice{font-size:12px;gap:5px}
- .listenChoice select{font-size:13px;max-width:42vw;padding:0 5px}
- #deck{padding:6px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 7px;margin:6px 0 9px;border-radius:13px}
- #deck>.row{display:contents}
- #studio #deck #pulse,#studio #deck #listen{font-size:13px;min-width:0;height:41px;padding:0 6px;white-space:nowrap}
- #deck>.row:first-child{display:grid;grid-column:1;grid-row:1;grid-template-columns:1fr 1fr;gap:5px}
- #deck .pace{grid-column:1/-1;gap:4px;width:100%;margin-left:0}
- #deck .pace input{flex:1;width:0;min-width:32px}
- #deck .pace .icon{width:37px;height:38px;padding:0}
- #deck .pace #songBpm{min-width:48px;font-size:12px}
- #deck .progressRow{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:6px;margin:0;max-width:100px}
- #deck .progressRow:has([hidden]):has(#songStatus:empty){display:none}
- #deck .beats{gap:3px}
- #deck .beats i{width:21px;height:22px;font-size:11px}
- #deck #songStatus{font-size:11px;text-align:center;line-height:1.3}
- #deck #songStatus:empty{display:none}
- #deck:has(.progressRow [hidden]):has(#songStatus:empty){grid-template-columns:1fr}
  .practiceLinks button{font-size:13px}
-}
-@media(max-width:365px){
- #studio #deck #listen,#studio #deck #pulse{font-size:12px;padding:0 1px}
- #deck .beats i{width:17px}
- #deck .progressRow{max-width:78px}
- #deck .pace .icon{width:32px}
- #deck{gap:4px;padding:5px}
- #studio .deckMeta #suggest{font-size:11px;padding:0 4px}
-}
-@media(max-width:365px){
- #studio .listenChoice{font-size:0;gap:0}
- #deck>.row:first-child{grid-template-columns:1fr 1fr}
- #deck .pace #songBpm{font-size:11px;min-width:45px}
 }
 
 #exportBox label{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
@@ -403,23 +295,14 @@ body.stand #studio .tools{justify-content:flex-end}
 #exportBox small{color:#405e56;line-height:1.45}
 #exportBox .chips{margin-top:18px}
 
-#studio .codeBar{flex:1 1 100%;grid-column:1/-1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+#studio .codeBar{min-width:0;display:grid;gap:8px;margin-top:8px}
 #codeShown{display:flex;align-items:center;gap:8px}
-#codeShown small{font-size:13px;white-space:nowrap}
-#pieceCode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;-webkit-user-select:all;user-select:all}
-#studio .codeBar button{font-size:13px;padding:0 10px}
-#codeForm{flex:1 1 100%;display:flex;gap:8px;max-width:460px}
+#codeShown small{flex:1;min-width:0;font-size:13px}
+#pieceCode{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--ink,#173c36);-webkit-user-select:all;user-select:all}
+#codeForm{display:flex;gap:8px}
 #codeInput{flex:1;width:0;min-width:0;height:44px;margin:0;padding:0 10px;font:16px system-ui;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:10px}
-#codeStatus{flex:1 1 100%}
 #codeStatus:empty,#codeShown[hidden],#codeForm[hidden]{display:none}
 .printCode{display:block;font-size:7.5pt;font-weight:400;line-height:1.2}
-@media screen and (max-width:590px){
- #studio .codeBar{gap:2px 6px}
- #codeShown{gap:4px}
- #studio .codeBar button{font-size:12px;padding:0 6px}
- #studio #openCode{flex:0 1 96px;line-height:1.15}
- #pieceCode{font-size:11px}
-}
 
 /* Playback aids apply only to the interactive score. */
 @media screen{
@@ -427,28 +310,21 @@ body.stand #studio .tools{justify-content:flex-end}
  #sheet .measure-notes.covered{visibility:hidden}
 }
 @media (pointer:coarse),(max-width:590px){
- #panel .settings select,#panel select,#deck select,#studio .deckMeta select,
- #studio .tools select,#drawer select,#exportBox select{font-size:16px}
+ #panel .settings select,#panel select,#drawer select,#exportBox select{font-size:16px}
 }
 @supports not selector(:has(*)){
- #deck .progressRow{margin-top:0}
  #panel .settings label{min-width:0}
- #deck #songStatus:empty{display:none}
 }
 
 @media screen{
- body button,body select,body summary,#bookPDF,body input[type=range],#panel .mixPanel input[type=range],
- #studio #deck .pace input,#stage .controls .pace input,#studio .deckMeta #suggest,
- #studio #deck #listen,#studio #deck #pulse,#pool button,#presets button,#steps button,#signs button,#pairs button,
- #exportBox label,#panel .row.wrap>label,.chooseGrid button,#studio .tools select{
+ body button,body select,body summary,#bookPDF,body input[type=range],#panel .mixPanel input[type=range],#stage .controls .pace input,#pool button,#presets button,#steps button,#signs button,#pairs button,#exportBox label,#panel .row.wrap>label,.chooseGrid button{
    min-height:44px;min-width:44px
  }
  #bookPDF{display:inline-flex;align-items:center}
  summary{padding-block:11px}
- #stage .controls .icon,#studio #deck .pace .icon{width:44px;height:44px;flex:none;padding:0}
- #stage .controls .pace input,#studio #deck .pace input{margin-inline:0}
- #stage .controls .pace,#studio #deck .pace{gap:4px}
- #studio .deckMeta #pieceInfo{max-width:100%}
+ #stage .controls .icon{width:44px;height:44px;flex:none;padding:0}
+ #stage .controls .pace input{margin-inline:0}
+ #stage .controls .pace{gap:4px}
  #theory .study .row{flex-wrap:wrap}
  #signs button,#pairs button{padding-inline:6px}
  .chooseGrid button[aria-checked=true]{background:var(--accent);color:white;border-color:var(--accent)}
@@ -473,14 +349,7 @@ body.stand #studio .tools{justify-content:flex-end}
  #stage .controls .row{gap:4px}
  #stage .controls .pace{max-width:100%}
  #stage .controls .pace input{flex:1 1 44px}
- #studio .tools{gap:3px}
- #studio .tools .inline{margin:0;min-width:0}
- #studio .deckMeta{margin:3px 0;gap:2px 4px}
- #studio .deckMeta #pieceInfo{font-size:12px}
- #studio #deck{padding:3px 4px;margin:3px 0;gap:3px}
- #studio #deck>.row:first-child{gap:3px}
- #studio #deck .pace{gap:3px}
- #duetSigns,#movingSigns{font-size:12px;padding:3px 6px;margin:2px 0}
+ #movingSigns{font-size:12px;padding:3px 6px;margin:2px 0}
  #sheet{padding:3px 0}
  #studio #analysis,#studio #quizPanel{margin:4px 0;padding:5px}
  #studio #analysis>.row{gap:4px;flex-wrap:wrap}
@@ -488,24 +357,10 @@ body.stand #studio .tools{justify-content:flex-end}
 @media screen and (max-width:590px) and (orientation:portrait){
  #stage #score{height:clamp(200px,42dvh,350px)}
  body.focus #stage #score{height:calc(100dvh - 224px)}
- #studio #deck .pace input{flex:1 1 44px;width:44px}
- #studio .tools .inline{font-size:12px}
- #studio .tools select{max-width:100%}
  #stage .controls{flex-wrap:wrap;justify-content:space-around}
  #stage .controls .pace{width:100%;order:3}
 }
 @media screen and (max-height:520px) and (orientation:landscape){
- #studio #deck{position:static;display:block}
- #studio #deck>.row:first-child{display:flex;flex-wrap:nowrap}
- #studio #deck #listen,#studio #deck #pulse{font-size:13px;padding:0 6px;white-space:nowrap}
- #studio #deck .pace{width:auto;flex:1 1 0;margin:0}
- #studio #deck .pace input{width:44px;flex:1 1 44px}
- #studio #deck .progressRow{margin:1px 0 0;max-width:none;flex-direction:row;align-items:center}
- #deck .beats i{width:22px;height:21px;font-size:12px}
- #studio .tools{display:grid;grid-template-columns:1.15fr 1.55fr 1fr 1fr}
- #studio .tools button,#studio .tools .inline{font-size:12px;padding:0 2px;gap:3px;width:100%;white-space:normal}
- #studio .tools select{min-width:44px;flex:1;width:0;padding:0}
- #studio .deckMeta{display:flex;flex-wrap:wrap}
  body:not(.focus) #stage #score{height:clamp(130px,calc(100dvh - 186px),360px)}
  body.focus #stage #score{height:calc(100dvh - 158px)}
  #stage .controls{flex-wrap:wrap}
@@ -525,11 +380,6 @@ body.stand #studio .tools{justify-content:flex-end}
 }
 @media screen and (max-width:365px){
  #stage .controls #play,#stage .controls #click{padding:0 4px;font-size:13px}
- #practice #deck .pace #songBpm{min-width:45px}
-}
-@media screen and (max-width:380px) and (orientation:portrait){
- #studio .tools{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
- #studio .listenChoice{font-size:0;gap:0}
 }
 @media screen and (max-height:520px) and (orientation:landscape){
  body:has(#practice[hidden]) header{padding-right:0}
@@ -1037,9 +887,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 /* Wspólny panel brzmienia i pomocy */
 @media screen{
- body.stand header{display:flex!important;justify-content:flex-end;padding:2px 0}
- body.stand header .brand{display:none}
- body.stand header>.row{flex:none}
  header #help,#mazeApp #mazeHelp,#guide button,#guide a{
    min-width:44px;min-height:44px;height:auto;white-space:normal;
    color:var(--accent);background:white;border:2px solid var(--accent);line-height:1.2
@@ -1065,11 +912,162 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){#guide *,#pianoNotice{transition:none;animation:none;scroll-behavior:auto}}
 @media print{#guide,#pianoNotice,#mazeHelp,#help{display:none!important}}
+/* „Dwie ręce”: górny rząd, karta z nutami, dolny pasek, „Więcej” i pulpit */
+body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:none!important}
+@media screen{
+ .both main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
+ .both #practice{display:flex;flex-direction:column;flex:1 0 auto}
+ .both .workspace{flex:1 0 auto}
+ .both #stage{display:flex;flex-direction:column}
+ .both #studio{display:flex!important;flex-direction:column;flex:1 0 auto}
+
+ .both #practice .heading{margin:8px 0;flex-wrap:nowrap}
+ .both #practice .headingActions{flex:1 1 0;min-width:0;gap:8px;justify-content:flex-end}
+ .both .headingActions button{flex:none;height:46px;padding:0 14px;font-size:14px;white-space:nowrap}
+ .both .headingActions #panelSwitch{flex:0 1 auto;min-width:0;justify-content:flex-start;text-align:left}
+ .headingActions svg{flex:none}
+ .both .switchText{display:flex;align-items:baseline;gap:10px;min-width:0}
+ #pieceBrief{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+ .briefShort{display:none}
+
+ #scoreCard{display:flex;flex-direction:column;margin-bottom:auto;background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+ #scoreBar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px;background:var(--tint,var(--soft))}
+ #scoreBar #duetSigns{margin-right:auto;padding:6px 0 6px 16px;text-align:left;background:none}
+ #scoreBar .beats{order:2;gap:5px;padding:5px 12px 5px 0}
+ #scoreBar .beats i{width:28px;height:24px;font-size:13px}
+ #scoreBar .beats i:not(.lit){background:white}
+ #songStatus{order:1;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ #songStatus:empty{display:none}
+ #scoreBar[data-status=error] #songStatus{order:3;flex:1 0 100%;padding:6px 16px;white-space:normal;color:#8a4018;background:white}
+
+ #deck{--bleed:3.1915%;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;margin:10px calc(-1*var(--bleed)) 0;padding:8px var(--bleed);background:white;border-top:1px solid var(--rule)}
+ #studio #deck button{flex:none;height:46px;gap:7px;white-space:nowrap}
+ #studio #deck #listen{min-width:122px}
+ #studio #deck #pulse{min-width:116px}
+ #studio #deck .icon{width:44px;height:44px;padding:0;font-size:20px}
+ #deck .iconStop,#deck .on .iconStart{display:none}
+ #deck .on .iconStop{display:block}
+ #pulse:not(.on){color:var(--accent)}
+ .deckPace{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;gap:6px}
+ .deckPace input{flex:0 1 220px;width:0;min-width:44px;margin:0}
+ #songBpm{min-width:58px;font-size:14px;white-space:nowrap;color:inherit}
+ #more{position:relative}
+ #more.marked{border-color:#b54b15}
+ #more.marked::before{content:"";position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:#b54b15}
+ #quizPanel button,#analysis button{scroll-margin-block:12px 130px}
+
+ #moreBox{position:fixed;inset:auto 3% calc(var(--deck,64px) + 10px) auto;width:min(420px,94%);max-width:none;margin:0;padding:0 18px 18px;max-height:calc(100vh - var(--deck,64px) - 20px);max-height:calc(100dvh - var(--deck,64px) - 20px);overflow:auto;overscroll-behavior:contain;border-radius:18px;background:white;box-shadow:0 10px 34px #102a2633}
+ .moreTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px;padding:12px 18px 8px;background:white;font-size:18px}
+ #studio #moreBox button{padding:0 12px}
+ #moreBox label,#moreBox .fieldTitle{color:#526960;font-size:13px}
+ #moreBox select{font-size:16px;color:#163d34}
+ #moreBox .chooseGrid{display:flex}
+ #moreBox .chooseGrid button{flex:1 1 auto;padding:0 6px;font-size:13px;white-space:nowrap}
+ .moreLine{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;font-weight:600}
+ .moreSection{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+ .moreHalves{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+ #pieceInfo{display:block;font-size:14px;line-height:1.45;color:#214c42}
+ #print:only-child{grid-column:1/-1}
+
+ body.stand{background:white}
+ .stand #scoreCard{flex:1 0 auto;border:0;border-radius:0}
+ .stand #scoreBar{padding-top:4px;background:none}
+ .stand #scoreBar .beats i:not(.lit){background:var(--soft)}
+ .stand #sheet{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 0;border-radius:0}
+ .stand #sheet svg{flex:none;width:var(--fit,100%)}
+ .stand #scoreBar[data-status=count] #songStatus,.stand #songTempo{display:none}
+ .stand #scoreBar[data-status=start] .beats{visibility:hidden}
+ .stand #scoreBar[data-status=start] #songStatus{position:absolute;z-index:1;top:0;right:0;background:white}
+ .stand #deck{--bleed:1.0204%;margin-top:0}
+ .stand .deckPace{justify-content:flex-end}
+}
+@media screen and (min-width:591px){#moreHelp{display:none}#print{grid-column:1/-1}}
+@media screen and (max-width:999px){
+ .both .heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .both #stand{margin-left:auto}
+}
+@media screen and (min-width:1000px){
+ .both #practice .heading{margin:16px 0}
+ .both:not(.stand) #deck{margin-inline:0;padding-inline:12px;border:1px solid var(--rule);border-bottom:0;border-radius:14px 14px 0 0}
+}
+@media screen and (max-width:760px),screen and (max-height:520px) and (orientation:landscape){
+ .both .switchText{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}
+ #pieceBrief{font-size:12px}
+ #studio #deck #listen,#studio #deck #pulse{min-width:0}
+}
+@media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
+ .briefLong{display:none}
+ .briefShort{display:inline}
+ .both #practice .heading{margin:4px 0}
+ .both #practice .headingActions{gap:6px}
+ .both .headingActions button{height:48px;padding:0 10px}
+ #scoreBar{gap:0 8px}
+ #scoreBar #duetSigns{padding:4px 0 4px 10px;font-size:12px}
+ #scoreBar .beats{gap:3px;padding:3px 7px 3px 0}
+ #scoreBar .beats i{width:24px;height:21px;font-size:12px}
+ #songStatus{padding:4px 10px;font-size:12px}
+ #deck{--bleed:2.0833%;margin-top:6px;gap:6px;padding-block:6px}
+}
+@media screen and (max-width:590px){
+ .both header>.row,.both #stand span{display:none}
+ .both #practice .headingActions #stand{width:48px;height:48px;padding:0}
+ .both .headingActions #panelSwitch{flex:1 1 0;gap:8px}
+ #songBeats:not([hidden])~#songStatus{display:none}
+ #scoreBar[data-status=start] #songBeats{visibility:hidden}
+ #scoreBar[data-status=start] #songBeats:not([hidden])~#songStatus{display:block;position:absolute;right:0}
+ #scoreBar[data-status=error] #songBeats~#songStatus{display:block}
+ #moreBox{inset:auto 0 0;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0 14px 14px;border-radius:18px 18px 0 0}
+ .moreTop{margin:0 -14px;padding-inline:14px}
+}
+@media screen and (max-width:380px){
+ .both #panelSwitch svg{display:none}
+ .both .headingActions button{padding:0 8px;gap:5px}
+}
+@media screen and (max-width:720px){
+ .stand .bpmUnit,.stand .wideText{display:none}
+ .stand #songBpm{min-width:28px;text-align:center}
+ .stand #studio #deck button:not(.icon){padding:0 8px}
+}
+/* Two rows of controls; controls.js keeps the same order for the keyboard. */
+@media screen and (max-width:590px) and (orientation:portrait),screen and (max-width:590px) and (min-height:521px){
+ .both:not(.stand) #deck{flex-wrap:wrap}
+ #studio #deck #listen,#studio #deck #pulse{flex:1 1 0;padding:0 6px}
+ .both:not(.stand) .deckPace{flex:1 0 100%}
+ .deckPace input{flex:1 1 0}
+ .stand #deck{gap:3px}
+ .stand #deck .deckPace{flex:0 0 auto;gap:1px}
+ #studio #deck .standOnly,.stand #studio #deck #listen,.stand #studio #deck #pulse{flex:1 1 auto;flex-direction:column;gap:3px;height:54px;padding:0 2px!important;font-size:12px}
+ .stand #songBpm{order:1;min-width:26px}
+ .stand #faster{order:2}
+}
+@media screen and (max-width:350px){.stand #deck{flex-wrap:wrap}}
+@media screen and (max-height:520px) and (orientation:landscape){
+ .both #practice .headingActions svg{display:none}
+ .both #practice .headingActions button{flex:none;height:44px;padding:0 8px;font-size:13px}
+ .both #practice .headingActions #panelSwitch{flex:1 1 0}
+ .both #practice .headingActions #stand svg{display:block}
+ #studio #deck button{height:44px;padding:0 10px;font-size:13px}
+ #deck{padding-block:3px}
+}
+@media screen and (min-width:550px) and (max-width:699px) and (max-height:520px) and (orientation:landscape){
+ .both:not(.focus) header{padding-right:0}
+ .both #practice .heading{position:static;width:auto}
+}
+@media screen and (min-width:700px) and (max-width:999px) and (max-height:520px) and (orientation:landscape){
+ .both:not(.focus) header{padding-right:346px}
+ .both #practice .heading{width:342px;margin:0}
+ .both #practice .headingActions #stand svg{display:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #moreBox[open]{animation:raiseMore .18s ease-out}
+ @keyframes raiseMore{from{transform:translateY(20px);opacity:.6}}
+}
 </style>
 <body><main><header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#125b4d"/><path stroke="white" stroke-width="6" d="M11 11v19M20 11v19M29 11v19"/><path stroke="#125b4d" stroke-width="5" d="M15.5 9v13M24.5 9v13"/></svg>A vista</div><nav aria-label="Tryb ćwiczenia"><button id="moving" class="active" aria-current="page">W ruchu</button><button id="duet">Dwie ręce</button><button id="learn">Tonacje</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button></nav><div class="row"><button id="help" aria-label="Dźwięk i pomoc — jak grać?" aria-haspopup="dialog" aria-controls="guide">Dźwięk i pomoc</button><button id="focusBtn" aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div></header>
 
 <div id="practice"><div class="row heading"><h1 id="title">Czytanie w ruchu</h1><div class="row headingActions">
-<button id="panelSwitch" aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Ustawienia</button>
+<button id="panelSwitch" aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
+<button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
 <button id="newSeq"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button></div></div>
 <div class="solo" id="soloBrief"></div>
 <div class="workspace"><aside id="panel" aria-label="Ustawienia ćwiczenia">
@@ -1145,40 +1143,52 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 <div id="stage">
 <div id="message" role="alert"></div>
 <div id="studio" class="pair">
- <div class="row tools wrap">
-  <button id="recognition" aria-pressed="false">Rozpoznaj tonację</button>
-  <label class="inline">Analiza <select id="seconds"><option value="0">Bez limitu</option><option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
-  <button id="stand" aria-pressed="false">Tryb pulpitu</button><button id="print">Drukuj / PDF</button>
- </div>
  <div id="quizPanel" hidden>
   <strong id="quizPrompt"></strong><div id="choices" class="chips"></div>
   <div id="hintText" aria-live="polite"></div>
-  <div class="chips"><button id="hint">Podpowiedź</button><button id="revealPiece">Pokaż rozwiązanie</button></div>
+  <div class="chips"><button id="hint">Podpowiedź</button><button id="revealPiece">Pokaż rozwiązanie</button><button id="quizEnd">Zakończ quiz</button></div>
  </div>
  <div id="analysis" hidden>
   <div class="row wrap"><b id="remain"></b><button id="timePlay">Rozpocznij analizę</button><button id="timeDone">Gotowe</button></div>
   <div class="chips options"><label><input type="checkbox"> Tonacja</label><label><input type="checkbox"> Metrum i rytm</label><label><input type="checkbox"> Pozycja dłoni</label><label><input type="checkbox"> Trudne miejsca</label></div>
  </div>
- <div class="row deckMeta">
-  <small id="pieceInfo"></small><button id="suggest" title="Ustaw sugerowane tempo"></button>
-  <label class="listenChoice">Odsłuch<select id="hands" aria-label="Odsłuch"><option value="both">Obie ręce</option><option value="right">Tylko prawa</option><option value="left">Tylko lewa</option><option value="click">Sam metronom</option></select></label>
-  <div class="codeBar">
-   <span id="codeShown" hidden><small>Nr <span id="pieceCode"></span></small><button id="copyCode" aria-label="Kopiuj numer ćwiczenia">Kopiuj</button></span>
-   <button id="openCode" aria-expanded="false" aria-controls="codeForm">Odtwórz z numeru</button>
-   <form id="codeForm" hidden><input id="codeInput" type="text" aria-label="Numer ćwiczenia" aria-describedby="codeStatus" placeholder="Wklej numer AV…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button>Odtwórz</button></form>
-   <small id="codeStatus" role="status"></small>
+ <div id="scoreCard">
+  <div id="scoreBar">
+   <div id="duetSigns" class="keyNames" hidden></div>
+   <div class="beats" id="songBeats" aria-hidden="true"></div><small id="songStatus"></small>
   </div>
+  <div id="sheet"></div>
  </div>
  <div id="deck">
-  <div class="row wrap">
-   <button id="listen">▶︎ Odsłuchaj</button>
-   <button id="pulse">Metronom</button>
-   <div class="pace"><button id="slower" class="icon" aria-label="Wolniej">−</button><input id="songTempo" type="range" min="20" max="160" value="72" aria-label="Tempo miniatury"><button id="faster" class="icon" aria-label="Szybciej">+</button><small id="songBpm"></small></div>
-  </div>
-  <div class="row progressRow"><div class="beats" id="songBeats" aria-hidden="true"></div><small id="songStatus"></small></div>
+  <button id="listen"><svg class="iconStart" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 .8L13 7L2 13.2Z"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="listenText">Odsłuchaj</span></button>
+  <button id="pulse"><svg class="iconStart" width="19" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21L9 3H14L18 21ZM10 18L21 5M15 8L19 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="pulseText">Metronom</span></button>
+  <div class="deckPace"><button id="slower" class="icon" aria-label="Wolniej">−</button><input id="songTempo" type="range" min="20" max="160" value="72" aria-label="Tempo miniatury"><button id="faster" class="icon" aria-label="Szybciej">+</button><small id="songBpm"></small></div>
+  <button id="more" class="fullOnly" aria-haspopup="dialog" aria-controls="moreBox">Więcej<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8l4-4l4 4"/></svg></button>
+  <button id="standNew" class="standOnly" aria-label="Nowe nuty"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe<span class="wideText"> nuty</span></span></button>
+  <button id="standClose" class="standOnly"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span>Zamknij</span></button>
  </div>
- <div id="duetSigns" class="keyNames" hidden></div>
- <div id="sheet"></div>
+ <dialog id="moreBox" aria-labelledby="moreTitle">
+  <div class="moreTop"><strong id="moreTitle">Więcej</strong><button id="closeMore">Zamknij</button></div>
+  <label>W odsłuchu zagra<select id="hands"><option value="both">Obie ręce</option><option value="right">Prawa</option><option value="left">Lewa</option><option value="click">Sam metronom</option></select></label>
+  <div class="moreLine"><span id="suggested"></span><button id="suggest">Przywróć</button></div>
+  <div class="moreSection moreHalves">
+   <button id="recognition" aria-pressed="false">Rozpoznaj tonację</button>
+   <label>Czas na analizę<select id="seconds"><option value="0">Bez limitu</option><option value="15">15 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+  </div>
+  <div class="moreSection">
+   <small id="pieceInfo"></small>
+   <div class="codeBar">
+    <span id="codeShown" hidden><small>Numer ćwiczenia<span id="pieceCode"></span></small><button id="copyCode" aria-label="Kopiuj numer ćwiczenia">Kopiuj</button></span>
+    <button id="openCode" aria-expanded="false" aria-controls="codeForm">Odtwórz z numeru</button>
+    <form id="codeForm" hidden><input id="codeInput" type="text" aria-label="Numer ćwiczenia" aria-describedby="codeStatus" placeholder="Wklej numer AV…" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button>Odtwórz</button></form>
+    <small id="codeStatus" role="status"></small>
+   </div>
+  </div>
+  <div class="moreSection moreHalves">
+   <button id="print">Drukuj / PDF</button>
+   <button id="moreHelp" aria-haspopup="dialog" aria-controls="guide">Dźwięk i pomoc</button>
+  </div>
+ </dialog>
 </div>
 <section class="solo"><div id="movingSigns" class="keyNames" hidden></div><div class="row"><div id="state">Gotowe</div><div class="beats" id="soloBeats" aria-hidden="true"></div><b id="time"></b></div>
 <p id="soundWarning" hidden role="status">Brak dźwięku metronomu. Wstrzymaj i wznów grę lub wyłącz metronom.</p><svg id="score" role="img" aria-label="Pięciolinia z przesuwającymi się nutami"></svg><div id="bar"></div>
@@ -5424,6 +5434,10 @@ const Duet=(()=>{
      $(side+'Value').textContent=input.value+'%'
      input.disabled=$('hands').value==='click'||$('hands').value===(side==='left'?'right':'left')
    }
+   const heard={right:'tylko prawa ręka',left:'tylko lewa ręka',click:'sam metronom'}[$('hands').value]
+   $('more').classList.toggle('marked',Boolean(heard))
+   if(heard)$('more').setAttribute('aria-label','Więcej, odsłuch: '+heard)
+   else $('more').removeAttribute('aria-label')
  }
  function setMix(){
    mixLabels();persist()
@@ -5438,7 +5452,7 @@ const Duet=(()=>{
  let pool=new Set([7,22,6,21,8,23]),quizOn=false,solved=true,choices=[],mistakes=new Set(),hints=0,config,stand=false
  let remaining=0,deadline=0,clock=null,afterDrawer=false
  let player,previousBar=-1,lastBeat=-1,manualTempo=false,blindPreference=false
- let renderedPiece,renderedFormat,position,restoredFor=null
+ let renderedPiece,renderedFormat,renderedWidth,position,restoredFor=null
  const lit={rh:null,lh:null,bar:null}
  function light(slot,node){
    if(lit[slot]===node)return
@@ -5725,24 +5739,50 @@ const Duet=(()=>{
    }
    $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z '+UI_KEYS.length:'Pula tonacji'
  $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
+   const [longBrief,shortBrief]=$('pieceBrief').children,grade=ex.gradeSpec.label.replace('Klasa ','')
+   longBrief.textContent=[hidden?'Tonacja ukryta':ex.keyObj.name,'klasa '+grade,ex.meter,ex.bars+(ex.bars===4?' takty':' taktów')].join(' · ')
+   shortBrief.textContent=hidden?'Tonacja ukryta':[ex.keyObj.name,'kl. '+grade,ex.meter,ex.bars+' t.'].join(' · ')
    $('pieceCode').textContent=hidden?'':codeOf(ex)
    $('codeShown').hidden=!$('pieceCode').textContent
    showPool()
    showKeyNames('duetSigns',ex.keyObj.acc,hidden)
+   // The whole bar takes the tint of the signature, or none when it is hidden.
+   $('scoreBar').className=$('duetSigns').className.replace('keyNames','').trim()
    $('releaseWrap').hidden=!$('endRest').checked
    triadVisibility()
    pulseDisplay()
-   $('suggest').innerHTML='Propozycja · '+beatIcon(ex.meter)+' = '+ex.suggestedBpm
-   $('suggest').setAttribute('aria-label','Ustaw sugerowane tempo '+ex.suggestedBpm+' BPM')
+   $('suggested').innerHTML='Proponowane tempo '+beatIcon(ex.meter)+' = '+ex.suggestedBpm
+   $('suggest').setAttribute('aria-label','Przywróć proponowane tempo '+ex.suggestedBpm+' BPM')
    // A changing mobile toolbar also causes resize events. Only re-engrave
    // when the music, notation settings or the number of bars per row changes.
    const format=[columns(),hidden,$('cautionary').checked,$('art').checked,$('dyn').checked,$('fingers').value,triadChoice(),ex.restBeats].join('/')
-   if(renderedPiece===ex&&renderedFormat===format)return
+   if(renderedPiece===ex&&renderedFormat===format){
+     // After a rotation the played system may have moved out of sight.
+     if(renderedWidth!==$('sheet').clientWidth)previousBar=-1
+     renderedWidth=$('sheet').clientWidth
+     fit();return
+   }
    clearLights()
    $('sheet').innerHTML=markup(ex)
-   renderedPiece=ex;renderedFormat=format
+   renderedPiece=ex;renderedFormat=format;renderedWidth=$('sheet').clientWidth
+   fit()
    previousBar=-1
    if(player.mode&&position)report(position)
+ }
+ // On the music stand a small reduction may save scrolling. Only the width of
+ // the systems changes, so the music is never engraved again.
+ function fit(){
+   const sheet=$('sheet'),systems=[...sheet.children]
+   let scale=1
+   if(stand&&systems.length){
+     const style=getComputedStyle(sheet)
+     const full=systems.reduce((sum,{viewBox:{baseVal:box}})=>sum+sheet.clientWidth*box.height/box.width,0)
+     const rest=sheet.getBoundingClientRect().top+window.scrollY+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+
+       5*(systems.length-1)+$('deck').offsetHeight+1
+     scale=(document.documentElement.clientHeight-rest)/full
+   }
+   if(scale>=.85&&scale<1)sheet.style.setProperty('--fit',Math.floor(scale*1e4)/100+'%')
+   else sheet.style.removeProperty('--fit')
  }
  function quizPanel(){
    $('recognition').textContent=quizOn?'Zakończ quiz':'Rozpoznaj tonację'
@@ -5801,13 +5841,18 @@ const Duet=(()=>{
    stopTimer();remaining=1000*val('seconds')
    $('analysis').hidden=!remaining||!solved
    for(const box of $('analysis').querySelectorAll('input'))box.checked=false
-   afterDrawer=Boolean(auto&&remaining&&solved&&$('drawer').open)
+   afterDrawer=Boolean(auto&&remaining&&solved&&($('drawer').open||$('moreBox').open))
    if(auto&&remaining&&solved&&!afterDrawer)startTimer()
    else updateTimer()
  }
  function drawerClosed(){
    if(afterDrawer&&tab==='duet'&&remaining&&solved&&!document.hidden)startTimer()
    afterDrawer=false
+ }
+ // The kind of message lets the styles show it only where it is needed.
+ function status(text,kind=''){
+   setLabel('songStatus',text)
+   $('scoreBar').dataset.status=kind
  }
  function report(pos){
    if(!pos||pos.starting||pos.error)syncScreenLock()
@@ -5818,30 +5863,30 @@ const Duet=(()=>{
    const song=player.mode==='song',pulse=player.mode==='pulse'
    $('pulse').classList.toggle('on',pulse)
    $('pulse').setAttribute('aria-pressed',String(pulse))
-   $('listen').textContent=song?'■ Zatrzymaj':'▶︎ Odsłuchaj'
-   $('pulse').textContent=pulse?'■ Wyłącz':'Metronom'
+   $('listen').classList.toggle('on',song)
+   setLabel('listenText',song?'Zatrzymaj':'Odsłuchaj')
+   setLabel('pulseText',pulse?'Wyłącz':'Metronom')
    if(!song||!(pos?.tick>=0))clearLights()
-   if(pos?.starting){$('songStatus').textContent='Start…';return}
+   if(pos?.starting){status('Start…','start');return}
    if(!pos||pos.error){
-     $('songStatus').textContent=pos?.error?'Dźwięk niedostępny. Spróbuj ponownie.':''
+     if(pos?.error)status('Dźwięk niedostępny. Spróbuj ponownie.','error')
+     else status('')
      previousBar=-1;return
    }
    const m=scoreData.meterInfo
-   setLabel('songStatus',(pulse?'Puls':pos.tick<0?'Wstęp':'Takt '+(pos.bar+1))+' · '+(pos.beat+1)+'/'+m.beatsPerBar)
+   status((pulse?'Puls':pos.tick<0?'Wstęp':'Takt '+(pos.bar+1))+' · '+(pos.beat+1)+'/'+m.beatsPerBar,'count')
    if(!song||pos.tick<0)return
    cover($('hideBar').checked&&pos.tick%m.barTicks>=m.barTicks/2?pos.bar:null)
    if(previousBar!==pos.bar){
      const highlight=$('sheet').querySelector('.bar-highlight[data-bar="'+pos.bar+'"]')
      light('bar',highlight)
      if(highlight){
-       const rect=highlight.getBoundingClientRect()
-       const top=window.matchMedia('(max-height:520px) and (orientation:landscape)').matches?12:$('deck').getBoundingClientRect().height+12
+       // The free area ends above the controls stuck to the bottom edge. A
+       // system slightly taller than that loses only its blank margins.
+       const top=4,bottom=window.innerHeight-$('deck').offsetHeight-4
        const row=highlight.ownerSVGElement.getBoundingClientRect()
-       if(row.bottom>window.innerHeight-10||row.top<top){
-         const free=Math.max(0,window.innerHeight-top-row.height)
-         const offset=free?row.top-top-free/2:rect.top-top
-         window.scrollBy({top:offset,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-       }
+       if(row.bottom>bottom||row.top<top)
+         window.scrollBy({top:(row.top+row.bottom-top-bottom)/2,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
      }
    }
    previousBar=pos.bar
@@ -5859,7 +5904,7 @@ const Duet=(()=>{
    player.start(scoreData,mode,val('songTempo'),options())
  }
  function tempoLabel(){
-   $('songBpm').innerHTML=beatIcon(scoreData?.meter)+' = '+val('songTempo')
+   $('songBpm').innerHTML='<span class="bpmUnit">'+beatIcon(scoreData?.meter)+' = </span>'+val('songTempo')
  }
  let tempoFrame=null
  function changeTempo(d,automatic=false,defer=false){
@@ -5877,9 +5922,20 @@ const Duet=(()=>{
  function pauseAll(){player.stop();stopTimer()}
  function setStand(value){
    if(stand===value)return
-   stand=value;$('stand').setAttribute('aria-pressed',String(stand));document.body.classList.toggle('stand',stand)
-   $('stand').textContent=stand?'Pokaż ustawienia':'Tryb pulpitu'
+   stand=value;document.body.classList.toggle('stand',stand)
    render()
+   previousBar=-1
+   $(stand?'standClose':'stand').focus()
+ }
+ // „Więcej” leaves the playback alone. A timer postponed by a restored
+ // exercise starts once the box is closed.
+ function moreClosed(){
+   $('more').focus({preventScroll:true})
+   drawerClosed()
+ }
+ function closeMore(){
+   if(!$('moreBox').open)return
+   $('moreBox').close();moreClosed()
  }
  function leave(){pauseAll();setStand(false)}
  let printRequest=null
@@ -5997,7 +6053,15 @@ const Duet=(()=>{
        b.className=f<0?'flat':f>0?'sharp':'natural'
      }
    }
+   $('more').onclick=()=>{$('moreBox').showModal();$('moreBox').scrollTop=0}
+   $('closeMore').onclick=closeMore
+   $('moreBox').onclose=moreClosed
+   $('moreBox').onclick=e=>{
+     const box=$('moreBox').getBoundingClientRect()
+     if(e.target===$('moreBox')&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))closeMore()
+   }
    $('recognition').onclick=()=>{
+     closeMore()
      if(!quizOn){
        quizReturn={key:val('key'),randomize:$('randomize').checked}
        quizOn=true;$('config').open=false;$('randomize').checked=true
@@ -6011,6 +6075,12 @@ const Duet=(()=>{
        quizReturn=null
      }
      persist();prepare()
+     if(quizOn)$('quizPanel').scrollIntoView({block:'nearest'})
+   }
+   $('quizEnd').onclick=e=>{
+     $('recognition').click()
+     // The pressed button is gone, so keyboard users continue from the controls.
+     if(e.detail===0)$(stand?'standClose':'more').focus()
    }
    $('hint').onclick=()=>{hints=Math.min(2,hints+1);quizPanel()}
    $('revealPiece').onclick=()=>reveal(false)
@@ -6020,9 +6090,16 @@ const Duet=(()=>{
    $('pulse').onclick=()=>toggle('pulse')
    $('songTempo').oninput=()=>changeTempo(0,false,true)
    $('slower').onclick=()=>changeTempo(-4);$('faster').onclick=()=>changeTempo(4)
-   $('stand').onclick=()=>setStand(!stand)
+   $('stand').onclick=()=>setStand(true)
+   $('standClose').onclick=()=>setStand(false)
+   $('standNew').onclick=()=>{$('newSeq').click();window.scrollTo(0,0)}
+   const around=new ResizeObserver(()=>{
+     $('studio').style.setProperty('--deck',$('deck').offsetHeight+'px')
+     fit()
+   })
+   for(const id of ['quizPanel','analysis','scoreBar','deck'])around.observe($(id))
    $('print').onclick=()=>{
-     pauseAll()
+     closeMore();pauseAll()
      $('blind').checked=!solved||blindPreference
      $('blind').disabled=!solved
      $('blindReason').hidden=solved
@@ -6045,7 +6122,7 @@ const Duet=(()=>{
      box.onclick=e=>{if(e.detail>0)box.blur()}
    }
     window.addEventListener('keydown',e=>{
-      if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab==='learn'||tab==='notes'||tab==='maze'||$('drawer').open||$('guide').open||$('exportBox').open)return
+      if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab==='learn'||tab==='notes'||tab==='maze'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
      if(e.code==='Escape'){
        if(stand)setStand(false)
        else if(document.body.classList.contains('focus'))$('focusBtn').click()
@@ -6058,7 +6135,7 @@ const Duet=(()=>{
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab==='duet'?'listen':'play').click()}
    })
  }
- return {init,setMix,singlePractice,drawerClosed,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay}
+ return {init,setMix,singlePractice,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay}
 })()
 
 </script>
@@ -6693,8 +6770,8 @@ function switchTo(t){
 }
 for(const [id,mode] of Object.entries(tabButtons))$(id).onclick=()=>switchTo(mode)
 $('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));layout()}
-$('help').onclick=$('mazeHelp').onclick=event=>{
- const opener=event.currentTarget,guide=$('guide')
+function openGuide(opener){
+ const guide=$('guide')
  window.Labirynt?.stopPlayback()
  pause();Duet.pause()
  if(sharedAudio.session?.owner==='Note')sharedAudio.cancel()
@@ -6704,6 +6781,9 @@ $('help').onclick=$('mazeHelp').onclick=event=>{
  pianoSettings.reflect()
  pianoSettings.refresh()
 }
+$('help').onclick=$('mazeHelp').onclick=event=>openGuide(event.currentTarget)
+// On narrow screens #help is hidden here, so the focus returns to „Więcej”.
+$('moreHelp').onclick=()=>{Duet.closeMore();openGuide($('more'))}
 $('closeHelp').onclick=()=>$('guide').close()
 function hidePlayback(){window.Labirynt?.stopPlayback?.();pause();Duet.pause();sharedAudio.silence();sharedAudio.suspend()}
 document.onvisibilitychange=()=>{if(document.hidden)hidePlayback();syncScreenLock()}
@@ -6779,7 +6859,8 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  const narrow=matchMedia('(max-width: 999px)')
  const specs={
    level:['Klasa',3], meter:['Metrum',3],pieceMeter:['Metrum',4],
-   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2]
+   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2],
+   hands:['W odsłuchu zagra',4]
  }
  for(const [id,[title,cols]] of Object.entries(specs)){
    const select=$(id),label=select.parentNode
@@ -6857,17 +6938,16 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
    }
  }
  panel.addEventListener('change',window.syncChoices)
+ $('moreBox').addEventListener('change',window.syncChoices)
  window.syncChoices()
- // Keep the visual order and the keyboard order identical on short screens.
- const shortScreen=matchMedia('(max-height:520px) and (orientation:landscape)')
- const meta=$('studio').querySelector('.deckMeta')
- function placeMeta(){
-   if(shortScreen.matches)$('sheet').after(meta)
-   else $('deck').before(meta)
- }
- if(shortScreen.addEventListener)shortScreen.addEventListener('change',placeMeta)
- else shortScreen.addListener(placeMeta)
- placeMeta()
+ // Keep the visual order and the keyboard order identical when the tempo
+ // moves to the second row of the controls.
+ const twoRows=matchMedia('(max-width:590px) and (orientation:portrait),(max-width:590px) and (min-height:521px)')
+ const pace=$('deck').querySelector('.deckPace')
+ function placePace(){$(twoRows.matches?'more':'pulse').after(pace)}
+ if(twoRows.addEventListener)twoRows.addEventListener('change',placePace)
+ else twoRows.addListener(placePace)
+ placePace()
  const desktopToggle=toggle.onclick
  let folded=false
  function closePanel(){
