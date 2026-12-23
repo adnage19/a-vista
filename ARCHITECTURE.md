@@ -14,7 +14,13 @@ Pomijaj blok `<style id="fonts">` przy analizie i nie przepisuj go przy edycji.
 
 ## Nawigacja i ustawienia
 
-`switchTo(t)` przełącza widoki. Dla zakładki `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
+Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska zakładek. W HTML `body` ma od razu klasę `planet`, a `#theory` atrybut `data-view="planet"`, więc widok ćwiczeń nie miga przy starcie. Kafelki `#moving`, `#duet`, `#notesTab`, `#mazeTab` i przycisk `#planetPlay` („Graj”) otwierają tryb, a `#learn` na górnym pasku wraca na planetę.
+
+`switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, dla `maze` `window.Labirynt`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
+
+- **Osłona 400 ms**. `calmScreen()` po wejściu do trybu, powrocie oraz otwarciu i zamknięciu quizu przez ok. 400 ms ignoruje kliknięcia palcem i rysikiem (`pointerType` ostatniego `pointerdown`), a myszą tylko kolejne kliknięcie serii (`detail>1`). Klawiatura i `.click()` z kodu (`detail === 0`) działają od razu.
+- **„Wstecz”**. `Back` w ostatnim skrypcie daje każdej otwartej warstwie (tryb lub quiz, okno, pulpit, skupienie, pełny ekran Labiryntu) jeden wpis w historii; adres się nie zmienia. Warstwy liczy ze stanu DOM (lista `layers` od najwyższej, obserwowana przez `MutationObserver`). Nową warstwę dopisz do `layers` i, jeśli trzeba, do obserwatora. Trzy zabezpieczenia zostają: brak nowych wpisów w reakcji na samo „Wstecz”, odblokowanie po 500 ms bez `popstate` i `scrollRestoration='manual'`.
+- **Górny pasek** `header` jest widoczny tylko w trybach (`body.planet header{display:none}`). Przyciski są jedne w dokumencie: `placeHelp()` przenosi `#help` między niebem na starcie a paskiem (w „W ruchu” na telefonie pionowo stoi przed `#focusBtn`, żeby kolejność Tab zgadzała się z widokiem). Gdy brakuje miejsca, `fitBar()` dodaje po kolei klasy `fit1`–`fit3` (ikony „Ustawień” i „Nowych nut”, tytuł tylko dla czytników, sama ikona pulpitu), a w „W ruchu” `fit4` (sama ikona „Ustawień”); skrót `#pieceBrief` skraca wielokropek. W trybie skupienia na pasku zostaje tylko `#focusBtn`.
 
 | Obszar | Klucz localStorage | Odczyt i zapis |
 | --- | --- | --- |
@@ -23,6 +29,7 @@ Pomijaj blok `<style id="fonts">` przy analizie i nie przepisuj go przy edycji.
 | Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
 | Labirynt | `avista.maze.v1` | `loadSettings()`, `normalizeSettings()`, `configure()` |
+| Ostatni tryb dla „Graj” | `avista-home-v1` | `homeMode` w `switchTo()`; wartość `duet` (domyślna, także dla nieznanej) lub `moving` |
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
 
@@ -50,9 +57,9 @@ Paleta jest w `:root` na początku pierwszego arkusza po `<style id="fonts">`. B
 | `--warn`, `--warn-bg`, `--orange` | Ostrzeżenie i jego tło; pierwsze uderzenie taktu i fokus |
 | `--focus`, `--focus-on-navy` | Obrys fokusu. `header`, `.controls` i `#deck` ustawiają `--focus` na wersję dla granatu. `#theory` ma własny, podwójny obrys. |
 
-- **Żółty znaczy „zacznij”**: `#play`, `#listen`, `#mazePlay`, `#mazeFsPlay` i `.nt-next`, także jako „Pauza” lub „Zatrzymaj”. Nie oznacza wybranej opcji. Jedyny wyjątek to wybrana litera na planecie w „Tonacjach”.
-- **Granat znaczy nowy materiał albo wybraną opcję.** Na granatowym pasku aktywny element (zakładka, włączony `#pulse`) jest biały.
-- Tło `header` sięga krawędzi okna dzięki `border-image`, które nie zmienia układu ani nie tworzy przewijania. Na niskim ekranie poziomym przyciski z `.heading` leżą na tym pasku, więc mają tam barwy paska.
+- **Żółty znaczy „zacznij”**: `#play`, `#listen`, `#mazePlay`, `#mazeFsPlay` i `.nt-next`, także jako „Pauza” lub „Zatrzymaj”. Nie oznacza wybranej opcji. Jedyny wyjątek to wybrana litera na planecie.
+- **Granat znaczy nowy materiał albo wybraną opcję.** Na granatowym pasku aktywny element (włączony `#pulse`) jest biały; na górnym pasku białe są `#learn` i „Nowe nuty”.
+- Tło `header` sięga krawędzi okna dzięki `border-image`, które nie zmienia układu ani nie tworzy przewijania. Górny pasek ma wysokość 64 px (telefon pionowo), 72 px (tablet i komputer) lub 52 px (telefon poziomo).
 - Kolory wewnątrz SVG z nutami są niezależne od palety. `.sharp` i `.flat` powtarzają barwy znaków przy kluczu. Arkusz `#paper` ma własne pismo i kolory, aby wydruk nie zależał od wyglądu aplikacji.
 
 `--font` (Onest) służy całemu interfejsowi, a `--display` (Unbounded) tylko logo, `h1`, `h2`, „Start”, „Odsłuchaj”, „Następna nuta”, cyfrom klas, literom odpowiedzi oraz literom i nazwom tonacji na planecie. Oba pisma są osadzone w `<style id="fonts">` jako `data:font/woff2`, po jednej deklaracji `@font-face` w wierszu, więc nie ma ich w `PRECACHE`. Licencje: `FONTS-LICENSE.txt`.
@@ -131,15 +138,17 @@ Pole `midi` w `snapshot().current` określa wysokość wraz z oktawą i znakiem 
 
 Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź i ponowny odsłuch wywołują w geście użytkownika `sharedAudio.playSingle(s.current.midi, 'Note', .9, failed)`. Sygnał trafia do `master` niezależnie od wyciszenia rąk. Tylko aktywny moduł wywołuje `sharedAudio.cancel()` przed kolejnym dźwiękiem, przy zmianie pytania lub rundy, na podsumowaniu, po wyłączeniu dźwięku i w `leave()`. Awaria audio nie blokuje ćwiczenia.
 
-## Tonacje
+## Tonacje i ekran startowy
 
-Zakładka `#theory` pokazuje obracaną planetę i quiz znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, trwająca runda) żyje w pamięci do zamknięcia aplikacji i nie trafia do `localStorage`. Widok nie czyta `#key`, bo przy nierozwiązanym quizie w „Dwóch rękach” zdradziłby odpowiedź.
+`#theory` to ekran startowy: logo, „Dźwięk i pomoc”, obracana planeta, przełącznik Dur / Moll / Losuj, „Graj”, kafelki trybów i wejście do quizu znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, „Losuj”, trwająca runda) żyje w pamięci i nie trafia do `localStorage`. Przy uruchomieniu oraz po powrocie z „Dwóch rąk” i „W ruchu” `sync()` czyta `#randomize` (włączone oznacza „Losuj”) i `#key`. Nie zdradza to odpowiedzi w „Rozpoznaj tonację”: ten quiz zawsze włącza `#randomize`, a losowanie z puli nie zmienia `#key`. Po powrocie z „Poznaj nuty” i „Labiryntu” planeta zostaje bez zmian.
+
+- **Gra się to, co widać**. `play()` ustawia `#key`, wywołuje `Duet.singlePractice()` i `changeRange()` przed otwarciem trybu. Przy „Losuj” `Duet.randomPractice()` włącza losowanie z puli (pula pozostaje prywatna w `Duet`), a dla „W ruchu” losuje z niej jedną tonację. Ręczna zmiana `#key` w „W ruchu” wywołuje `singlePractice()`.
 
 - **Dane planety**. `PLANET` ma 12 miejsc co 30 stopni, zgodnie z ruchem wskazówek zegara: kolory nieba (`day`, `night`), skorupę, krajobraz i światła. Miejsce 6 to wulkan bez tonacji. `f` to liczba znaków, a indeks w `#key` wynosi `f+7` dla dur i `f+22` dla moll.
-- **Rysunek**. `Planet.create(svg)` składa warstwy raz i zwraca `paint({open, back, night, lamps, burst})`, które tylko przełącza ich widoczność. Moduł nie zależy od zakładki. Warstwy od spodu: sylwetki całej planety, kolorowe krajobrazy z wulkanem na końcu, sylwetki przyciemniające noc, światła, granatowe koło.
+- **Rysunek**. `Planet.create(svg)` składa warstwy raz i zwraca `paint({open, back, night, lamps, burst})`, które tylko przełącza ich widoczność. Moduł nie zależy od widoku. Warstwy od spodu: sylwetki całej planety, kolorowe krajobrazy z wulkanem na końcu, sylwetki przyciemniające noc, światła, granatowe koło.
 - **Sylwetki** to kopia krajobrazu z `fill` i `stroke` zamienionymi na granat. Przezroczystość ma cała grupa. Noc przyciemnia tylko krajobrazy widoczne w kolorze. Nie używaj CSS `filter` wewnątrz SVG, bo Safari obsługuje go zawodnie.
 - **Obrót** `turn` narasta bez zawijania, więc przejście biegnie krótszą drogą. Obraca się cały `<svg>` przez CSS `transform`, a litery jadą po okręgu i zostają pionowo.
-- **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. `settle()` wyłącza przejścia przy wejściu do zakładki i zmianie rozmiaru okna.
+- **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. Współrzędne liczy się od góry okna, bo nad `#theory` nie ma paska. `settle()` wyłącza przejścia przy wejściu na ekran i zmianie rozmiaru okna.
 - **Tło** strony daje klasa `planet` na `body`, przełączana w `switchTo()`, i zmienna `--sky` na `<html>`, tylko na ekranie.
 - **Telefon** pokazuje dwie sąsiednie litery. Przy H i Des litera sąsiada zajmuje miejsce przy wulkanie, a wulkan ma nad rysunkiem przezroczysty przycisk (klasa `clear`).
 
@@ -149,7 +158,7 @@ Zakładka `#theory` pokazuje obracaną planetę i quiz znaków przykluczowych. C
 
 ## Labirynt (v22.1 / S1b)
 
-Piąta zakładka `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Nagłówek z pięcioma zakładkami zajmuje dwa wiersze przy szerokości do 420 px włącznie oraz przy 550–635 px i wysokości do 520 px. Skrypt oznaczony komentarzem `maze-s1a.js` w `index.html` udostępnia `window.Labirynt.version === 'S1b'`. Wejście wywołuje `enter()`, a `leave()` zatrzymuje odsłuch i zamyka pełny ekran.
+Kafelek `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Tytuł „Labirynt” jest na górnym pasku. Skrypt oznaczony komentarzem `maze-s1a.js` w `index.html` udostępnia `window.Labirynt.version === 'S1b'`. Wejście wywołuje `enter()`, a `leave()` zatrzymuje odsłuch i zamyka pełny ekran.
 
 Przy pierwszym wejściu w trybie `full` blok `#mazeTransport` jest zwinięty poniżej 900 px szerokości i rozwinięty od 900 px. Tryb `step` otwiera go przy wejściu i przy zmianie trybu. Przycisk `#mazeTransportToggle` wywołuje `setTransport()` bez przerywania odsłuchu.
 
@@ -168,7 +177,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 | Generator | Wygeneruj kilka przykładów dla zmienionej reguły i wariantu kontrolnego. Porównaj sumy czasów w taktach obu rąk, zakresy i pauzy. |
 | Rytownictwo | Sprawdź gęsty takt ze znakami i belkami na wąskim i szerokim ekranie. |
 | Audio | Uruchom po geście użytkownika, zmień tempo, zatrzymaj i wznów. Sprawdź synchronizację oraz ciszę po opuszczeniu widoku. |
-| Poznaj nuty | Wybierz własny zestaw, odpowiedz poprawnie i błędnie, zakończ rundę i wróć do zakładki. |
+| Poznaj nuty | Wybierz własny zestaw, odpowiedz poprawnie i błędnie, zakończ rundę i wróć do trybu. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
 | Ustawienia | Zmień opcję, przełącz widok i przeładuj stronę. Sprawdź też starszy zapis. |
 
@@ -176,7 +185,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-melodia-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-3-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
