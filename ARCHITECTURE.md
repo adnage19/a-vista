@@ -31,11 +31,11 @@ Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domy�
 Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się komentarzem ze słowami „górny rząd, karta z nutami”.
 
 - **Góra**. `#panelSwitch` zawiera skrót ćwiczenia `#pieceBrief`, który wypełnia `Duet.render()`. Podczas nierozwiązanego quizu skrót nie podaje tonacji.
-- **Karta** `#scoreCard`. Pasek `#scoreBar` mieści `#duetSigns`, `#songBeats` i `#songStatus`. Funkcja `status()` zapisuje rodzaj komunikatu w `data-status` (`start`, `count`, `error`), a CSS decyduje, gdzie go pokazać.
-- **Pasek sterowania** `#deck` jest przyklejony do dołu (`position: sticky`). W układzie dwurzędowym `placePace()` przestawia tempo za „Więcej”, aby kolejność Tab odpowiadała widokowi. `report()` zmienia tylko teksty `#listenText` i `#pulseText`, ikony przełącza klasa `on`.
+- **Karta** `#scoreCard`. Pasek `#scoreBar` mieści `#duetSigns`, `#songBeats` i `#songStatus`. Funkcja `status()` zapisuje rodzaj komunikatu w `data-status` (`start`, `count`, `error`), a CSS decyduje, gdzie go pokazać. Podczas przewijania pasek jest przyklejony do górnej krawędzi okna, także na pulpicie. Wyjątkiem jest niski ekran poziomy (`max-height:520px`). Karta nie może mieć `overflow:hidden`, bo zablokowałoby to przyklejanie, dlatego rogi przycina `overflow:clip`, a bez jego obsługi pasek ma własne zaokrąglenie.
+- **Pasek sterowania** `#deck` jest przyklejony do dołu (`position: sticky`). W układzie dwurzędowym `placePace()` przestawia tempo za „Więcej”, aby kolejność Tab odpowiadała widokowi. Zapytanie `twoRows` musi być takie samo jak w regułach CSS. `report()` zmienia tylko teksty `#listenText` i `#pulseText`, ikony przełącza klasa `on`.
 - **„Więcej”** `#moreBox` to natywny `<dialog>`. Otwarcie i zamknięcie (`closeMore()`) nie zatrzymują odsłuchu. Przyciski „W odsłuchu zagra” powstają w `controls.js` z pola `#hands`, które pozostaje źródłem prawdy.
 - **Pulpit** (`setStand()`, `body.stand`). `fit()` zmniejsza systemy zmienną `--fit` do nie mniej niż 85% szerokości, jeśli dzięki temu całe ćwiczenie mieści się bez przewijania. Nie rytuje nut ponownie. Stanu pulpitu i „Więcej” nie zapisujemy.
-- **Przewijanie do granego taktu** wykonuje `report()`. Wolny obszar sięga od górnej krawędzi okna do górnej krawędzi `#deck`.
+- **Przewijanie do granego taktu** wykonuje `report()`. Wolny obszar sięga od dolnej krawędzi przyklejonego `#scoreBar` do górnej krawędzi `#deck`. Na niskim ekranie poziomym, gdzie pasek się nie przykleja, zaczyna się od górnej krawędzi okna.
 
 ## Generatory i przepływ danych
 

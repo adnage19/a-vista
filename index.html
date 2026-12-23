@@ -930,8 +930,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #pieceBrief{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
  .briefShort{display:none}
 
- #scoreCard{display:flex;flex-direction:column;margin-bottom:auto;background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
- #scoreBar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px;background:var(--tint,var(--soft))}
+ #scoreCard{display:flex;flex-direction:column;margin-bottom:auto;background:white;border:1px solid var(--rule);border-radius:16px}
+ #scoreBar{position:sticky;top:0;z-index:2;border-radius:15px 15px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 12px;background:var(--tint,var(--soft))}
  #scoreBar #duetSigns{margin-right:auto;padding:6px 0 6px 16px;text-align:left;background:none}
  #scoreBar .beats{order:2;gap:5px;padding:5px 12px 5px 0}
  #scoreBar .beats i{width:28px;height:24px;font-size:13px}
@@ -971,7 +971,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 
  body.stand{background:white}
  .stand #scoreCard{flex:1 0 auto;border:0;border-radius:0}
- .stand #scoreBar{padding-top:4px;background:none}
+ .stand #scoreBar{padding-top:4px;border-radius:0;background:white}
  .stand #scoreBar .beats i:not(.lit){background:var(--soft)}
  .stand #sheet{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 0;border-radius:0}
  .stand #sheet svg{flex:none;width:var(--fit,100%)}
@@ -980,6 +980,14 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .stand #scoreBar[data-status=start] #songStatus{position:absolute;z-index:1;top:0;right:0;background:white}
  .stand #deck{--bleed:1.0204%;margin-top:0}
  .stand .deckPace{justify-content:flex-end}
+}
+/* overflow:hidden would stop the bar from sticking. Without clip the bar has
+   round corners of its own. */
+@supports (overflow:clip){
+ @media screen{
+  .both:not(.stand) #scoreCard{overflow:clip}
+  #scoreBar{border-radius:0}
+ }
 }
 @media screen and (min-width:591px){#moreHelp{display:none}#print{grid-column:1/-1}}
 @media screen and (max-width:999px){
@@ -1023,13 +1031,26 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .both #panelSwitch svg{display:none}
  .both .headingActions button{padding:0 8px;gap:5px}
 }
+/* Narrow columns: tighter buttons leave at least 100 px for the tempo. */
+@media screen and (min-width:591px) and (max-width:669px),screen and (min-width:1000px) and (max-width:1089px){
+ .both:not(.stand) #deck{gap:6px}
+ .both:not(.stand) .deckPace{gap:4px}
+ .both:not(.stand) #studio #deck button:not(.icon){min-width:0;padding:0 8px;font-size:13px}
+ #more svg{display:none}
+}
+@media screen and (min-width:1000px) and (max-width:1039px){
+ .both:not(.stand) #deck{gap:4px;padding-inline:7px}
+ .both:not(.stand) .deckPace{gap:3px}
+ .both:not(.stand) #songBpm{font-size:13px}
+ .both:not(.stand) #studio #deck button:not(.icon){gap:5px;padding:0 5px}
+}
 @media screen and (max-width:720px){
  .stand .bpmUnit,.stand .wideText{display:none}
  .stand #songBpm{min-width:28px;text-align:center}
  .stand #studio #deck button:not(.icon){padding:0 8px}
 }
 /* Two rows of controls; controls.js keeps the same order for the keyboard. */
-@media screen and (max-width:590px) and (orientation:portrait),screen and (max-width:590px) and (min-height:521px){
+@media screen and (max-width:590px) and (orientation:portrait),screen and (max-width:590px) and (min-height:521px),screen and (max-width:430px){
  .both:not(.stand) #deck{flex-wrap:wrap}
  #studio #deck #listen,#studio #deck #pulse{flex:1 1 0;padding:0 6px}
  .both:not(.stand) .deckPace{flex:1 0 100%}
@@ -1042,12 +1063,19 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 }
 @media screen and (max-width:350px){.stand #deck{flex-wrap:wrap}}
 @media screen and (max-height:520px) and (orientation:landscape){
+ #scoreBar{position:relative}
  .both #practice .headingActions svg{display:none}
  .both #practice .headingActions button{flex:none;height:44px;padding:0 8px;font-size:13px}
  .both #practice .headingActions #panelSwitch{flex:1 1 0}
  .both #practice .headingActions #stand svg{display:block}
  #studio #deck button{height:44px;padding:0 10px;font-size:13px}
  #deck{padding-block:3px}
+}
+@media screen and (min-width:431px) and (max-width:560px) and (max-height:520px) and (orientation:landscape){
+ .both #studio #deck button:not(.icon){padding:0 6px}
+ .both .deckPace{gap:3px}
+ #songBpm{min-width:26px}
+ .bpmUnit,#more svg,#listen svg,#pulse svg{display:none!important}
 }
 @media screen and (min-width:550px) and (max-width:699px) and (max-height:520px) and (orientation:landscape){
  .both:not(.focus) header{padding-right:0}
@@ -1489,7 +1517,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
    </div>
   </div>
   <h2>Jak grać?</h2><p>Wybierz klucz, tonację i klasę. W trybie równym każda nuta trwa jedno uderzenie. W 2/4, 3/4 i 4/4 licz ćwierćnuty. W 6/8 (od klasy IV) licz na dwa. Jedno uderzenie to ćwierćnuta z kropką, czyli trzy ósemki. Zacznij po jednym takcie wstępu, a w zapisie bez taktów po czterech uderzeniach. Patrz o kilka nut do przodu.</p><p>Znaki przy kluczu obowiązują przez całe ćwiczenie. W zapisie bez taktów znak dotyczy jednej nuty, w metrum obowiązuje do końca taktu dla tej samej wysokości. W moll mieszanym przy podejściu do toniki mogą pojawić się podwyższone VI i VII stopień.</p><p>Klasa określa zakres i największy skok. Przycisk ↶ powtarza ten sam układ od początku. Ikona w prawym górnym rogu ukrywa ustawienia.</p><p>W zakładce „Dwie ręce” wybierz tonację, klasę, metrum i charakter miniatury. Wybierz długość od 4 do 16 taktów. W opcjach gry możesz przygotować pulę tonacji. „Tylko obecna” zachowuje tonację widocznego ćwiczenia. Akompaniament dobierzesz do klasy i metrum. W wariancie „Melodia w lewej” akompaniuje prawa ręka. Pauza końcowa skraca melodię. Akompaniament gra do końca taktu. Kadencje mogą upraszczać wybrany wzór. Podczas rozpoznawania użyj znaków przy kluczu i zakończenia melodii. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką. Aby zachować nuty, wybierz „Drukuj / PDF” i zapis PDF w oknie drukowania urządzenia.</p><p>W moll harmonicznym podwyższamy VII stopień, w melodycznym VI i VII przy ruchu w górę. Odmiana mieszana uwzględnia też harmonię. Skrót N losuje, spacja uruchamia i zatrzymuje grę.</p><p>W „Dwóch rękach” wybierz partię do odsłuchu i dograj drugą rękę. „Sam metronom” odlicza długość ćwiczenia, a oddzielny przycisk „Metronom” działa bez limitu. Głośność obu rąk ustawisz w sekcji „Zapis i odsłuch”. Wizualny metronom pokazuje kolejne uderzenia. W trybie „W ruchu” pokazuje też odliczanie przed startem zgodne z metrum. Możesz go wyłączyć w ustawieniach niezależnie od dźwięku.</p>
-<p>W trybie „Dwie ręce” dotknij proponowanego tempa, aby je przywrócić. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
+<p>W trybie „Dwie ręce” proponowane tempo przywrócisz przyciskiem „Przywróć” w oknie „Więcej”. Wybór „Auto” dla moll oznacza odmianę naturalną w klasie I, harmoniczną w II i III, a mieszaną w IV–VI.</p>
 <p>W puli tonacji przycisk „Według klasy” wybiera propozycję do bieżącej klasy. W klasach I–IV uwzględnia odpowiednio do 1, 2, 3 lub 4 znaków, a w V i VI do 5 znaków. Pulę możesz później zmienić.</p>
 <p>W „Zapisie i odsłuchu” możesz włączyć znaki ostrzegawcze i przygaszenie wyciszonej ręki. Aby ćwiczyć czytanie z wyprzedzeniem, włącz ukrywanie nut. W połowie taktu spójrz już na następny. Po zatrzymaniu odsłuchu zobaczysz cały zapis.</p>
 <p>Graj na dowolnym instrumencie. Aplikacja nie nagrywa ani nie ocenia gry.</p><p>W „Dwóch rękach” nowy „Układ rąk” pozwala wybrać „Dialog” albo „Mieszany”. W dialogu ręce rozmawiają: „Naprzemiennie” to pytania i odpowiedzi z pauzą drugiej ręki, a „Imitacja” to powtarzanie motywu przez drugą rękę — w wyższych klasach z nakładaniem głosów i wymianą ról. Tryb mieszany łączy takie odcinki z akompaniamentem wybranej lewej ręki, a miniaturę zawsze wieńczy wspólna tonika.</p></div></dialog>
@@ -5881,9 +5909,11 @@ const Duet=(()=>{
      const highlight=$('sheet').querySelector('.bar-highlight[data-bar="'+pos.bar+'"]')
      light('bar',highlight)
      if(highlight){
-       // The free area ends above the controls stuck to the bottom edge. A
-       // system slightly taller than that loses only its blank margins.
-       const top=4,bottom=window.innerHeight-$('deck').offsetHeight-4
+       // The free area lies between the bar, if it sticks to the top edge, and
+       // the controls at the bottom. A system slightly taller than that loses
+       // only its blank margins.
+       const bar=$('scoreBar'),top=4+(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)
+       const bottom=window.innerHeight-$('deck').offsetHeight-4
        const row=highlight.ownerSVGElement.getBoundingClientRect()
        if(row.bottom>bottom||row.top<top)
          window.scrollBy({top:(row.top+row.bottom-top-bottom)/2,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -6942,7 +6972,7 @@ $('pianos').innerHTML='<p><b>Krzyżyki</b> · Graj kwinty w górę. Każdą kole
  window.syncChoices()
  // Keep the visual order and the keyboard order identical when the tempo
  // moves to the second row of the controls.
- const twoRows=matchMedia('(max-width:590px) and (orientation:portrait),(max-width:590px) and (min-height:521px)')
+ const twoRows=matchMedia('(max-width:590px) and (orientation:portrait),(max-width:590px) and (min-height:521px),(max-width:430px)')
  const pace=$('deck').querySelector('.deckPace')
  function placePace(){$(twoRows.matches?'more':'pulse').after(pace)}
  if(twoRows.addEventListener)twoRows.addEventListener('change',placePace)
