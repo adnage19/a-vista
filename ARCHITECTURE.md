@@ -10,7 +10,7 @@ Szukaj po nazwach funkcji. Przy powtarzających się nazwach, np. `render` i `re
 grep -nE 'generateExercise|generateHandDialogue|generateLeftHand' index.html | cut -c1-160
 ```
 
-Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:application/pdf;base64,` przy analizie i nie przepisuj go przy edycji.
+Osadzony dokument znajdziesz po `ensurePdfUrl`. Pomijaj wiersz z `data:application/pdf;base64,` oraz blok `<style id="fonts">` przy analizie i nie przepisuj ich przy edycji.
 
 ## Nawigacja i ustawienia
 
@@ -36,6 +36,34 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **„Więcej”** `#moreBox` to natywny `<dialog>`. Otwarcie i zamknięcie (`closeMore()`) nie zatrzymują odsłuchu. Przyciski „W odsłuchu zagra” powstają w `controls.js` z pola `#hands`, które pozostaje źródłem prawdy.
 - **Pulpit** (`setStand()`, `body.stand`). `fit()` zmniejsza systemy zmienną `--fit` do nie mniej niż 85% szerokości, jeśli dzięki temu całe ćwiczenie mieści się bez przewijania. Nie rytuje nut ponownie. Stanu pulpitu i „Więcej” nie zapisujemy.
 - **Przewijanie do granego taktu** wykonuje `report()`. Wolny obszar sięga od dolnej krawędzi przyklejonego `#scoreBar` do górnej krawędzi `#deck`. Na niskim ekranie poziomym, gdzie pasek się nie przykleja, zaczyna się od górnej krawędzi okna.
+
+## Kolory i pismo
+
+Paleta jest w `:root` na początku pierwszego arkusza po `<style id="fonts">`. Barwy interfejsu bierz ze zmiennych. Starsze nazwy (`--accent`, `--rule`, `--nt-*`, `--mz-*`) wskazują na tę samą paletę.
+
+| Zmienne | Rola |
+| --- | --- |
+| `--page`, `--card` | Tło strony; karty, okna i pola. Nuty leżą zawsze na jednolitej bieli. |
+| `--navy`, `--navy-2`, `--navy-hover` | Tekst i paski; przyciski na granatowym pasku; ich stan po najechaniu |
+| `--muted`, `--soft`, `--line` | Tekst drugorzędny; delikatne tło i niewybrana opcja; obramowania |
+| `--go`, `--go-hover` | Główne działanie |
+| `--warn`, `--warn-bg`, `--orange` | Ostrzeżenie i jego tło; pierwsze uderzenie taktu i fokus |
+| `--focus`, `--focus-on-navy` | Obrys fokusu. `header`, `.controls` i `#deck` ustawiają `--focus` na wersję dla granatu. |
+
+- **Żółty znaczy „zacznij”**: `#play`, `#listen`, `#mazePlay`, `#mazeFsPlay` i `.nt-next`, także jako „Pauza” lub „Zatrzymaj”. Nie oznacza wybranej opcji.
+- **Granat znaczy nowy materiał albo wybraną opcję.** Na granatowym pasku aktywny element (zakładka, włączony `#pulse`) jest biały.
+- Tło `header` sięga krawędzi okna dzięki `border-image`, które nie zmienia układu ani nie tworzy przewijania. Na niskim ekranie poziomym przyciski z `.heading` leżą na tym pasku, więc mają tam barwy paska.
+- Kolory wewnątrz SVG z nutami są niezależne od palety. `.sharp` i `.flat` powtarzają barwy znaków przy kluczu. Arkusz `#paper` ma własne pismo i kolory, aby wydruk nie zależał od wyglądu aplikacji.
+
+`--font` (Onest) służy całemu interfejsowi, a `--display` (Unbounded) tylko logo, `h1`, `h2`, „Start”, „Odsłuchaj”, „Następna nuta”, cyfrom klas i literom odpowiedzi. Oba pisma są osadzone w `<style id="fonts">` jako `data:font/woff2`, po jednej deklaracji `@font-face` w wierszu, więc nie ma ich w `PRECACHE`. Licencje: `FONTS-LICENSE.txt`.
+
+Podzbiory pochodzą z plików `*-wght-normal.woff2` pakietów npm `@fontsource-variable/onest` 5.3.2 i `@fontsource-variable/unbounded` 5.3.1. Odtworzysz je poleceniem (wymaga `fonttools` i `brotli`):
+
+```sh
+pyftsubset onest-latin-wght-normal.woff2 --unicodes="<unicode-range z deklaracji>" --layout-features+=tnum --flavor=woff2 --output-file=out.woff2
+```
+
+Kolejność deklaracji: Onest `latin`, `latin-ext`, `symbols` (`← → ✓`), `math` (`↶`), Unbounded `latin`, `latin-ext`. Wynik zakoduj w Base64. Pisma nie mają `♯ ♭ ♮ ♩`, a indeksy `¹²³⁴ ₁₂` są celowo poza `unicode-range`, aby cały zestaw miał jeden krój. Te znaki pochodzą z pisma zapasowego. Nowy znak spoza zakresu dodaj do podzbioru i do `unicode-range`.
 
 ## Generatory i przepływ danych
 
@@ -135,7 +163,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (w V23-B1-1 jest to `avista-v23-b1-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
