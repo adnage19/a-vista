@@ -7259,15 +7259,19 @@ window.Tonacje=(()=>{
  function closeQuiz(){
   quiz=null;view='planet';render();$('planetQuiz').focus()
  }
- $('planetGo').onclick=e=>{
-  if(!quiz.solved)return solve(false)
-  // Drugie dotknięcie „Pokaż odpowiedź” nie może przeskoczyć odpowiedzi.
-  if(e.detail>1)return
-  if(++quiz.at<rounds)return ask()
-  quiz.top=6;view='end';render();$('planetAgain').focus()
- }
- $('planetQuiz').onclick=$('planetAgain').onclick=openQuiz
- $('planetExit').onclick=$('planetBack').onclick=closeQuiz
+ // Drugie z szybkich stuknięć może trafić w inny przycisk, dlatego karta chwilę po zmianie nie reaguje.
+ let ready=0
+ const calm=action=>()=>{if(performance.now()>=ready)action()}
+ $('planetGo').onclick=calm(()=>{
+  if(!quiz.solved)solve(false)
+  else if(++quiz.at<rounds)ask()
+  else{quiz.top=6;view='end';render();$('planetAgain').focus()}
+  ready=performance.now()+400
+ })
+ $('planetQuiz').onclick=openQuiz
+ $('planetAgain').onclick=calm(openQuiz)
+ $('planetExit').onclick=closeQuiz
+ $('planetBack').onclick=calm(closeQuiz)
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!e.defaultPrevented&&tab==='learn'&&quiz&&!$('guide').open)closeQuiz()
  })
