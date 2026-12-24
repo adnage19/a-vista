@@ -24,7 +24,7 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 
 | Obszar | Klucz localStorage | Odczyt i zapis |
 | --- | --- | --- |
-| Ruchome nuty | `avista-v2` | `pref`, `saved`, `save()` |
+| Ruchome nuty | `avista-v2` | `pref`, `saved`, `save()`; `ride` („Ruchomy krajobraz”) włącza tylko wartość `true` |
 | Brzmienie fortepianu | `avista-audio-v1` | `pianoSettings`, domyślnie `synthetic` |
 | Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
@@ -54,6 +54,17 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Quiz**. Przy `hidden` powstaje osobne, neutralne tło (niebo `PLANET_QUIZ_SKY` i fioletowe wzgórza), takie samo dla każdej tonacji. Do rozwiązania w DOM nie może być żadnej klasy, atrybutu, zmiennej ani warstwy zależnej od tonacji lub trybu. Nie ukrywaj właściwego krajobrazu, tylko go nie twórz.
 - **Miejsce**. Liczy się z dolnej krawędzi karty, `#deck` i wysokości `100svh` (`#landSize`), więc przewijanie niczego nie zmienia. Gdy ćwiczenie się mieści, rysunek wypełnia wolne miejsce, a poniżej 44 px zostają ziemia i wzgórza. Gdy się nie mieści, zmienna `--room` na `#scoreCard` dodaje pod kartą 110 px (szerokość do 599 px) lub 150 px. Na niskim ekranie poziomym jest samo niebo. Autoprzewijanie w `report()` nie zjeżdża w to dodatkowe miejsce.
 - **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie.
+
+### Krajobraz z pociągiem w „W ruchu”
+
+`#ride` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie w „W ruchu”. Cały kod jest w skrypcie `ride.js`. Miejsce wyznacza `k.f`, porę dnia `k.minor`, a niebo to tło `body` ze zmiennej `--ride-sky`.
+
+- **Budowa osobno, ruch osobno.** `Ride.update()` mierzy stronę i buduje SVG tylko po zmianie tonacji, rozmiaru lub układu. Wywołują je `prepare()`, `switchTo()`, `ResizeObserver` i zmiana okna. `Ride.move()` działa w `frame()` po `draw()` i ustawia wyłącznie `transform` oraz widoczność pary. Nie dodawaj tam pomiarów, zmian DOM ani drugiej pętli `requestAnimationFrame`. `Ride.settle()` w `pause()` zatrzymuje obraz, a po powrocie na początek ustawia go od zera.
+- **Droga** to 34 px na uderzenie `beat`; wzgórza jadą 0,4 tej prędkości, podkłady 1,6. Każda warstwa ma szerokość okna i jednego okresu pętli. Fale mają własny okres 92 px. Ruch włączony w trakcie gry rusza z miejsca, w którym obraz stoi (`origin`).
+- **Przełącznik** `#rideOn` jest domyślnie wyłączony. Przy `prefers-reduced-motion` jest nieaktywny, `#rideWhy` podaje powód, a zapisany wybór się nie zmienia.
+- **Położenie.** Gdy pod podpowiedziami jest co najmniej 150 px, scena stoi na dole okna (`.bottom`). W przeciwnym razie leży pod kartą i przewija się ze stroną, a zmienna `--ride-room` na `#stage` odsuwa podpowiedzi na ziemię. Miejsce liczy się z układu bez tego odsunięcia, więc jego dodanie nie zmienia wyniku. W skupieniu i na niskim ekranie poziomym jest samo niebo.
+- **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi i `#soloBrief` nie zmienia odstępów w pionie.
+- **Awaria** krajobrazu usuwa go do przeładowania strony, a nuty i metronom działają dalej.
 
 ## Kolory i pismo
 
@@ -196,7 +207,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-4-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-5-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.

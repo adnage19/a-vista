@@ -25,7 +25,7 @@ Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licenc
 
 Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
 
-W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie.
+W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie. Pod nutami stoi pociąg w krajobrazie tonacji; ruszy w rytm pulsu, gdy w **Ustawieniach** włączysz **Ruchomy krajobraz** (domyślnie wyłączony).
 
 W trybie **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament. Za nutami widać krajobraz tonacji ćwiczenia, w dur za dnia, a w moll nocą; w „Rozpoznaj tonację” pojawia się dopiero po rozwiązaniu.
 
