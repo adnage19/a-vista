@@ -43,6 +43,17 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **„Więcej”** `#moreBox` to natywny `<dialog>`. Otwarcie i zamknięcie (`closeMore()`) nie zatrzymują odsłuchu. Przyciski „W odsłuchu zagra” powstają w `controls.js` z pola `#hands`, które pozostaje źródłem prawdy.
 - **Pulpit** (`setStand()`, `body.stand`). `fit()` zmniejsza systemy zmienną `--fit` do nie mniej niż 85% szerokości, jeśli dzięki temu całe ćwiczenie mieści się bez przewijania. Nie rytuje nut ponownie. Stanu pulpitu i „Więcej” nie zapisujemy.
 - **Przewijanie do granego taktu** wykonuje `report()`. Wolny obszar sięga od dolnej krawędzi przyklejonego `#scoreBar` do górnej krawędzi `#deck`. Na niskim ekranie poziomym, gdzie pasek się nie przykleja, zaczyna się od górnej krawędzi okna.
+- **Krajobraz za kartą** `#land` rysuje skrypt `land.js`; opis niżej.
+
+### Krajobraz tonacji
+
+`#land` to stała warstwa tła za całą treścią (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie w „Dwóch rękach” poza pulpitem. Niebo to tło `body` ze zmiennej `--land-sky` (`PLANET[i].day` w dur, `night` w moll). `#landSky` ma gwiazdy, chmury oraz słońce lub księżyc, a `#landScene` ziemię, wzgórza i rysunek `PLANET[i].land` z `lamps` nocą. Nocą przyciemnia go kopia z `planetShade()`, bez CSS `filter`.
+
+- **Stan** daje wyłącznie `Duet.landState()`: `scoreData.keyObj` (tonacja widocznego ćwiczenia, nie `#key`), `hidden` (`quizOn&&!solved`) i `playing`. Nic nie trafia do `localStorage`.
+- **Rysowanie** to tylko `Land.update()`. Wywołują je `Duet.render()`, `ResizeObserver` (karta, `#deck`, `#quizPanel`, `#analysis`, `#message`, `header`) i zdjęcie klasy `song` po odsłuchu. SVG powstaje na nowo tylko po zmianie wyniku. `report()` i gra zmieniają jedynie klasę `#land.song`, która przygasza krajobraz.
+- **Quiz**. Przy `hidden` powstaje osobne, neutralne tło (niebo `PLANET_QUIZ_SKY` i fioletowe wzgórza), takie samo dla każdej tonacji. Do rozwiązania w DOM nie może być żadnej klasy, atrybutu, zmiennej ani warstwy zależnej od tonacji lub trybu. Nie ukrywaj właściwego krajobrazu, tylko go nie twórz.
+- **Miejsce**. Liczy się z dolnej krawędzi karty, `#deck` i wysokości `100svh` (`#landSize`), więc przewijanie niczego nie zmienia. Gdy ćwiczenie się mieści, rysunek wypełnia wolne miejsce, a poniżej 44 px zostają ziemia i wzgórza. Gdy się nie mieści, zmienna `--room` na `#scoreCard` dodaje pod kartą 110 px (szerokość do 599 px) lub 150 px. Na niskim ekranie poziomym jest samo niebo. Autoprzewijanie w `report()` nie zjeżdża w to dodatkowe miejsce.
+- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie.
 
 ## Kolory i pismo
 
@@ -185,7 +196,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-3-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-4-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.

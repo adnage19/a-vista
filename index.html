@@ -999,6 +999,25 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #moreBox[open]{animation:raiseMore .18s ease-out}
  @keyframes raiseMore{from{transform:translateY(20px);opacity:.6}}
 }
+/* Krajobraz tonacji za kartą w „Dwóch rękach”: tylko na ekranie i poza pulpitem. Rysuje go land.js. */
+#land{display:none}
+@media screen{
+ body.both:not(.stand){background:var(--land-sky,var(--page));transition:background-color .6s}
+ body.both:not(.stand) #land{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+ #land svg{position:absolute;left:0;width:100%}
+ #landSky{top:0;height:100%}
+ #landScene{bottom:0}
+ #landScene,#landSky .orb{transition:opacity .6s}
+ #land.song #landScene{opacity:.28}
+ #land.song #landSky .orb{opacity:.5}
+ /* Miara okna z rozwiniętym paskiem przeglądarki, stała podczas przewijania. */
+ #landSize{position:absolute;top:0;width:0;height:100%;height:100svh}
+ /* Gdy ćwiczenie się nie mieści, land.js rezerwuje pod kartą miejsce na krajobraz. */
+ .both:not(.stand) #scoreCard{margin-bottom:var(--room,auto)}
+ .both:not(.stand) #message{background:var(--card);box-shadow:0 0 0 5px var(--card)}
+}
+@media(prefers-reduced-motion:reduce){body.both,#landScene,#landSky .orb{transition:none!important}}
+
 /* Górny pasek w trybach. Ciasnotę rozpoznaje fitBar(): klasy fit1–fit4. */
 @media screen{
  header{gap:8px;justify-content:flex-start;flex:none;height:64px;padding:0;margin-bottom:8px}
@@ -1191,7 +1210,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #planetArt{width:160mm;height:auto;margin:5mm auto;transform:none!important}
 }
 </style>
-<body class="planet" data-mode="learn"><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
+<body class="planet" data-mode="learn"><div id="land" aria-hidden="true"><svg id="landSky"></svg><svg id="landScene" height="0"></svg><div id="landSize"></div></div><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
 <button id="panelSwitch" hidden aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
 <button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
 <button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
@@ -6133,14 +6152,19 @@ const Duet=(()=>{
      // After a rotation the played system may have moved out of sight.
      if(renderedWidth!==$('sheet').clientWidth)previousBar=-1
      renderedWidth=$('sheet').clientWidth
-     fit();return
+     fit();window.Land?.update();return
    }
    clearLights()
    $('sheet').innerHTML=markup(ex)
    renderedPiece=ex;renderedFormat=format;renderedWidth=$('sheet').clientWidth
-   fit()
+   fit();window.Land?.update()
    previousBar=-1
    if(player.mode&&position)report(position)
+ }
+ // What the landscape behind the card may show. Null when there is no landscape.
+ function landState(){
+   if(tab!=='duet'||stand||!scoreData)return null
+   return {keyObj:scoreData.keyObj,hidden:quizOn&&!solved,playing:player.mode==='song'}
  }
  // On the music stand a small reduction may save scrolling. Only the width of
  // the systems changes, so the music is never engraved again.
@@ -6234,6 +6258,7 @@ const Duet=(()=>{
    lastBeat=pos?.beat??-1
    pulseDisplay()
    const song=player.mode==='song',pulse=player.mode==='pulse'
+   $('land').classList.toggle('song',song)
    $('pulse').classList.toggle('on',pulse)
    $('pulse').setAttribute('aria-pressed',String(pulse))
    $('listen').classList.toggle('on',song)
@@ -6260,8 +6285,12 @@ const Duet=(()=>{
        const bar=$('scoreBar'),top=4+(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)
        const bottom=window.innerHeight-$('deck').offsetHeight-4
        const row=highlight.ownerSVGElement.getBoundingClientRect()
-       if(row.bottom>bottom||row.top<top)
-         window.scrollBy({top:(row.top+row.bottom-top-bottom)/2,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+       if(row.bottom>bottom||row.top<top){
+         // The room kept for the landscape is no reason to scroll further down.
+         const room=parseFloat($('scoreCard').style.getPropertyValue('--room'))||0
+         const end=document.documentElement.scrollHeight-window.innerHeight-room
+         window.scrollBy({top:Math.min((row.top+row.bottom-top-bottom)/2,Math.max(0,end-window.scrollY)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+       }
      }
    }
    previousBar=pos.bar
@@ -6510,7 +6539,7 @@ const Duet=(()=>{
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab==='duet'?'listen':'play').click()}
    })
  }
- return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay}
+ return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState}
 })()
 
 </script>
@@ -7442,6 +7471,8 @@ const planetArc=i=>{
  return 'M'+p(330,-15.3)+'A330 330 0 0 1 '+p(330,15.3)+'L'+p(300,15.3)+'A300 300 0 0 0 '+p(300,-15.3)+'z'
 }
 const planetPlace=(i,inner)=>'<g transform="rotate('+i*30+') translate(0 -326)">'+inner+'</g>'
+// Sylwetka nocna. Bez CSS filter: w Safari nie działa pewnie na elementach wewnątrz SVG.
+const planetShade=s=>s.replace(/(fill|stroke)="(?!none)[^"]*"/g,'$1="#17153f"')
 const planetLand=i=>'<path d="'+planetArc(i)+'" fill="'+PLANET[i].crust+'"/>'+
  ([7,8,9].includes(i)?[-9,-3,3,9].map(d=>'<g transform="rotate('+(i*30+d)+') translate(0 -318)">'+PLANET_WAVE+'</g>').join(''):'')+
  planetPlace(i,PLANET[i].land)
@@ -7450,13 +7481,11 @@ const planetLand=i=>'<path d="'+planetArc(i)+'" fill="'+PLANET[i].crust+'"/>'+
 // przełącza ich widoczność. Obracaj cały element <svg> przez CSS transform.
 const Planet=(()=>{
  const places=PLANET.map((_,i)=>i),order=[...places.filter(i=>i!==6),6]
- // Bez CSS filter: w Safari nie działa pewnie na elementach wewnątrz SVG.
- const shade=s=>s.replace(/(fill|stroke)="(?!none)[^"]*"/g,'$1="#17153f"')
  const layer=(draw,attrs='')=>'<g '+attrs+'>'+order.map(i=>'<g>'+draw(i)+'</g>').join('')+'</g>'
  function create(el){
-  el.innerHTML='<g opacity=".3">'+order.map(i=>shade(planetLand(i))).join('')+'</g>'+
+  el.innerHTML='<g opacity=".3">'+order.map(i=>planetShade(planetLand(i))).join('')+'</g>'+
    layer(i=>(i===6?planetPlace(6,'<g><g transform="translate(0 -84)"><g class="planetBurst"><g transform="translate(0 84)">'+PLANET_ERUPTION+'</g></g></g></g>'):'')+planetLand(i))+
-   layer(i=>shade(planetLand(i)),'opacity=".26"')+
+   layer(i=>planetShade(planetLand(i)),'opacity=".26"')+
    layer(i=>planetPlace(i,PLANET[i].lamps),'fill="#ffe066"')+
    '<circle r="301" fill="#17153f"/>'
   const [back,land,dark,lamps]=el.children,burst=el.querySelector('.planetBurst').parentNode.parentNode
@@ -7844,6 +7873,113 @@ window.Tonacje=(()=>{
  window.addEventListener('resize',()=>{if(tab==='learn')settle(layout)})
  sync();settle(render)
  return {enter:resync=>{if(resync)sync();settle(render)}}
+})()
+</script>
+<!-- land.js: krajobraz tonacji w „Dwóch rękach” -->
+<script>
+// Za kartą z nutami: rysunek miejsca z PLANET dla tonacji widocznego ćwiczenia, dzień w dur, noc w moll.
+// Stan daje Duet.landState(). Niczego nie zapisuje. Jedyne miejsce, które rysuje #land.
+window.Land=(()=>{
+ const land=$('land'),sky=$('landSky'),scene=$('landScene'),size=$('landSize'),card=$('scoreCard'),deck=$('deck')
+ const phone=matchMedia('(max-width:599px)'),wide=matchMedia('(min-width:1000px)')
+ const low=matchMedia('(max-height:520px) and (orientation:landscape)')
+ // Najwyższy rysunek (góry z flagą) sięga 146 jednostek planety ponad ziemię.
+ const tall=146
+ const cloud=(x,y,k,o)=>'<path transform="translate('+x+' '+y+') scale('+k+')" opacity="'+o+'" d="M-46 14a15 15 0 0 1 6-29a22 22 0 0 1 42-5a17 17 0 0 1 26 10a13 13 0 0 1 14 24z"/>'
+ let drawn='',seen=''
+
+ function clear(){
+  card.style.removeProperty('--room')
+  if(!drawn)return
+  sky.innerHTML=scene.innerHTML='';scene.setAttribute('height',0)
+  document.body.style.removeProperty('--land-sky')
+  drawn=seen=''
+ }
+ function update(){
+  const state=Duet.landState(),i=state?PLANET.findIndex(p=>p.f===state.keyObj.acc):-1
+  if(i<0){clear();return}
+  const {keyObj,hidden,playing}=state,p=PLANET[i],minor=keyObj.mode==='minor'
+  const W=land.clientWidth,H=size.offsetHeight
+  // Podczas odsłuchu nie przerysowujemy krajobrazu, chyba że zmieniło się okno.
+  const view=[i,minor,hidden,W,H].join()
+  if(playing&&view===seen)return
+  seen=view
+
+  // Naturalna wysokość treści. Dodatkowe miejsce leży pod kartą, więc nie zmienia tego wyniku.
+  const box=card.getBoundingClientRect(),bar=deck.offsetHeight,gapTop=parseFloat(getComputedStyle(deck).marginTop)
+  const end=box.bottom+scrollY,fits=end+gapTop+bar<=H+.5
+  const room=fits||low.matches?0:phone.matches?110:150
+  if(room)card.style.setProperty('--room',room+'px')
+  else card.style.removeProperty('--room')
+  // Wolne miejsce między kartą a #deck, gdy strona jest przewinięta do końca.
+  const free=fits?H-bar-end:room+gapTop
+
+  const kind=low.matches?'sky':hidden?'quiz':free<44?'hills':'place'
+  let s=phone.matches?.4:.6
+  if(kind==='quiz')s=phone.matches?.7:.8
+  if(kind==='place'){
+   s=(free-4)/166
+   if(s<.4)s=(free-12)/146
+   s=Math.floor(Math.min(s,phone.matches?1.05:1.5)*100)/100
+  }
+  // strip: widoczny pas ziemi nad #deck.
+  const strip=kind==='hills'?8:Math.max(8,Math.floor(20*s))
+  const scenery=kind==='hills'||kind==='place',orb=scenery&&wide.matches
+  const clouds=scenery&&free>200&&[box.left,box.width,end,free].map(n=>Math.round(n/8)*8)
+  document.body.style.setProperty('--land-sky',hidden?PLANET_QUIZ_SKY:p[minor?'night':'day'])
+  const next=[kind,hidden?'':[i,minor],W,H,bar,s,orb,clouds].join()
+  if(next===drawn)return
+  drawn=next
+
+  let heaven=''
+  if(scenery&&minor)for(let k=0;k<26;k++)heaven+='<circle cx="'+(k*197.3)%W+'" cy="'+(70+(k*83.7)%(H*.75))+'" r="'+(1.2+k%3*.6)+'" fill="#ffe9a8"/>'
+  if(orb)heaven+='<g class="orb" transform="translate('+(W-58)+' 120)">'+(minor?'<path d="M6-22a24 24 0 1 0 18 34A20 20 0 0 1 6-22Z" fill="#fff3b8"/>':'<circle r="30" fill="#fff" opacity=".28"/><circle r="21" fill="#fff6c8"/>')+'</g>'
+  if(clouds){
+   const [x,w,y,h]=clouds
+   heaven+='<g fill="#fff">'+cloud(x+w*.16,y+h*.24,.9,minor?.12:.9)+cloud(x+w*.7,y+h*.16,.7,minor?.12:.8)+'</g>'
+  }
+  sky.innerHTML=heaven
+
+  if(kind==='sky'){scene.innerHTML='';scene.setAttribute('height',0);return}
+  const step=172*s,n=Math.ceil(W/step/2)+1,ground=strip+bar
+  const rect=fill=>'<rect width="'+W+'" height="'+ground+'" fill="'+fill+'"/>'
+  let draw=''
+  if(hidden){
+   // Neutralne tło quizu: te same wzgórza dla każdej tonacji.
+   let far='',near=''
+   for(let k=-n;k<=n;k++){
+    far+='<circle cx="'+(W/2+k*step*1.1+30)+'" cy="'+70*s+'" r="'+120*s+'"/>'
+    near+='<circle cx="'+(W/2+k*step*1.3-40)+'" cy="'+95*s+'" r="'+118*s+'"/>'
+   }
+   draw='<g fill="#aaa5e3">'+far+'</g><g fill="#8f89d3">'+near+'<rect y="'+95*s+'" width="'+W+'" height="'+ground+'"/></g>'
+  }else{
+   const water=i>=7&&i<=9
+   let far='',places='',dark='',lamps='',waves=''
+   for(let k=-n;k<=n;k++){
+    far+='<circle cx="'+(W/2+(k+.5)*step)+'" cy="'+(water?120:68)*s+'" r="'+105*s+'"/>'
+    // Rysunek na środku i co drugie pole na boki, co drugi w lustrzanym odbiciu.
+    if(kind!=='place'||k%2)continue
+    const t=' transform="translate('+(W/2+k*step)+' '+4*s+') scale('+((k/2)%2?-s:s)+' '+s+')"'
+    places+='<g'+t+'>'+p.land+'</g>'
+    if(minor){dark+='<g'+t+'>'+planetShade(p.land)+'</g>';lamps+='<g'+t+'>'+p.lamps+'</g>'}
+   }
+   if(water)for(let k=0;k*46<W;k++)waves+='<g transform="translate('+(k*46+20)+' '+(12*s+k%2*5)+')">'+PLANET_WAVE+'</g>'
+   draw='<g fill="'+p.crust+'" opacity=".55">'+far+'</g>'+places+rect(p.crust)+waves+
+    (minor?'<g opacity=".34">'+dark+rect('#17153f')+'</g><g fill="#ffe066">'+lamps+'</g>':'')
+  }
+  const top=Math.ceil((kind==='place'?tall:52)*s)+4
+  scene.setAttribute('height',top+ground)
+  scene.innerHTML='<g transform="translate(0 '+top+')">'+draw+'</g>'
+ }
+
+ // Rozmiar okna obsługuje Duet.render(). Tu zmiany, które przesuwają albo zmieniają kartę i #deck.
+ let queued=0
+ const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;update()})}
+ const watch=new ResizeObserver(later)
+ for(const el of [card,deck,$('quizPanel'),$('analysis'),$('message'),document.querySelector('header')])watch.observe(el)
+ // Podczas odsłuchu nie rysujemy, więc zmiany z tego czasu nadrabiamy po zatrzymaniu.
+ new MutationObserver(()=>{if(!land.classList.contains('song'))later()}).observe(land,{attributeFilter:['class']})
+ return {update}
 })()
 </script>
 <!-- note-n1.js: samowystarczalny moduł „Poznaj nuty” -->
