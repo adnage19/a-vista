@@ -27,7 +27,7 @@ Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację
 
 W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie.
 
-W trybie **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament.
+W trybie **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament. Za nutami widać krajobraz tonacji ćwiczenia, w dur za dnia, a w moll nocą; w „Rozpoznaj tonację” pojawia się dopiero po rozwiązaniu.
 
 Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
 
