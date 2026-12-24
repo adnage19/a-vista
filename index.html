@@ -1016,6 +1016,28 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .both:not(.stand) #scoreCard{margin-bottom:var(--room,auto)}
  .both:not(.stand) #message{background:var(--card);box-shadow:0 0 0 5px var(--card)}
 }
+/* Krajobraz z pociągiem w „W ruchu”: tylko na ekranie. Buduje go i przesuwa ride.js. */
+#ride{display:none}
+@media screen{
+ [data-mode=moving]{background:var(--ride-sky,var(--page))}
+ [data-mode=moving] #ride{display:block;pointer-events:none}
+ #rideSky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+ #rideScene{position:absolute;left:0;width:100%;overflow:hidden;contain:strict;z-index:-1}
+ #rideScene.bottom{position:fixed;bottom:0}
+ #rideScene>*{position:absolute;left:0}
+ #rideScene.go>.moves{will-change:transform}
+ #rideSize{position:absolute;top:0;left:0;width:100%;height:100%;height:100svh;visibility:hidden;z-index:-1}
+ /* Teksty na niebie i ziemi leżą na bieli. Dopełnienie i marginesy dają te same odstępy co 12 px bez tła. */
+ [data-mode=moving] #stage>p{background:var(--card);border-radius:10px;padding:4px 12px;margin:4px 0 8px}
+ [data-mode=moving] #stage>#info{margin:var(--ride-room,8px) 0 4px}
+ /* Ujemne marginesy zwracają miejsce zajęte przez dopełnienie, więc skrót zawija się jak bez tła. */
+ [data-mode=moving] #soloBrief{width:fit-content;background:var(--card);border-radius:9px;padding:0 8px;margin-right:-16px}
+ [data-mode=moving] #message{background:var(--card);box-shadow:0 0 0 5px var(--card)}
+}
+@media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
+ [data-mode=moving] #soloBrief{padding:0 5px;margin-inline:-5px}
+}
+#panel #rideWhy{margin:0;font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){body.both,#landScene,#landSky .orb{transition:none!important}}
 
 /* Górny pasek w trybach. Ciasnotę rozpoznaje fitBar(): klasy fit1–fit4. */
@@ -1210,7 +1232,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #planetArt{width:160mm;height:auto;margin:5mm auto;transform:none!important}
 }
 </style>
-<body class="planet" data-mode="learn"><div id="land" aria-hidden="true"><svg id="landSky"></svg><svg id="landScene" height="0"></svg><div id="landSize"></div></div><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
+<body class="planet" data-mode="learn"><div id="land" aria-hidden="true"><svg id="landSky"></svg><svg id="landScene" height="0"></svg><div id="landSize"></div></div><div id="ride" aria-hidden="true"><svg id="rideSky"></svg><div id="rideScene"></div><div id="rideSize"></div></div><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
 <button id="panelSwitch" hidden aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
 <button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
 <button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
@@ -1249,6 +1271,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 <p class="pair" id="textureHelp"></p>
 <label class="checkLine"><input type="checkbox" id="showSigns" checked> Pokaż znaki przykluczowe z nazwami</label>
 <label class="checkLine"><input type="checkbox" id="visual" checked> Wizualny metronom</label>
+<label class="checkLine solo"><input type="checkbox" id="rideOn"> Ruchomy krajobraz</label>
+<p class="solo" id="rideWhy" hidden>Ruch jest wyłączony, bo urządzenie ma włączone ograniczenie animacji.</p>
 <div class="pair">
  <details id="notation">
   <summary>Zapis i odsłuch</summary>
@@ -6816,7 +6840,7 @@ function describeLevel(){
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(pref))||{}}catch{}
 function save(){
- try{localStorage.setItem(pref,JSON.stringify({...Object.fromEntries(params.concat(['lo','hi']).map(id=>[id,$(id).value])),custom,showSigns:$('showSigns').checked,visual:$('visual').checked,click:$('click').getAttribute('aria-pressed')}))}catch{}
+ try{localStorage.setItem(pref,JSON.stringify({...Object.fromEntries(params.concat(['lo','hi']).map(id=>[id,$(id).value])),custom,showSigns:$('showSigns').checked,visual:$('visual').checked,click:$('click').getAttribute('aria-pressed'),ride:$('rideOn').checked}))}catch{}
 }
 function clickState(on){
  $('click').setAttribute('aria-pressed',String(on));$('click').lastElementChild.textContent=on?'Metronom':'Bez kliku'
@@ -6847,6 +6871,8 @@ $('visual').onchange=()=>{
  else soloPulse()
  save()
 }
+$('rideOn').checked=saved.ride===true
+$('rideOn').onchange=()=>{save();window.Ride?.turn()}
 $('panelSwitch').onclick=()=>{
  $('panel').hidden=!$('panel').hidden
  $('panelSwitch').setAttribute('aria-expanded',String(!$('panel').hidden))
@@ -6925,6 +6951,7 @@ function prepare(reuse=false){
    notes=[];reset()
  }
  movingConfig=config
+ window.Ride?.update()
 }
 function layout(){
  if(tab!=='moving'||!svg.clientWidth||!svg.clientHeight)return
@@ -7076,7 +7103,7 @@ function frame(now){
  if(now-last>30000){pause();return}
  advance(now)
  if(ended){pause();return}
- draw();raf=requestAnimationFrame(frame)
+ draw();window.Ride?.move();raf=requestAnimationFrame(frame)
 }
 function pause(){
  run=false;syncScreenLock();cancelAnimationFrame(raf);cancelClicks();sharedAudio.idle();soundStatus()
@@ -7084,7 +7111,7 @@ function pause(){
  document.querySelectorAll('select:not(#gapMode,#mazeApp select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=false)
  $('gapMode').disabled=$('gapField').hidden||!gapAvailable()
  window.syncChoices?.()
- draw()
+ draw();window.Ride?.settle()
 }
 function reset(){
  if(notes.length&&notes[0].time>0){streamState=streamSeed;notes=[]}
@@ -7218,6 +7245,7 @@ function switchTo(t){
   window.syncChoices?.()
  }
  fitBar()
+ window.Ride?.update()
  if(t==='learn')homeOpener?.focus({preventScroll:true})
  else $('title').focus({preventScroll:true})
 }
@@ -7980,6 +8008,188 @@ window.Land=(()=>{
  // Podczas odsłuchu nie rysujemy, więc zmiany z tego czasu nadrabiamy po zatrzymaniu.
  new MutationObserver(()=>{if(!land.classList.contains('song'))later()}).observe(land,{attributeFilter:['class']})
  return {update}
+})()
+</script>
+<!-- ride.js: krajobraz z pociągiem w „W ruchu” -->
+<script>
+// Budowa i ruch są rozdzielone. update() mierzy stronę i buduje SVG po zmianie tonacji, rozmiaru lub układu.
+// move() działa w klatce nut (frame) i ustawia tylko transform i widoczność pary: bez DOM, pomiarów i własnej pętli.
+window.Ride=(()=>{
+ const sky=$('rideSky'),scene=$('rideScene'),size=$('rideSize'),body=document.body,stage=$('stage')
+ const card=stage.querySelector('section.solo'),info=$('info'),hints=[...stage.querySelectorAll('p.solo')].filter(p=>p.parentNode===stage)
+ const phone=matchMedia('(max-width:599px)'),low=matchMedia('(max-height:520px) and (orientation:landscape)')
+ const still=matchMedia('(prefers-reduced-motion:reduce)')
+ const NAVY='#17153f',NIGHT=.34,PER_BEAT=34,TIE=26,WAVE=46
+ // Przyciemnienie nocne policzone raz, żeby nie nakładać przezroczystej warstwy na ruchome fale.
+ const shade=hex=>'#'+[1,3,5].map(n=>Math.round(parseInt(hex.slice(n,n+2),16)*(1-NIGHT)+parseInt(NAVY.slice(n,n+2),16)*NIGHT).toString(16).padStart(2,'0')).join('')
+ const cloud=(x,y,c,o)=>'<path transform="translate('+x+' '+y+') scale('+c+')" opacity="'+o+'" d="M-46 14a15 15 0 0 1 6-29a22 22 0 0 1 42-5a17 17 0 0 1 26 10a13 13 0 0 1 14 24z"/>'
+ // Pociąg (z zaakceptowanego prototypu): 0,0 to środek składu na osi kół.
+ const TRAIN='<path d="M-92-2v-30h50v30z" fill="#ffd23f"/><path d="M-96-32h58v-6h-58z" fill="#17153f"/><path d="M-34-2v-30h50v30z" fill="#ff8fb1"/><path d="M-38-32h58v-6h-58z" fill="#17153f"/><path d="M24-2v-42h24v14h34q8 0 8 10v18z" fill="#e23d4a"/><path d="M20-44h32v-6h-32z" fill="#17153f"/><path d="M66-30v-16h12v16z" fill="#17153f"/><path d="M-44-8h12v4h-12zM14-8h12v4h-12z" fill="#17153f"/>'
+ const GLASS='<path d="M-84-26h14v12h-14zM-64-26h14v12h-14zM-26-26h14v12h-14zM-6-26h14v12h-14zM29-38h14v13h-14z"/>'
+ const WHEELS=[[-80,6],[-54,6],[-22,6],[4,6],[36,8],[58,6],[76,6]]
+ const STEAM='<circle cx="70" cy="-58" r="8"/><circle cx="58" cy="-72" r="11"/><circle cx="40" cy="-84" r="8"/>'
+ let skyKey='',sceneKey='',parts=null,puffing=false
+ // way: przejechana droga w px. origin: uderzenie, od którego ją liczymy (przesuwa się tylko po włączeniu ruchu w trakcie gry).
+ let on=false,way=0,origin=0
+
+ const setRoom=px=>px?stage.style.setProperty('--ride-room',px+'px'):stage.style.removeProperty('--ride-room')
+ function drop(){
+  if(!sceneKey)return
+  scene.innerHTML='';scene.removeAttribute('style');scene.className='';sceneKey='';parts=null;puffing=false
+ }
+ function clear(){
+  setRoom(0);drop()
+  sky.innerHTML=skyKey='';body.style.removeProperty('--ride-sky')
+ }
+
+ function build(p,minor,water,W,s,T){
+  const step=172*s,loop=4*step
+  const svg=(cls,left,top,w,h,view,inner)=>'<svg class="'+cls+'" width="'+w+'" height="'+h+'" viewBox="'+view+'" style="left:'+left+'px;top:'+top+'px">'+inner+'</svg>'
+  // Warstwa ma szerokość okna i jednego okresu pętli.
+  const strip=(cls,top,h,period,inner)=>{const w=Math.ceil(W+period);return svg(cls+' moves',0,top,w,h,'0 0 '+w+' '+h,inner)}
+  let far='',places='',dark='',lamps='',waves=''
+  for(let c=Math.floor(-W/2/step)-1;W/2+c*step<W+step+105*s;c++)far+='<circle cx="'+(W/2+(c+.5)*step)+'" cy="'+(T+68*s)+'" r="'+105*s+'"/>'
+  for(let c=2*Math.floor(-W/4/step)-2;W/2+c*step<W+loop+150*s;c+=2){
+   const t=' transform="translate('+(W/2+c*step)+' '+(T+4*s)+') scale('+((c/2)%2?-s:s)+' '+s+')"'
+   places+='<g'+t+'>'+p.land+'</g>'
+   if(minor){dark+='<g'+t+'>'+planetShade(p.land)+'</g>';lamps+='<g'+t+'>'+p.lamps+'</g>'}
+  }
+  // Fale mają własny okres (para fal), więc pętla domyka się niezależnie od skali krajobrazu.
+  const wave=minor?PLANET_WAVE.replace('#ffffff',shade('#ffffff')):PLANET_WAVE
+  for(let c=-1;c*WAVE<W+3*WAVE;c++)waves+='<g transform="translate('+(c*WAVE+20)+' '+(12*s+(c&1)*5)+')">'+wave+'</g>'
+  const q=s*.92,x=W*(phone.matches?.5:.42),axle=T-4
+  const piece=(cls,x0,y0,w,h,inner)=>svg(cls,x+x0*q,axle+y0*q,w*q,h*q,[x0,y0,w,h].join(' '),inner)
+  scene.innerHTML=
+   (water?'':strip('rideFar',0,T,step,'<g fill="'+p.crust+'" opacity=".55">'+far+'</g>'))+
+   strip('rideNear',0,T,loop,places+(minor?'<g opacity="'+NIGHT+'">'+dark+'</g><g fill="#ffe066">'+lamps+'</g>':''))+
+   '<div style="top:'+T+'px;bottom:0;width:100%;background:'+(minor?shade(p.crust):p.crust)+'"></div>'+
+   (water?strip('rideWaves',T,Math.ceil(12*s+12),2*WAVE,waves):'')+
+   '<div style="top:'+(T+2.5)+'px;width:100%;height:3px;background:'+NAVY+'"></div>'+
+   '<div class="rideTies moves" style="top:'+(T+5)+'px;width:'+Math.ceil(W+TIE)+'px;height:5px;opacity:.5;background:repeating-linear-gradient(90deg,'+NAVY+' 0 5px,transparent 5px '+TIE+'px)"></div>'+
+   piece('',-100,-52,194,54,TRAIN+'<g fill="'+(minor?'#ffe066':'#e8f6ff')+'">'+GLASS+'</g>')+
+   WHEELS.map(([c,r])=>piece('rideWheel moves',c-r-1,-r-1,2*r+2,2*r+2,'<g transform="translate('+c+' 0)"><circle r="'+r+'" fill="'+NAVY+'" stroke="#fff" stroke-width="2"/><path d="M0 '+(2-r)+'V'+(r-2)+'" stroke="#fff" stroke-width="1.6"/></g>')).join('')+
+   piece('rideSteam moves',30,-94,50,46,'<g fill="#fff">'+STEAM+'</g>')
+  const one=c=>scene.querySelector(c)
+  parts={step,loop,far:one('.rideFar'),near:one('.rideNear'),waves:one('.rideWaves'),ties:one('.rideTies'),wheels:[...scene.querySelectorAll('.rideWheel')],steam:one('.rideSteam')}
+  parts.steam.style.opacity=0;puffing=false
+ }
+
+ function place(){
+  if(!parts)return
+  const slide=(el,px)=>{if(el)el.style.transform='translate3d('+-px+'px,0,0)'}
+  slide(parts.near,way%parts.loop)
+  slide(parts.far,way*.4%parts.step)
+  slide(parts.waves,way%(2*WAVE))
+  slide(parts.ties,way*1.6%TIE)
+  const turn='rotate('+way*6%360+'deg)'
+  for(const w of parts.wheels)w.style.transform=turn
+ }
+ function puff(show){
+  if(!parts||puffing===show)return
+  puffing=show;parts.steam.style.opacity=show?.9:0
+ }
+ function move(){
+  if(!on||beat<0)return
+  way=(beat-origin)*PER_BEAT
+  if(!parts)return
+  place();puff(true)
+  parts.steam.style.transform='translate3d(0,'+-6*Math.sin(beat%1*Math.PI)+'px,0)'
+ }
+ // Po pauzie, na końcu i po powrocie na początek. Odliczanie zaczyna drogę od zera.
+ function settle(){
+  if(beat<0)way=origin=0
+  else if(on)way=(beat-origin)*PER_BEAT
+  place();puff(false)
+ }
+ // Ruch włączony w trakcie gry rusza z miejsca, w którym obraz stoi.
+ function turn(){
+  const rideOn=$('rideOn'),next=rideOn.checked&&!still.matches
+  rideOn.disabled=still.matches
+  $('rideWhy').hidden=!still.matches
+  if(still.matches)rideOn.setAttribute('aria-describedby','rideWhy')
+  else rideOn.removeAttribute('aria-describedby')
+  if(next&&!on)origin=beat<0?0:beat-way/PER_BEAT
+  on=next
+  scene.classList.toggle('go',on)
+  if(!on)puff(false)
+ }
+
+ function update(){
+  const i=tab==='moving'&&k?PLANET.findIndex(p=>p.f===k.f):-1
+  if(i<0){clear();return}
+  const p=PLANET[i],minor=!!k.minor,W=size.offsetWidth,H=size.offsetHeight
+  const flat=low.matches||body.classList.contains('focus')
+  body.style.setProperty('--ride-sky',p[minor?'night':'day'])
+
+  // Naturalny układ, czyli bez miejsca dodanego przed #info (8 px to jego zwykły margines).
+  const end=card.getBoundingClientRect().bottom+scrollY
+  const text=flat?0:hints.at(-1).getBoundingClientRect().bottom-info.getBoundingClientRect().top
+  const textEnd=end+8+text,under=H-textEnd,cap=phone.matches?190:270
+  const bottom=under>=150
+  const room=flat?0:Math.floor(bottom?Math.min(under-8,cap):Math.min(Math.max(H-end-8,92),cap))
+  // Na dole okna rysunek nie wchodzi na podpowiedzi. Pod kartą najwyższe szczyty mogą się za nią chować.
+  const s=Math.floor(Math.min(room/(bottom?180:150),phone.matches?1.05:1.5)*100)/100
+  // Linia ziemi leży T px pod górną krawędzią sceny. Najwyższy rysunek ma 150 jednostek.
+  const ground=Math.max(14,Math.floor(30*s)),T=Math.ceil(150*s)+2
+
+  // Gwiazdy; gdy między podpowiedziami a rysunkiem jest wolne niebo, także chmury oraz słońce lub księżyc.
+  const gap=bottom&&!flat?Math.floor(H-ground-146*s-textEnd):0,airy=gap>=110
+  const heaven=[i,minor,W,H,flat,airy&&[gap,Math.round(textEnd)]].join()
+  if(heaven!==skyKey){
+   skyKey=heaven
+   let draw=''
+   if(!flat&&minor)for(let n=0;n<26;n++)draw+='<circle cx="'+(n*197.3)%W+'" cy="'+(70+(n*83.7)%(H*.75))+'" r="'+(1.2+n%3*.6)+'" fill="#ffe9a8"/>'
+   if(airy){
+    draw+='<g fill="#fff">'+cloud(W*.2,textEnd+gap*.55,.9,minor?.12:.9)+cloud(W*.66,textEnd+gap*.38,.7,minor?.12:.8)+'</g>'
+    if(!phone.matches)draw+='<g transform="translate('+(W-70)+' '+(textEnd+56)+')">'+(minor?'<path d="M6-22a24 24 0 1 0 18 34A20 20 0 0 1 6-22Z" fill="#fff3b8"/>':'<circle r="30" fill="#fff" opacity=".28"/><circle r="21" fill="#fff6c8"/>')+'</g>'
+   }
+   sky.innerHTML=draw
+  }
+
+  if(flat||bottom)setRoom(0)
+  if(flat){drop();return}
+  if(bottom){
+   scene.className='bottom'
+   scene.style.top='';scene.style.height=T+ground+'px'
+  }else{
+   // Stara wysokość sceny nie może udawać treści strony.
+   scene.className='';scene.style.height='0'
+   setRoom(room+12)
+   // Ziemia sięga końca strony, ale jej nie wydłuża.
+   const top=Math.round(end+8+room-ground)-T
+   scene.style.top=top+'px'
+   scene.style.height=Math.floor(Math.max(body.getBoundingClientRect().bottom+scrollY,document.documentElement.clientHeight))-top+'px'
+  }
+  scene.classList.toggle('go',on)
+  // Miejsce pod kartą mogło właśnie włączyć pasek przewijania, więc szerokość mierzymy ponownie.
+  const wide=size.offsetWidth,next=[i,minor,wide,s].join()
+  if(next!==sceneKey){
+   sceneKey=next
+   build(p,minor,i>=7&&i<=9,wide,s,T)
+   place()
+   if(on&&run&&beat>=0)puff(true)
+  }
+ }
+
+ // Błąd w tle nie może zatrzymać nut ani metronomu: krajobraz znika do przeładowania strony.
+ let broken=false
+ const safe=work=>()=>{
+  if(broken)return
+  try{work()}catch(error){
+   broken=true;console.error(error)
+   try{clear()}catch{}
+  }
+ }
+ const api={update:safe(update),move:safe(move),settle:safe(settle),turn:safe(turn)}
+ let queued=0
+ const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;api.update()})}
+ const watch=new ResizeObserver(later)
+ for(const el of [size,card,...hints,$('soloBrief'),$('message'),document.querySelector('header'),document.querySelector('main')])watch.observe(el)
+ window.addEventListener('resize',later)
+ if(still.addEventListener)still.addEventListener('change',api.turn)
+ else still.addListener(api.turn)
+ api.turn()
+ return api
 })()
 </script>
 <!-- note-n1.js: samowystarczalny moduł „Poznaj nuty” -->
