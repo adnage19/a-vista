@@ -9,7 +9,7 @@ A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowani
 ## Nowości w v22.1
 
 - W panelu **Dźwięk i pomoc** wybierz **Fortepian akustyczny (Salamander)**, aby usłyszeć nagrania fortepianu Yamaha C5. Aplikacja zapamięta wybór. Domyślnie gra **Fortepian syntetyczny**.
-- Aby korzystać z nagrań bez internetu, wybierz **Pobierz próbki offline** i poczekaj na komunikat **Dostępny offline (19/19)**. Bank zajmuje około 1,4 MB. Przycisk **Usuń bank offline** zwalnia miejsce i zachowuje wybrane brzmienie.
+- Aby korzystać z nagrań bez internetu, w tym samym panelu rozwiń **Fortepian bez internetu**, wybierz **Pobierz próbki offline** i poczekaj na komunikat **Dostępny offline (19/19)**. Bank zajmuje około 1,4 MB. Przycisk **Usuń bank offline** zwalnia miejsce i zachowuje wybrane brzmienie.
 
 Podczas pracy online aplikacja pobiera potrzebne próbki na żądanie. Jeśli którejś zabraknie lub nuta wykracza poza zakres banku, całe ćwiczenie zabrzmi syntetycznie. W **Poznaj nuty** i przy pojedynczym kroku **Labiryntu** pierwszy dźwięk może być syntetyczny. Po załadowaniu próbki odsłuchaj tę samą nutę ponownie.
 
