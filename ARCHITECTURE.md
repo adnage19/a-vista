@@ -53,7 +53,7 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Rysowanie** to tylko `Land.update()`. Wywołują je `Duet.render()`, `ResizeObserver` (karta, `#deck`, `#quizPanel`, `#analysis`, `#message`, `header`) i zdjęcie klasy `song` po odsłuchu. SVG powstaje na nowo tylko po zmianie wyniku. `report()` i gra zmieniają jedynie klasę `#land.song`, która przygasza krajobraz.
 - **Quiz**. Przy `hidden` powstaje osobne, neutralne tło (niebo `PLANET_QUIZ_SKY` i fioletowe wzgórza), takie samo dla każdej tonacji. Do rozwiązania w DOM nie może być żadnej klasy, atrybutu, zmiennej ani warstwy zależnej od tonacji lub trybu. Nie ukrywaj właściwego krajobrazu, tylko go nie twórz.
 - **Miejsce**. Liczy się z dolnej krawędzi karty, `#deck` i wysokości `100svh` (`#landSize`), więc przewijanie niczego nie zmienia. Gdy ćwiczenie się mieści, rysunek wypełnia wolne miejsce, a poniżej 44 px zostają ziemia i wzgórza. Gdy się nie mieści, zmienna `--room` na `#scoreCard` dodaje pod kartą 110 px (szerokość do 599 px) lub 150 px. Na niskim ekranie poziomym jest samo niebo. Autoprzewijanie w `report()` nie zjeżdża w to dodatkowe miejsce.
-- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie.
+- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie. Wyjątkiem są „Poznaj nuty” i „Labirynt”, gdzie niebo jest jednolite.
 
 ### Krajobraz z pociągiem w „W ruchu”
 
@@ -65,6 +65,16 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Położenie.** Gdy pod podpowiedziami jest co najmniej 150 px, scena stoi na dole okna (`.bottom`). W przeciwnym razie leży pod kartą i przewija się ze stroną, a zmienna `--ride-room` na `#stage` odsuwa podpowiedzi na ziemię. Miejsce liczy się z układu bez tego odsunięcia, więc jego dodanie nie zmienia wyniku. W skupieniu i na niskim ekranie poziomym jest samo niebo.
 - **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi i `#soloBrief` nie zmienia odstępów w pionie.
 - **Awaria** krajobrazu usuwa go do przeładowania strony, a nuty i metronom działają dalej.
+
+### Tło w „Poznaj nuty” i „Labiryncie”
+
+`#park` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie i tylko w tych dwóch trybach. Rysuje ją skrypt `park.js`: łąkę w „Poznaj nuty” i ogród w „Labiryncie”. Rysunek jest nieruchomy.
+
+- **Niebo** to jednolite tło `body`: `#ffc9da` lub `#bdf0d4`. Rysunek zależy wyłącznie od trybu, rozmiaru okna i miejsca pod kartą. Nie uzależniaj go od nuty, tonacji ani odpowiedzi.
+- **Miejsce** liczy się od dolnej krawędzi `#ntGame` w układzie strony do wysokości `100svh` (`#parkArt`), więc przewijanie niczego nie zmienia. Skala `k` to 0,85 (szerokość poniżej 600 px lub wysokość poniżej 900 px) albo 1,25. Kwiaty pojawiają się powyżej 80 px wolnego miejsca, chmury powyżej 260 px, balon powyżej 265 × `k` px. Na niskim ekranie poziomym jest samo niebo.
+- **Rysowanie** to tylko `Park.update()`. Wywołują je `switchTo()`, `ResizeObserver` i zmiana okna, a SVG powstaje na nowo tylko po zmianie wyniku.
+- **Ogród** ma pod planszą stałe miejsce: dolny margines `#mazeApp` 130 px (szerokość do 599 px) lub 175 px. Nie ma go na niskim ekranie poziomym, w pełnym ekranie i na wydruku.
+- **Teksty wprowadzające** leżą wprost na niebie i mają kolor `--navy`. Żaden element rysunku nie może pod nie wejść; w maleńkim oknie, w którym brama sięgałaby tekstu, zostaje samo niebo.
 
 ## Kolory i pismo
 
@@ -126,7 +136,11 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 ### Fortepian i bank offline w v22.1
 
-Globalny panel „Dźwięk i pomoc” (`#guide`) otwiera `openGuide()`. W „Dwóch rękach” do 590 px szerokości `#help` jest ukryty, a panel otwiera `#moreHelp` w „Więcej”. Panel pozwala wybrać `synthetic` lub `sampled`. Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
+Globalny panel „Dźwięk i pomoc” (`#guide`) otwiera `openGuide()`. W „Dwóch rękach” do 590 px szerokości `#help` jest ukryty, a panel otwiera `#moreHelp` w „Więcej”. Panel pozwala wybrać `synthetic` lub `sampled`.
+
+Okno to zwykły HTML: „Brzmienie” ze statusem i „Ponów próbę” jest zawsze widoczne, bank próbek leży w zwiniętym `<details>` (`#bankSummary`), a instrukcja w sekcjach `<details>` w `#guideHow`. Atrybut `data-guide` wiąże sekcję z trybem (nazwy jak w `switchTo()`). Przy każdym otwarciu `openGuide()` zwija wszystko, przewija okno na górę i przywraca kolejność, a sekcję otwartego trybu rozwija i stawia pierwszą. Na ekranie startowym i w quizie nic nie jest rozwinięte. Zwinięcie banku nie przerywa pobierania. Ikony i kolory kafelków powtarzają `HOME_ICONS` i `HOME_TILE`, więc zmieniaj je w obu miejscach.
+
+Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
 
 `PianoAudioEngine` korzysta z 19 próbek bazowych (`pianoRoots`, MIDI 33–87 co trzy półtony). `pianoSample()` dobiera najbliższą próbkę i transponuje ją najwyżej o półton. `load()` ładuje na żądanie, łączy równoległe żądania tej samej próbki w `inFlight` i przez `drain()` ogranicza liczbę równoczesnych pobrań z dekodowaniem do 4. Pamięć PCM ma miękki limit LRU 48 MiB. `trim()` omija przypięte próbki i te używane przez głosy, więc limit może być czasowo przekroczony. Dotyczy zdekodowanych buforów. Około 1,4 MB to rozmiar MP3 na dysku, a pamięć całego procesu obejmuje też pozostałe zasoby przeglądarki.
 
@@ -184,7 +198,7 @@ Kafelek `#mazeTab` otwiera `#mazeApp` przez `switchTo('maze')`. Tytuł „Labiry
 
 Przy pierwszym wejściu w trybie `full` blok `#mazeTransport` jest zwinięty poniżej 900 px szerokości i rozwinięty od 900 px. Tryb `step` otwiera go przy wejściu i przy zmianie trybu. Przycisk `#mazeTransportToggle` wywołuje `setTransport()` bez przerywania odsłuchu.
 
-Przycisk `#mazeFsBtn` wywołuje `setFullscreen()`. Nakładka `#mazeApp.mz-fullscreen` ma wysokość `100dvh` (awaryjnie `100vh`), a `body.mz-fs-lock` blokuje przewijanie strony. Fullscreen API jest opcjonalne. Przycisk ✕ i klawisz Escape zamykają nakładkę. Dla 8 i 10 pięciolinii `.mz-viewport` pozwala przewijać długą planszę.
+Przycisk `#mazeFsBtn` wywołuje `setFullscreen()`. Nakładka `#mazeApp.mz-fullscreen` ma wysokość `100dvh` (awaryjnie `100vh`), a `body.mz-fs-lock` blokuje przewijanie strony. Fullscreen API jest opcjonalne. Ten sam przycisk (wtedy z krzyżykiem) i klawisz Escape zamykają nakładkę. Rysunki w `#mazeFsBtn` i strzałkę w `#mazeTransportToggle` przełącza CSS według `aria-pressed` i `aria-expanded`, więc nie podmieniaj tekstu tych przycisków w skrypcie. Rodzice `#mazeTransport` nie mogą mieć `overflow:hidden`, bo pasek przestałby się przyklejać. Dla 8 i 10 pięciolinii `.mz-viewport` pozwala przewijać długą planszę.
 
 Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff` wynosi on `10 × sp`, dla `ledger1` `12 × sp`, a dla `ledger2` `184`. Walidator `validateMaze()` wymaga odległości odcinka ścieżki od środka każdej obcej główki `>= 2.4 × rx`. Generator dolicza 16 punktów kary za każde przecięcie laski lub linii dodanej.
 
@@ -207,7 +221,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-5-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-planeta-6-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
