@@ -138,7 +138,7 @@ Partytura i odtwarzacz korzystają z danych tego samego ćwiczenia, w tym `rhBar
 
 Globalny panel „Dźwięk i pomoc” (`#guide`) otwiera `openGuide()`. W „Dwóch rękach” do 590 px szerokości `#help` jest ukryty, a panel otwiera `#moreHelp` w „Więcej”. Panel pozwala wybrać `synthetic` lub `sampled`.
 
-Okno to zwykły HTML: „Brzmienie” ze statusem i „Ponów próbę” jest zawsze widoczne, bank próbek leży w zwiniętym `<details>` (`#bankSummary`), a instrukcja w sekcjach `<details>` w `#guideHow`. Atrybut `data-guide` wiąże sekcję z trybem (nazwy jak w `switchTo()`). Przy każdym otwarciu `openGuide()` zwija wszystko, przewija okno na górę i przywraca kolejność, a sekcję otwartego trybu rozwija i stawia pierwszą. Na ekranie startowym i w quizie nic nie jest rozwinięte. Zwinięcie banku nie przerywa pobierania. Ikony i kolory kafelków powtarzają `HOME_ICONS` i `HOME_TILE`, więc zmieniaj je w obu miejscach.
+Okno to zwykły HTML: „Brzmienie” ze statusem i „Ponów próbę” jest zawsze widoczne, bank próbek leży w zwiniętym `<details>` (`#bankSummary`), a instrukcja w sekcjach `<details>` w `#guideHow`. Atrybut `data-guide` wiąże sekcję z trybem (nazwy jak w `switchTo()`). Przy każdym otwarciu `openGuide()` zwija wszystko, przewija okno na górę i przywraca kolejność, a sekcję otwartego trybu rozwija i stawia pierwszą. Na ekranie startowym nic nie jest rozwinięte, a w quizie na planecie pomoc jest niedostępna. Zwinięcie banku nie przerywa pobierania. Ikony i kolory kafelków powtarzają `HOME_ICONS` i `HOME_TILE`, więc zmieniaj je w obu miejscach.
 
 Samo otwarcie aplikacji nie zapisuje preferencji ani nie pobiera banku. Nagrania Salamander Grand Piano (Alexander Holm, Yamaha C5) są objęte licencją [CC BY 3.0 Unported](audio/salamander/ATTRIBUTION.md).
 
