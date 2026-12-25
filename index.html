@@ -3662,7 +3662,13 @@ const Studio = (()=>{
           for(const prior of states){
             if(!Number.isFinite(prior.cost))continue
             const a=phrase[i-1]
-            let total=prior.cost+moveCost(a,e,prior.fs,fs,dir,grade)+own
+            let step=moveCost(a,e,prior.fs,fs,dir,grade)
+            // A new broken chord in the right hand may start with the finger
+            // that ended the bar before: the hand lands in a new position.
+            if(step===Infinity&&!left&&!e.tick&&!a.legato&&expected.has(e)&&
+               a.notes.length===1&&prior.fs[0]===fs[0]&&a.notes[0].midi!==e.notes[0].midi)
+              step=Math.abs(e.notes[0].step-a.notes[0].step)<=1?14:10
+            let total=prior.cost+step+own
             if(waltzBass.has(a)&&prior.fs[0]<=fs[0])total+=90
             if(!Number.isFinite(total))continue
             // Prefer a complete unstrained path to a cheaper local shape.
@@ -3685,7 +3691,10 @@ const Studio = (()=>{
               }
               let back=prior
               for(let j=i-1;j>=0&&i-j<=4&&phrase[j].tick<e.tick&&expected.has(phrase[j]);j--){
-                if(phrase[j].notes[0].midi!==e.notes[0].midi&&back.fs[0]===fs[0])total+=75
+                const rise=e.notes[0].midi-phrase[j].notes[0].midi
+                if(rise&&back.fs[0]===fs[0])total+=75
+                // Within one position a higher note never takes a lower finger.
+                if(!left&&rise*(fs[0]-back.fs[0])<0){total+=180;risk++}
                 back=back.prev
                 if(phrase[j].tick===0)break
               }
@@ -4580,7 +4589,16 @@ const Studio = (()=>{
         let best=b?Infinity:cost,prev=null
         const treble=sounds[top].midi,interval=(treble-bass)%12
         for(const prior of states){
-          const jump=bassJump(prior.finish,start)
+          let jump=bassJump(prior.finish,start),reach=0
+          if(end||eve){
+            // Around the cadence the hand moves as a whole position, within
+            // an octave from the last attack to the next.
+            const near=bassJump(prior.ps,ps),span=[...prior.ends,...start.map(p=>sounds[p].midi)]
+            if(near<jump&&Math.max(...span)-Math.min(...span)<=12){
+              reach=Math.max(0,jump-limit)*20
+              jump=near
+            }
+          }
           if(jump>limit||prior.seventh&&!start.includes(prior.seventh-1))continue
           // The outer voice of a broken chord is the top of its position,
           // not the sequence of interior attacks in the figure.
@@ -4588,19 +4606,23 @@ const Studio = (()=>{
             (treble-prior.treble)*(bass-prior.bass)>0
           const gap=limitGaps&&[0,-1].some(k=>Math.abs(start.at(k)-prior.finish.at(k))===1&&
             Math.abs(sounds[start.at(k)].midi-prior.ends.at(k))===3)
-          let total=prior.cost+cost+jump+Number(gap)*40
+          let total=prior.cost+cost+jump+reach+Number(gap)*40
           if(end){
             // Reach the tonic neither in octaves with the melody nor by a wide
             // leap of the top voice, and do not double its leading note.
-            const home=sounds[grade===1?ps[0]:top].midi,from=prior.ends.at(-1)
-            if((from-closing.midi)%12===0&&(home-from)*(bass-closing.midi)>0)total+=2000
+            // Keep these costs below 1000, the price of turning a figure.
+            const home=sounds[grade===1?ps[0]:top].midi
+            const octaves=from=>(from-closing.midi)%12===0&&(home-from)*(bass-closing.midi)>0
+            if(octaves(prior.ends.at(-1)))total+=400
+            else if(octaves(prior.treble))total+=200
             else if(parallel)total+=36
             if(grade>1)total+=Math.max(0,Math.abs(top-prior.top)-2)*15
+            if(prior.ps.length>1&&bassJump(prior.ps,ps)>3)total+=200
             if(degree(closing.step)===6&&prior.finish.some(p=>degree(p)===6))total+=15
           }else if(parallel)total+=36
           if(total<best){best=total;prev=prior}
         }
-        if(Number.isFinite(best))next.push({cost:best,prev,attacks,finish,top,ends:finish.map(p=>sounds[p].midi),seventh,treble,bass,interval})
+        if(Number.isFinite(best))next.push({cost:best,prev,attacks,finish,ps,top,ends:finish.map(p=>sounds[p].midi),seventh,treble,bass,interval})
       }
       for(const a of pitches){
         if(texture==='long_root'&&!end){
@@ -4622,9 +4644,11 @@ const Studio = (()=>{
               if(middle-a<2||c-middle<2)continue
               const position=[a,middle,c]
               if(held){offer(position,[hit(position)]);continue}
+              // The last dominant may be held as a chord, as at a half close.
+              if(eve)offer(position,[hit(position)],150)
               for(const {roles,duration,cost} of figures){
                 const line=Array.from(roles,k=>position[k])
-                if(line.some((p,i)=>i&&Math.abs(line[i-1]-p)>limit))continue
+                if(line.some((p,i)=>i&&Math.abs(line[i-1]-p)>(eve?Math.max(5,limit):limit)))continue
                 // Exhaust all inversions of the base pattern before paying
                 // for a legal turn. Two-beat fragments can omit a member.
                 const used=[...new Set(line)].sort((x,y)=>x-y)
