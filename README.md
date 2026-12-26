@@ -32,7 +32,7 @@ Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licenc
 
 ## Jak ćwiczyć
 
-Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
+Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**, **Interwały**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
 
 W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie. Pod nutami stoi pociąg w krajobrazie tonacji; ruszy w rytm pulsu, gdy w **Ustawieniach** włączysz **Ruchomy krajobraz** (domyślnie wyłączony).
 
@@ -55,3 +55,5 @@ Po rundzie z błędami w module **Poznaj nuty** możesz wybrać **Poćwicz trudn
 W trybie **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 8 lub 10 pięciolinii. Śledź całą ścieżkę w trybie **Pełna linia** lub odkrywaj kolejne nuty w trybie **Krok po kroku**. Możesz obrócić planszę o 180°, zmienić klucz bez losowania nowej planszy i posłuchać pojedynczej nuty lub całej ścieżki.
 
 Wybierz **Pełny ekran**, żeby powiększyć planszę. Wrócisz do zwykłego widoku przyciskiem **✕** lub klawiszem **Escape**. Przyciskiem **Odsłuch** możesz zwinąć lub rozwinąć sterowanie krokami i odsłuchem bez przerywania odtwarzania. Na ekranach węższych niż 900 px panel jest domyślnie zwinięty w trybie **Pełna linia** i rozwija się po przełączeniu na **Krok po kroku**.
+
+W trybie **Interwały** wybierz jedno z trzech ćwiczeń. W **Rozpoznaj** nazywasz odległość między dwiema nutami na pięciolinii, w **Dograj** grasz drugą nutę na klawiaturze, a w **Z polecenia** szukasz jej według nazwy interwału albo liczby stopni. Runda ma 8 zadań, bez punktów i zegara. Po dobrej odpowiedzi zobaczysz wszystkie nuty po drodze, a **Posłuchaj** zagra obie nuty zadania. W **Ustawieniach nauczyciela** zmienisz klucz, największy interwał, kierunek i dźwięk. Ten tryb używa białych klawiszy i nazw bez podziału na małe i wielkie.
