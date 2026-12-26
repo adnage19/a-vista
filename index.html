@@ -1147,6 +1147,12 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp #ivKeys .b.path{background:#8fd3b4}
 #ivApp #ivKeys .b.path:focus-visible{outline-color:var(--warn)}
 #ivApp #ivKeys .b:is(.start,.goal,.no,.path){border:2px solid var(--navy);border-top:0}
+/* Na wąskim telefonie „Des” i „Ges” oraz numer mieszczą się na czarnym klawiszu. */
+@media(max-width:380px){
+ #ivApp #ivKeys .b:is(.start,.goal,.no,.path){border-width:0 1px 1px}
+ #ivKeys .b span{font-size:10px;letter-spacing:-.05em}
+ #ivKeys .b em{width:16px;height:16px;font-size:10px;line-height:16px}
+}
 #ivApp #ivKeys .b.start{color:var(--navy)}
 #ivApp #ivKeys button:disabled{opacity:1;cursor:default}
 #ivKeys svg{position:absolute;left:0;top:14px;width:100%;height:16px;overflow:visible;fill:none;stroke:var(--iv-goal);stroke-width:2}
@@ -1162,7 +1168,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp #ivNext{flex:1;min-width:min-content}
 #ivAct :disabled{opacity:.45;cursor:default}
 #ivEnd{display:grid;gap:14px;justify-items:center;padding:26px 6px 8px;text-align:center}
-#ivEnd h2{font:800 clamp(24px,7vw,34px)/1.1 var(--display);letter-spacing:-.03em}
+#ivEnd h2{font:800 clamp(24px,7vw,34px)/1.1 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
 #ivEnd div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #ivEnd p{color:inherit;font-size:16px;line-height:1.35}
 #ivRes2 span{display:block}
@@ -11018,6 +11024,8 @@ window.Interwaly=(()=>{
   }
   swap(s+'</div>')
  }
+ // Nazwy czarnych klawiszy dla czytnika ekranu. Obie, żeby nie zdradzały pisowni.
+ const BLACK={1:'Cis lub Des',3:'Dis lub Es',6:'Fis lub Ges',8:'Gis lub As',10:'Ais lub B'}
  // Klawiatura od poziomu 2. hint: 1 pokazuje oba klawisze, 2 także półtony; bez hint służy do gry albo pokazuje rozwiązanie.
  // Półton to skok na sąsiedni klawisz, biały lub czarny: łuk z numerem nad klawiszami.
  function toneKeys(hint=0){
@@ -11035,7 +11043,7 @@ window.Interwaly=(()=>{
    // Jeden rząd cyfr naraz: przy półtonach klawisze mają tylko litery.
    if(hint||lift)num=''
    return '<button class="'+(black?'b ':'w ')+kind+'" data-midi="'+m+'"'+(hint?' disabled':'')+(black&&set.level<3?' tabindex="-1"':'')+
-    ' aria-label="'+(text||(black?'Czarny klawisz':letter(natural(keyAt(m)))))+(m===a?', klawisz początkowy':'')+'" style="left:'+left+'%;width:'+width+'%">'+
+    ' aria-label="'+(text||(black?BLACK[m%12]:letter(natural(keyAt(m)))))+(m===a?', klawisz początkowy':'')+'" style="left:'+left+'%;width:'+width+'%">'+
     (num?'<em>'+num+'</em>':'')+(text?'<span'+(text.length>1?' class="long"':'')+'>'+text+'</span>':'')+'</button>'
   }
   let s='<div id="ivKeys" class="tones'+(lift?' hops':'')+'" role="group" aria-label="Klawiatura">'
@@ -11218,7 +11226,7 @@ window.Interwaly=(()=>{
   $('ivOpts').querySelector('[data-o='+key+'][data-v="'+v+'"]').focus()
   if(key==='sound'){stop();soundInfo('');$('ivHear').disabled=!q.done||!v}
   // Półtony nie zmieniają zadania: odświeżają klawiaturę i bieżący tekst.
-  else if(key==='semi'){if(!$('ivGame').hidden){render();say(...said)}}
+  else if(key==='semi'){stop();if(!$('ivGame').hidden){render();say(...said)}}
   else start()
  }
  $('ivArea').onclick=e=>{
