@@ -10850,7 +10850,7 @@ window.Interwaly=(()=>{
  const isRight=answer=>answer===(set.mode!=='read'?midi(q.b):q.part===2?q.f:q.k)
 
  const MODES=[['read','Rozpoznaj'],['play','Dograj'],['cmd','Z polecenia']]
- const LEVELS=[[1,'Same liczby','Uczeń podaje samą liczbę: tercja, kwarta. Tak działa obecna wersja.'],
+ const LEVELS=[[1,'Same liczby','Uczeń podaje samą liczbę: tercja, kwarta. Bez znaków i czarnych klawiszy.'],
   [2,'Białe klawisze','Liczba i postać: czysta, mała, wielka. Na białych klawiszach jest też tryton: F–H i H–F.'],
   [3,'Ze znakami','Czyste, małe, wielkie i tryton, także ze znakami: cis, dis, fis, gis, ais oraz des, es, ges, as, b.'],
   [4,'Wszystkie postacie','Także zwiększone i zmniejszone, bez sekundy zmniejszonej. Dochodzi pryma oraz eis, his, ces i fes.']]
@@ -11198,8 +11198,9 @@ window.Interwaly=(()=>{
   $('ivModes').innerHTML=MODES.map(([v,t])=>'<button data-mode="'+v+'" aria-pressed="'+(set.mode===v)+'">'+t+'</button>').join('')
   $('ivOpts').innerHTML=OPTS.filter(([key])=>key==='words'?set.mode==='cmd'&&set.level===1:key!=='semi'||set.level>1).map(([key,title,values])=>
    '<fieldset'+(key==='level'?' class="full"':'')+'><legend>'+title+'</legend><div class="ivSeg">'+values.map(([v,t])=>
-    '<button data-o="'+key+'" data-v="'+v+'" aria-pressed="'+(set[key]===v)+'">'+t+'</button>').join('')+'</div>'+(key==='level'?'<p>'+LEVELS[set.level-1][2]+'</p>':'')+'</fieldset>').join('')
-  $('ivBrief').textContent=LEVELS[set.level-1][1].toLowerCase()+', '+(set.clef==='bass'?'basowy':'wiolinowy')+', '+OPTS.find(o=>o[0]==='max')[2].find(x=>x[0]===set.max)[1].toLowerCase()+
+    '<button data-o="'+key+'" data-v="'+v+'" aria-pressed="'+(set[key]===v)+'">'+t+'</button>').join('')+'</div>'+(key==='level'?'<p>Poziom '+set.level+'. '+LEVELS[set.level-1][2]+'</p>':'')+'</fieldset>').join('')
+  // Skrót ma jeden wiersz także przy 667 px. Poziomu 1 nie podaje.
+  $('ivBrief').textContent=(set.level>1?'poziom '+set.level+', ':'')+(set.clef==='bass'?'basowy':'wiolinowy')+', '+OPTS.find(o=>o[0]==='max')[2].find(x=>x[0]===set.max)[1].toLowerCase()+
    (set.dir==='both'?'':set.dir==='up'?', w górę':', w dół')
  }
  function changeMode(mode){set.mode=mode;save();controls();start()}
