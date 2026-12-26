@@ -1116,7 +1116,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp #ivKeys .w{top:4px;bottom:4px;padding-bottom:8px;border:1px solid #a7a290;border-radius:0 0 9px 9px;background:#fffdf8}
 /* Pod czarnymi klawiszami zostaje 68 px na numer i literę. */
 #ivApp #ivKeys .b{top:4px;height:min(58%,calc(100% - 68px));border-radius:0 0 7px 7px;background:var(--navy);z-index:2}
-#ivApp #ivKeys button:focus-visible{outline-offset:-4px;z-index:3}
+/* Bez z-index: biały klawisz z fokusem nie może zasłonić czarnego. */
+#ivApp #ivKeys button:focus-visible{outline-offset:-4px}
 #ivApp #ivKeys .goal:focus-visible{outline-color:var(--go)}
 #ivApp #ivKeys .w:active{background:var(--soft)}
 #ivKeys span{font:750 17px/1 var(--font)}
@@ -1126,7 +1127,9 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp #ivKeys .goal{background:var(--iv-goal);color:white}
 #ivKeys .goal em{background:white;color:#14654a}
 #ivApp #ivKeys .no{background:var(--warn-bg)}
-#ivAct{display:flex;gap:8px}
+#ivAct{display:flex;flex-wrap:wrap;gap:8px}
+#ivSound{flex:1 0 100%;color:var(--warn);font-size:14px;line-height:1.3;text-align:center}
+#ivSound:empty{display:none}
 #ivApp :is(#ivAct,#ivEnd) button{height:52px;border-radius:26px}
 #ivApp #ivHear{padding:0 18px;background:var(--soft)}
 #ivApp :is(#ivNext,#ivAgain){background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
@@ -1152,7 +1155,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #ivSay{grid-area:2/2;min-height:50px;padding:2px 10px;font-size:14px;line-height:1.25}
  #ivArea{grid-area:3/2;align-self:start;min-height:114px}
  #ivApp #ivKeys .b{height:42%}
- #ivAct{grid-area:4/1/5/3}
+ #ivAct{grid-area:4/1/5/3;flex-wrap:nowrap;align-items:center}
+ #ivSound{flex:0 1 190px;font-size:13px;line-height:1.2;text-align:left}
  #ivApp #ivAct button{height:44px}
  #ivApp .ivTiles button{gap:2px;font-size:18px}
  .ivTiles small{font-size:13px}
@@ -1575,7 +1579,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
    <svg id="ivStaff" viewBox="0 -4.2 19 9.4" role="img"></svg>
    <div id="ivSay" role="status"></div>
    <div id="ivArea"></div>
-   <div id="ivAct"><button id="ivHear">Posłuchaj</button><button id="ivNext"></button></div>
+   <div id="ivAct"><button id="ivHear">Posłuchaj</button><button id="ivNext"></button><p id="ivSound" role="status"></p></div>
   </div>
   <div id="ivEnd" hidden><h2 id="ivRes" tabindex="-1"></h2><p id="ivRes2"></p><div><button id="ivAgain">Jeszcze raz</button><button id="ivOther"></button></div></div>
  </div>
@@ -10751,7 +10755,7 @@ window.Interwaly=(()=>{
  const few=n=>n>1&&n<5
  const sounds=n=>NUM[n]+(few(n)?' dźwięki':' dźwięków')
  const moves=n=>n===1?'jeden krok':NUM[n]+(few(n)?' kroki':' kroków')
- const degrees=n=>n===1?'1 stopień':n+(few(n)?' stopnie':' stopni')
+ const steps=n=>n===1?'1 krok':n+(few(n)?' kroki':' kroków')
  const keysN=n=>n===1?'jeden klawisz':NUM[n]+(few(n)?' klawisze':' klawiszy')
  const cap=s=>s[0].toUpperCase()+s.slice(1)
 
@@ -10767,7 +10771,7 @@ window.Interwaly=(()=>{
  const OPTS=[['clef','Klucz',[['treble','Wiolinowy'],['bass','Basowy']]],
   ['max','Interwały',[[2,'Do tercji'],[4,'Do kwinty'],[7,'Do oktawy']]],
   ['dir','Kierunek',[['up','W górę'],['down','W dół'],['both','Oba']]],
-  ['words','Polecenia',[['name','„Tercję w górę”'],['deg','„O 2 stopnie w górę”']]],
+  ['words','Polecenia',[['name','„Tercję w górę”'],['deg','„O 2 kroki w górę”']]],
   ['sound','Dźwięk',[[true,'Tak'],[false,'Nie']]]]
  const set={mode:'read',clef:'treble',max:4,dir:'both',words:'name',sound:true}
  try{
@@ -10779,7 +10783,8 @@ window.Interwaly=(()=>{
  let q=null,no=0,log=[],wrong={},last=[]
 
  // Dźwięk. Awaria nie blokuje ćwiczenia, a zatrzymujemy tylko własną sesję, także jeszcze oczekującą.
- const owner='Interval',quiet=()=>{}
+ const owner='Interval',soundInfo=text=>{if($('ivSound').textContent!==text)$('ivSound').textContent=text}
+ const failed=()=>soundInfo('Dźwięk niedostępny. Możesz dalej ćwiczyć.')
  function stop(){
   try{if(sharedAudio.session?.owner===owner)sharedAudio.cancel()}catch{}
  }
@@ -10787,9 +10792,9 @@ window.Interwaly=(()=>{
   stop()
   if(!set.sound)return
   try{
-   const one=await sharedAudio.playSingle(pitch,owner,.9,quiet)
-   if(one)sharedAudio.finishSession(one.s)
-  }catch{}
+   const one=await sharedAudio.playSingle(pitch,owner,.9,failed)
+   if(one){sharedAudio.finishSession(one.s);soundInfo('')}
+  }catch{failed()}
  }
  async function playBoth(){
   stop()
@@ -10797,12 +10802,12 @@ window.Interwaly=(()=>{
   let session=null
   try{
    const pair=[midi(q.a),midi(q.b)]
-   session=await sharedAudio.prepareSession(pair,owner,{failed:quiet})
+   session=await sharedAudio.prepareSession(pair,owner,{failed})
    if(!session||session!==sharedAudio.session)return
    const t=sharedAudio.ctx.currentTime+.02
    pair.forEach((m,i)=>sharedAudio.schedulePianoNote(m,t+i*.55,i?.9:.55,.72,null))
-   sharedAudio.finishSession(session)
-  }catch{sharedAudio.fail(session)}
+   sharedAudio.finishSession(session);soundInfo('')
+  }catch{sharedAudio.fail(session);failed()}
  }
 
  // Zadanie: najpierw rozmiar i kierunek (po równo), potem nuta z dozwolonego zakresu.
@@ -10891,7 +10896,7 @@ window.Interwaly=(()=>{
   $('ivCount').textContent='Zadanie '+no+' z '+ROUND
   $('ivDots').innerHTML=Array.from({length:ROUND},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
   $('ivPrompt').textContent=set.mode==='read'?'Jaki to interwał?':set.mode==='play'?'Zagraj drugą nutę':
-   byDegree()?'Zagraj dźwięk o '+degrees(q.k)+' '+way():'Zagraj '+nameOf(q.a,q.b,1)+' '+way()
+   byDegree()?'Zagraj dźwięk o '+steps(q.k)+' '+way():'Zagraj '+nameOf(q.a,q.b,1)+' '+way()
   drawStaff()
   if(set.mode==='read'&&!q.done)drawTiles()
   else drawKeys()
@@ -10909,7 +10914,7 @@ window.Interwaly=(()=>{
   if(q.miss)wrong[q.k]=name
   render()
   const letters=span().map(letter).join('–')
-  say(byDegree()?'<b>'+letters+'</b><span>'+cap(degrees(q.k))+' '+way()+'. To '+name+'.</span>':
+  say(byDegree()?'<b>'+letters+'</b><span>'+steps(q.k)+' '+way()+'. To '+name+'.</span>':
    '<b>'+cap(name)+': '+letters+'</b><span>'+cap(sounds(q.k+1))+', '+moves(q.k)+'.</span>','ok')
   $('ivNext').focus({preventScroll:true})
  }
@@ -10938,7 +10943,7 @@ window.Interwaly=(()=>{
   let text
   if(got<0)text=cmd?(q.d>0?'W górę to w prawo':'W dół to w lewo')+' na klawiaturze.':'Druga nuta leży '+(q.d>0?'wyżej. Idź w prawo':'niżej. Idź w lewo')+'.'
   else if(cmd&&q.miss>1)text=byDegree()?'Żółty klawisz to zero. Następny biały klawisz '+side+' to pierwszy krok.':'Żółty klawisz to jeden. Policz '+side+' do '+TO[q.k+1]+'.'
-  else if(cmd)text=byDegree()?'To '+degrees(got)+'. Szukamy '+(q.k===1?'1 stopnia':q.k+' stopni')+'.':
+  else if(cmd)text=byDegree()?'To '+steps(got)+'. Szukamy '+(q.k===1?'1 kroku':q.k+' kroków')+'.':
    (got>7?'To więcej niż oktawa':'To '+nameOf(q.a,key))+'. Szukamy '+nameOf(q.a,q.b,2)+'.'
   else if(q.miss>1)text=q.k===1?'Te nuty sąsiadują ze sobą. Zagraj najbliższy biały klawisz '+side+'.':'Policz zielone nuty między pierwszą a drugą. Tyle samo białych klawiszy trzeba ominąć.'
   else text='O '+keysN(Math.abs(got-q.k))+' '+(got>q.k?'za daleko':'za blisko')+'.'
@@ -10981,7 +10986,7 @@ window.Interwaly=(()=>{
   if(v===set[key])return
   set[key]=v;save();controls()
   $('ivOpts').querySelector('[data-o='+key+'][data-v="'+v+'"]').focus()
-  if(key==='sound'){stop();$('ivHear').disabled=!q.done||!v}
+  if(key==='sound'){stop();soundInfo('');$('ivHear').disabled=!q.done||!v}
   else start()
  }
  $('ivArea').onclick=e=>{
