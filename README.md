@@ -2,6 +2,13 @@
 
 A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowaniu i zapisaniu zasobów przez przeglądarkę możesz ćwiczyć również offline.
 
+## Nowości w v23.1
+
+- Nowy tryb **Interwały** z trzema ćwiczeniami: **Rozpoznaj**, **Dograj** i **Z polecenia**. Znajdziesz go kafelkiem na ekranie startowym. Runda ma 8 zadań, bez punktów i zegara.
+- W **Ustawieniach nauczyciela** wybierzesz jeden z czterech poziomów: od samych liczb (tercja, kwarta), przez postacie na białych klawiszach, po krzyżyki, bemole, czarne klawisze oraz interwały zwiększone i zmniejszone.
+- Od drugiego poziomu klawiatura pokazuje półtony jako skoki po kolejnych klawiszach. Możesz je ukryć.
+- Po dobrej odpowiedzi przycisk **Posłuchaj** zagra obie nuty zadania.
+
 ## Nowości w v23
 
 - Aplikacja ma nowy wygląd i otwiera się na planecie, na której każda para tonacji ma własny krajobraz. Nowy **Quiz tonacji** sprawdza znajomość znaków przykluczowych.
