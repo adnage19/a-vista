@@ -2701,7 +2701,7 @@ const Studio = (()=>{
         // In mixed hands the same hand has just played, or will play, a dialogue line.
         for(const [near,ps] of [[edges?.[b]?.from,first],[edges?.[b]?.to,last]]){
           const jump=near?bassJump(near,ps):0
-          cost+=6*Math.max(0,jump-4)+(jump>7?200:0)
+          cost+=6*Math.max(0,jump-4)+(jump>7?2000:0)
         }
         // Compare structural voices, never consecutive notes of one arpeggio.
         const mid=strong&&attacks[0].dur16<=strong?last:first
@@ -6451,7 +6451,7 @@ const Duet=(()=>{
    const fallback=!Studio.textureAllowed(texture.value,l+1,meter.value)
    if(fallback)texture.value='auto'
     const autoDialogue=l===0?'w klasie I około dwóch trzecich miniatur to naprzemienne pytania i odpowiedzi, a w pozostałych druga ręka odpowiada tym samym rytmem':l===1?'w klasie II połowa miniatur jest naprzemienna, a połowa to imitacja':l<=3?'w klasach III–IV częściej spotkasz imitację z nakładaniem głosów, czasem dialog naprzemienny':'w klasach V–VI przeważnie występuje pełniejsza imitacja dwugłosowa z wymianą ról, czasem dialog naprzemienny'
-    const dialogueInfo=dk==='alternate'?'Naprzemiennie: jedna ręka prowadzi frazę, druga pauzuje; role zmieniają się między rękami.':dk==='imitation'?'Imitacja: druga ręka odpowiada pierwszej tym samym rytmem i podobnym kształtem melodii. Od klasy III głosy nakładają się, a ręka towarzysząca gra dłuższe wartości.':'Według klasy: '+autoDialogue+'.'
+    const dialogueInfo=dk==='alternate'?'Naprzemiennie: jedna ręka prowadzi frazę, druga pauzuje; role zmieniają się między rękami.':dk==='imitation'?'Imitacja: druga ręka odpowiada pierwszej tym samym rytmem i zwykle podobnym kształtem melodii. Od klasy III głosy nakładają się, a ręka towarzysząca zwykle gra dłuższe wartości.':'Według klasy: '+autoDialogue+'.'
     $('textureHelp').textContent=hm==='dialogue'?'Dialog rąk. '+dialogueInfo+' Ostatni takt obie ręce kończą wspólnie na tonice.':
       hm==='mixed'?(fallback?'Przywrócono akompaniament według klasy. ':'')+'Mieszany: odcinki dialogu ('+(dk==='auto'?'według klasy':dk==='alternate'?'naprzemiennie':'imitacja')+') przeplatają się z odcinkami, w których prawa ręka prowadzi melodię, a lewa akompaniuje.':
       (fallback?'Przywrócono akompaniament według klasy. ':'')+
