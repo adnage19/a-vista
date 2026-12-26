@@ -4181,7 +4181,7 @@ const Studio = (()=>{
             if(Math.max(...line)-Math.min(...line)>7)cost+=12
             if(!line.some(x=>m7(x)===tones[0]||m7(x)===tones[1]))cost+=10
             if(grade<3&&ahead&&b+1<bars-1&&!pool.some(z=>CHORD_DEFS[progAt(progression,b+1)].tones.map(m7).includes(m7(z))&&(b+1<bars-2||Math.abs(z)<=maxLeap)&&plainStep(voice,b+1,r,z,b)))continue
-            if(leaning){if(Math.abs(r)>maxLeap)continue;cost+=r===1||r===-1?0:10+2*Math.abs(r)}
+            if(leaning){if(Math.abs(r)>maxLeap||!plainStep(voice,bars-1,r,0,bars-2))continue;cost+=r===1||r===-1?0:10+2*Math.abs(r)}
           }
           next.push({line:[...s.line,r],cost})
         }
@@ -4284,6 +4284,7 @@ const Studio = (()=>{
             }
           }
           if(overlap&&!c)return null
+          if(plan&&!reply)lines[b]=lines[b+1]={...m,line:m.rs.filter(r=>r!==null)}
           const bd=dux==='rh'?rhBars[b]=barFrom('rh',b,m.rs,m.durs):lhBars[b]=barFrom('lh',b,m.rs,m.durs);bd.slurGroup='dux'+b
           lastR[dux]=m.last
           const bc=comes==='rh'?rhBars[b+1]=barFrom('rh',b+1,(reply||m).rs,m.durs):lhBars[b+1]=barFrom('lh',b+1,(reply||m).rs,m.durs);bc.slurGroup='comes'+(b+1)
@@ -4949,12 +4950,13 @@ const Studio = (()=>{
     }
     // Only where a semitone is struck, look for another route of the same
     // accompaniment. The melody stays.
-    if(rhBars&&lhBars.some((bar,b)=>clashOf(bar.events,rhBars[b].events.map(e=>({ps:e.notes,dur16:e.dur16})),n=>n.midi)>0)){
+    const clash=part=>lhBars.reduce((sum,bar,b)=>sum+clashOf(bar.events,part[b].events.map(e=>({ps:e.notes,dur16:e.dur16})),n=>n.midi),0)
+    if(rhBars&&clash(rhBars)>0){
       const other=generateRightAccompaniment(o,lhBars,resolvedTexture,wide,true)
       if(other){
         for(const bar of other)bar.melodic=false
         spelling(keyObj,other,minorForm,meter,false,lhBars,handMode)
-        if(clearUpperPart(other,lhBars))rhBars=other
+        if(clearUpperPart(other,lhBars)&&clash(other)<clash(rhBars))rhBars=other
       }
     }
     if(!rhBars)throw Error('Brak harmonizacji RH: '+JSON.stringify({...o,resolvedTexture}))
