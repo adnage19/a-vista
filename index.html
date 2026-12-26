@@ -1082,9 +1082,9 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp h2:focus{outline:0}
 #ivTop{display:grid;gap:10px;margin-bottom:10px}
 #ivApp details{margin:0;padding:0;border:0;border-radius:16px}
-#ivApp summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:12px 16px;border-radius:16px;font-size:16px;font-weight:650;list-style:none}
+#ivApp summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;min-height:48px;padding:12px 16px;border-radius:16px;font-size:16px;font-weight:650;list-style:none}
 #ivApp summary::-webkit-details-marker{display:none}
-#ivApp summary span{color:var(--muted);font-weight:500;font-size:14px;text-align:right}
+#ivApp summary span{color:var(--muted);font-weight:500;font-size:14px}
 #ivOpts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0 16px 16px}
 #ivApp fieldset{margin:0;padding:0;border:0}
 #ivApp legend{margin-bottom:6px;padding:0;font-weight:600;font-size:14px}
@@ -1128,8 +1128,9 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivKeys .goal em{background:white;color:#14654a}
 #ivApp #ivKeys .no{background:var(--warn-bg)}
 #ivAct{display:flex;flex-wrap:wrap;gap:8px}
-#ivSound{flex:1 0 100%;color:var(--warn);font-size:14px;line-height:1.3;text-align:center}
-#ivSound:empty{display:none}
+#ivAct>#pianoNotice{position:static;width:auto;padding:0;border-radius:0;background:none}
+:is(#ivSound,#ivAct>#pianoNotice){flex:1 0 100%;color:var(--warn);font-size:14px;line-height:1.3;text-align:center}
+:is(#ivSound,#ivAct>#pianoNotice):empty{display:none}
 #ivApp :is(#ivAct,#ivEnd) button{height:52px;border-radius:26px}
 #ivApp #ivHear{padding:0 18px;background:var(--soft)}
 #ivApp :is(#ivNext,#ivAgain){background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
@@ -1156,7 +1157,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #ivArea{grid-area:3/2;align-self:start;min-height:114px}
  #ivApp #ivKeys .b{height:42%}
  #ivAct{grid-area:4/1/5/3;flex-wrap:nowrap;align-items:center}
- #ivSound{flex:0 1 190px;font-size:13px;line-height:1.2;text-align:left}
+ :is(#ivSound,#ivAct>#pianoNotice){flex:0 1 190px;font-size:13px;line-height:1.2;text-align:left}
  #ivApp #ivAct button{height:44px}
  #ivApp .ivTiles button{gap:2px;font-size:18px}
  .ivTiles small{font-size:13px}
@@ -11007,7 +11008,7 @@ window.Interwaly=(()=>{
   wide=roomy()
   if(q&&$('ivKeys'))drawKeys()
  }).observe($('ivArea'))
- return {enter(){if(!q){controls();start()}},leave:stop,stop}
+ return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start()}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
 </script>
 <script>
