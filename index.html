@@ -1087,6 +1087,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp summary span{color:var(--muted);font-weight:500;font-size:14px}
 #ivOpts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0 16px 16px}
 #ivApp fieldset{margin:0;padding:0;border:0}
+#ivOpts .full{grid-column:1/-1}
+#ivOpts p{margin-top:8px;color:var(--muted);font-size:14px}
 #ivApp legend{margin-bottom:6px;padding:0;font-weight:600;font-size:14px}
 .ivSeg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
 #ivApp .ivSeg button{flex:1 1 auto;min-height:44px;border-radius:12px;background:none}
@@ -1127,6 +1129,28 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivApp #ivKeys .goal{background:var(--iv-goal);color:white}
 #ivKeys .goal em{background:white;color:#14654a}
 #ivApp #ivKeys .no{background:var(--warn-bg)}
+/* Od poziomu 2: kafelki postaci, klawisze z półtonami i miejsce na ich łuki. */
+#ivApp:not([data-level="1"]) #ivArea{gap:8px}
+#ivApp #ivArea.semi{min-height:max(158px,20vh);min-height:max(158px,20svh)}
+.ivForms{font-size:clamp(14px,4.4vw,17px);grid-template-columns:repeat(auto-fit,minmax(max(6em,calc((100% - (var(--c) - 1)*8px)/var(--c) - .1px)),1fr))}
+.ivForms:is(.n2,.n4){--c:2}
+.ivForms.n3{--c:3}
+@media (min-width:600px) and (min-height:521px){.ivForms.n4{--c:4}}
+#ivApp .ivForms button{min-height:50px;font:750 1em/1.1 var(--font)}
+#ivApp #ivKeys.tones{--top:4px;min-height:132px}
+#ivApp #ivKeys.hops{--top:34px;border-radius:0 0 14px 14px;background:linear-gradient(var(--card) 30px,var(--navy) 0)}
+#ivApp #ivKeys.tones .w{top:var(--top)}
+#ivApp #ivKeys.tones .b{top:var(--top);height:min(calc((100% - var(--top))*.58),calc(100% - var(--top) - 64px));padding-bottom:5px;color:white}
+#ivKeys .w .long{font-size:14px;letter-spacing:-.03em}
+#ivKeys .b span{font-size:12px;letter-spacing:-.02em}
+#ivKeys .b em{width:20px;height:20px;margin-bottom:4px;font-size:11px;line-height:20px}
+#ivApp #ivKeys .b.path{background:#8fd3b4}
+#ivApp #ivKeys .b.path:focus-visible{outline-color:var(--warn)}
+#ivApp #ivKeys .b:is(.start,.goal,.no,.path){border:2px solid var(--navy);border-top:0}
+#ivApp #ivKeys .b.start{color:var(--navy)}
+#ivApp #ivKeys button:disabled{opacity:1;cursor:default}
+#ivKeys svg{position:absolute;left:0;top:14px;width:100%;height:16px;overflow:visible;fill:none;stroke:var(--iv-goal);stroke-width:2}
+#ivKeys i{position:absolute;top:0;width:20px;margin-left:-10px;font:750 13px/14px var(--font);letter-spacing:-.03em;text-align:center}
 #ivAct{display:flex;flex-wrap:wrap;gap:8px}
 #ivAct>#pianoNotice{position:static;width:auto;padding:0;border-radius:0;background:none}
 :is(#ivSound,#ivAct>#pianoNotice){flex:1 0 100%;color:var(--warn);font-size:14px;line-height:1.3;text-align:center}
@@ -1141,6 +1165,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #ivEnd h2{font:800 clamp(24px,7vw,34px)/1.1 var(--display);letter-spacing:-.03em}
 #ivEnd div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #ivEnd p{color:inherit;font-size:16px;line-height:1.35}
+#ivRes2 span{display:block}
+#ivRes2 span+span{margin-top:4px}
 #ivApp #ivEnd button{padding-inline:24px}
 #ivApp #ivOther{background:var(--soft)}
 @media(max-height:520px) and (orientation:landscape){
@@ -1161,6 +1187,18 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #ivApp #ivAct button{min-height:44px}
  #ivApp .ivTiles button{gap:2px;font-size:18px}
  .ivTiles small{font-size:13px}
+ /* Najdłuższa nazwa z postacią mieści się w jednym wierszu od 667 px. */
+ #ivApp:not([data-level="1"]) #ivPrompt{letter-spacing:-.045em}
+ #ivApp:not([data-level="1"]) #ivArea{align-self:stretch}
+ #ivApp #ivArea.semi{min-height:118px}
+ .ivForms{font-size:16px}
+ #ivApp .ivForms button{min-height:44px;font-size:1em}
+ .ivForms+#ivKeys{display:none}
+ #ivApp #ivKeys.tones{min-height:114px}
+ #ivApp #ivKeys.hops{--top:29px;background:linear-gradient(var(--card) 25px,var(--navy) 0)}
+ #ivApp #ivKeys.hops .b{height:50%}
+ #ivKeys svg{top:12px;height:13px}
+ #ivKeys i{font-size:12px;line-height:12px}
 }
 
 /* Górny pasek w trybach. Ciasnotę rozpoznaje fitBar(): klasy fit1–fit4. */
@@ -1840,7 +1878,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
     <div>
      <p>Interwał to odległość między dwiema nutami. Możesz go rozpoznać na pięciolinii, dograć drugą nutę na klawiaturze albo zagrać z polecenia.</p>
      <p>Nazwa liczy także pierwszą nutę. Od C do E są trzy dźwięki, więc to tercja, a kroki są dwa.</p>
-     <p>Klucz, wielkość interwałów, kierunek i dźwięk zmienisz w „Ustawieniach nauczyciela”.</p>
+     <p>Na wyższych poziomach podajesz też postać. Decyduje o niej liczba półtonów: tercja mała ma 3, wielka 4. Półton to skok na najbliższy klawisz, także czarny.</p>
+     <p>Poziom, klucz, wielkość interwałów, kierunek, półtony i dźwięk zmienisz w „Ustawieniach nauczyciela”.</p>
     </div>
    </details>
    <details>
@@ -8680,6 +8719,7 @@ window.Ride=(()=>{
 window.Park=(()=>{
  const art=$('parkArt'),card=$('ntGame'),text=$('mazeApp').querySelector('.mz-intro p')
  const phone=matchMedia('(max-width:599px)'),low=matchMedia('(max-height:520px) and (orientation:landscape)')
+ const oneRow=matchMedia('(min-width:600px) and (min-height:521px)')
  const at=(x,y,k,inner)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+inner+'</g>'
  const CLOUD='<path fill="#fff" opacity=".85" d="M-46 14a15 15 0 0 1 6-29a22 22 0 0 1 42-5a17 17 0 0 1 26 10a13 13 0 0 1 14 24z"/>'
  const BALLOON='<path d="M-10 34l4 20M10 34l-4 20" stroke="#17153f" stroke-width="2"/><path d="M0-44a38 38 0 0 1 38 38c0 20-16 30-24 42h-28c-8-12-24-22-24-42a38 38 0 0 1 38-38z" fill="#ff5a5f"/><path d="M0-44c14 8 18 22 18 38s-6 30-10 42h-16c-4-12-10-26-10-42s4-30 18-38z" fill="#ffd23f"/><path d="M-10 54h20l-2 14h-16z" fill="#9a6a3a"/>'
@@ -8721,15 +8761,20 @@ window.Park=(()=>{
   }
   return s+'<rect x="'+-W/2/k+'" y="-20" width="'+W/k+'" height="22" fill="#14654a"/></g>'
  }
- // Komunikat liczymy w największej wysokości (3 lub 4 wiersze na telefonie), żeby treść zadania nie zmieniała tła.
+ // Komunikat liczymy w największej wysokości (do 4 wierszy na telefonie), żeby treść zadania nie zmieniała tła.
  function updateHills(){
   const {width:W,height:H}=art.getBoundingClientRect(),say=$('ivSay').offsetHeight
-  const box=$('ivCard').getBoundingClientRect(),most=W<360?98:phone.matches?78:58,prompt=$('ivPrompt')
+  const {level,task}=$('ivApp').dataset,forms=level>1
+  const box=$('ivCard').getBoundingClientRect(),prompt=$('ivPrompt')
+  // Na poziomach 2 i 3 komunikaty są krótsze.
+  const most=level==='2'||level==='3'?(W<380?78:58):W<360?98:phone.matches?78:58
   // Komunikaty o dźwięku pod przyciskami nie zmieniają tła. 14 px to dolny odstęp karty.
   const end=say?$('ivNext').getBoundingClientRect().bottom+14:box.bottom
-  // Polecenie „o … kroków” ma na telefonie jeden albo dwa wiersze, więc zawsze liczymy dwa.
-  const line=say&&phone.matches&&prompt.textContent.includes('krok')?Math.max(0,2*parseFloat(getComputedStyle(prompt).lineHeight)-prompt.getBoundingClientRect().height):0
-  const free=Math.floor(H-end-scrollY-line-(say&&Math.max(0,most-say)))
+  // Polecenie „o … kroków” na telefonie i nazwa z postacią do 640 px mają jeden albo dwa wiersze, więc zawsze liczymy dwa.
+  const line=say&&(forms?task==='cmd'&&W<640:phone.matches&&prompt.textContent.includes('krok'))?Math.max(0,2*parseFloat(getComputedStyle(prompt).lineHeight)-prompt.getBoundingClientRect().height):0
+  // Pod postaciami może pojawić się klawiatura: razem 190 px, a gdy cztery postacie stoją 2×2, 248 px.
+  const keys=say&&forms&&task==='read'?Math.max(0,(level==='4'&&!oneRow.matches?248:190)-$('ivArea').offsetHeight):0
+  const free=Math.floor(H-end-scrollY-line-keys-(say&&Math.max(0,most-say)))
   const full=Math.max(1,W/900),k=Math.min(full,free/66),trees=free>105*full
   const next=low.matches||k<.4?tab:[tab,W,H,k,trees].join()
   if(next===drawn)return
@@ -10754,38 +10799,75 @@ window.Interwaly=(()=>{
  const storeKey='avista.intervals.v1',ROUND=8,rnd=n=>Math.floor(Math.random()*n)
  const LETTERS=['C','D','E','F','G','A','H'],SEMITONES=[0,2,4,5,7,9,11]
  // Mianownik, biernik i dopełniacz.
- const NAMES=[,['sekunda','sekundę','sekundy'],['tercja','tercję','tercji'],['kwarta','kwartę','kwarty'],['kwinta','kwintę','kwinty'],
+ const NAMES=[['pryma','prymę','prymy'],['sekunda','sekundę','sekundy'],['tercja','tercję','tercji'],['kwarta','kwartę','kwarty'],['kwinta','kwintę','kwinty'],
   ['seksta','sekstę','seksty'],['septyma','septymę','septymy'],['oktawa','oktawę','oktawy']]
  const NUM=['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osiem'],TO=['','','dwóch','trzech','czterech','pięciu','sześciu','siedmiu','ośmiu']
- const few=n=>n>1&&n<5
+ const ORDER=['Pierwsza','Druga','Trzecia','Czwarta','Piąta','Szósta','Siódma','Ósma']
+ const few=n=>n%10>1&&n%10<5&&(n<10||n>20)
  const sounds=n=>NUM[n]+(few(n)?' dźwięki':' dźwięków')
  const moves=n=>n===1?'jeden krok':NUM[n]+(few(n)?' kroki':' kroków')
  const steps=n=>n===1?'1 krok':n+(few(n)?' kroki':' kroków')
  const keysN=n=>n===1?'jeden klawisz':NUM[n]+(few(n)?' klawisze':' klawiszy')
+ const semis=n=>n===1?'1 półton':n+(few(n)?' półtony':' półtonów')
+ const letters=n=>n===1?'1 litera':n+(few(n)?' litery':' liter')
  const cap=s=>s[0].toUpperCase()+s.slice(1)
 
- // Nuta to położenie (step, C razkreślne = 28) i znak (acc, na razie zawsze 0).
- const natural=step=>({step,acc:0}),letter=n=>LETTERS[n.step%7]
+ // Postacie od najmniejszej. Czyste są pryma, kwarta, kwinta i oktawa, małe i wielkie pozostałe.
+ const FORMS={zm:['zmniejszona','zmniejszoną','zmniejszonej'],m:['mała','małą','małej'],cz:['czysta','czystą','czystej'],w:['wielka','wielką','wielkiej'],zw:['zwiększona','zwiększoną','zwiększonej']}
+ const BASE=[0,2,4,5,7,9,11,12],perfect=k=>[0,3,4,7].includes(k)
+ // Liczba półtonów interwału o danej liczbie i postaci.
+ const size=(k,f)=>BASE[k]+(f==='zw'?1:f==='m'?-1:f==='zm'?(perfect(k)?-1:-2):0)
+ // Postacie na wybranym poziomie. Pryma zmniejszona i sekunda zmniejszona nie występują.
+ const formsOf=k=>k===0?['cz','zw']:
+  set.level<4?(k===3?['cz','zw']:k===4?['zm','cz']:k===7?['cz']:['m','w']):
+  perfect(k)?['zm','cz','zw']:k===1?['m','w','zw']:['zm','m','w','zw']
+ const SOUNDS_LIKE=['pryma czysta','sekunda mała','sekunda wielka','tercja mała','tercja wielka','kwarta czysta','','kwinta czysta','seksta mała','seksta wielka','septyma mała','septyma wielka','oktawa czysta']
+
+ // Nuta to położenie (step, C razkreślne = 28) i znak (acc: -1, 0 albo 1).
+ const natural=step=>({step,acc:0})
  const midi=n=>12*Math.floor(n.step/7)+SEMITONES[n.step%7]+n.acc+12
+ const letter=n=>{
+  const l=LETTERS[n.step%7]
+  return n.acc>0?l+'is':n.acc<0?({H:'B',E:'Es',A:'As'}[l]||l+'es'):l
+ }
+ // Położenie klawisza: numer białego, a dla czarnego numer białego po lewej + 0,5.
+ const keyAt=m=>{
+  const base=7*Math.floor(m/12-1),i=SEMITONES.indexOf(m%12)
+  return base+(i<0?SEMITONES.indexOf(m%12-1)+.5:i)
+ }
+ const numberOf=(a,b)=>Math.abs(b.step-a.step)
+ // Postać wynika z liter i półtonów. Na poziomie 1 jej nie ma.
+ const formOf=(a,b)=>{
+  const k=numberOf(a,b),n=(midi(b)-midi(a))*Math.sign(b.step-a.step||midi(b)-midi(a))
+  return set.level===1?'':Object.keys(FORMS).find(f=>(perfect(k)?f!=='m'&&f!=='w':f!=='cz')&&size(k,f)===n)
+ }
  // Jedyne miejsce, które nadaje nazwę interwałowi między dwiema nutami.
- const nameOf=(a,b,form=0)=>NAMES[Math.abs(b.step-a.step)][form]
- // Jedyne miejsce, które ocenia odpowiedź: rozmiar z kafelka albo MIDI klawisza.
- const isRight=answer=>answer===(set.mode==='read'?q.k:midi(q.b))
+ const nameOf=(a,b,form=0)=>{
+  const f=formOf(a,b)
+  return NAMES[numberOf(a,b)][form]+(f?' '+FORMS[f][form]:'')
+ }
+ // Jedyne miejsce, które ocenia odpowiedź: liczba i postać z kafelka albo MIDI klawisza.
+ const isRight=answer=>answer===(set.mode!=='read'?midi(q.b):q.part===2?q.f:q.k)
 
  const MODES=[['read','Rozpoznaj'],['play','Dograj'],['cmd','Z polecenia']]
- const OPTS=[['clef','Klucz',[['treble','Wiolinowy'],['bass','Basowy']]],
+ const LEVELS=[[1,'Same liczby','Uczeń podaje samą liczbę: tercja, kwarta. Tak działa obecna wersja.'],
+  [2,'Białe klawisze','Liczba i postać: czysta, mała, wielka. Na białych klawiszach jest też tryton: F–H i H–F.'],
+  [3,'Ze znakami','Czyste, małe, wielkie i tryton, także ze znakami: cis, dis, fis, gis, ais oraz des, es, ges, as, b.'],
+  [4,'Wszystkie postacie','Także zwiększone i zmniejszone, bez sekundy zmniejszonej. Dochodzi pryma oraz eis, his, ces i fes.']]
+ const OPTS=[['level','Poziom',LEVELS],['clef','Klucz',[['treble','Wiolinowy'],['bass','Basowy']]],
   ['max','Interwały',[[2,'Do tercji'],[4,'Do kwinty'],[7,'Do oktawy']]],
   ['dir','Kierunek',[['up','W górę'],['down','W dół'],['both','Oba']]],
   ['words','Polecenia',[['name','„Tercję w górę”'],['deg','„O 2 kroki w górę”']]],
+  ['semi','Półtony na klawiaturze',[[true,'Pokazuj'],[false,'Ukryj']]],
   ['sound','Dźwięk',[[true,'Tak'],[false,'Nie']]]]
- const set={mode:'read',clef:'treble',max:4,dir:'both',words:'name',sound:true}
+ const set={mode:'read',level:1,clef:'treble',max:4,dir:'both',words:'name',semi:true,sound:true}
  try{
   const saved=JSON.parse(localStorage.getItem(storeKey))||{}
   for(const [key,values] of [['mode',MODES],...OPTS.map(o=>[o[0],o[2]])])
    if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
- let q=null,no=0,log=[],wrong={},last=[]
+ let q=null,no=0,log=[],wrong={},wrongF={},last=[]
 
  // Dźwięk. Awaria nie blokuje ćwiczenia, a zatrzymujemy tylko własną sesję, także jeszcze oczekującą.
  const owner='Interval',soundInfo=text=>{if($('ivSound').textContent!==text)$('ivSound').textContent=text}
@@ -10815,24 +10897,68 @@ window.Interwaly=(()=>{
   }catch{sharedAudio.fail(session);failed()}
  }
 
- // Zadanie: najpierw rozmiar i kierunek (po równo), potem nuta z dozwolonego zakresu.
+ const limits=()=>set.clef==='bass'?[17,28]:[28,39]
+ const pick=(list,weight)=>{
+  let r=Math.random()*list.reduce((sum,x)=>sum+weight(x),0)
+  return list.find(x=>(r-=weight(x))<0)??list.at(-1)
+ }
+ // Znaki, z którymi może zacząć się zadanie na C, D, E, F, G, A i H: bez eis, his, ces i fes.
+ const START=[[0,1],[-1,0,1],[-1,0],[0,1],[-1,0,1],[-1,0,1],[-1,0]]
+ // Wszystkie pary nut dla danej liczby, postaci i kierunku w zakresie klucza.
+ function candidates(k,f,d){
+  const [lo,hi]=limits(),out=[]
+  for(let step=lo;step<=hi;step++){
+   const to=step+k*d
+   if(to<lo||to>hi)continue
+   for(const acc of set.level<3?[0]:START[step%7]){
+    const a={step,acc},b=natural(to)
+    b.acc=midi(a)+d*size(k,f)-midi(b)
+    if(Math.abs(b.acc)>1||set.level<3&&b.acc||set.level===3&&!START[to%7].includes(b.acc)||k===0&&f==='cz'&&acc)continue
+    out.push({a,b})
+   }
+  }
+  return out
+ }
+ // Poziom 1: rozmiar i kierunek po równo, potem nuta z zakresu klucza.
+ function whiteTask(){
+  const [lo,hi]=limits(),k=1+rnd(set.max),d=set.dir==='both'?(rnd(2)?1:-1):set.dir==='up'?1:-1
+  const from=d>0?lo:lo+k,to=d>0?hi-k:hi,step=from+rnd(to-from+1)
+  return {a:natural(step),b:natural(step+k*d),k,d,f:''}
+ }
+ // Od poziomu 2: kierunek, liczba, postać, a na końcu para nut. Pryma, postacie zwiększone
+ // i zmniejszone wypadają rzadziej. Pryma czysta to jeden klawisz, więc jest tylko w „Rozpoznaj”.
+ function formTask(){
+  const d=set.dir==='both'?(rnd(2)?1:-1):set.dir==='up'?1:-1
+  const k=pick([0,1,2,3,4,5,6,7].filter(k=>k<=set.max&&(k||set.level===4)),k=>k?2:1)
+  const f=pick(formsOf(k).filter(f=>set.mode==='read'||size(k,f)),f=>f==='zm'||f==='zw'?1:2)
+  const list=candidates(k,f,d)
+  return list.length?{...list[rnd(list.length)],k,d,f}:null
+ }
  // Nie powtarza się ta sama para nut ani ten sam interwał w tym samym kierunku trzeci raz z rzędu.
+ // Pryma czysta nie ma kierunku.
  function make(){
-  const [lo,hi]=set.clef==='bass'?[17,28]:[28,39]
   let n
   do{
-   const k=1+rnd(set.max),d=set.dir==='both'?(rnd(2)?1:-1):set.dir==='up'?1:-1
-   const from=d>0?lo:lo+k,to=d>0?hi-k:hi,step=from+rnd(to-from+1)
-   n={a:natural(step),b:natural(step+k*d),k,d,miss:0,done:false,r:Math.random(),tried:[]}
-  }while(q&&midi(q.a)===midi(n.a)&&midi(q.b)===midi(n.b)||last.length>1&&last.slice(-2).every(o=>o===n.k*n.d))
-  last.push(n.k*n.d);q=n
+   n=set.level===1?whiteTask():formTask()
+   if(n)Object.assign(n,{id:n.k+n.f+(n.f==='cz'&&!n.k?'':n.d),part:1,miss:0,missF:0,done:false,r:Math.random(),tried:[],triedF:[]})
+  }while(!n||q&&midi(q.a)===midi(n.a)&&midi(q.b)===midi(n.b)||last.length>1&&last.slice(-2).every(o=>o===n.id))
+  last.push(n.id);q=n
  }
- const span=()=>Array.from({length:q.k+1},(_,i)=>i===q.k?q.b:i?natural(q.a.step+i*q.d):q.a)
- const byDegree=()=>set.mode==='cmd'&&set.words==='deg'
+ const span=()=>q.k?Array.from({length:q.k+1},(_,i)=>i===q.k?q.b:i?natural(q.a.step+i*q.d):q.a):[q.a,q.b]
+ const byDegree=()=>set.level===1&&set.mode==='cmd'&&set.words==='deg'
+ // Półtony na klawiaturze, w objaśnieniach i podpowiedziach.
+ const hops=()=>set.level>1&&set.semi
  // Klawiatura: żółty klawisz w środku; gdy klawisze byłyby węższe niż 38 px, jest ich 10,
  // a położenie żółtego losuje się do kwinty tak samo dla obu kierunków.
+ // Od poziomu 2 oba klawisze zadania, także czarne, zawsze mieszczą się w całości.
  const roomy=()=>$('ivArea').clientWidth/15>=38
  function range(){
+  if(set.level>1){
+   const n=set.max<=4?9:roomy()?15:10,x=[keyAt(midi(q.a)),keyAt(midi(q.b))]
+   const lo=Math.floor(Math.min(...x)),hi=Math.ceil(Math.max(...x)),mid=Math.floor(x[0])-(n-1)/2
+   if(n!==10&&mid<=lo&&mid+n-1>=hi)return [mid,n]
+   return [lo-Math.floor(q.r*(n-hi+lo)),n]
+  }
   const h=set.max<=4?4:set.max
   if(h===4||roomy())return [q.a.step-h,2*h+1]
   const lo=q.k<=4?q.k:q.d>0?0:q.k,hi=q.k<=4?9-q.k:q.d>0?9-q.k:9
@@ -10840,27 +10966,32 @@ window.Interwaly=(()=>{
  }
 
  function drawStaff(){
-  const bass=set.clef==='bass',ink='#183731',goal='#1e7257',xa=7.4,xb=14.6,Y=n=>((bass?22:34)-n.step)/2
+  const bass=set.clef==='bass',ink='#183731',goal='#1e7257',signs=set.level>2,xa=signs?6.9:7.4,xb=signs?15.4:14.6,Y=n=>((bass?22:34)-n.step)/2
   let s=''
   for(let y=-2;y<=2;y++)s+='<path d="M.4 '+y+'H18.6" stroke="'+ink+'" stroke-width=".07"/>'
   s+='<g fill="'+ink+'">'+path(bass?'𝄢':'𝄞',2.1,bass?-.5:0,bass?3.15:7.22)+'</g>'
   const head=(x,y,rx,ry,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" transform="rotate(-20 '+x+' '+y+')"/>'
+  // Kasownik tylko po znaku na tej samej literze (pryma, oktawa).
+  const sign=n=>n.acc>0?'♯':n.acc<0?'♭':n===q.b&&q.a.acc&&q.k%7===0?'♮':''
   const note=(n,x,c='#111')=>{
-   const y=Y(n),up=y>0
+   const y=Y(n),up=y>0,g=sign(n)
    let o=''
    for(let i=3;i<=Math.abs(y);i++)o+='<path d="M'+(x-.98)+' '+i*Math.sign(y)+'h1.96" stroke="'+ink+'" stroke-width=".12"/>'
+   if(g)o+='<g fill="'+c+'" data-sign="'+g+'">'+path(g,x-1.55,y,g==='♯'?2.15:2.45)+'</g>'
    return o+head(x,y,.64,.44,c)+'<path d="M'+(x+(up?.59:-.59))+' '+y+'V'+(y+(up?-3.3:3.3))+'" stroke="'+c+'" stroke-width=".11"/>'
   }
-  const showB=set.mode!=='cmd'||q.done
-  if(q.done||q.miss>1&&set.mode!=='cmd')span().slice(1,-1).forEach((n,i)=>{
-   const x=xa+(xb-xa)*(i+1)/q.k,y=Y(n)
+  const showB=set.mode!=='cmd'||q.done,known=q.done||q.part===2
+  // Zielone nuty kończą się przed znakiem drugiej nuty.
+  const end=xb-(sign(q.b)?1.9:0)
+  if(q.done||q.part===1&&q.miss>1&&set.mode!=='cmd')span().slice(1,-1).forEach((n,i)=>{
+   const x=xa+(end-xa)*(i+1)/q.k,y=Y(n)
    if(Math.abs(y)>=3)s+='<path d="M'+(x-.5)+' '+3*Math.sign(y)+'h1" stroke="'+ink+'" stroke-width=".1"/>'
    s+=head(x,y,.5,.36,'#36b37e')
   })
   s+=note(q.a,xa)
   const badge=(x,n,c)=>'<circle cx="'+x+'" cy="4.4" r=".74" fill="'+c+'"/><text x="'+x+'" y="4.71" text-anchor="middle" fill="#fff" style="font:800 .86px var(--display)">'+n+'</text>'
-  if(set.mode!=='read'||q.done)s+=badge(xa,byDegree()?0:1,'#17153f')
-  if(q.done)s+=badge(xb,byDegree()?q.k:q.k+1,goal)
+  if(set.mode!=='read'||known)s+=badge(xa,byDegree()?0:1,'#17153f')
+  if(known)s+=badge(xb,byDegree()?q.k:q.k+1,goal)
   if(showB)s+=note(q.b,xb,q.done?goal:'#111')
   $('ivStaff').innerHTML=s
   $('ivStaff').setAttribute('aria-label',showB?'Dwie nuty na pięciolinii':'Jedna nuta na pięciolinii')
@@ -10869,7 +11000,7 @@ window.Interwaly=(()=>{
  function swap(html){
   const area=$('ivArea'),was=area.contains(document.activeElement)&&document.activeElement.dataset
   area.innerHTML=html
-  if(was)(area.querySelector(was.k?'[data-k="'+was.k+'"]':'[data-midi="'+was.midi+'"]')||area.querySelector('.start'))?.focus({preventScroll:true})
+  if(was)(area.querySelector(was.k?'[data-k="'+was.k+'"]':was.f?'[data-f="'+was.f+'"]':'[data-midi="'+was.midi+'"]')||area.querySelector('.start'))?.focus({preventScroll:true})
  }
  function drawKeys(){
   const [first,n]=range(),w=100/n,line=span()
@@ -10887,44 +11018,109 @@ window.Interwaly=(()=>{
   }
   swap(s+'</div>')
  }
+ // Klawiatura od poziomu 2. hint: 1 pokazuje oba klawisze, 2 także półtony; bez hint służy do gry albo pokazuje rozwiązanie.
+ // Półton to skok na sąsiedni klawisz, biały lub czarny: łuk z numerem nad klawiszami.
+ function toneKeys(hint=0){
+  const [first,n]=range(),w=100/n,a=midi(q.a),b=midi(q.b),line=span(),dir=q.d
+  const known=q.done||hint>1,lift=hops()&&known&&a!==b,between=m=>(m-a)*dir>0&&(b-m)*dir>0
+  const key=(m,black,left,width)=>{
+   const j=line.findIndex(x=>midi(x)===m)
+   let kind='',num='',text=''
+   if(m===b&&(q.done||hint)){kind='goal';num=q.k+1;text=letter(q.b)}
+   else if(m===a){kind='start';num=1;text=letter(q.a)}
+   else if(known&&between(m)){
+    if(!black||hops())kind='path'
+    if(q.done&&j>0){num=j+1;text=letter(line[j])}
+   }else if(q.tried.includes(m))kind='no'
+   // Jeden rząd cyfr naraz: przy półtonach klawisze mają tylko litery.
+   if(hint||lift)num=''
+   return '<button class="'+(black?'b ':'w ')+kind+'" data-midi="'+m+'"'+(hint?' disabled':'')+(black&&set.level<3?' tabindex="-1"':'')+
+    ' aria-label="'+(text||(black?'Czarny klawisz':letter(natural(keyAt(m)))))+(m===a?', klawisz początkowy':'')+'" style="left:'+left+'%;width:'+width+'%">'+
+    (num?'<em>'+num+'</em>':'')+(text?'<span'+(text.length>1?' class="long"':'')+'>'+text+'</span>':'')+'</button>'
+  }
+  let s='<div id="ivKeys" class="tones'+(lift?' hops':'')+'" role="group" aria-label="Klawiatura">'
+  for(let i=0;i<n;i++){
+   const m=midi(natural(first+i))
+   s+=key(m,false,i*w,w)
+   if(i<n-1&&![2,6].includes((first+i)%7))s+=key(m+1,true,(i+.67)*w,w*.66)
+  }
+  if(lift){
+   // Łuk ląduje na środku widocznej górnej części klawisza.
+   const at=m=>{
+    const x=keyAt(m)-first,tone=m%12
+    return w*(x%1?x+.5:x+([0,5].includes(tone)?.34:[4,11].includes(tone)?.66:.5))
+   }
+   let arcs='',nums=''
+   for(let i=1;i<=Math.abs(b-a);i++){
+    const x=at(a+(i-1)*dir),y=at(a+i*dir)
+    arcs+='<path d="M'+x+' 17C'+x+' -2 '+y+' -2 '+y+' 17" vector-effect="non-scaling-stroke"/>'
+    nums+='<i aria-hidden="true" style="left:'+(x+y)/2+'%">'+i+'</i>'
+   }
+   s+='<svg viewBox="0 0 100 17" preserveAspectRatio="none" aria-hidden="true">'+arcs+'</svg>'+nums
+  }
+  return s+'</div>'
+ }
  function drawTiles(){
-  swap('<div class="ivTiles" style="--c:'+(set.max===7?4:set.max)+'">'+NAMES.slice(1,set.max+1).map(([name],i)=>
-   '<button data-k="'+(i+1)+'" class="'+(q.tried.includes(i+1)?'no':'')+'">'+(i+2)+'<small>'+name+'</small></button>').join('')+'</div>')
+  const min=set.level===4?0:1,count=set.max-min+1
+  swap('<div class="ivTiles" style="--c:'+(count>5?4:count)+'">'+NAMES.slice(min,set.max+1).map(([name],i)=>
+   '<button data-k="'+(i+min)+'" class="'+(q.tried.includes(i+min)?'no':'')+'">'+(i+min+1)+'<small>'+name+'</small></button>').join('')+'</div>')
+ }
+ function drawForms(){
+  const list=formsOf(q.k)
+  swap('<div class="ivTiles ivForms n'+list.length+'">'+list.map(f=>
+   '<button data-f="'+f+'" class="'+(q.triedF.includes(f)?'no':'')+'">'+FORMS[f][0]+'</button>').join('')+'</div>'+(q.missF?toneKeys(Math.min(q.missF,2)):''))
+ }
+ function drawAnswer(){
+  if(set.mode==='read'&&!q.done)q.part===2?drawForms():drawTiles()
+  else if(set.level===1)drawKeys()
+  else swap(toneKeys())
  }
 
  const NEXT='Dalej<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
  // Nowe zadanie: fokus na poleceniu, nie na odpowiedzi, żeby drugi Enter niczego nie zaznaczył.
  const toPrompt=()=>$('ivPrompt').focus({preventScroll:true})
- const say=(text,kind='')=>{$('ivSay').className=kind;$('ivSay').innerHTML=text}
+ // Tekst podany jako funkcja można powtórzyć po zmianie „Półtonów na klawiaturze”.
+ let said=[]
+ const say=(text,kind='')=>{said=[text,kind];$('ivSay').className=kind;$('ivSay').innerHTML=typeof text==='function'?text():text}
  const way=()=>q.d>0?'w górę':'w dół'
  function render(){
   $('ivCount').textContent='Zadanie '+no+' z '+ROUND
   $('ivDots').innerHTML=Array.from({length:ROUND},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
-  $('ivPrompt').textContent=set.mode==='read'?'Jaki to interwał?':set.mode==='play'?'Zagraj drugą nutę':
+  $('ivPrompt').textContent=set.mode==='read'?(q.part===2?'Jaka to '+NAMES[q.k][0]+'?':'Jaki to interwał?'):set.mode==='play'?'Zagraj drugą nutę':
    byDegree()?'Zagraj dźwięk o '+steps(q.k)+' '+way():'Zagraj '+nameOf(q.a,q.b,1)+' '+way()
-  drawStaff()
-  if(set.mode==='read'&&!q.done)drawTiles()
-  else drawKeys()
+  Object.assign($('ivApp').dataset,{level:set.level,task:set.mode});$('ivArea').className=hops()?'semi':''
+  drawStaff();drawAnswer()
   $('ivNext').disabled=!q.done;$('ivHear').disabled=!q.done||!set.sound
   $('ivNext').innerHTML=no===ROUND&&q.done?'Zobacz wynik':NEXT
  }
  function ask(){
   stop();no++;make();render()
-  say(set.mode==='read'?'Wybierz odpowiedź.':set.mode==='play'?'Nuta z numerem 1 to żółty klawisz.':
+  say(set.mode==='read'?(set.level===1?'Wybierz odpowiedź.':'Najpierw podaj liczbę.'):set.mode==='play'?'Nuta z numerem 1 to żółty klawisz.':
    byDegree()?'Nuta z numerem 0 to żółty klawisz. Licz kroki w '+(q.d>0?'prawo':'lewo')+'.':'Zacznij od żółtego klawisza.')
+ }
+ // Litery dają liczbę, półtony postać.
+ function result(){
+  const n=size(q.k,q.f),like=(q.f==='zm'||q.f==='zw')&&SOUNDS_LIKE[n]
+  return '<b>'+cap(nameOf(q.a,q.b))+': '+letter(q.a)+'–'+letter(q.b)+'</b><span>'+letters(q.k+1)+': '+NAMES[q.k][0]+'.'+
+   (set.semi?' '+semis(n)+': '+FORMS[q.f][0]+'.':'')+(like?' Brzmi jak '+like+'.':'')+'</span>'
  }
  function solved(){
   const name=nameOf(q.a,q.b)
-  q.done=true;log.push(q.miss?0:1)
-  if(q.miss)wrong[q.k]=name
+  q.done=true;log.push(q.miss+q.missF?0:1)
+  // Od poziomu 2 „Rozpoznaj” zbiera osobno pomyłki w liczbie i w postaci.
+  const label=set.mode==='read'?NAMES[q.k][0]:name
+  if(q.miss)wrong[set.level===1?q.k:label]=label
+  if(q.missF)wrongF[name]=name
   render()
-  const letters=span().map(letter).join('–')
-  say(byDegree()?'<b>'+letters+'</b><span>'+steps(q.k)+' '+way()+'. To '+name+'.</span>':
-   '<b>'+cap(name)+': '+letters+'</b><span>'+cap(sounds(q.k+1))+', '+moves(q.k)+'.</span>','ok')
+  if(set.level===1){
+   const line=span().map(letter).join('–')
+   say(byDegree()?'<b>'+line+'</b><span>'+steps(q.k)+' '+way()+'. To '+name+'.</span>':
+    '<b>'+cap(name)+': '+line+'</b><span>'+cap(sounds(q.k+1))+', '+moves(q.k)+'.</span>','ok')
+  }else say(result,'ok')
   $('ivNext').focus({preventScroll:true})
  }
  function family(){
-  const list=NAMES.map(n=>n[0]).filter((n,i)=>i<=set.max&&i%2===q.k%2)
+  const list=NAMES.map(n=>n[0]).filter((n,i)=>i<=set.max&&(i||set.level===4)&&i%2===q.k%2)
   return (q.k%2?'Jedna nuta leży na linii, druga na polu':'Obie nuty leżą na '+(q.a.step%2?'polach':'liniach'))+
    ', więc to '+(list.length>1?list.slice(0,-1).join(', ')+' albo '+list.at(-1):list[0])+'.'
  }
@@ -10934,28 +11130,54 @@ window.Interwaly=(()=>{
   return true
  }
  function answerTile(k){
-  if(isRight(k)){playBoth();solved()}
-  else if(missed(k))say(q.miss>1?'Policz nuty od pierwszej do drugiej. Pierwsza to jeden.':family(),'miss')
+  if(isRight(k)){
+   if(set.level===1||formsOf(k).length===1){playBoth();return solved()}
+   q.part=2;render()
+   say(()=>'<b>Tak, '+NAMES[k][0]+'.</b><span>'+(set.semi?'Teraz policz półtony':'Teraz określ postać')+(set.level>2?'. Uwzględnij znaki':'')+'.</span>')
+   toPrompt()
+  }else if(missed(k))say(q.miss>1?'Policz nuty od pierwszej do drugiej. Pierwsza to jeden.'+(set.level>2?' Znaki nie zmieniają liczby.':''):family(),'miss')
  }
- function answerKey(key){
-  const m=midi(key)
+ // Pierwsza pomyłka w postaci pokazuje klawisze, druga liczy półtony.
+ function answerForm(f){
+  if(isRight(f)){playBoth();return solved()}
+  if(q.triedF.includes(f))return
+  const miss=++q.missF
+  q.triedF.push(f);render()
+  const name=NAMES[q.k][0],from='od '+letter(q.a)+' do '+letter(q.b),n=size(q.k,q.f)
+  say(()=>!set.semi?'Ta '+name+' jest '+(n>size(q.k,f)?'większa':'mniejsza')+' niż '+FORMS[f][0]+'.':
+   miss>1?cap(from)+': '+semis(n)+'. '+cap(name)+' '+formsOf(q.k).map(x=>FORMS[x][0]+' '+size(q.k,x)).join(', ')+'.':
+   'Policz półtony '+from+'. '+cap(name)+' '+FORMS[f][0]+' ma ich '+size(q.k,f)+'.','miss')
+ }
+ function answerKey(m,black){
+  if(black&&set.level<3){
+   if(!q.done)say(set.level===1?'Tu gramy tylko na białych klawiszach.':'Na tym poziomie gramy tylko na białych klawiszach.')
+   return
+  }
   playKey(m)
   if(q.done)return
   if(m===midi(q.a))return say('To klawisz początkowy. Szukamy drugiego.')
   if(isRight(m))return solved()
   if(!missed(m))return
-  const got=(key.step-q.a.step)*q.d,cmd=set.mode==='cmd',side=q.d>0?'w prawo':'w lewo'
+  const cmd=set.mode==='cmd',side=q.d>0?'w prawo':'w lewo',miss=q.miss
+  if((m-midi(q.a))*q.d<0)return say(cmd?(q.d>0?'W górę to w prawo':'W dół to w lewo')+' na klawiaturze.':'Druga nuta leży '+(q.d>0?'wyżej. Idź w prawo':'niżej. Idź w lewo')+'.','miss')
+  if(set.level>1){
+   const got=(m-midi(q.a))*q.d,n=size(q.k,q.f),plain=LETTERS[q.b.step%7]
+   return say(()=>miss===1?cap((set.semi?'O '+semis(Math.abs(got-n))+' ':'')+(got>n?'za daleko':'za blisko')+'.'):
+    cmd?(q.k?ORDER[q.k]+' litera '+way()+' od '+LETTERS[q.a.step%7]+' to '+plain+'. ':'Pryma to ta sama litera: '+plain+'. ')+
+     'Szukamy '+(set.semi?(n===1?'1 półtonu':n+' półtonów'):nameOf(q.a,q.b,2))+'.':
+    'Druga nuta to '+(q.b.acc?letter(q.b)+': najbliższy klawisz na '+(q.b.acc>0?'prawo':'lewo')+' od '+plain:plain+', bez krzyżyka i bemola')+'.','miss')
+  }
+  const key=natural(keyAt(m)),got=(key.step-q.a.step)*q.d
   let text
-  if(got<0)text=cmd?(q.d>0?'W górę to w prawo':'W dół to w lewo')+' na klawiaturze.':'Druga nuta leży '+(q.d>0?'wyżej. Idź w prawo':'niżej. Idź w lewo')+'.'
-  else if(cmd&&q.miss>1)text=byDegree()?'Żółty klawisz to zero. Następny biały klawisz '+side+' to pierwszy krok.':'Żółty klawisz to jeden. Policz '+side+' do '+TO[q.k+1]+'.'
+  if(cmd&&miss>1)text=byDegree()?'Żółty klawisz to zero. Następny biały klawisz '+side+' to pierwszy krok.':'Żółty klawisz to jeden. Policz '+side+' do '+TO[q.k+1]+'.'
   else if(cmd)text=byDegree()?'To '+steps(got)+'. Szukamy '+(q.k===1?'1 kroku':q.k+' kroków')+'.':
    (got>7?'To więcej niż oktawa':'To '+nameOf(q.a,key))+'. Szukamy '+nameOf(q.a,q.b,2)+'.'
-  else if(q.miss>1)text=q.k===1?'Te nuty sąsiadują ze sobą. Zagraj najbliższy biały klawisz '+side+'.':'Policz zielone nuty między pierwszą a drugą. Tyle samo białych klawiszy trzeba ominąć.'
+  else if(miss>1)text=q.k===1?'Te nuty sąsiadują ze sobą. Zagraj najbliższy biały klawisz '+side+'.':'Policz zielone nuty między pierwszą a drugą. Tyle samo białych klawiszy trzeba ominąć.'
   else text='O '+keysN(Math.abs(got-q.k))+' '+(got>q.k?'za daleko':'za blisko')+'.'
   say(text,'miss')
  }
  function start(){
-  no=0;log=[];wrong={};q=null;last=[]
+  no=0;log=[];wrong={};wrongF={};q=null;last=[]
   $('ivEnd').hidden=true;$('ivGame').hidden=false
   ask()
   // Karta zmienia wysokość, więc tło dopasowuje się w tej samej klatce.
@@ -10964,18 +11186,20 @@ window.Interwaly=(()=>{
  function finish(){
   stop();$('ivGame').hidden=true;$('ivEnd').hidden=false
   $('ivRes').textContent='Za pierwszym razem: '+log.filter(Boolean).length+' z '+ROUND
-  const list=Object.values(wrong),next=MODES[(MODES.findIndex(m=>m[0]===set.mode)+1)%3]
-  $('ivRes2').textContent=list.length?'Do powtórzenia: '+list.join(', ')+'.':'Wszystkie zadania bez pomyłki.'
+  const next=MODES[(MODES.findIndex(m=>m[0]===set.mode)+1)%3]
+  const two=set.level>1&&set.mode==='read'
+  const again=[[two?'Liczba do':'Do',wrong],['Postać do',wrongF]].map(([start,names])=>[start,Object.values(names).join(', ')]).filter(x=>x[1])
+  $('ivRes2').innerHTML=again.map(([start,names])=>'<span>'+start+' powtórzenia: '+names+'.</span>').join('')||'Wszystkie zadania bez pomyłki.'
   $('ivOther').textContent='Ćwiczenie „'+next[1]+'”';$('ivOther').dataset.mode=next[0]
   $('ivRes').focus({preventScroll:true})
   Park.update()
  }
  function controls(){
   $('ivModes').innerHTML=MODES.map(([v,t])=>'<button data-mode="'+v+'" aria-pressed="'+(set.mode===v)+'">'+t+'</button>').join('')
-  $('ivOpts').innerHTML=OPTS.filter(([key])=>key!=='words'||set.mode==='cmd').map(([key,title,values])=>
-   '<fieldset><legend>'+title+'</legend><div class="ivSeg">'+values.map(([v,t])=>
-    '<button data-o="'+key+'" data-v="'+v+'" aria-pressed="'+(set[key]===v)+'">'+t+'</button>').join('')+'</div></fieldset>').join('')
-  $('ivBrief').textContent=(set.clef==='bass'?'basowy':'wiolinowy')+', '+OPTS[1][2].find(x=>x[0]===set.max)[1].toLowerCase()+
+  $('ivOpts').innerHTML=OPTS.filter(([key])=>key==='words'?set.mode==='cmd'&&set.level===1:key!=='semi'||set.level>1).map(([key,title,values])=>
+   '<fieldset'+(key==='level'?' class="full"':'')+'><legend>'+title+'</legend><div class="ivSeg">'+values.map(([v,t])=>
+    '<button data-o="'+key+'" data-v="'+v+'" aria-pressed="'+(set[key]===v)+'">'+t+'</button>').join('')+'</div>'+(key==='level'?'<p>'+LEVELS[set.level-1][2]+'</p>':'')+'</fieldset>').join('')
+  $('ivBrief').textContent=LEVELS[set.level-1][1].toLowerCase()+', '+(set.clef==='bass'?'basowy':'wiolinowy')+', '+OPTS.find(o=>o[0]==='max')[2].find(x=>x[0]===set.max)[1].toLowerCase()+
    (set.dir==='both'?'':set.dir==='up'?', w górę':', w dół')
  }
  function changeMode(mode){set.mode=mode;save();controls();start()}
@@ -10992,14 +11216,16 @@ window.Interwaly=(()=>{
   set[key]=v;save();controls()
   $('ivOpts').querySelector('[data-o='+key+'][data-v="'+v+'"]').focus()
   if(key==='sound'){stop();soundInfo('');$('ivHear').disabled=!q.done||!v}
+  // Półtony nie zmieniają zadania: odświeżają klawiaturę i bieżący tekst.
+  else if(key==='semi'){if(!$('ivGame').hidden){render();say(...said)}}
   else start()
  }
  $('ivArea').onclick=e=>{
-  const data=e.target.closest('button')?.dataset
-  if(!data)return
-  if(data.k)answerTile(+data.k)
-  else if(data.step)answerKey(natural(+data.step))
-  else if(!q.done)say('Tu gramy tylko na białych klawiszach.')
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.dataset.k)answerTile(+b.dataset.k)
+  else if(b.dataset.f)answerForm(b.dataset.f)
+  else answerKey(+b.dataset.midi,b.classList.contains('b'))
  }
  $('ivNext').onclick=()=>{if(no===ROUND)return finish();ask();toPrompt()}
  $('ivHear').onclick=playBoth
@@ -11010,7 +11236,7 @@ window.Interwaly=(()=>{
  new ResizeObserver(()=>{
   if(!$('ivArea').clientWidth||roomy()===wide)return
   wide=roomy()
-  if(q&&$('ivKeys'))drawKeys()
+  if(q&&$('ivKeys'))drawAnswer()
  }).observe($('ivArea'))
  return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start()}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
