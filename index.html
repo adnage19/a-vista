@@ -867,6 +867,8 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #guide button:disabled{opacity:1;color:var(--muted);background:var(--soft);border:2px dashed var(--muted);cursor:not-allowed}
  #guide :focus-visible,header #help:focus-visible,#mazeApp #mazeHelp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
  #pianoNotice:not(:empty){position:fixed;bottom:12px;left:5%;width:90%;z-index:1000;pointer-events:none;text-align:center;padding:10px;border-radius:12px;background:var(--navy);color:white}
+ /* W „Dwóch rękach” komunikat staje nad paskiem sterowania. */
+ body.both #pianoNotice:not(:empty){bottom:calc(var(--deck,64px) + 12px)}
 }
 @media (prefers-reduced-motion:reduce){#guide *,#pianoNotice{transition:none;animation:none;scroll-behavior:auto}}
 @media print{#guide,#pianoNotice,#mazeHelp,#help{display:none!important}}
@@ -7038,7 +7040,7 @@ const Duet=(()=>{
    $('standClose').onclick=()=>setStand(false)
    $('standNew').onclick=()=>{$('newSeq').click();window.scrollTo(0,0)}
    const around=new ResizeObserver(()=>{
-     $('studio').style.setProperty('--deck',$('deck').offsetHeight+'px')
+     document.body.style.setProperty('--deck',$('deck').offsetHeight+'px')
      fit()
    })
    for(const id of ['quizPanel','analysis','scoreBar','deck'])around.observe($(id))
@@ -8454,6 +8456,8 @@ window.Land=(()=>{
   if(i<0){clear();return}
   const {keyObj,hidden,playing}=state,p=PLANET[i],minor=keyObj.mode==='minor'
   const W=land.clientWidth,H=size.offsetHeight
+  // Na wydruku krajobraz jest ukryty i nie ma wymiarów.
+  if(!W||!H)return
   // Podczas odsłuchu nie przerysowujemy krajobrazu, chyba że zmieniło się okno.
   const view=[i,minor,hidden,W,H].join()
   if(playing&&view===seen)return
