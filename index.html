@@ -2196,7 +2196,10 @@ const Studio = (()=>{
     const cons4 = grade <= 2
       ? [['I', 'IV', 'V', 'I'], ['I', 'I', 'V', 'I'], ['I', 'V', 'V', 'I']]
       : [['I', 'IV', 'V7', 'I'], ['I', 'ii', 'V7', 'I'], ['I', 'vi', 'V7', 'I'], ['I', 'IV', 'V', 'I']];
-    const mid4 = grade <= 2 ? ['IV', 'I', 'V', 'V'] : randItem([['IV', 'I', 'ii', 'V'], ['vi', 'IV', 'ii', 'V'], ['IV', 'V', 'vi', 'V']]);
+    const midPick = grade <= 2 ? 0 : randItem([0, 1, 2]);
+    const mid4 = (bars === 12
+      ? (grade <= 2 ? [['I', 'IV', 'I', 'V']] : [['I', 'IV', 'ii', 'V'], ['vi', 'IV', 'ii', 'V'], ['I', 'V', 'vi', 'V']])
+      : (grade <= 2 ? [['IV', 'I', 'V', 'V']] : [['IV', 'I', 'ii', 'V'], ['vi', 'IV', 'ii', 'V'], ['IV', 'V', 'vi', 'V']]))[midPick];
     if (bars === 4) return [...randItem(grade <= 2 ? simple4 : cons4)];
     if (bars === 8) return [...randItem(ant4), ...randItem(cons4)];
     if (bars === 12) return [...randItem(ant4), ...mid4, ...randItem(cons4)];
@@ -2394,10 +2397,28 @@ const Studio = (()=>{
     return Math.max(Math.abs(from[0]-to[0]),Math.abs(from.at(-1)-to.at(-1)))
   }
 
+  // Semitones, also across octaves, between the melody and an accompaniment
+  // figure. Struck together they weigh most, a sixteenth little; a figure
+  // note struck under a long melody note counts a quarter. Melody notes passing
+  // over a held accompaniment stay free.
+  function clashOf(melody,attacks,midi){
+    let tick=0,sum=0
+    for(const {ps,dur16} of attacks){
+      const e=ps.length&&melody.find(e=>e.notes.length&&e.tick<=tick&&tick<e.tick+e.dur16)
+      if(e&&(e.tick===tick||e.dur16>=4))for(const p of ps){
+        if(![1,11].includes(Math.abs(e.notes[0].midi-midi(p))%12))continue
+        const d=Math.min(dur16,e.dur16)
+        sum+=e.tick<tick?.25:d<2?.3:d<4?1:1.5
+      }
+      tick+=dur16
+    }
+    return sum
+  }
+
   // Find complete playable bars, then choose a route through their actual
   // first/last attacks. Every jump (including across a barline) is a hard limit,
   // except in the solo waltz, whose bass follows its own costs across barlines.
-  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry,calmer,forced){
+  function generateLeftHand(key,prog,rh,meter,spec,style,mode,form,gapMode,canRetry,calmer,forced,edges){
     const grade=spec.grade,limit=[4,4,4,4,5,6][grade-1]
     // Mixed hands and dialogue keep the earlier accompaniment rules.
     const solo=forced!=null,refined=solo&&grade>2
@@ -2632,7 +2653,7 @@ const Studio = (()=>{
             // One passing octave is harmless, a doubled line is not.
             cost+=Math.max(0,moved-1)*25+Math.max(0,doubled-2)*8
           }
-          if(texture==='waltz'&&attacks.length>1&&attacks.slice(1).some(a=>a.ps.length<2))cost+=1000
+          if(texture==='waltz'&&attacks.length>1&&attacks.slice(1).some(a=>a.ps.length<2))cost+=(edges?3500:1000)
         }
         if(iiMinor&&degree(position[0])!==3)cost+=20
         if(refined&&iiMinor&&(broken||texture==='harmonic_dyads')&&
@@ -2642,6 +2663,8 @@ const Studio = (()=>{
         const conflict=turn&&attacks.some(a=>a.ps.some(p=>degree(p)===6))
         if(conflict)cost+=35
         if(exposed.length)cost+=clashCost(attacks)
+        // A phrase does not open on a tonic 6/4 just to avoid a clash.
+        if(solo)cost+=(b&&b%4===0&&chord==='I'?45:120)*clashOf(melody,attacks,p=>pitch(p,b))
         // The root states vi. Keep its cost neutral when it cannot be heard
         // in the melody; when the melody supplies it, allow a rootless figure
         // but do not let that inversion become a free way to dodge a clash.
@@ -2675,6 +2698,11 @@ const Studio = (()=>{
             if(b===prog.length-2&&prog[b+1]==='I')cost+=30000
           }
         }
+        // In mixed hands the same hand has just played, or will play, a dialogue line.
+        for(const [near,ps] of [[edges?.[b]?.from,first],[edges?.[b]?.to,last]]){
+          const jump=near?bassJump(near,ps):0
+          cost+=6*Math.max(0,jump-4)+(jump>7?4000:0)
+        }
         // Compare structural voices, never consecutive notes of one arpeggio.
         const mid=strong&&attacks[0].dur16<=strong?last:first
         if(simple&&attacks.length>1){
@@ -2683,6 +2711,8 @@ const Studio = (()=>{
         }
         let best=b?Infinity:cost,prev=null,parallelCost=0
         for(const prior of states){
+          // Every term below only adds to the cost.
+          if(prior.cost+cost>=best)continue
           const jump=bassJump(prior.last,first)
           if(!scheme&&jump>limit)continue
           const move=bassJump(prior.position,position)
@@ -3851,9 +3881,9 @@ const Studio = (()=>{
       if(meter==='3/4')return U([[4,4,4],[4,2,2,4],[2,2,4,4],[4,4,2,2],[8,4]])
       return U([[4,4,4,4],[4,4,2,2,4],[2,2,4,4,4],[8,4,4],[4,2,2,8],[2,2,4,4,4]])
     }
-    let trainSeen=false,sixteenthSeen=false,activeMask=null
+    let trainSeen=false,sixteenthSeen=false,activeMask=null,fallbacks=0
     const augOf=(a,z)=>Math.abs(a-z)===1&&Math.min(((a%7)+7)%7,((z%7)+7)%7)===5
-    function motif(b,prev,alsoPrev,span=1,relaxTrain=false,voice='rh',shared=false){
+    function motif(b,prev,alsoPrev,span=1,relaxTrain=false,voice='rh',shared=false,onlyRhythm=false){
       const chord=progAt(progression,b),mod7=x=>((x%7)+7)%7
       let durs=pick(patterns()),n=durs.length,p3Fast=false
       const trainWanted=!relaxTrain&&gapMode==='train'&&minorForm==='harmonic'&&grade>=3&&keyObj.mode==='minor'
@@ -3874,6 +3904,7 @@ const Studio = (()=>{
           durs=pick(tf.length?tf:pool);n=durs.length
         }
       }
+      if(onlyRhythm)return {durs}
       const tones=[...CHORD_DEFS[chord].tones].sort((a,b)=>a-b)
       const pool=allowedFor(voice,shared)
       const ticksAt=[];let tt=0
@@ -3952,7 +3983,7 @@ const Studio = (()=>{
       '4/4':[[16],[8,8],[8,4,4],[4,4,8],[4,8,4],[4,4,4,4]],
       '6/8':[[12],[6,6]]
     }
-    function counterBar(voice,b,dursComes,rsComes,prev,allowFallback=false){
+    function counterBar(voice,b,dursComes,rsComes,prev,allowFallback=false,chordal=false){
       const mod7=x=>((x%7)+7)%7,minor=keyObj.mode==='minor',variable=minor&&(minorForm==='melodic'||minorForm==='mixed')
       // UWAGA: akcydencje moll harmonicznej są podnoszone później w spelling(),
       // więc ocena trytonu uwzględnia już końcowe, brzmiące wysokości.
@@ -3981,7 +4012,7 @@ const Studio = (()=>{
         if(ca<ka)return true
         return cp.length>0&&Math.min(...cp)<=2&&Math.min(...cd)>Math.min(...cp)
       }
-      const poolR=allowedFor(voice,false)
+      const poolR=allowedFor(voice,false).filter(r=>!chordal||CHORD_DEFS[progAt(progression,b)].tones.map(m7).includes(mod7(r)))
       let templates=counterTemplates[meter].filter(t=>isLonger(t,dursComes))
       if(allowFallback)templates=counterTemplates[meter]
       const finalGuard=b>=bars-3
@@ -4039,6 +4070,7 @@ const Studio = (()=>{
             const r=Number(rs),cur=layers[k][rs]
             if(k===0){
               if(prev!==null&&prev!==undefined&&Math.abs(r-prev)>maxLeap)continue
+              if(chordal&&prev!=null&&!plainStep(voice,b,prev,r,b-1))continue
               if(gapMode==='limit'&&minorForm==='harmonic'&&prev!==null&&prev!==undefined&&augOf(prev,r))continue
               const entryAug=prev!==null&&prev!==undefined&&augOf(prev,r)
               nd[r+'|'+(entryAug?1:0)]={cost:cur.cost,r,aug:entryAug}
@@ -4046,7 +4078,7 @@ const Studio = (()=>{
             }
             for(const keyPrev of Object.keys(dp)){
               const prevState=dp[keyPrev],pr=prevState.r,pv=layers[k-1][String(pr)]
-              if(Math.abs(r-pr)>maxLeap)continue
+              if(Math.abs(r-pr)>maxLeap||chordal&&!plainStep(voice,b,pr,r))continue
               if(gapMode==='limit'&&minorForm==='harmonic'&&augOf(pr,r))continue
               if(cur.cls!==null&&pv.cls!==null&&cur.cls===pv.cls&&(cur.cls===0||cur.cls===4))continue
               if(cur.cls===0||cur.cls===4){
@@ -4086,8 +4118,105 @@ const Studio = (()=>{
       }
       return normalFallback!==null&&(!needAug||allowFallback)?normalFallback:null
     }
+    // Dialogue lines: chord tones on strong beats, other notes only by step,
+    // no awkward leaps, and a shape that answers the model bar.
+    let tuned=!(gapMode==='train'&&minorForm==='harmonic'&&grade>=3&&keyObj.mode==='minor')
+    const m7=x=>((x%7)+7)%7
+    const midiOf={rh:new Map(),lh:new Map()},widest=Math.min(5,maxLeap),plainSizes=[[0],[1,2],[3,4],[5],[7],[8,9]]
+    function sounding(voice,b,r){
+      let midi=midiOf[voice].get(r)
+      if(midi===undefined)midiOf[voice].set(r,midi=pitchFor(voice,r).note.midi)
+      return midi+(keyObj.mode==='minor'&&m7(r)===6&&(minorForm==='harmonic'||minorForm!=='natural'&&progAt(progression,b)[0]==='V')?1:0)
+    }
+    function plainStep(voice,b,p,r,pb=b){
+      const iv=Math.abs(r-p)
+      return iv<=widest&&plainSizes[iv].includes(Math.abs(sounding(voice,b,r)-sounding(voice,pb,p)))
+    }
+    // near: this hand played the previous bar, so the entry is a melodic step too.
+    function compose(voice,b,durs,prev,near,other,model,ahead=false,loose=false){
+      const chord=progAt(progression,b),tones=CHORD_DEFS[chord].tones.map(m7),pool=allowedFor(voice,false)
+      const at=[];let t=0
+      for(const d of durs){at.push(t);t+=Math.abs(d)}
+      const snd=durs.map((_,j)=>j).filter(j=>durs[j]>0),beat=meter==='6/8'?6:4
+      const leaning=b===bars-2,shape=model&&model.length===snd.length?model:null
+      let beam=[{line:[],cost:0}]
+      for(const [k,j] of snd.entries()){
+        const next=[],strong=at[j]===0||grade>2&&meter==='4/4'&&at[j]===8||meter==='6/8'&&at[j]===6,end=k===snd.length-1
+        const joined=k>0&&durs[j-1]>0
+        for(const s of beam)for(const r of pool){
+          const tone=tones.includes(m7(r)),p=s.line[k-1],q=s.line[k-2]
+          let cost=s.cost+Math.random()*4
+          if(!tone&&(strong||end&&!loose||!joined||durs[j]>(grade>2?2:4)))continue
+          if(!tone)cost+=meter==='4/4'&&at[j]===8?8:at[j]%beat===0?(grade>2?10:3):1
+          if(m7(r)===6&&chord[0]!=='V')cost+=6
+          if(k===0){
+            const d=prev==null?0:Math.abs(r-prev)
+            if(prev!=null&&d>(near?maxLeap:Math.max(maxLeap,4)))continue
+            if(near&&prev!=null){
+              if(!plainStep(voice,b,prev,r,b-1))continue
+              cost+=[5,0,1,4,7,13][d]
+            }else cost+=d
+            if(other!=null)cost+=1.5*Math.min(m7(r-other),m7(other-r))
+            if(m7(r)===tones[2])cost+=b%4===0?14:4
+          }else{
+            const iv=Math.abs(r-p),dir=Math.sign(r-p),fast=durs[j]===1||durs[j-1]===1
+            if(!plainStep(voice,b,p,r)||fast&&iv>2)continue
+            if((!tone||!tones.includes(m7(p)))&&iv!==1)continue
+            cost+=[grade>2?8:12,0,1,4,7,13][iv]+(iv===0&&q===p?20:0)+(fast&&iv===2?3:0)+(style===1&&iv>2?4:0)
+            if(m7(p)===6&&chord[0]==='V'&&r-p!==1&&iv!==2)cost+=4
+            if(q!=null){
+              const before=p-q
+              if(Math.abs(before)>=3)cost+=dir===Math.sign(before)?14:iv>2?8:0
+              if(q===r&&iv)cost+=s.line[k-3]===p?14:3
+            }
+            if(shape){
+              const want=shape[k]-shape[k-1]
+              cost+=(Math.sign(want)!==dir?7:0)+1.5*Math.abs(want-(r-p))
+            }
+          }
+          if(end){
+            const line=[...s.line,r],set=new Set(line)
+            if(snd.length>1&&set.size<2)continue
+            if(snd.length>3&&set.size<3)cost+=10
+            if(Math.max(...line)-Math.min(...line)>7)cost+=12
+            if(!line.some(x=>m7(x)===tones[0]||m7(x)===tones[1]))cost+=10
+            if(grade<3&&ahead&&b+1<bars-1&&!pool.some(z=>CHORD_DEFS[progAt(progression,b+1)].tones.map(m7).includes(m7(z))&&(b+1<bars-2||Math.abs(z)<=maxLeap)&&plainStep(voice,b+1,r,z,b)))continue
+            if(leaning){if(Math.abs(r)>maxLeap||!plainStep(voice,bars-1,r,0,bars-2))continue;cost+=r===1||r===-1?0:10+2*Math.abs(r)}
+          }
+          next.push({line:[...s.line,r],cost})
+        }
+        next.sort((a,z)=>a.cost-z.cost);beam=next.slice(0,40)
+        if(!beam.length)return null
+      }
+      const rs=Array(durs.length).fill(null);snd.forEach((j,k)=>{rs[j]=beam[0].line[k]})
+      return {rs,durs,last:beam[0].line.at(-1),line:beam[0].line,has16:durs.some(d=>Math.abs(d)===1),hasAug:false}
+    }
+    const middle=b=>bars>=12&&b>=bars-8&&b<bars-4
+    const halfClose={'2/4':[[4,4],[8]],'3/4':[[4,8],[12]],'4/4':[[4,4,8],[8,8]],'6/8':[[6,6],[12]]}
     let lastStartRH=null
-    function make(kind,mask,startOverride=null){
+    function make(kind,mask,startOverride=null,plan=null){
+      const lines=[],apart=b=>!plan&&middle(b)
+      // Bars until the section or the piece ends.
+      const room=b=>{let n=0;while(b+n<bars-1&&(!plan||plan[b+n]!=='A'))n++;return n}
+      // The melody of an accompanied section, from the same rules and the
+      // same ideas as the dialogue around it.
+      function sing(b){
+        const last=rhBars[b-1]?.events.at(-1),near=!!last&&!last.isRest,close=b%4===3&&b<bars-2
+        const ref=b===bars-2?null:lines[b>=4?b-4:b-2]
+        const tries=[]
+        if(close&&['auto','pulse'].includes(rhythm))for(const durs of [...halfClose[meter]].sort(()=>Math.random()-.5))tries.push([durs,null])
+        else if(ref)tries.push([ref.durs,ref.line],[ref.durs,ref.line])
+        for(let t=0;t<12;t++)tries.push([motif(b,lastR.rh,null,1,false,'rh',false,true).durs,null])
+        if(grade<3)tries.push([tries.at(-1)[0],null,true],[[ticks],null])
+        for(const [durs,shape,loose] of tries){
+          const m=compose('rh',b,durs,lastR.rh,near,null,shape,b+1<bars-1,!!loose)
+          if(!m)continue
+          rhBars[b]=barFrom('rh',b,m.rs,m.durs);rhBars[b].slurGroup='sing'+(b-b%2)
+          lines[b]=m;lastR.rh=m.last;lastR.lh=null;sixteenthSeen=sixteenthSeen||m.has16
+          return true
+        }
+        return false
+      }
       activeMask=mask;trainSeen=false;sixteenthSeen=false
       lastStartRH=null
       const rhBars=[],lhBars=[];for(let b=0;b<bars;b++){rhBars.push(restBar(b));lhBars.push(restBar(b))}
@@ -4097,9 +4226,20 @@ const Studio = (()=>{
         let b=0,owner=Math.random()<(grade===1?.7:.5)?'rh':'lh'
         const counts={rh:0,lh:0}
         while(b<bars-1){
-          const remain=bars-1-b,len=remain>=2&&counts[owner]<=counts[owner==='rh'?'lh':'rh']?2:1
+          if(plan?.[b]==='A'){if(!sing(b))return null;b++;owner='lh';continue}
+          const remain=room(b),len=remain>=2&&counts[owner]<=counts[owner==='rh'?'lh':'rh']?2:1
           for(let j=0;j<len;j++){
-            const m=motif(b+j,lastR[owner],null,1,false,owner,false)
+            let m=motif(b+j,lastR[owner],null,1,false,owner,false,tuned&&grade<3)
+            if(tuned){
+              const c=b+j,back=plan&&c>=4?c-4:c%4>=2?c-2:c>=4&&!apart(c)?c-4:-1,from=lines[back]
+              const last=lines[c-1]
+              const args=[lastR[owner],j>0,j||!last?null:last.last]
+              let line=from&&c!==bars-2&&compose(owner,c,from.durs,...args,from.line,j+1<len)||compose(owner,c,m.durs,...args,null,j+1<len)
+              for(let t=0;!line&&t<12;t++)line=compose(owner,c,motif(c,lastR[owner],null,1,false,owner,false,grade<3).durs,...args,null,j+1<len)
+              line=line||grade<3&&compose(owner,c,m.durs,...args,null,j+1<len,true)||grade<3&&compose(owner,c,[ticks],...args,null,j+1<len)
+              if(line)m=line;else{fallbacks++;m=motif(c,lastR[owner],null,1,false,owner,false)}
+              lines[c]={rs:m.rs,durs:m.durs,line:m.rs.filter(r=>r!==null),last:m.last}
+            }
             const bar=barFrom(owner,b+j,m.rs,m.durs)
             bar.slurGroup='alt'+b
             if(owner==='rh')rhBars[b+j]=bar;else lhBars[b+j]=bar
@@ -4114,9 +4254,23 @@ const Studio = (()=>{
         chosenStartRH=startRH
         let b=0,section=0
         while(b+1<bars-1){
+          if(plan?.[b]==='A'){if(!sing(b))return null;b++;section=startRH?1:0;continue}
+          if(room(b)<2)break
           const dux=((section%2===0)===startRH)?'rh':'lh',comes=dux==='rh'?'lh':'rh'
           let m=null,c=null
-          for(let attempt=0;attempt<60;attempt++){m=motif(b,lastR[dux],lastR[comes],2,false,dux,true);c=overlap?counterBar(dux,b+1,m.durs,m.rs,m.last,false):null;if(!overlap||c)break}
+          let reply=null
+          if(tuned){
+            const from=b>=4&&(plan||b%4===0&&!apart(b))?lines[b-4]:null
+            for(let attempt=0;attempt<50;attempt++){
+              const raw=from&&attempt<10?from:grade<3&&attempt>=40?{durs:[ticks]}:motif(b,lastR[dux],lastR[comes],2,false,dux,true,grade<3)
+              const call=compose(dux,b,raw.durs,lastR[dux],b>0,b?lastR[comes]:null,raw===from?from.line:null,false,grade<3&&attempt>=25&&attempt<40)
+              const answer=call&&compose(comes,b+1,raw.durs,lastR[comes],false,call.last,call.line,true,grade<3&&attempt>=25&&attempt<40)
+              const under=answer&&overlap?counterBar(dux,b+1,answer.durs,answer.rs,call.last,attempt>=6,true):null
+              if(answer&&(!overlap||under)){m=call;reply=answer;c=under;lines[b]=call;if(plan)lines[b+1]=answer;break}
+            }
+            if(!reply)fallbacks++
+          }
+          for(let attempt=0;!reply&&attempt<60;attempt++){m=motif(b,lastR[dux],lastR[comes],2,false,dux,true);c=overlap?counterBar(dux,b+1,m.durs,m.rs,m.last,false):null;if(!overlap||c)break}
           if(overlap&&!c){
             // Jawny fallback dopiero po 60 próbach: nadal ścisły DP, bez krzyżowań,
             // dysonansów na mocnych/czynnych pozycjach i bez ślepiania allowed.find.
@@ -4130,16 +4284,21 @@ const Studio = (()=>{
             }
           }
           if(overlap&&!c)return null
+          if(plan&&!reply)lines[b]=lines[b+1]={...m,line:m.rs.filter(r=>r!==null)}
           const bd=dux==='rh'?rhBars[b]=barFrom('rh',b,m.rs,m.durs):lhBars[b]=barFrom('lh',b,m.rs,m.durs);bd.slurGroup='dux'+b
           lastR[dux]=m.last
-          const bc=comes==='rh'?rhBars[b+1]=barFrom('rh',b+1,m.rs,m.durs):lhBars[b+1]=barFrom('lh',b+1,m.rs,m.durs);bc.slurGroup='comes'+(b+1)
-          lastR[comes]=m.last
+          const bc=comes==='rh'?rhBars[b+1]=barFrom('rh',b+1,(reply||m).rs,m.durs):lhBars[b+1]=barFrom('lh',b+1,(reply||m).rs,m.durs);bc.slurGroup='comes'+(b+1)
+          lastR[comes]=(reply||m).last
           if(overlap){const bp=dux==='rh'?rhBars[b+1]=barFrom('rh',b+1,c.rs,c.durs):lhBars[b+1]=barFrom('lh',b+1,c.rs,c.durs);bp.slurGroup='counter'+(b+1);lastR[dux]=c.last}
           if(activeMask[b]){sixteenthSeen=sixteenthSeen||m.has16;trainSeen=trainSeen||m.hasAug||!!(c&&c.hasAug)}
           b+=2;section++
         }
-        if(b<bars-1){
-          const owner=((section%2===0)===startRH)?'rh':'lh',m=motif(b,lastR[owner],null,1,false,owner,false)
+        if(b<bars-1&&plan?.[b]==='A'){if(!sing(b))return null}
+        else if(b<bars-1){
+          const owner=((section%2===0)===startRH)?'rh':'lh'
+          let m=motif(b,lastR[owner],null,1,false,owner,false,tuned&&grade<3)
+          if(tuned){let line=compose(owner,b,m.durs,lastR[owner],b>0,null,null);for(let t=0;!line&&t<12;t++)line=compose(owner,b,motif(b,lastR[owner],null,1,false,owner,false,grade<3).durs,lastR[owner],b>0,null,null);line=line||grade<3&&compose(owner,b,m.durs,lastR[owner],b>0,null,null,false,true)||grade<3&&compose(owner,b,[ticks],lastR[owner],b>0,null,null);if(line)m=line;else{fallbacks++;m=motif(b,lastR[owner],null,1,false,owner,false)}}
+          if(plan)lines[b]={...m,line:m.rs.filter(r=>r!==null)}
           const bd=owner==='rh'?rhBars[b]=barFrom('rh',b,m.rs,m.durs):lhBars[b]=barFrom('lh',b,m.rs,m.durs);bd.slurGroup='solo'+b
           if(activeMask[b]){sixteenthSeen=sixteenthSeen||m.has16;trainSeen=trainSeen||m.hasAug}
         }
@@ -4147,13 +4306,14 @@ const Studio = (()=>{
       // Wspólna finałowa tonika: pełne takty w obu rękach, przed setEnding().
       rhBars[bars-1]=barFrom('rh',bars-1,[0],[ticks]);rhBars[bars-1].slurGroup='finale'
       lhBars[bars-1]=barFrom('lh',bars-1,[0],[ticks]);lhBars[bars-1].slurGroup='finale'
-      return {rhBars,lhBars,startRH:chosenStartRH}
+      return {rhBars,lhBars,startRH:chosenStartRH,lines}
     }
     let resolved=dialogueKind
     if(!['alternate','imitation'].includes(resolved))resolved=Math.random()<(grade===1?.35:grade===2?.5:grade<=4?.65:.75)?'imitation':'alternate'
     if(handMode==='dialogue'){
       const mask=Array.from({length:bars},(_,b)=>b<bars-1)
       let built=make(resolved,mask)
+      for(let t=0;tuned&&fallbacks&&t<20;t++){fallbacks=0;built=make(resolved,mask)}
       if(!built&&resolved==='imitation'){
         // RC: null z make() nie może przerwać generatora. Ponawiamy z przeciwnym
         // startem, a w ostateczności wybieramy dialog naprzemienny.
@@ -4180,13 +4340,74 @@ const Studio = (()=>{
     }
     // mixed: akompaniament pochodzi z Dawnego generatora, a sekcje dialogowe
     // są budowane tym samym generatorem dialogu. Result jest jednym ćwiczeniem.
-    const legacy=generateExercise({keyId:o.keyId,grade,meter,bars,minorForm,style,rhythm,texture,gapMode,endRest:false,triad:o.triad,handMode:'accomp',forcedProgression:progression,rawLegacy:true})
+    const earlier=()=>generateExercise({keyId:o.keyId,grade,meter,bars,minorForm,style,rhythm,texture,gapMode,endRest:false,triad:o.triad,handMode:'accomp',forcedProgression:progression,rawLegacy:true})
+    let legacy=tuned?null:earlier()
     const plan=bars===4?['D','D','A','A']:
       bars===8?(Math.random()<.5?['D','D','D','D','A','A','A','A']:['A','A','A','A','D','D','D','S']):
       bars===12?(Math.random()<.5?['A','A','A','A','D','D','D','D','A','A','A','A']:['D','D','D','D','A','A','A','A','D','D','D','S']):
       (Math.random()<.5?['A','A','A','A','A','A','A','A','D','D','D','D','A','A','A','A']:['D','D','D','D','A','A','A','A','D','D','D','D','A','A','A','A'])
     const mask=plan.map(p=>p==='D'||p==='S')
-    let dlg=make(resolved,mask)
+    let dlg=null
+    if(tuned){
+      // One line runs through the whole piece. Dialogue and accompanied
+      // sections share its ideas; the accompaniment then follows that line.
+      const tex=accompaniment(grade,meter,style,texture),whole=mask.map((_,b)=>b<bars-1)
+      const plain=part=>{const sig=getKeySigMap(keyObj.acc);for(const n of part.flatMap(bar=>bar.events.flatMap(e=>e.isRest?[]:e.notes))){n.acc=sig[stepToParts(n.step).letter];n.midi=pitchToMidi(n.step,n.acc)}return part}
+      let low=Infinity
+      // Rank the lines first; fit a bass only to the best few of them.
+      for(const strict of [true,true,true,false]){
+      if(dlg)break
+      const lines=[]
+      for(let t=0;t<30&&lines.length<6;t++){
+        fallbacks=0
+        const d=make(resolved,whole,null,plan)
+        if(!d)continue
+        const lead=progression.map((_,b)=>b===bars-1?barFrom('rh',b,[0],[ticks]):barFrom('rh',b,d.lines[b]?.rs??[null],d.lines[b]?.durs??[ticks]))
+        lines.push({d,lead,s:lineFaults(lead,keyObj,progression,meter,gradeSpec,minorForm)+20*fallbacks})
+      }
+      lines.sort((a,z)=>a.s-z.s)
+      let fitted=0,clean=true
+      for(const {d,lead,s} of lines){
+        if(fitted>=3&&low<Infinity&&clean||s>=low)break
+        const top=JSON.parse(JSON.stringify(lead)),calmer={};let left=null
+        spelling(keyObj,top,minorForm,meter,false)
+        const edges=plan.map((p,b)=>{
+          if(p!=='A')return null
+          const steps=e=>e?.notes.map(n=>n.step),notes=bar=>bar.events.filter(e=>!e.isRest)
+          return {from:b&&plan[b-1]!=='A'?steps(notes(d.lhBars[b-1]).at(-1)):null,to:plan[b+1]&&!['A','S'].includes(plan[b+1])?steps(notes(d.lhBars[b+1])[0]):null}
+        })
+        try{left=generateLeftHand(keyObj,progression,top,meter,gradeSpec,style,texture,minorForm,gapMode,strict,calmer,tex,edges)}
+        catch(e){if(!/^Brak pozycji/.test(e.message))throw e}
+        if(!left)continue
+        fitted++
+        const heard=left.map((bar,b)=>plan[b]==='A'?bar:d.lhBars[b])
+        let score=s
+        for(let b=0;b<bars;b++)if(plan[b]==='A')score+=6*clashOf(top[b].events,left[b].events.map(e=>({ps:e.notes,dur16:e.dur16})),n=>n.midi)
+        // The left hand should not leap where the sections meet.
+        for(let b=1;b<bars;b++){
+          if(plan[b]===plan[b-1]||plan[b]==='S')continue
+          const end=heard[b-1].events.at(-1),from=heard[b-1].events.filter(e=>!e.isRest).at(-1),to=heard[b].events.find(e=>!e.isRest)
+          if(!from||!to)continue
+          const jump=bassJump(from.notes.map(n=>n.step),to.notes.map(n=>n.step))
+          score+=Math.max(0,jump-(grade<3?maxLeap:4))*(from===end&&to===heard[b].events[0]?8:3)+(jump>7?40:0)
+        }
+        // Two forms of VI or VII side by side in different hands jar.
+        let mixedForms=0
+        if(keyObj.mode==='minor'&&(minorForm==='mixed'||minorForm==='melodic')){
+          const [r,l]=JSON.parse(JSON.stringify([lead.map((bar,b)=>plan[b]==='A'||b===bars-1?bar:d.rhBars[b]),plain(heard)]))
+          spelling(keyObj,r,minorForm,meter,false)
+          spelling(keyObj,l,minorForm,meter,true,r)
+          const flat=part=>part.flatMap((bar,b)=>bar.events.flatMap(e=>e.notes.map(n=>({n,from:b*ticks+e.tick,to:b*ticks+e.tick+e.dur16}))))
+          const low=flat(l)
+          for(const x of flat(r))for(const y of low)if(x.n.step%7===y.n.step%7&&x.n.acc!==y.n.acc&&x.from<=y.to&&y.from<=x.to)mixedForms++
+          score+=15*mixedForms
+        }
+        if(score<low){low=score;clean=!mixedForms;dlg=d;legacy={rhBars:lead,lhBars:plain(left),texture,calmer,plainAcc:plain}}
+      }
+      }
+      if(!dlg)tuned=false
+    }
+    if(!dlg){legacy??=earlier();dlg=make(resolved,mask)}
     if(!dlg&&resolved==='imitation'){
       // RC: ten sam bezpiecznik co w gałęzi dialogue (null z make()).
       const retry=make(resolved,mask,!lastStartRH)
@@ -4314,7 +4535,7 @@ const Studio = (()=>{
       const seq=[]
       for(let b=0;b<bars-1;b++)for(const ev of arr[b].events)if(!ev.isRest)seq.push({b,ev})
       // Pierwszy przebieg na granicach A↔D zmienia tylko stronę A.
-      for(let b=1;b<bars;b++){
+      if(!tuned)for(let b=1;b<bars;b++){
         if(plan[b]===plan[b-1])continue
         const posA=plan[b-1]==='A'?b-1:plan[b]==='A'?b:-1
         if(posA<0||posA===bars-1)continue
@@ -4543,7 +4764,7 @@ const Studio = (()=>{
     return true
   }
 
-  function generateRightAccompaniment(o,lh,texture,extended){
+  function generateRightAccompaniment(o,lh,texture,extended,avoid=false){
     const {keyObj:key,grade,meter,progression,minorForm}=o
     const limit=[4,4,4,4,5,6][grade-1],ticks=METERS[meter].barTicks
     const tonic=LETTERS.indexOf(key.tonic),degree=p=>mod(p-tonic)
@@ -4571,6 +4792,7 @@ const Studio = (()=>{
       const closing=end&&lh[b-1].events.filter(e=>e.notes.length).at(-1).notes[0]
       let odd=0
       const hit=(ps,dur16=ticks,staccato=false)=>({ps,dur16,staccato})
+      const rub=attacks=>avoid?clashOf(events,attacks,p=>sounds[p].midi):0
       function offer(ps,attacks,extra=0){
         // The piece closes with the tonic on top and its third below it.
         // Class I stays in the five-finger position: tonic and third.
@@ -4582,13 +4804,14 @@ const Studio = (()=>{
         const parts=new Set([initial.degree,...ps.map(degree)])
         const seventh=chord==='V7'&&ps.find(p=>degree(p)===3)
         if(seventh&&!finish.includes(seventh))return
-        let cost=extra+odd+Math.abs(top-35)*.45+Math.max(0,top-38)*2
+        let cost=extra+odd+120*rub(attacks)+Math.abs(top-35)*.45+Math.max(0,top-38)*2
         for(const d of tones)if(!parts.has(d))cost+=d===tones[1]?7:3
         if(ps.some(p=>degree(p)===initial.degree))cost+=4
         if(chord==='V7'&&!parts.has(3))cost+=5
         let best=b?Infinity:cost,prev=null
         const treble=sounds[top].midi,interval=(treble-bass)%12
         for(const prior of states){
+          if(prior.cost+cost>=best)continue
           let jump=bassJump(prior.finish,start),reach=0
           if(end||eve){
             // Around the cadence the hand moves as a whole position, within
@@ -4607,6 +4830,10 @@ const Studio = (()=>{
           const gap=limitGaps&&[0,-1].some(k=>Math.abs(start.at(k)-prior.finish.at(k))===1&&
             Math.abs(sounds[start.at(k)].midi-prior.ends.at(k))===3)
           let total=prior.cost+cost+jump+reach+Number(gap)*40
+          // Leaving and landing on the same edge of the position repeats
+          // the finger on another key across the barline.
+          if(avoid&&prior.finish.length===1&&start.length===1&&prior.finish[0]!==start[0]&&
+             [0,-1].some(k=>prior.ps.at(k)===prior.finish[0]&&ps.at(k)===start[0]))total+=80
           if(end){
             // Reach the tonic neither in octaves with the melody nor by a wide
             // leap of the top voice, and do not double its leading note.
@@ -4646,13 +4873,15 @@ const Studio = (()=>{
               if(held){offer(position,[hit(position)]);continue}
               // The last dominant may be held as a chord, as at a half close.
               if(eve)offer(position,[hit(position)],150)
+              // A turn is cheap where the base pattern strikes a semitone.
+              const plain=rub(Array.from(figures[0].roles,k=>hit([position[k]],figures[0].duration)))
               for(const {roles,duration,cost} of figures){
                 const line=Array.from(roles,k=>position[k])
                 if(line.some((p,i)=>i&&Math.abs(line[i-1]-p)>(eve?Math.max(5,limit):limit)))continue
                 // Exhaust all inversions of the base pattern before paying
                 // for a legal turn. Two-beat fragments can omit a member.
                 const used=[...new Set(line)].sort((x,y)=>x-y)
-                offer(used,line.map(p=>hit([p],duration)),cost?1000+cost:0)
+                offer(used,line.map(p=>hit([p],duration)),cost?(plain>=1?30:1000)+cost:0)
               }
             }
           }else if(held)offer(pair,[hit(pair)])
@@ -4703,20 +4932,32 @@ const Studio = (()=>{
     // Retry the melody without an optional descending VII over the dominant.
     // Finally fit the same figures in a wider treble window, still checking
     // every transition and sounding overlap before accepting the result.
-    let lhBars,rhBars
+    let lhBars,rhBars,wide=false
     for(let attempt=0;attempt<5;attempt++){
+      wide=attempt===4
       lhBars=melody(keyObj,progression,meter,gradeSpec,style,minorForm,rhythm,gapMode,attempt===0,true,resolvedTexture,resolvedTexture)
       for(const bar of lhBars){
         bar.melodic=true
         delete bar.seventhAtEdge
       }
       spelling(keyObj,lhBars,minorForm,meter,true,null,handMode)
-      rhBars=generateRightAccompaniment(o,lhBars,resolvedTexture,attempt===4)
+      rhBars=generateRightAccompaniment(o,lhBars,resolvedTexture,wide)
       if(!rhBars)continue
       for(const bar of rhBars)bar.melodic=false
       spelling(keyObj,rhBars,minorForm,meter,false,lhBars,handMode)
       if(clearUpperPart(rhBars,lhBars))break
       rhBars=null
+    }
+    // Only where a semitone is struck, look for another route of the same
+    // accompaniment. The melody stays.
+    const clash=part=>lhBars.reduce((sum,bar,b)=>sum+clashOf(bar.events,part[b].events.map(e=>({ps:e.notes,dur16:e.dur16})),n=>n.midi),0)
+    if(rhBars&&clash(rhBars)>0){
+      const other=generateRightAccompaniment(o,lhBars,resolvedTexture,wide,true)
+      if(other){
+        for(const bar of other)bar.melodic=false
+        spelling(keyObj,other,minorForm,meter,false,lhBars,handMode)
+        if(clearUpperPart(other,lhBars)&&clash(other)<clash(rhBars))rhBars=other
+      }
     }
     if(!rhBars)throw Error('Brak harmonizacji RH: '+JSON.stringify({...o,resolvedTexture}))
     resolveMeasureAccidentals(rhBars,lhBars,keyObj)
@@ -6094,7 +6335,7 @@ const Duet=(()=>{
   // seed (7), fingerprint of the visible score (2), typing check (1).
   // Raise codeGenerator whenever the same seed starts to give different notes.
   // Raise codeFormat whenever codeFields or the layout of the digits changes.
-  const codeFormat=1,codeGenerator=3,codePrefix='AV'+codeFormat+'G'+codeGenerator
+  const codeFormat=1,codeGenerator=4,codePrefix='AV'+codeFormat+'G'+codeGenerator
   const codeDigits='0123456789ABCDEFGHJKMNPQRSTVWXYZ',restValues=[false,'one','two']
   const codeFields=[
    ['keyId',Array.from({length:30},(_,v)=>scale(v).name)],['grade',[1,2,3,4,5,6]],
@@ -6211,10 +6452,10 @@ const Duet=(()=>{
    for(const o of texture.options)o.disabled=!Studio.textureAllowed(o.value,l+1,meter.value)
    const fallback=!Studio.textureAllowed(texture.value,l+1,meter.value)
    if(fallback)texture.value='auto'
-    const autoDialogue=l===0?'w klasie I około dwóch trzecich miniatur to naprzemienne pytania i odpowiedzi, a pozostałe to proste echo w oktawie':l===1?'w klasie II połowa miniatur jest naprzemienna, a połowa to imitacja':l<=3?'w klasach III–IV częściej spotkasz imitację z nakładaniem głosów, czasem dialog naprzemienny':'w klasach V–VI przeważnie występuje pełniejsza imitacja dwugłosowa z wymianą ról, czasem dialog naprzemienny'
-    const dialogueInfo=dk==='alternate'?'Naprzemiennie: jedna ręka prowadzi frazę, druga pauzuje; role zmieniają się między rękami.':dk==='imitation'?'Imitacja: druga ręka powtarza motyw pierwszej (w drugim rejestrze / o oktawę); od klasy III dux i comes nakładają się, a głos towarzyszący porusza się w dłuższych wartościach.':'Według klasy: '+autoDialogue+'.'
+    const autoDialogue=l===0?'w klasie I około dwóch trzecich miniatur to naprzemienne pytania i odpowiedzi, a w pozostałych druga ręka odpowiada tym samym rytmem':l===1?'w klasie II połowa miniatur jest naprzemienna, a połowa to imitacja':l<=3?'w klasach III–IV częściej spotkasz imitację z nakładaniem głosów, czasem dialog naprzemienny':'w klasach V–VI przeważnie występuje pełniejsza imitacja dwugłosowa z wymianą ról, czasem dialog naprzemienny'
+    const dialogueInfo=dk==='alternate'?'Naprzemiennie: jedna ręka prowadzi frazę, druga pauzuje; role zmieniają się między rękami.':dk==='imitation'?'Imitacja: druga ręka odpowiada pierwszej tym samym rytmem i zwykle podobnym kształtem melodii. Od klasy III głosy nakładają się, a ręka towarzysząca zwykle gra dłuższe wartości.':'Według klasy: '+autoDialogue+'.'
     $('textureHelp').textContent=hm==='dialogue'?'Dialog rąk. '+dialogueInfo+' Ostatni takt obie ręce kończą wspólnie na tonice.':
-      hm==='mixed'?(fallback?'Przywrócono akompaniament według klasy. ':'')+'Mieszany: wyraźne odcinki dialogu ('+(dk==='auto'?'według klasy':dk==='alternate'?'naprzemiennie':'imitacja')+') przeplatają się z odcinkami akompaniamentu lewej ręki. Na granicach sekcji pilnujemy wspólnego pulsu i płynnych połączeń.':
+      hm==='mixed'?(fallback?'Przywrócono akompaniament według klasy. ':'')+'Mieszany: odcinki dialogu ('+(dk==='auto'?'według klasy':dk==='alternate'?'naprzemiennie':'imitacja')+') przeplatają się z odcinkami, w których prawa ręka prowadzi melodię, a lewa akompaniuje.':
       (fallback?'Przywrócono akompaniament według klasy. ':'')+
       (hm==='lh_melody'?'Lewa ręka prowadzi melodię, a prawa akompaniuje. ':'')+
       (l<1?'Od klasy II dostępne są dwudźwięki.':l<2?'Od klasy III możesz wybrać akordy rozłożone i walc.':
