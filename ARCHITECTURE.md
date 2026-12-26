@@ -14,9 +14,9 @@ Pomijaj blok `<style id="fonts">` przy analizie i nie przepisuj go przy edycji.
 
 ## Nawigacja i ustawienia
 
-Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska zakładek. W HTML `body` ma od razu klasę `planet`, a `#theory` atrybut `data-view="planet"`, więc widok ćwiczeń nie miga przy starcie. Kafelki `#moving`, `#duet`, `#notesTab`, `#mazeTab` i przycisk `#planetPlay` („Graj”) otwierają tryb, a `#learn` na górnym pasku wraca na planetę.
+Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska zakładek. W HTML `body` ma od razu klasę `planet`, a `#theory` atrybut `data-view="planet"`, więc widok ćwiczeń nie miga przy starcie. Kafelki `#moving`, `#duet`, `#notesTab`, `#mazeTab`, `#ivTab` i przycisk `#planetPlay` („Graj”) otwierają tryb, a `#learn` na górnym pasku wraca na planetę.
 
-`switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, dla `maze` `window.Labirynt`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
+`switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`, `intervals`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, dla `maze` `window.Labirynt`, dla `intervals` `window.Interwaly`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
 
 - **Osłona 400 ms**. `calmScreen()` po wejściu do trybu, powrocie oraz otwarciu i zamknięciu quizu przez ok. 400 ms ignoruje kliknięcia palcem i rysikiem (`pointerType` ostatniego `pointerdown`), a myszą tylko kolejne kliknięcie serii (`detail>1`). Klawiatura i `.click()` z kodu (`detail === 0`) działają od razu.
 - **„Wstecz”**. `Back` w ostatnim skrypcie daje każdej otwartej warstwie (tryb lub quiz, okno, pulpit, skupienie, pełny ekran Labiryntu) jeden wpis w historii; adres się nie zmienia. Warstwy liczy ze stanu DOM (lista `layers` od najwyższej, obserwowana przez `MutationObserver`). Nową warstwę dopisz do `layers` i, jeśli trzeba, do obserwatora. Trzy zabezpieczenia zostają: brak nowych wpisów w reakcji na samo „Wstecz”, odblokowanie po 500 ms bez `popstate` i `scrollRestoration='manual'`.
@@ -29,6 +29,7 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 | Studio | `avista-studio-v1` | `storeKey`, `prefs`, `persist()` |
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
 | Labirynt | `avista.maze.v1` | `loadSettings()`, `normalizeSettings()`, `configure()` |
+| Interwały | `avista.intervals.v1` | `set`, `save()` w `interwaly.js`; nieznana wartość pola wraca do domyślnej |
 | Ostatni tryb dla „Graj” | `avista-home-v1` | `homeMode` w `switchTo()`; wartość `duet` (domyślna, także dla nieznanej) lub `moving` |
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
@@ -53,7 +54,7 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Rysowanie** to tylko `Land.update()`. Wywołują je `Duet.render()`, `ResizeObserver` (karta, `#deck`, `#quizPanel`, `#analysis`, `#message`, `header`) i zdjęcie klasy `song` po odsłuchu. SVG powstaje na nowo tylko po zmianie wyniku. `report()` i gra zmieniają jedynie klasę `#land.song`, która przygasza krajobraz.
 - **Quiz**. Przy `hidden` powstaje osobne, neutralne tło (niebo `PLANET_QUIZ_SKY` i fioletowe wzgórza), takie samo dla każdej tonacji. Do rozwiązania w DOM nie może być żadnej klasy, atrybutu, zmiennej ani warstwy zależnej od tonacji lub trybu. Nie ukrywaj właściwego krajobrazu, tylko go nie twórz.
 - **Miejsce**. Liczy się z dolnej krawędzi karty, `#deck` i wysokości `100svh` (`#landSize`), więc przewijanie niczego nie zmienia. Gdy ćwiczenie się mieści, rysunek wypełnia wolne miejsce, a poniżej 44 px zostają ziemia i wzgórza. Gdy się nie mieści, zmienna `--room` na `#scoreCard` dodaje pod kartą 110 px (szerokość do 599 px) lub 150 px. Na niskim ekranie poziomym jest samo niebo. Autoprzewijanie w `report()` nie zjeżdża w to dodatkowe miejsce.
-- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie. Wyjątkiem są „Poznaj nuty” i „Labirynt”, gdzie niebo jest jednolite.
+- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie. Wyjątkiem są „Poznaj nuty”, „Labirynt” i „Interwały”, gdzie niebo jest jednolite.
 
 ### Krajobraz z pociągiem w „W ruchu”
 
@@ -66,14 +67,15 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi i `#soloBrief` nie zmienia odstępów w pionie.
 - **Awaria** krajobrazu usuwa go do przeładowania strony, a nuty i metronom działają dalej.
 
-### Tło w „Poznaj nuty” i „Labiryncie”
+### Tło w „Poznaj nuty”, „Labiryncie” i „Interwałach”
 
-`#park` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie i tylko w tych dwóch trybach. Rysuje ją skrypt `park.js`: łąkę w „Poznaj nuty” i ogród w „Labiryncie”. Rysunek jest nieruchomy.
+`#park` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie i tylko w tych trzech trybach. Rysuje ją skrypt `park.js`: łąkę w „Poznaj nuty”, ogród w „Labiryncie” i schodkowe wzgórza w „Interwałach”. Rysunek jest nieruchomy.
 
-- **Niebo** to jednolite tło `body`: `#ffc9da` lub `#bdf0d4`. Rysunek zależy wyłącznie od trybu, rozmiaru okna i miejsca pod kartą. Nie uzależniaj go od nuty, tonacji ani odpowiedzi.
+- **Niebo** to jednolite tło `body`: `#ffc9da`, `#bdf0d4` lub `#ffd3a8`. Rysunek zależy wyłącznie od trybu, rozmiaru okna i miejsca pod kartą. Nie uzależniaj go od nuty, tonacji ani odpowiedzi.
 - **Miejsce** liczy się od dolnej krawędzi `#ntGame` w układzie strony do wysokości `100svh` (`#parkArt`), więc przewijanie niczego nie zmienia. Skala `k` to 0,85 (szerokość poniżej 600 px lub wysokość poniżej 900 px) albo 1,25. Kwiaty pojawiają się powyżej 80 px wolnego miejsca, chmury powyżej 260 px, balon powyżej 265 × `k` px. Na niskim ekranie poziomym jest samo niebo.
 - **Rysowanie** to tylko `Park.update()`. Wywołują je `switchTo()`, `ResizeObserver` i zmiana okna, a SVG powstaje na nowo tylko po zmianie wyniku.
 - **Ogród** ma pod planszą stałe miejsce: dolny margines `#mazeApp` 130 px (szerokość do 599 px) lub 175 px. Nie ma go na niskim ekranie poziomym, w pełnym ekranie i na wydruku.
+- **Wzgórza** rysuje `updateHills()`. Nie wchodzą za `#ivCard`: przy małym miejscu maleją, a gdy zostaje go mniej niż ok. 26 px, jest samo niebo. Drzewa pojawiają się powyżej 105 px (na szerokim oknie odpowiednio więcej). Miejsce liczy się dla najwyższego możliwego komunikatu `#ivSay` i najdłuższego polecenia, a komunikaty o dźwięku pod przyciskami się nie liczą, więc treść zadania i dźwięk nie zmieniają tła. Po wydłużeniu komunikatów sprawdź stałe w tej funkcji.
 - **Teksty wprowadzające** leżą wprost na niebie i mają kolor `--navy`. Żaden element rysunku nie może pod nie wejść; w maleńkim oknie, w którym brama sięgałaby tekstu, zostaje samo niebo.
 
 ## Kolory i pismo
@@ -206,6 +208,17 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `pathMode` wybiera pełną linię (`full`) lub tryb „Krok po kroku” (`step`). Zmiana kroku ukrywa nazwę odsłoniętą przez „Pokaż nazwę”. `listen(single)` dla kroku używa `sharedAudio.playSingle(midis[0], 'Maze', duration, failed)`. Dla całej trasy najpierw wywołuje `sharedAudio.prepareSession(midis, 'Maze', {failed})`, potem planuje nuty przez `schedulePianoNote()` z `isLH = null`. Funkcja `screenLock()` wywołuje `syncScreenLock()` przy zmianach stanu odsłuchu.
 
+## Interwały
+
+Kafelek `#ivTab` otwiera `#ivApp` przez `switchTo('intervals')`. Kod jest w skrypcie `interwaly.js`, a `window.Interwaly` udostępnia `enter()`, `leave()` i `stop()`. Zadanie i postęp rundy żyją w pamięci do zamknięcia strony, do `localStorage` trafiają tylko ustawienia.
+
+- **Zadanie** `q` tworzy `make()`: najpierw rozmiar i kierunek, każdy z równą szansą, potem nuta z zakresu klucza. Odrzuca tę samą parę nut dwa razy z rzędu i ten sam interwał w tym samym kierunku trzeci raz z rzędu.
+- **Nuta** to `{step, acc}`: położenie jak w `p` „Ruchomych nut” (C razkreślne = 28) i znak, na razie zawsze 0. Wysokość liczy `midi()`, nazwę interwału nadaje tylko `nameOf()` z obu nut, a odpowiedź ocenia tylko `isRight()`. Każdy klawisz, także czarny, ma `data-midi`.
+- **Nie ujawniaj odpowiedzi.** W „Z polecenia” druga nuta i nuty pośrednie są w DOM dopiero po dobrej odpowiedzi. W pozostałych ćwiczeniach nuty pośrednie pojawiają się po drugiej pomyłce. Numery stoją zawsze pod pięciolinią.
+- **Klawiatura.** `range()` liczy klawisze z szerokości `#ivArea`: 9 z żółtym w środku, a przy „Do oktawy” 15 albo 10, gdy byłyby węższe niż 38 px. `swap()` zachowuje fokus po przebudowie. Pod czarnymi klawiszami musi zostać miejsce na numer i literę.
+- **Dźwięk.** Właściciel sesji to `Interval`. Po zaplanowaniu ostatniej nuty kod od razu wywołuje `finishSession()`. `stop()` anuluje tylko własną sesję, także oczekującą; wywołują go każdy nowy dźwięk i zadanie, zmiana ustawień, `openGuide()` i `leave()`. Awaria audio nie blokuje ćwiczenia; `#ivSound` pokazuje „Dźwięk niedostępny” do pierwszego udanego dźwięku. `enter()` przenosi `#pianoNotice` do `#ivAct`, a `leave()` z powrotem do `body`.
+- **Niski ekran poziomy** (`max-height:520px`) mieści całe zadanie bez przewijania od 667×375. Po zmianie tekstów sprawdź najdłuższy komunikat w tym rozmiarze.
+
 ## Testy dobrane do zmiany
 
 | Zmiana | Minimalna kontrola |
@@ -214,6 +227,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 | Rytownictwo | Sprawdź gęsty takt ze znakami i belkami na wąskim i szerokim ekranie. |
 | Audio | Uruchom po geście użytkownika, zmień tempo, zatrzymaj i wznów. Sprawdź synchronizację oraz ciszę po opuszczeniu widoku. |
 | Poznaj nuty | Wybierz własny zestaw, odpowiedz poprawnie i błędnie, zakończ rundę i wróć do trybu. |
+| Interwały | Rozegraj rundę każdego ćwiczenia z pomyłkami, w obu kluczach. Sprawdź numery, 10 i 15 klawiszy, ciszę po „Dalej” i wyjściu oraz 667×375. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
 | Ustawienia | Zmień opcję, przełącz widok i przeładuj stronę. Sprawdź też starszy zapis. |
 
@@ -221,7 +235,7 @@ Funkcja `layout(lanes, range)` dobiera skok pięciolinii do zakresu. Dla `staff`
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-melodia-3-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-interwaly-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
