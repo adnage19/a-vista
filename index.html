@@ -2653,7 +2653,7 @@ const Studio = (()=>{
             // One passing octave is harmless, a doubled line is not.
             cost+=Math.max(0,moved-1)*25+Math.max(0,doubled-2)*8
           }
-          if(texture==='waltz'&&attacks.length>1&&attacks.slice(1).some(a=>a.ps.length<2))cost+=1000
+          if(texture==='waltz'&&attacks.length>1&&attacks.slice(1).some(a=>a.ps.length<2))cost+=(edges?3500:1000)
         }
         if(iiMinor&&degree(position[0])!==3)cost+=20
         if(refined&&iiMinor&&(broken||texture==='harmonic_dyads')&&
@@ -2701,7 +2701,7 @@ const Studio = (()=>{
         // In mixed hands the same hand has just played, or will play, a dialogue line.
         for(const [near,ps] of [[edges?.[b]?.from,first],[edges?.[b]?.to,last]]){
           const jump=near?bassJump(near,ps):0
-          cost+=6*Math.max(0,jump-4)+(jump>7?2000:0)
+          cost+=6*Math.max(0,jump-4)+(jump>7?4000:0)
         }
         // Compare structural voices, never consecutive notes of one arpeggio.
         const mid=strong&&attacks[0].dur16<=strong?last:first
