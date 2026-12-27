@@ -6,7 +6,7 @@ A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowani
 
 - Nowy tryb **Rytm**: uczeń klaszcze rytm albo stuka go na stole lub kolanach. Do wyboru są „Sam rytm”, „Rytm i puls” i „Bez metronomu”. Ekranu nie trzeba dotykać.
 - W „Poznaj nuty” doszło ćwiczenie **Znajdź klawisz**: uczeń widzi jedną lub cztery nuty i gra je we właściwej oktawie na klawiaturze dwóch oktaw.
-- W „Dwóch rękach” na telefonie i w węższych oknach jest **Po kawałku**: to samo ćwiczenie dzieli się na krótkie odcinki, które potem łączy się w całość.
+- W „Dwóch rękach” jest **Po kawałku**: to samo ćwiczenie dzieli się na krótkie odcinki, które potem łączy się w całość.
 - Poprawione palcowanie w „Dwóch rękach”.
 - W klasach IV–VI proponowane tempo w metrum 6/8 jest wolniejsze, a w klasie III w układach „Dialog” i „Mieszany” pojawia się rytm punktowany.
 - **Numery ćwiczeń z v23.1 nie odtworzą już tych samych nut.** Nowe zaczynają się od `AV1G6-`.
