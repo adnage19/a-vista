@@ -14,9 +14,9 @@ Pomijaj blok `<style id="fonts">` przy analizie i nie przepisuj go przy edycji.
 
 ## Nawigacja i ustawienia
 
-Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska zakładek. W HTML `body` ma od razu klasę `planet`, a `#theory` atrybut `data-view="planet"`, więc widok ćwiczeń nie miga przy starcie. Kafelki `#moving`, `#duet`, `#notesTab`, `#mazeTab`, `#ivTab` i przycisk `#planetPlay` („Graj”) otwierają tryb, a `#learn` na górnym pasku wraca na planetę.
+Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska zakładek. W HTML `body` ma od razu klasę `planet`, a `#theory` atrybut `data-view="planet"`, więc widok ćwiczeń nie miga przy starcie. Kafelki `#moving`, `#duet`, `#notesTab`, `#mazeTab`, `#ivTab`, `#rhythmTab` i przycisk `#planetPlay` („Graj”) otwierają tryb, a `#learn` na górnym pasku wraca na planetę.
 
-`switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`, `intervals`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, dla `maze` `window.Labirynt`, dla `intervals` `window.Interwaly`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
+`switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`, `intervals`, `rhythm`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.PoznajNuty.enter()` lub `leave()`, dla `maze` `window.Labirynt`, dla `intervals` `window.Interwaly`, dla `rhythm` `window.Rytm`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
 
 - **Osłona 400 ms**. `calmScreen()` po wejściu do trybu, powrocie oraz otwarciu i zamknięciu quizu przez ok. 400 ms ignoruje kliknięcia palcem i rysikiem (`pointerType` ostatniego `pointerdown`), a myszą tylko kolejne kliknięcie serii (`detail>1`). Klawiatura i `.click()` z kodu (`detail === 0`) działają od razu.
 - **„Wstecz”**. `Back` w ostatnim skrypcie daje każdej otwartej warstwie (tryb lub quiz, okno, pulpit, skupienie, pełny ekran Labiryntu) jeden wpis w historii; adres się nie zmienia. Warstwy liczy ze stanu DOM (lista `layers` od najwyższej, obserwowana przez `MutationObserver`). Nową warstwę dopisz do `layers` i, jeśli trzeba, do obserwatora. Trzy zabezpieczenia zostają: brak nowych wpisów w reakcji na samo „Wstecz”, odblokowanie po 500 ms bez `popstate` i `scrollRestoration='manual'`.
@@ -30,6 +30,7 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 | Poznaj nuty | `avista.n1.v1` | `loadSettings()`, `normalizeSettings()`, `saveSettings()` |
 | Labirynt | `avista.maze.v1` | `loadSettings()`, `normalizeSettings()`, `configure()` |
 | Interwały | `avista.intervals.v1` | `set`, `save()` w `interwaly.js`; nieznana wartość pola wraca do domyślnej |
+| Rytm | `avista.rhythm.v1` | `set`, `save()` w `rytm.js`; nieznana wartość pola wraca do domyślnej, a 6/8 poniżej klasy IV do 4/4 |
 | Ostatni tryb dla „Graj” | `avista-home-v1` | `homeMode` w `switchTo()`; wartość `duet` (domyślna, także dla nieznanej) lub `moving` |
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
@@ -54,7 +55,7 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Rysowanie** to tylko `Land.update()`. Wywołują je `Duet.render()`, `ResizeObserver` (karta, `#deck`, `#quizPanel`, `#analysis`, `#message`, `header`) i zdjęcie klasy `song` po odsłuchu. SVG powstaje na nowo tylko po zmianie wyniku. Bez wymiarów, np. na wydruku, `update()` nic nie rysuje. `report()` i gra zmieniają jedynie klasę `#land.song`, która przygasza krajobraz.
 - **Quiz**. Przy `hidden` powstaje osobne, neutralne tło (niebo `PLANET_QUIZ_SKY` i fioletowe wzgórza), takie samo dla każdej tonacji. Do rozwiązania w DOM nie może być żadnej klasy, atrybutu, zmiennej ani warstwy zależnej od tonacji lub trybu. Nie ukrywaj właściwego krajobrazu, tylko go nie twórz.
 - **Miejsce**. Liczy się z dolnej krawędzi karty, `#deck` i wysokości `100svh` (`#landSize`), więc przewijanie niczego nie zmienia. Gdy ćwiczenie się mieści, rysunek wypełnia wolne miejsce, a poniżej 44 px zostają ziemia i wzgórza. Gdy się nie mieści, zmienna `--room` na `#scoreCard` dodaje pod kartą 110 px (szerokość do 599 px) lub 150 px. Na niskim ekranie poziomym jest samo niebo. Autoprzewijanie w `report()` nie zjeżdża w to dodatkowe miejsce.
-- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie. Wyjątkiem są „Poznaj nuty”, „Labirynt” i „Interwały”, gdzie niebo jest jednolite.
+- **Teksty** poza kartą muszą leżeć na nieprzezroczystym tle, nie wprost na niebie. Wyjątkiem są „Poznaj nuty”, „Labirynt”, „Interwały” i „Rytm”, gdzie niebo jest jednolite.
 
 ### Krajobraz z pociągiem w „W ruchu”
 
@@ -67,15 +68,16 @@ Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się koment
 - **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi i `#soloBrief` nie zmienia odstępów w pionie.
 - **Awaria** krajobrazu usuwa go do przeładowania strony, a nuty i metronom działają dalej.
 
-### Tło w „Poznaj nuty”, „Labiryncie” i „Interwałach”
+### Tło w „Poznaj nuty”, „Labiryncie”, „Interwałach” i „Rytmie”
 
-`#park` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie i tylko w tych trzech trybach. Rysuje ją skrypt `park.js`: łąkę w „Poznaj nuty”, ogród w „Labiryncie” i schodkowe wzgórza w „Interwałach”. Rysunek jest nieruchomy.
+`#park` to osobna warstwa tła (`aria-hidden`, bez zdarzeń wskaźnika), widoczna tylko na ekranie i tylko w tych czterech trybach. Rysuje ją skrypt `park.js`: łąkę w „Poznaj nuty”, ogród w „Labiryncie”, schodkowe wzgórza w „Interwałach” i klocki w „Rytmie”. Rysunek jest nieruchomy.
 
-- **Niebo** to jednolite tło `body`: `#ffc9da`, `#bdf0d4` lub `#ffd3a8`. Rysunek zależy wyłącznie od trybu, rozmiaru okna i miejsca pod kartą. Nie uzależniaj go od nuty, tonacji ani odpowiedzi.
+- **Niebo** to jednolite tło `body`: `#ffc9da`, `#bdf0d4`, `#ffd3a8` lub `#dccbff`. Rysunek zależy wyłącznie od trybu, rozmiaru okna i miejsca pod kartą. Nie uzależniaj go od nuty, tonacji ani odpowiedzi.
 - **Miejsce** liczy się od dolnej krawędzi `#ntGame` w układzie strony do wysokości `100svh` (`#parkArt`), więc przewijanie niczego nie zmienia. Skala `k` to 0,85 (szerokość poniżej 600 px lub wysokość poniżej 900 px) albo 1,25. Kwiaty pojawiają się powyżej 80 px wolnego miejsca, chmury powyżej 260 px, balon powyżej 265 × `k` px. Na niskim ekranie poziomym jest samo niebo.
 - **Rysowanie** to tylko `Park.update()`. Wywołują je `switchTo()`, `ResizeObserver` i zmiana okna, a SVG powstaje na nowo tylko po zmianie wyniku.
 - **Ogród** ma pod planszą stałe miejsce: dolny margines `#mazeApp` 130 px (szerokość do 599 px) lub 175 px. Nie ma go na niskim ekranie poziomym, w pełnym ekranie i na wydruku.
 - **Wzgórza** rysuje `updateHills()`. Nie wchodzą za `#ivCard`: przy małym miejscu maleją, a gdy zostaje go mniej niż ok. 26 px, jest samo niebo. Drzewa pojawiają się powyżej 105 px (na szerokim oknie odpowiednio więcej). Miejsce liczy się dla najwyższej karty możliwej przy danym ćwiczeniu i poziomie (`data-task` i `data-level` na `#ivApp`): najwyższego komunikatu `#ivSay`, dwóch wierszy polecenia i klawiatury pod postaciami. Komunikaty o dźwięku pod przyciskami się nie liczą, więc treść zadania i dźwięk nie zmieniają tła. Po wydłużeniu komunikatów lub zmianie wysokości kafelków i klawiszy sprawdź stałe w tej funkcji.
+- **Klocki** rysuje `updateBlocks()`. Nie wchodzą za `#ryCard`: przy małym miejscu maleją, a przy braku miejsca jest samo niebo. `Rytm.spare()` podaje, o ile wyższa mogłaby być karta z innym ćwiczeniem przy tych samych ustawieniach, więc „Nowy” nie zmienia tła. Od „Start” do końca rysunek stoi w miejscu.
 - **Teksty wprowadzające** leżą wprost na niebie i mają kolor `--navy`. Żaden element rysunku nie może pod nie wejść; w maleńkim oknie, w którym brama sięgałaby tekstu, zostaje samo niebo.
 
 ## Kolory i pismo
@@ -178,7 +180,7 @@ Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź
 
 ## Tonacje i ekran startowy
 
-`#theory` to ekran startowy: logo, „Dźwięk i pomoc”, obracana planeta, przełącznik Dur / Moll / Losuj, „Graj”, kafelki trybów i wejście do quizu znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, „Losuj”, trwająca runda) żyje w pamięci i nie trafia do `localStorage`. Przy uruchomieniu oraz po powrocie z „Dwóch rąk” i „W ruchu” `sync()` czyta `#randomize` (włączone oznacza „Losuj”) i `#key`. Nie zdradza to odpowiedzi w „Rozpoznaj tonację”: ten quiz zawsze włącza `#randomize`, a losowanie z puli nie zmienia `#key`. Po powrocie z „Poznaj nuty” i „Labiryntu” planeta zostaje bez zmian.
+`#theory` to ekran startowy: logo, „Dźwięk i pomoc”, obracana planeta, przełącznik Dur / Moll / Losuj, „Graj”, kafelki trybów i wejście do quizu znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, „Losuj”, trwająca runda) żyje w pamięci i nie trafia do `localStorage`. Przy uruchomieniu oraz po powrocie z „Dwóch rąk” i „W ruchu” `sync()` czyta `#randomize` (włączone oznacza „Losuj”) i `#key`. Nie zdradza to odpowiedzi w „Rozpoznaj tonację”: ten quiz zawsze włącza `#randomize`, a losowanie z puli nie zmienia `#key`. Po powrocie z pozostałych trybów planeta zostaje bez zmian.
 
 - **Gra się to, co widać**. `play()` ustawia `#key`, wywołuje `Duet.singlePractice()` i `changeRange()` przed otwarciem trybu. Przy „Losuj” `Duet.randomPractice()` włącza losowanie z puli (pula pozostaje prywatna w `Duet`), a dla „W ruchu” losuje z niej jedną tonację. Ręczna zmiana `#key` w „W ruchu” wywołuje `singlePractice()`.
 
@@ -187,6 +189,7 @@ Po włączeniu dźwięku poprawna odpowiedź odblokowuje `#ntReplay`. Odpowiedź
 - **Sylwetki** to kopia krajobrazu z `fill` i `stroke` zamienionymi na granat. Przezroczystość ma cała grupa. Noc przyciemnia tylko krajobrazy widoczne w kolorze. Nie używaj CSS `filter` wewnątrz SVG, bo Safari obsługuje go zawodnie.
 - **Obrót** `turn` narasta bez zawijania, więc przejście biegnie krótszą drogą. Obraca się cały `<svg>` przez CSS `transform`, a litery jadą po okręgu i zostają pionowo.
 - **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. Współrzędne liczy się od góry okna, bo nad `#theory` nie ma paska. `settle()` wyłącza przejścia przy wejściu na ekran i zmianie rozmiaru okna.
+- **Kafelki**. `#planetMenu` ma siatkę z sześciu kolumn: „Graj” zajmuje cztery, `#planetQuiz` dwie, a sześć trybów po trzy. Na tablecie w pionie „Graj” i quiz stoją na planecie (`play` i `quizBox` z `measure()`), a tryby w trzech kolumnach pod nią. `data-compact` i `data-tight` zmniejszają ikony i odstępy. Po zmianie sprawdź najdłuższy opis „Dwie ręce, klasa III, 16 taktów”.
 - **Tło** strony daje klasa `planet` na `body`, przełączana w `switchTo()`, i zmienna `--sky` na `<html>`, tylko na ekranie.
 - **Telefon** pokazuje dwie sąsiednie litery. Przy H i Des litera sąsiada zajmuje miejsce przy wulkanie, a wulkan ma nad rysunkiem przezroczysty przycisk (klasa `clear`).
 
@@ -222,6 +225,17 @@ Kafelek `#ivTab` otwiera `#ivApp` przez `switchTo('intervals')`. Kod jest w skry
 - **Dźwięk.** Właściciel sesji to `Interval`. Po zaplanowaniu ostatniej nuty kod od razu wywołuje `finishSession()`. `stop()` anuluje tylko własną sesję, także oczekującą; wywołują go każdy nowy dźwięk i zadanie, zmiana ustawień, `openGuide()` i `leave()`. Awaria audio nie blokuje ćwiczenia; `#ivSound` pokazuje „Dźwięk niedostępny” do pierwszego udanego dźwięku. `enter()` przenosi `#pianoNotice` do `#ivAct`, a `leave()` z powrotem do `body`.
 - **Niski ekran poziomy** (`max-height:520px`) mieści całe zadanie bez przewijania od 667×375. Po zmianie tekstów sprawdź najdłuższy komunikat i najdłuższe polecenie („Zagraj septymę zmniejszoną w górę”) w tym rozmiarze.
 
+## Rytm
+
+Kafelek `#rhythmTab` otwiera `#ryApp` przez `switchTo('rhythm')`. Kod jest w skrypcie `rytm.js`, a `window.Rytm` udostępnia `enter()`, `leave()`, `stop()`, `isPlaying()` i `spare()`. Tryb tylko wyświetla i odtwarza ćwiczenie: nie słucha, nie ocenia i nie reaguje na stukanie. Ćwiczenie żyje w pamięci do zamknięcia strony, do `localStorage` trafiają tylko ustawienia.
+
+- **Materiał** składa `make()` z `Studio.getRhRhythmTemplates()` i `Studio.restPatterns()`. Drugiej funkcji używa też `rhythmPlan()`, więc jej zmiana zmienia nuty w „Dwóch rękach” i wymaga podniesienia `codeGenerator`. Ostatni takt jest kadencyjny i bez pauz.
+- **Zapis** rysuje `draw()`: `slotsOf()` daje miejsca w takcie, `plans()` wielkości nut i liczbę taktów w wierszu, a `wide()` dobiera największe nuty dla tabletu i komputera w poziomie. Liczba 378 w `rowsRoom()` to wysokość reszty ekranu przed startem razem z górnym paskiem i dolnym odstępem. Zmierz ją ponownie po każdej zmianie wysokości lub odstępów w tym układzie.
+- **Przebieg**. `mode` ma wartość `idle`, `wait`, `play` lub `hear`, a każdy przebieg własny obiekt `run`, więc spóźnione wznowienie audio niczego nie uruchomi. Kończy go tylko `halt()`. Czas liczy `tick()` z zegara audio z poprawką na `outputLatency`.
+- **Dźwięk**. Wszystkie źródła powstają od razu po starcie, mają `solo` i są zgłoszone w `sharedAudio.track()`. `hush()` zatrzymuje wyłącznie źródła z `live`. Na poziomie 3 po takcie wstępnym nie ma żadnych źródeł, dlatego `sharedAudio.busy` pyta o `Rytm.isPlaying()`. Bez tego audio zasnęłoby po 12 s i zatrzymało zegar.
+- **Przyklejony dół**. `#ryAct` trzyma się dolnej krawędzi okna, a nad nim cyfry odliczania i komunikat po ćwiczeniu. `#ryCard` ma `overflow:clip`, bo `hidden` wyłączyłoby przyklejanie. `reveal()` przewija tylko przy wejściu w nowy wiersz i tylko wtedy, gdy dalszych wierszy nie widać w całości.
+- **Fokus** po kliknięciu zostaje na przycisku, bo wspólna obsługa `click` w `main.js` pomija `#ryApp`. Spacja i Enter działają wyłącznie na przycisk z fokusem.
+
 ## Testy dobrane do zmiany
 
 | Zmiana | Minimalna kontrola |
@@ -231,6 +245,7 @@ Kafelek `#ivTab` otwiera `#ivApp` przez `switchTo('intervals')`. Kod jest w skry
 | Audio | Uruchom po geście użytkownika, zmień tempo, zatrzymaj i wznów. Sprawdź synchronizację oraz ciszę po opuszczeniu widoku. |
 | Poznaj nuty | Wybierz własny zestaw, odpowiedz poprawnie i błędnie, zakończ rundę i wróć do trybu. |
 | Interwały | Rozegraj rundę każdego ćwiczenia z pomyłkami, w obu kluczach, na poziomie 1 i na zmienionym. Sprawdź numery, półtony, 10 i 15 klawiszy, ciszę po „Dalej” i wyjściu oraz 667×375. |
+| Rytm | Zagraj ćwiczenie do końca na każdym poziomie, w tym poziom 3 w 2/4 przy tempie 50. Sprawdź sumy taktów, ciszę po „Zatrzymaj”, „Wstecz” i pomocy, przewijanie wierszy przy 320×568 oraz 1280×800 bez przewijania. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
 | Ustawienia | Zmień opcję, przełącz widok i przeładuj stronę. Sprawdź też starszy zapis. |
 
@@ -238,7 +253,7 @@ Kafelek `#ivTab` otwiera `#ivApp` przez `switchTo('intervals')`. Kod jest w skry
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-poprawki-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-rytm-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
