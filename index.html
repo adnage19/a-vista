@@ -1059,13 +1059,14 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 #panel #rideWhy{margin:0;font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){body.both,#landScene,#landSky .orb{transition:none!important}}
 
-/* Łąka w „Poznaj nuty”, ogród w „Labiryncie” i wzgórza w „Interwałach”: tylko na ekranie. Rysuje je park.js. */
+/* Łąka w „Poznaj nuty”, ogród w „Labiryncie”, wzgórza w „Interwałach” i klocki w „Rytmie”: tylko na ekranie. Rysuje je park.js. */
 #park{display:none}
 @media screen{
  [data-mode=notes]{background:#ffc9da}
  [data-mode=maze]{background:#bdf0d4}
  [data-mode=intervals]{background:#ffd3a8}
- :is([data-mode=notes],[data-mode=maze],[data-mode=intervals]) #park{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+ [data-mode=rhythm]{background:#dccbff}
+ :is([data-mode=notes],[data-mode=maze],[data-mode=intervals],[data-mode=rhythm]) #park{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
  /* Wysokość okna z rozwiniętym paskiem przeglądarki, stała podczas przewijania. */
  #parkArt{position:absolute;left:0;bottom:0;width:100%;height:100%;height:100svh}
 }
@@ -1207,6 +1208,68 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #ivApp #ivKeys.hops .b{height:50%}
  #ivKeys svg{top:12px;height:13px}
  #ivKeys i{font-size:12px;line-height:12px}
+}
+
+/* „Rytm”. Rysuje go rytm.js. Karta ma węższe marginesy niż main, a górny pasek stoi tam, gdzie w innych trybach. */
+@media screen{
+ [data-mode=rhythm] main{width:100%}
+ [data-mode=rhythm] header{width:min(1360px,94%);margin-inline:auto}
+ @media (max-width:590px),(max-height:520px) and (orientation:landscape){[data-mode=rhythm] header{width:96%}}
+ /* Przy powiększonym tekście napis łamie się, zamiast wypychać pasek poza okno. */
+ [data-mode=rhythm] header>#help{flex:0 1 auto;min-width:0;white-space:normal}
+}
+#ryApp{--pad:12px;--foot:14px;width:min(880px,100% - 20px);margin:0 auto;line-height:1.35}
+#ryApp *{min-width:0}
+#ryApp button{height:auto;border:0;font:600 15px/1.2 var(--font);color:inherit;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ryApp button:disabled{opacity:.45;cursor:default}
+#ryApp :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#ryApp details{margin:0 0 10px;padding:0;border:0;border-radius:16px}
+#ryApp summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:14px 16px;border-radius:16px;font-weight:650;list-style:none}
+#ryApp summary::-webkit-details-marker{display:none}
+#ryApp summary span{color:var(--muted);font-weight:500;font-size:14px}
+#ryOpts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0 16px 16px}
+#ryApp fieldset{margin:0;padding:0;border:0}
+#ryApp legend{margin-bottom:6px;padding:0;font-weight:600;font-size:14px}
+.rySeg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
+#ryApp .rySeg button{flex:1 1 auto;min-width:44px;min-height:44px;padding:4px 6px;border-radius:12px;background:none}
+#ryApp .rySeg [aria-pressed=true]{background:var(--navy);color:white}
+/* clip, bo overflow:hidden zablokowałoby przyklejanie przycisków. */
+#ryCard{display:grid;gap:8px;padding:10px var(--pad) 0;border-radius:22px;background:var(--card);overflow:clip}
+#ryScore{width:100%}
+#rySay{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 12px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:500}
+#rySay.miss{background:var(--warn-bg);color:var(--warn)}
+#rySay.num{align-items:center;font:800 34px/1 var(--display)}
+/* Przy karcie wyższej niż okno przyciski, odliczanie i komunikat po ćwiczeniu są przyklejone do dołu. */
+#ryAct{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:-8px calc(-1*var(--pad)) 0;padding:8px var(--pad) var(--foot);background:var(--card)}
+#rySay:is(.num,.miss,.end){position:sticky;bottom:var(--act,74px);box-shadow:0 0 0 8px var(--card)}
+body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
+#ryApp #ryAct button{min-height:52px;padding:0 16px;border-radius:26px;background:var(--soft)}
+#ryApp #ryAct #ryGo{flex:1 0 auto;padding:0 6px;background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
+#ryApp #ryAct #ryGo:hover{background:var(--go-hover)}
+.ryPlay :is(#rySet,#ryLevels){display:none}
+@media(max-width:359px){
+ #ryApp #ryLevels button{padding:4px 2px;font-size:14px;letter-spacing:-.02em}
+ #ryApp #ryAct button{padding:0 11px}
+ #ryApp #ryAct #ryGo{padding:0 4px;font-size:14px}
+}
+/* Tablet i komputer w poziomie: karta na szerokość okna, większe napisy i przyciski. */
+@media(min-width:900px) and (min-height:521px) and (orientation:landscape){
+ [data-mode=rhythm] main{padding-bottom:12px}
+ #ryApp{width:min(1360px,100% - 40px);--pad:20px;--foot:16px}
+ #ryCard{padding-top:12px}
+ #ryApp .rySeg button{font-size:17px}
+ #rySay{padding:8px 18px;font-size:19px}
+ #ryAct{gap:12px}
+ #ryApp #ryAct button{min-height:60px;padding:0 28px;border-radius:30px;font-size:17px}
+ #ryApp #ryAct #ryGo{font-size:20px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .ryPlay header{display:none}
+ .ryPlay #ryApp{--foot:8px;padding-top:6px}
+ .ryPlay #ryCard{padding-top:4px}
+ .ryPlay #rySay{min-height:44px;padding:4px 12px}
+ .ryPlay #ryApp #ryAct button{min-height:44px}
+ #rySay.num{font-size:28px}
 }
 
 /* Górny pasek w trybach. Ciasnotę rozpoznaje fitBar(): klasy fit1–fit4. */
@@ -1362,6 +1425,37 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #theory[data-kind=tablet] #planetMenu button{background:var(--navy);font-size:16px}
  #theory[data-kind=tablet] #planetMenu button:hover{background:var(--navy-hover)}
  #theory[data-kind=tablet] #planetMenu #planetPlay{position:absolute;left:50%;transform:translateX(-50%);color:var(--navy);background:var(--go);font-size:14px}
+ #theory:not([data-kind=tablet]) #planetMenu>button{grid-column:span 3}
+ #theory:not([data-kind=tablet]) #planetMenu #planetPlay{grid-column:span 4}
+ #theory:not([data-kind=tablet]) #planetMenu #planetQuiz{grid-column:span 2;border-radius:24px;gap:8px;padding:0 10px}
+ #theory:not([data-kind=tablet]) #planetQuiz small{display:none}
+ #theory:not([data-kind=tablet]) #planetQuiz>span{line-height:1.15}
+ #theory[data-compact] #planetMenu #planetPlay{gap:10px;padding:0 10px}
+ #theory[data-compact] #planetMenu #planetQuiz{gap:5px;padding:0 7px}
+ #theory[data-compact] #planetQuiz svg{width:27px}
+ #theory[data-tight] #planetMenu #planetPlay{gap:9px;padding:0 8px 0 12px;justify-content:flex-start}
+ #theory[data-tight] #planetPlay>span{font-size:20px}
+ #theory[data-tight] #planetPlay>svg{width:15px;height:17px}
+ #theory[data-tight] #planetPlayText{font-size:12.5px;line-height:1.2;text-wrap:balance}
+ #theory[data-kind=tablet][data-tight] #planetPlayText{font-size:11.5px;line-height:1.1}
+ #theory[data-kind=tablet][data-tight] #planetPlay>span{font-size:18px}
+ #theory[data-kind=tablet] #planetMenu #planetQuiz{padding:0 10px;gap:8px;font-size:15px}
+ #theory[data-kind=tablet] #planetQuiz svg{width:27px}
+ #planetQuiz>span{white-space:normal}
+ #theory[data-kind=tablet] #planetQuiz>span{white-space:nowrap}
+ #theory[data-kind=tablet][data-tight] #planetMenu #planetQuiz{font-size:14px;padding:0 6px}
+ #theory[data-kind=tablet][data-tight] #planetQuiz svg{display:none}
+ #theory[data-kind=tablet] #planetMenu #planetQuiz{position:absolute;left:50%;transform:translateX(-50%);justify-content:center;border-radius:20px;background:var(--navy-2)}
+ #theory[data-kind=tablet] #planetQuiz small{display:none}
+ /* Panel obok planety jest w takim oknie wąski, a napis musi się zmieścić w kafelku quizu. */
+ @media(max-width:1100px){
+  #theory[data-kind=wide] #planetMenu #planetQuiz{justify-content:center;gap:5px;padding:0 6px}
+  #theory[data-kind=wide] #planetQuiz svg{width:27px}
+ }
+ @media(max-width:1023px){
+  #theory[data-kind=wide] #planetMenu #planetQuiz{padding:0 4px;text-align:center}
+  #theory[data-kind=wide] #planetQuiz svg{display:none}
+ }
  #theory[data-kind=tablet] #planetMenu #planetPlay:hover{background:var(--go-hover)}
  #planetBar{display:flex;justify-content:space-between;align-items:center;gap:10px}
  #theory #planetExit{height:44px;padding:0 15px;border-radius:22px;font-size:15px}
@@ -1551,7 +1645,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 <div id="planetKeys" role="group" aria-label="Tonacje na planecie"></div>
 <div id="planetInfo"><div role="status"><h2 id="planetName"></h2><p id="planetSigns"></p></div>
  <div id="planetMode" role="group" aria-label="Tryb tonacji"><button id="planetMajor">Dur</button><button id="planetMinor">Moll</button><button id="planetRandom">Losuj</button></div></div>
-<div id="planetMenu"><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="ivTab">Interwały</button><button id="planetQuiz"><span>Quiz tonacji<small>8 pytań</small></span></button></div>
+<div id="planetMenu"><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="planetQuiz"><span>Quiz tonacji<small>8 pytań</small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="ivTab">Interwały</button><button id="rhythmTab">Rytm</button></div>
 </div>
 <div id="mazeApp" hidden>
  <div class="mz-intro">
@@ -1629,6 +1723,15 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
    <div id="ivAct"><button id="ivHear">Posłuchaj</button><button id="ivNext"></button><p id="ivSound" role="status"></p></div>
   </div>
   <div id="ivEnd" hidden><h2 id="ivRes" tabindex="-1"></h2><p id="ivRes2"></p><div><button id="ivAgain">Jeszcze raz</button><button id="ivOther"></button></div></div>
+ </div>
+</div>
+<div id="ryApp" hidden>
+ <details id="rySet"><summary>Ustawienia nauczyciela <span id="ryBrief"></span></summary><div id="ryOpts"></div></details>
+ <div id="ryCard">
+  <div class="rySeg" id="ryLevels" role="group" aria-label="Poziom"></div>
+  <svg id="ryScore" role="img"></svg>
+  <div id="rySay" role="status"></div>
+  <div id="ryAct"><button id="ryGo">Start</button><button id="ryHear">Posłuchaj</button><button id="ryNew">Nowy</button></div>
  </div>
 </div>
 <div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
@@ -1888,6 +1991,14 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
      <p>Nazwa liczy także pierwszą nutę. Od C do E są trzy dźwięki, więc to tercja, a kroki są dwa.</p>
      <p>Na wyższych poziomach podajesz też postać. Decyduje o niej liczba półtonów: tercja mała ma 3, wielka 4. Półton to skok na najbliższy klawisz, także czarny.</p>
      <p>Poziom, klucz, wielkość interwałów, kierunek, półtony i dźwięk zmienisz w „Ustawieniach nauczyciela”.</p>
+    </div>
+   </details>
+   <details data-guide="rhythm">
+    <summary><span class="guideTile" style="background:#b8a4ff" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h6l3.300 14H3.700zM5 12.500h10M10 12.500l4.500-8.500"/></svg></span>Rytm</summary>
+    <div>
+     <p>Klaszcz rytm albo stukaj go na stole lub kolanach. Telefon lub tablet postaw na pulpicie, ekranu nie trzeba dotykać.</p>
+     <p>Zacznij od „Sam rytm”. W „Rytm i puls” jedna ręka stuka rytm, a druga równy puls. W „Bez metronomu” słyszysz tylko takt wstępny i dalej liczysz samodzielnie.</p>
+     <p>„Posłuchaj” gra rytm razem z pulsem. Metrum, klasę, pauzy, rękę i tempo zmienisz w „Ustawieniach nauczyciela”.</p>
     </div>
    </details>
    <details>
@@ -2434,11 +2545,9 @@ const Studio = (()=>{
       :grade>=5?p.includes(1):p.filter(d=>d===2).length>=2)
     return [...all,...preferred,...preferred]
   }
-  function rhythmPlan(meter,grade,bars,mode,style){
-    const {barTicks,beatTicks,beatsPerBar}=METERS[meter]
-    const pulse=Array(beatsPerBar).fill(beatTicks)
-    const ordinary=characterPatterns(meter,grade,style)
-    const ending=getRhRhythmTemplates(meter,grade,true)
+  // Bars with rests, shared with „Rytm”.
+  function restPatterns(meter,grade){
+    const {beatsPerBar}=METERS[meter]
     const rests={
       '2/4':[[4,-4]],
       '3/4':[[8,-4],[4,-4,4],[4,4,-4]],
@@ -2452,6 +2561,14 @@ const Studio = (()=>{
     }
     if(grade>=3&&meter==='4/4')rests.push([4,4,-4,4],[2,2,4,4,-4])
     if(grade>=4&&meter==='6/8')rests.push([2,-2,2,4,2],[4,2,4,-2])
+    return rests
+  }
+  function rhythmPlan(meter,grade,bars,mode,style){
+    const {barTicks,beatTicks,beatsPerBar}=METERS[meter]
+    const pulse=Array(beatsPerBar).fill(beatTicks)
+    const ordinary=characterPatterns(meter,grade,style)
+    const ending=getRhRhythmTemplates(meter,grade,true)
+    const rests=restPatterns(meter,grade)
     const dotted={
       '2/4':[[6,2]],'3/4':[[6,2,4],[4,6,2]],
       '4/4':[[6,2,8],[4,4,6,2],[6,2,4,4]],
@@ -5201,7 +5318,7 @@ const Studio = (()=>{
       style,texture,gapMode,...tempoFor(grade,style)},endRest)
   }
 
-return {ALL_KEYS,KEY_BY_ID,tempoFor,autoMinor,setEnding,grade: GRADE_LEVELS, METERS, textures, textureAllowed, rhythmModes, rhythmAllowed, generateExercise, fingers, getKeyRecognitionHint, getKeySignatureTextPl, getAccBadgeLabel, buildQuizChoices, pitchToMidi, stepToParts, getKeySigMap}
+return {ALL_KEYS,KEY_BY_ID,tempoFor,autoMinor,setEnding,grade: GRADE_LEVELS, METERS, textures, textureAllowed, rhythmModes, rhythmAllowed, getRhRhythmTemplates, restPatterns, generateExercise, fingers, getKeyRecognitionHint, getKeySignatureTextPl, getAccBadgeLabel, buildQuizChoices, pitchToMidi, stepToParts, getKeySigMap}
 })()
 
 </script>
@@ -6909,7 +7026,7 @@ const Duet=(()=>{
  }
  function init(){
    player=new DuetPlayer(report,sharedAudio)
-   sharedAudio.busy=()=>run||Boolean(player.mode)||clock!==null||Boolean(window.Labirynt?.isPlaying?.())
+   sharedAudio.busy=()=>run||Boolean(player.mode)||clock!==null||Boolean(window.Labirynt?.isPlaying?.())||Boolean(window.Rytm?.isPlaying())
    let prefs={}
    try{prefs=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
    if(Array.isArray(prefs.pool)&&prefs.pool.length&&prefs.pool.every(v=>Number.isInteger(v)&&v>=0&&v<30)){
@@ -7068,7 +7185,7 @@ const Duet=(()=>{
      box.onclick=e=>{if(e.detail>0)box.blur()}
    }
     window.addEventListener('keydown',e=>{
-      if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab==='learn'||tab==='notes'||tab==='maze'||tab==='intervals'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
+      if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab!=='moving'&&tab!=='duet'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
      if(e.code==='Escape'){
        if(stand)setStand(false)
        else if(document.body.classList.contains('focus'))$('focusBtn').click()
@@ -7675,7 +7792,7 @@ $('click').onclick=()=>{
 $('reset').onclick=reset
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog'))button.blur()
+ if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#ryApp'))button.blur()
 })
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
@@ -7739,15 +7856,16 @@ function switchTo(t){
  if(tab==='notes')window.PoznajNuty?.leave()
  if(tab==='maze')window.Labirynt?.leave()
  if(tab==='intervals')window.Interwaly?.leave()
+ if(tab==='rhythm')window.Rytm?.leave()
  pause();Duet.leave();document.body.classList.remove('focus');$('focusBtn').setAttribute('aria-pressed','false');tab=t
  document.body.dataset.mode=t
  document.body.classList.toggle('both',t==='duet')
  document.body.classList.toggle('planet',t==='learn')
- $('practice').hidden=t==='learn'||t==='notes'||t==='maze'||t==='intervals';$('theory').hidden=t!=='learn';$('noteApp').hidden=t!=='notes'
+ $('practice').hidden=t!=='moving'&&t!=='duet';$('theory').hidden=t!=='learn';$('noteApp').hidden=t!=='notes'
  $('focusBtn').hidden=t!=='moving'
  $('panelSwitch').hidden=$('newSeq').hidden=t!=='moving'&&t!=='duet'
- $('mazeApp').hidden=t!=='maze';$('ivApp').hidden=t!=='intervals'
- if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':'Interwały'
+ $('mazeApp').hidden=t!=='maze';$('ivApp').hidden=t!=='intervals';$('ryApp').hidden=t!=='rhythm'
+ if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':t==='intervals'?'Interwały':'Rytm'
  placeHelp()
  if(t==='duet'||t==='moving'){
   homeMode=t
@@ -7757,6 +7875,7 @@ function switchTo(t){
  window.scrollTo(0,0)
  if(t==='maze')window.Labirynt?.enter()
  else if(t==='intervals')window.Interwaly?.enter()
+ else if(t==='rhythm')window.Rytm?.enter()
  else if(t==='notes'){window.PoznajNuty?.enter();window.syncChoices?.()}
  else{
   // Coming back from a playing mode, the planet shows what was played.
@@ -7775,11 +7894,12 @@ $('learn').onclick=()=>switchTo('learn')
 $('notesTab').onclick=()=>openMode('notes',$('notesTab'))
 $('mazeTab').onclick=()=>openMode('maze',$('mazeTab'))
 $('ivTab').onclick=()=>openMode('intervals',$('ivTab'))
+$('rhythmTab').onclick=()=>openMode('rhythm',$('rhythmTab'))
 $('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));fitBar();layout()}
 const guideSections=[...$('guideHow').children]
 function openGuide(opener){
  const guide=$('guide'),here=guideSections.find(section=>section.dataset.guide===tab)
- window.Labirynt?.stopPlayback();window.Interwaly?.stop()
+ window.Labirynt?.stopPlayback();window.Interwaly?.stop();window.Rytm?.stop()
  pause();Duet.pause()
  if(sharedAudio.session?.owner==='Note')sharedAudio.cancel()
  guide.onclose=()=>opener.focus({preventScroll:true})
@@ -7796,7 +7916,7 @@ $('help').onclick=$('mazeHelp').onclick=event=>openGuide(event.currentTarget)
 // On narrow screens #help is hidden here, so the focus returns to „Więcej”.
 $('moreHelp').onclick=()=>{Duet.closeMore();openGuide($('more'))}
 $('closeHelp').onclick=()=>$('guide').close()
-function hidePlayback(){window.Labirynt?.stopPlayback?.();pause();Duet.pause();sharedAudio.silence();sharedAudio.suspend()}
+function hidePlayback(){window.Labirynt?.stopPlayback?.();window.Rytm?.stop();pause();Duet.pause();sharedAudio.silence();sharedAudio.suspend()}
 document.onvisibilitychange=()=>{if(document.hidden)hidePlayback();syncScreenLock()}
 window.addEventListener('pageshow',syncScreenLock)
 window.addEventListener('pagehide',hidePlayback)
@@ -8016,9 +8136,10 @@ const HOME_ICONS={
  two:'<path d="M3 4h14v12H3zM7.700 4v7M12.300 4v7"/>',
  note:'<path d="M8 15V4l8-1.500v10"/><ellipse cx="5.800" cy="15" rx="2.400" ry="2"/><ellipse cx="13.800" cy="12.700" rx="2.400" ry="2"/>',
  maze:'<path d="M3 3h14v14H7M3 3v14M7 7h6v6H7V9.500"/>',
+ rhythm:'<path d="M7 3h6l3.300 14H3.700zM5 12.500h10M10 12.500l4.500-8.500"/>',
  interval:'<ellipse cx="5" cy="14.500" rx="2.600" ry="2.100"/><ellipse cx="15" cy="5.500" rx="2.600" ry="2.100"/><path d="M8.500 11.500l3-3"/>'
 }
-const HOME_TILE={move:'#62cbf3',two:'#ffd23f',note:'#ff8fb1',maze:'#5fd9a0',interval:'#ffb27a'}
+const HOME_TILE={move:'#62cbf3',two:'#ffd23f',note:'#ff8fb1',maze:'#5fd9a0',interval:'#ffb27a',rhythm:'#b8a4ff'}
 const HOME_DICE='<rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="6.800" cy="6.800" r="1.600"/><circle cx="13.200" cy="6.800" r="1.600"/><circle cx="10" cy="10" r="1.600"/><circle cx="6.800" cy="13.200" r="1.600"/><circle cx="13.200" cy="13.200" r="1.600"/></g>'
 const HOME_PLANET='<circle r="8" fill="#17153f"/><path d="M-10.500 0A10.500 10.500 0 0 1 0-10.500" stroke="#3dae74"/><path d="M0-10.500A10.500 10.500 0 0 1 10.500 0" stroke="#8a93d6"/><path d="M10.500 0A10.500 10.500 0 0 1 0 10.500" stroke="#2a7be0"/><path d="M0 10.500A10.500 10.500 0 0 1-10.500 0" stroke="#ffb84d"/>'
 // Wycinek skorupy dla miejsca i (z zakładką 0,3 stopnia, żeby nie było szpar).
@@ -8071,7 +8192,7 @@ window.Tonacje=(()=>{
  $('planetMinor').insertAdjacentHTML('afterbegin',icon(moon))
  $('planetPlay').insertAdjacentHTML('afterbegin',start)
  $('planetRandom').insertAdjacentHTML('afterbegin','<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">'+HOME_DICE+'</svg>')
- for(const [id,name] of [['moving','move'],['duet','two'],['notesTab','note'],['mazeTab','maze'],['ivTab','interval']])
+ for(const [id,name] of [['moving','move'],['duet','two'],['notesTab','note'],['mazeTab','maze'],['ivTab','interval'],['rhythmTab','rhythm']])
   $(id).insertAdjacentHTML('afterbegin','<span class="homeIcon" style="background:'+HOME_TILE[name]+'"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOME_ICONS[name]+'</svg></span>')
  $('learnIcon').innerHTML=HOME_PLANET
  $('planetQuiz').insertAdjacentHTML('afterbegin','<svg viewBox="-82 -142 164 156" aria-hidden="true">'+PLANET[6].land+'</svg>')
@@ -8291,7 +8412,7 @@ window.Tonacje=(()=>{
     info={name:cy-112*k,size:48*k,signs:cy-71*k,wide:320*k,text:clamp(17*k,15,20),mode:cy-44*k,span:290*clamp(k,.85,1.1)}
     const th=Math.max(56,78*k),gap=Math.max(8,12*k),w=Math.min(700*k,W-32),h=2*th+gap
     const y=Math.max(cy+320*k,Math.min(cy+456*k,H-h-12))
-    menu={x:cx-w/2,y,w,h,gap,rows:[th,th],play:{top:cy+32*k-y,width:286*k,height:Math.max(64,86*k)}}
+    menu={x:cx-w/2,y,w,h,gap,rows:[th,th],play:{top:cy+Math.max(22*k,55-44*k)-y,width:286*k,height:Math.max(54,76*k)},quizBox:{top:cy+Math.max(22*k,55-44*k)-y+Math.max(54,76*k)+Math.max(6,9*k),width:Math.max(112,166*k),height:Math.max(44,47*k)}}
    }else{
     const w=Math.min(W-48,480)
     bar={x:cx-w/2,y:22,w};cardY=78;cardH=202
@@ -8358,11 +8479,11 @@ window.Tonacje=(()=>{
    put($('planetName'),{fontSize:size})
    put($('planetSigns'),{top:line-name,maxWidth:wide,fontSize:text,lineHeight:text+2})
    put($('planetMode'),{top:mode-name,width:span})
-   const {x,y,w,h,gap,pad=0,rows,play}=g.menu
-   put($('planetMenu'),{left:x,top:y,width:w,height:h,gap,padding:pad,gridTemplateRows:rows.map(v=>v+'px').join(' '),gridTemplateColumns:g.kind==='tablet'?'repeat(3,minmax(0,1fr))':'repeat(2,minmax(0,1fr))'})
-   put($('planetPlay'),play||{top:'',width:'',height:''})
+   const {x,y,w,h,gap,pad=0,rows,play,quizBox}=g.menu
+   put($('planetMenu'),{left:x,top:y,width:w,height:h,gap,padding:pad,gridTemplateRows:rows.map(v=>v+'px').join(' '),gridTemplateColumns:g.kind==='tablet'?'repeat(3,minmax(0,1fr))':'repeat(6,minmax(0,1fr))'})
+   put($('planetPlay'),play||{top:'',width:'',height:''});put($('planetQuiz'),quizBox||{top:'',width:'',height:''})
    // Wąskie kafelki: mniejsze ikony i odstępy.
-   root.toggleAttribute('data-compact',g.kind!=='tablet'&&(w-2*pad-gap)/2<150)
+   root.toggleAttribute('data-compact',g.kind!=='tablet'&&(w-2*pad-gap)/2<150);root.toggleAttribute('data-tight',g.kind==='tablet'?g.k<.85:w-2*pad<345||rows[0]<72)
   }else{
    put(root.querySelector('h1'),{left:'',top:'',fontSize:''})
    put($('planetBar'),{left:g.bar.x,top:g.bar.y,width:g.bar.w})
@@ -8791,8 +8912,33 @@ window.Park=(()=>{
   drawn=next
   art.innerHTML=next===tab?'':hills(W,H,k,trees)
  }
+ // Klocki: najwyższy ma 76 jednostek razem z ziemią. Liczą się od lewej w stałej kolejności szerokości.
+ function blocks(W,H,k){
+  const D=[4,2,2,6,2,4,4,8,2,2,4,3,1,4],C=['#b49af0','#9b7fe6','#7d63cf']
+  let s='<g transform="translate('+W/2+' '+H+') scale('+k+')">'
+  // Rytm klocków powtarza się co 1056 jednostek, a kolory co trzy takie odcinki.
+  for(let i=0,x=-7086;x<W/2/k;i++){
+   const d=D[i%14],h=22+d*6
+   if(x+d*22>-W/2/k)s+='<rect x="'+x+'" y="'+(-6-h)+'" width="'+(d*22-5)+'" height="'+(h+4)+'" rx="9" fill="'+C[i%3]+'"/>'
+   x+=d*22
+  }
+  return s+'<rect x="'+-W/2/k+'" y="-12" width="'+W/k+'" height="14" fill="#4b3a94"/></g>'
+ }
+ // Miejsce liczy się dla najwyższej karty możliwej przy danych ustawieniach. W trakcie gry rysunek się nie zmienia.
+ function updateBlocks(){
+  const {width:W,height:H}=art.getBoundingClientRect(),size=W+','+H
+  if(window.Rytm?.isPlaying()&&art.dataset.size===size)return
+  const free=Math.floor(H-$('ryCard').getBoundingClientRect().bottom-scrollY-(window.Rytm?.spare()??0))
+  const k=Math.min(Math.max(1,W/900),free/82),bare=low.matches||k<.4
+  const next=bare?tab:[tab,W,H,k].join()
+  art.dataset.size=size
+  if(next===drawn)return
+  drawn=next
+  art.innerHTML=bare?'':blocks(W,H,k)
+ }
  function update(){
   if(tab==='intervals')return updateHills()
+  if(tab==='rhythm')return updateBlocks()
   const notes=tab==='notes'
   if(!notes&&tab!=='maze'){art.innerHTML=drawn='';return}
   const {width:W,height:H}=art.getBoundingClientRect(),k=phone.matches||H<900?.85:1.25
@@ -8812,7 +8958,7 @@ window.Park=(()=>{
  const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;update()})}
  const watch=new ResizeObserver(later)
  // Moduły zmieniają wysokość także po otwarciu ustawień, które przesuwa kartę.
- for(const el of [art,card,$('noteApp'),$('mazeApp'),$('ivApp'),document.querySelector('header')])watch.observe(el)
+ for(const el of [art,card,$('noteApp'),$('mazeApp'),$('ivApp'),$('ryApp'),document.querySelector('header')])watch.observe(el)
  window.addEventListener('resize',later)
  return {update}
 })()
@@ -11254,6 +11400,365 @@ window.Interwaly=(()=>{
  return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start()}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
 </script>
+<!-- rytm.js -->
+<script>
+window.Rytm=(()=>{
+ const storeKey='avista.rhythm.v1',rnd=n=>Math.floor(Math.random()*n)
+ // Czasy w szesnastkach: długość miary, liczba miar w takcie i liczba taktów ćwiczenia.
+ const M={'2/4':{beat:4,n:2,bars:8},'3/4':{beat:4,n:3,bars:4},'4/4':{beat:4,n:4,bars:4},'6/8':{beat:6,n:2,bars:4}}
+ const LEVELS=[[1,'Sam rytm'],[2,'Rytm i puls'],[3,'Bez metronomu']]
+ const HELP={1:'Klaszcz rytm albo wystukaj go na stole. Metronom gra puls.',2:'Jedna ręka stuka rytm, druga puls. Metronom pomaga.',3:'Metronom gra tylko takt wstępny. Potem puls trzymasz samodzielnie.'}
+ const OPTS=[
+  ['meter','Metrum',Object.keys(M).map(k=>[k,k])],
+  ['grade','Klasa',[[1,'I'],[2,'II'],[3,'III'],[4,'IV'],[5,'V–VI']]],
+  ['rests','Pauzy',[[0,'Bez'],[1,'Z pauzami']]],
+  ['hand','Rytm gra',[['L','Lewa ręka'],['R','Prawa ręka']]],
+  ['bpm','Tempo pulsu',[[50,'50'],[60,'60'],[72,'72'],[84,'84'],[100,'100']]],
+  ['guide','Wskazuj miejsce w nutach (tylko z metronomem)',[[0,'Nie'],[1,'Tak']]]
+ ]
+ const INK='#17153f'
+ const set={level:1,meter:'4/4',grade:2,rests:0,hand:'R',bpm:60,guide:0}
+ const tooHard=(meter,grade)=>meter==='6/8'&&grade<4
+ try{
+  const saved=JSON.parse(localStorage.getItem(storeKey))||{}
+  for(const [key,,values] of [['level','',LEVELS],...OPTS])if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
+ }catch{}
+ if(tooHard(set.meter,set.grade))set.meter='4/4'
+ function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+
+ // mode: idle, wait (budzenie audio), play albo hear. Każdy przebieg ma własny obiekt run.
+ let piece,mode='idle',played=false,run=null,raf=0
+
+ /* ===== Materiał ===== */
+ const bars=end=>Studio.getRhRhythmTemplates(set.meter,set.grade,end),restBars=()=>Studio.restPatterns(set.meter,set.grade)
+ function make(){
+  const m=M[set.meter],old=piece&&JSON.stringify(piece.bars),key=q=>q?.join()
+  let list
+  // Bez dwóch takich samych taktów obok siebie. Przy dwóch wzorach i w klasie I dopuszczamy jedno powtórzenie, żeby nie szły na zmianę.
+  const pick=(t,b)=>{
+   const a=key(list[b-1]),z=key(list[b-2]),f=t.filter(q=>key(q)!==a||(t.length<3||set.grade===1)&&a!==z),from=f.length?f:t
+   return from[rnd(from.length)]
+  }
+  do{
+   list=[]
+   // Pauzy nigdy nie trafiają do ostatniego taktu.
+   const spots=new Set
+   if(set.rests){
+    const n=m.bars===8?2+rnd(2):1+rnd(2),single=restBars().length===1
+    // Przy jednym wzorze z pauzą trzy sąsiednie miejsca dałyby trzy takie same takty.
+    do{spots.clear();while(spots.size<n)spots.add(rnd(m.bars-1))}while(single&&[...spots].some(b=>spots.has(b+1)&&spots.has(b+2)))
+   }
+   for(let b=0;b<m.bars;b++){
+    const end=b===m.bars-1||m.bars===8&&b===3
+    list.push([...pick(spots.has(b)?restBars():bars(end),b)])
+   }
+  }while(JSON.stringify(list)===old)
+  const ev=[]
+  list.forEach((q,b)=>{let t=0;for(const d of q){ev.push({b,t,d:Math.abs(d),rest:d<0});t+=Math.abs(d)}})
+  piece={bars:list,ev,meter:set.meter}
+  played=false
+ }
+
+ /* ===== Zapis ===== */
+ let xOf=[],geo=null
+ // Miejsca w takcie: początki nut, pauz i miar z odstępem zależnym od czasu do następnego miejsca.
+ function slotsOf(bar,m){
+  const on=new Set
+  let t=0
+  for(let i=0;i<m.n;i++)on.add(i*m.beat)
+  for(const d of bar){on.add(t);t+=Math.abs(d)}
+  const a=[...on].sort((x,y)=>x-y)
+  return a.map((x,i)=>[x,((a[i+1]??t)-x)**.6])
+ }
+ // Najbliższe nuty w wierszu nie mogą stykać się główkami.
+ const roomy=(W,u,per,first,sum,min)=>(W-3-(4.6+(first?1.9:0))*u-1.5*u*per)/sum*min>=1.85*u
+ function fitting(W,m){
+  const z=piece.bars.map(b=>slotsOf(b,m).map(x=>x[1]))
+  return (u,per)=>{
+   for(let r=0;r<z.length;r+=per){
+    const row=z.slice(r,r+per).flat()
+    if(!roomy(W,u,per,!r,row.reduce((a,x)=>a+x,0),Math.min(...row)))return false
+   }
+   return true
+  }
+ }
+ // Tablet i komputer w poziomie. 378 px zajmuje reszta ekranu przed startem; tę samą wielkość nut zachowujemy podczas gry.
+ const spacious=()=>innerWidth>=900&&innerHeight>520&&innerWidth>innerHeight
+ const rowsRoom=()=>innerHeight-378
+ // Największe nuty, przy których całe ćwiczenie mieści się w oknie.
+ function wide(n,fits){
+  if(!spacious())return null
+  const all=[]
+  for(const per of new Set([n,4,2]))for(let u=24;u>=11;u-=.25)if(Math.ceil(n/per)*14.6*u<=rowsRoom()&&fits(u,per)){all.push([u,per]);break}
+  // Mniej wierszy, chyba że w kolejnym nuty byłyby wyraźnie większe.
+  const top=Math.max(...all.map(p=>p[0]))
+  return all.find(p=>p[0]>=.95*top)
+ }
+ function plans(W,n){
+  const big=W>680
+  return innerHeight<520&&big?[[13.75,n],[12,n],[10.5,n],[8.6,n],[8.6,4],[8.6,2]]:big?[[13.75,4],[13.75,2]]:[[9.6,2],[8.6,2],[8.6,1]]
+ }
+ // O ile wyższa mogłaby być karta z innym ćwiczeniem przy tych samych ustawieniach. Tło nie może zależeć od ćwiczenia.
+ function spare(){
+  const W=$('ryScore').clientWidth
+  if(!W||!piece)return 0
+  const m=M[set.meter],n=m.bars,high=([u,per])=>Math.ceil(n/per)*14.6*u
+  const all=[...bars(false),...bars(true),...(set.rests?restBars():[])].map(b=>{const z=slotsOf(b,m).map(x=>x[1]);return [z.reduce((a,x)=>a+x,0),Math.min(...z)]})
+  const least=Math.min(...all.map(x=>x[0])),most=Math.max(...all.map(x=>x[0])),loose=Math.max(...all.map(x=>x[1]))
+  const dense=(u,per)=>all.every(([sum,min])=>roomy(W,u,per,true,sum+(per-1)*most,min))
+  const thin=(u,per)=>roomy(W,u,per,true,per*least,loose)
+  const list=plans(W,n),last=list.findIndex(p=>dense(...p))
+  let top
+  if(spacious()){
+   const a=wide(n,dense),b=wide(n,thin)
+   top=a&&b&&a[1]===n&&b[1]===n?high(b):rowsRoom()
+  }else top=Math.max(...list.slice(0,last<0?list.length:last+1).map(high))
+  return Math.max(0,top-geo.rows*geo.H)
+ }
+ function draw(){
+  const score=$('ryScore'),W=score.clientWidth
+  if(!W||!piece)return
+  const m=M[piece.meter],bt=m.beat*m.n,n=piece.bars.length,fits=fitting(W,m),list=plans(W,n)
+  const [u,per]=wide(n,fits)||list.find(p=>fits(...p))||list.at(-1),rows=Math.ceil(n/per)
+  const y1=5.2*u,y2=11*u,H=14.6*u,left=4.6*u,mw=1.9*u
+  const rhTop=set.hand==='R',yR=rhTop?y1:y2,yP=rhTop?y2:y1
+  let s=''
+  geo={rows,H,cols:[]};xOf=[]
+  for(let r=0;r<rows;r++){
+   const Y=r*H,first=r*per,row=piece.bars.slice(first,first+per),slots=row.map(b=>slotsOf(b,m))
+   const x0=left+(r?0:mw),pad=1.5*u,tot=slots.flat().reduce((q,z)=>q+z[1],0),k=(W-3-x0-pad*row.length)/tot
+   s+=`<path d="M${left} ${Y+y1}H${W-2}M${left} ${Y+y2}H${W-2}" stroke="${INK}" stroke-width="1.2"/><path d="M${left} ${Y+y1-u}V${Y+y2+u}" stroke="${INK}" stroke-width="1.4"/>`
+   for(const [y,t,c] of [[yR,'Rytm','#ff9b7a'],[yP,'Puls','#7fd3f7']])s+=`<rect x="0" y="${Y+y-1.25*u}" width="${left-6}" height="${2.5*u}" rx="${.8*u}" fill="${c}"/><text x="${(left-6)/2}" y="${Y+y+.45*u}" text-anchor="middle" fill="${INK}" style="font:700 ${1.32*u}px var(--font)">${t}</text>`
+   if(!r)for(const y of [y1,y2])piece.meter.split('/').forEach((d,i)=>s+=`<text x="${left+1.25*u}" y="${Y+y+(i?1.85:-.25)*u}" text-anchor="middle" fill="${INK}" style="font:bold ${2.35*u}px Georgia,serif">${d}</text>`)
+   let x=x0
+   slots.forEach((slot,i)=>{
+    const b=first+i,X={}
+    x+=pad*.75
+    for(const [t,w] of slot){X[t]=x;x+=w*k}
+    x+=pad*.25;X[bt]=x
+    xOf[b]=r
+    for(let j=0;j<m.n;j++)geo.cols.push([X[j*m.beat]-.95*u,j<m.n-1?X[(j+1)*m.beat]-.95*u:x,Y])
+    s+=b===n-1?`<path d="M${x-3.5} ${Y+y1-u}V${Y+y2+u}" stroke="${INK}" stroke-width="1.2"/><path d="M${x} ${Y+y1-u}V${Y+y2+u}" stroke="${INK}" stroke-width="3"/>`:`<path d="M${x} ${Y+y1-u}V${Y+y2+u}" stroke="${INK}" stroke-width="1.2"/>`
+    s+=voice(piece.ev.filter(e=>e.b===b),X,Y+yR,u,m.beat)
+    s+=voice([...Array(m.n).keys()].map(j=>({t:j*m.beat,d:m.beat})),X,Y+yP,u,m.beat)
+   })
+  }
+  score.setAttribute('height',rows*H);score.setAttribute('viewBox',`0 0 ${W} ${rows*H}`)
+  score.innerHTML=`<rect id="ryHere" rx="8" fill="#efeefb" height="${H-6}" width="0"/>`+s
+  score.setAttribute('aria-label',`Rytm w metrum ${piece.meter}, ${n} ${n>4?'taktów':'takty'}`)
+ }
+ // Jeden głos w takcie. y to linia, u to skala, a X zamienia czas na położenie.
+ function voice(ev,X,y,u,beat){
+  let s=''
+  const top=y-3.5*u,sx=x=>x+.6*u,st=`stroke="${INK}" stroke-width="${Math.max(1.1,.12*u)}"`
+  const dot=(x,yy)=>`<circle cx="${x+1.25*u}" cy="${yy}" r="${.2*u}" fill="${INK}"/>`
+  const groups=[]
+  let g=null
+  for(const e of ev){
+   const x=X[e.t]
+   if(e.rest){
+    s+=`<g transform="translate(${x} ${y}) scale(${u})" fill="${INK}">`+(e.d===2?`<circle cx="-.28" cy="-.62" r=".25"/><path d="M-.42-.5 Q.12-.22 .5-.86 L.06 1.02" fill="none" stroke="${INK}" stroke-width=".17" stroke-linejoin="round"/>`:e.d>=8?'<rect x="-.62" y="-.5" width="1.24" height=".5"/>':'<path d="M-.35-1.54 L.46-.61 Q-.09-.15 .05.1 L.52.79 C-.14.52-.59.8-.06 1.53 C-.85.97-.74.21 .22.52 L-.51-.3 Q.13-.8-.14-1.13 L-.44-1.47Z"/>')+'</g>'
+    if(e.d===6)s+=dot(x,y-.5*u)
+    g=null
+    continue
+   }
+   s+=e.d>=8?`<ellipse cx="${x}" cy="${y}" rx="${.6*u}" ry="${.4*u}" fill="#fff" stroke="${INK}" stroke-width="${.2*u}" transform="rotate(-20 ${x} ${y})"/>`:`<ellipse cx="${x}" cy="${y}" rx="${.66*u}" ry="${.46*u}" fill="${INK}" transform="rotate(-20 ${x} ${y})"/>`
+   if([3,6,12].includes(e.d))s+=dot(x,y-.5*u)
+   s+=`<path d="M${sx(x)} ${y-.15*u}V${top}" ${st}/>`
+   const k=Math.floor(e.t/beat)
+   if(e.d<4){if(g&&g.k===k)g.a.push(e);else groups.push(g={k,a:[e]})}else g=null
+  }
+  for(const {a} of groups){
+   if(a.length===1){
+    const x=sx(X[a[0].t])
+    for(let i=0;i<(a[0].d<2?2:1);i++)s+=`<path transform="translate(${x} ${top+i*.85*u}) scale(${u})" d="M-.05 0H.05C.13 .6 1.33 1.1 .72 2.45L.62 2.41Q.98 1.19-.05 .76Z" fill="${INK}"/>`
+    continue
+   }
+   const x=i=>sx(X[a[i].t]),bar=(p,q,l)=>s+=`<rect x="${p-.6}" y="${top+l*.75*u}" width="${q-p+1.2}" height="${.46*u}" fill="${INK}"/>`
+   bar(x(0),x(a.length-1),0)
+   for(let i=0;i<a.length;i++)if(a[i].d===1){
+    if(a[i+1]?.d===1)bar(x(i),x(i+1),1)
+    else if(a[i-1]?.d!==1){if(i)bar(x(i)-.95*u,x(i),1);else bar(x(i),x(i)+.95*u,1)}
+   }
+  }
+  return s
+ }
+
+ /* ===== Dźwięk ===== */
+ // Źródła są solo, więc sesje fortepianu ich nie liczą. Zatrzymujemy tylko własne.
+ let live=[]
+ function blip(ctx,t,f,v=.5,len=.05){
+  const o=ctx.createOscillator(),g=ctx.createGain()
+  o.type='triangle';o.frequency.value=f
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+len)
+  o.connect(g).connect(ctx.destination)
+  o.solo=true
+  sharedAudio.track(o,t,g,v,len)
+  live.push(o)
+  o.start(t);o.stop(t+len+.02)
+ }
+ const click=(ctx,t,strong)=>blip(ctx,t,strong?1760:1175,.55)
+ function hush(){
+  const ctx=sharedAudio.ctx,now=ctx?.currentTime
+  for(const o of live){
+   if(!sharedAudio.activeNodes.has(o))continue
+   if(o.when<now&&ctx.state==='running'){
+    // Brzmiące kliknięcie gaśnie w 15 ms, żeby nie trzasnęło.
+    const g=o.output.gain
+    if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now)
+    else{const v=g.value;g.cancelScheduledValues(now);g.setValueAtTime(v,now)}
+    g.linearRampToValueAtTime(0,now+.015)
+    try{o.stop(now+.018)}catch{}
+   }else{
+    // Źródło zatrzymane przed początkiem może w WebKit nie zgłosić końca.
+    try{o.stop()}catch{}
+    sharedAudio.release(o)
+   }
+  }
+  live=[]
+ }
+
+ /* ===== Przebieg ===== */
+ function say(text,kind=''){$('rySay').className=kind;$('rySay').innerHTML=text}
+ // Przyciski, ustawienia i blokada ekranu według mode.
+ function reflect(){
+  const on=mode!=='idle'
+  document.body.classList.toggle('ryPlay',on)
+  $('ryGo').textContent=on?'Zatrzymaj':played?'Jeszcze raz':'Start'
+  $('ryHear').disabled=$('ryNew').disabled=on
+  syncScreenLock()
+ }
+ function halt(text=HELP[set.level],kind=''){
+  const from=run?.from,focused=document.activeElement===$('ryGo')
+  cancelAnimationFrame(raf);hush();mode='idle';run=null
+  reflect();mark();say(text,kind)
+  sharedAudio.idle()
+  if(focused)from?.focus({preventScroll:true})
+ }
+ function stop(){if(mode!=='idle')halt()}
+ // Podświetlenie bieżącej miary.
+ function mark(i=-1){
+  const here=$('ryHere'),c=set.guide&&(set.level<3||mode==='hear')?geo?.cols[i]:null
+  if(!here)return
+  here.setAttribute('width',c?c[1]-c[0]:0)
+  if(c){here.setAttribute('x',c[0]);here.setAttribute('y',c[2]+3)}
+ }
+ // Wiersz r ma być cały widoczny nad przyklejonym rzędem przycisków. Gdy dalsze wiersze się nie mieszczą, staje u góry okna, żeby było widać następny.
+ function reveal(r){
+  const box=$('ryScore').getBoundingClientRect(),room=innerHeight-$('ryAct').offsetHeight,top=box.top+r*geo.H
+  if(top>=0&&box.bottom<=room)return
+  window.scrollBy({top:box.height<=room?box.top:top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ async function begin(kind,from){
+  const token=run={from,beat:-1,row:0}
+  mode='wait';reflect();mark();say('')
+  $('ryGo').focus({preventScroll:true})
+  measure();reveal(0)
+  let ctx
+  try{
+   ctx=sharedAudio.unlock()
+   await sharedAudio.resuming
+   // Krótka chwila na rozruch wyjścia audio.
+   await new Promise(r=>setTimeout(r,60))
+  }catch{}
+  if(run!==token)return
+  const silent='Przeglądarka nie włączyła dźwięku. Naciśnij „Start” jeszcze raz.'
+  if(ctx?.state!=='running')return halt(silent,'miss')
+  const m=M[piece.meter],bt=m.beat*m.n,beat=60/set.bpm,tick16=beat/m.beat,inN=m.n*(m.n===2?2:1)
+  const t0=ctx.currentTime+.25+inN*beat,total=piece.bars.length*bt*tick16
+  mode=kind
+  try{
+   for(let i=0;i<inN;i++)click(ctx,t0-(inN-i)*beat,i%m.n===0)
+   if(kind==='hear'||set.level<3)for(let i=0;i<piece.bars.length*m.n;i++)click(ctx,t0+i*beat,i%m.n===0)
+   if(kind==='hear')for(const e of piece.ev)if(!e.rest)blip(ctx,t0+(e.b*bt+e.t)*tick16,523,.8,.16)
+  }catch{return halt(silent,'miss')}
+  Object.assign(run,{ctx,m,beatTime:beat,t0,inN,total})
+  tick()
+ }
+ function tick(){
+  if(!run?.ctx)return
+  const {ctx,m,beatTime,t0,inN,total}=run,t=ctx.currentTime-t0-Math.max(0,ctx.outputLatency||0)
+  if(ctx.state!=='running')return halt('Dźwięk został przerwany. Zacznij jeszcze raz.','miss')
+  if(t>total+(mode==='hear'?0:.45*beatTime)){
+   if(mode==='hear')return halt()
+   played=true
+   return halt('Koniec. Powtórz ten rytm albo wybierz nowy.','end')
+  }
+  raf=requestAnimationFrame(tick)
+  if(t<0){
+   const i=Math.floor((t+inN*beatTime)/beatTime),count=i<0?'':String(i%m.n+1)
+   // Cyfry są tylko dla oczu, czytnik ekranu ich nie ogłasza.
+   if(count&&run.count!==count){run.count=count;say('<span aria-hidden="true">'+count+'</span>','num')}
+   return
+  }
+  const i=Math.floor(t/beatTime)
+  if(run.beat===i)return
+  run.beat=i;mark(i)
+  if(i===0)say(mode==='hear'?'Słuchaj i śledź nuty.':'Graj!')
+  const r=xOf[Math.floor(i/m.n)]
+  if(r!==undefined&&r!==run.row){run.row=r;reveal(r)}
+ }
+
+ /* ===== Sterowanie ===== */
+ const button=(key,v,t)=>`<button data-o="${key}" data-v="${v}">${t}</button>`
+ const choose=(root,key,v)=>root.querySelector(`[data-o="${key}"][data-v="${v}"]`)
+ function controls(){
+  if(!$('ryLevels').firstChild){
+   $('ryLevels').innerHTML=LEVELS.map(([v,t])=>button('level',v,t)).join('')
+   $('ryOpts').innerHTML=OPTS.map(([key,title,values])=>`<fieldset><legend>${title}</legend><div class="rySeg">${values.map(([v,t])=>button(key,v,t)).join('')}</div></fieldset>`).join('')
+  }
+  for(const b of $('ryApp').querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',String(String(set[b.dataset.o])===b.dataset.v))
+  const meter=choose($('ryOpts'),'meter','6/8'),bpm=choose($('ryOpts'),'bpm',60)
+  meter.disabled=tooHard('6/8',set.grade)
+  meter.closest('fieldset').firstChild.textContent='Metrum'+(meter.disabled?' (6/8 od klasy IV)':'')
+  bpm.closest('fieldset').firstChild.textContent='Tempo pulsu'+(set.meter==='6/8'?' (ćwierćnuta z kropką, licz na dwa)':'')
+  $('ryBrief').textContent=`${set.meter}, kl. ${OPTS[1][2].find(x=>x[0]===set.grade)[1]}, ${set.bpm}`
+ }
+ function fresh(){draw();reflect();say(HELP[set.level]);Park.update()}
+ $('ryLevels').onclick=$('ryOpts').onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||mode!=='idle')return
+  const key=b.dataset.o,v=(key==='level'?LEVELS:OPTS.find(x=>x[0]===key)[2]).find(x=>String(x[0])===b.dataset.v)[0]
+  // Safari nie ustawia fokusu po kliknięciu.
+  b.focus({preventScroll:true})
+  if(v===set[key])return
+  set[key]=v
+  if(tooHard(set.meter,set.grade))set.meter='4/4'
+  save();controls()
+  if(['meter','grade','rests'].includes(key))make()
+  played=false;fresh()
+ }
+ $('ryGo').onclick=()=>{
+  if(mode==='idle')return begin('play',$('ryGo'))
+  $('ryGo').focus({preventScroll:true})
+  halt()
+ }
+ $('ryHear').onclick=()=>{if(mode==='idle')begin('hear',$('ryHear'))}
+ $('ryNew').onclick=()=>{if(mode==='idle'){make();fresh()}}
+
+ // Inna szerokość lub wysokość okna: te same nuty w nowym układzie, także w trakcie gry.
+ let seen='',queued=0
+ function measure(){$('ryApp').style.setProperty('--act',$('ryAct').offsetHeight+'px')}
+ function resize(){
+  const W=$('ryScore').clientWidth,next=[W,innerWidth,innerHeight].join()
+  if(!W)return
+  measure()
+  if(next===seen)return
+  seen=next;draw()
+  if(mode==='idle')return
+  mark(run.beat)
+  run.row=xOf[Math.floor(Math.max(0,run.beat)/M[piece.meter].n)]??run.row
+  reveal(run.row)
+ }
+ const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;resize()})}
+ new ResizeObserver(later).observe($('ryCard'))
+ window.addEventListener('resize',later)
+ return {
+  enter(){if(!piece){controls();make()}fresh();measure()},
+  leave:stop,stop,spare,isPlaying:()=>mode!=='idle'
+ }
+})()
+</script>
 <script>
 if(location.protocol==='file:')document.querySelector('link[rel="manifest"]')?.remove();
 else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
@@ -11307,7 +11812,7 @@ const Back=(()=>{
  const watch=new MutationObserver(later)
  for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],
   ...['exportBox','guide','drawer','moreBox'].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
- for(const id of ['practice','noteApp','mazeApp','ivApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
+ for(const id of ['practice','noteApp','mazeApp','ivApp','ryApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
  later()
 })()
 </script>

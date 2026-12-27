@@ -39,7 +39,7 @@ Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licenc
 
 ## Jak ćwiczyć
 
-Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**, **Interwały**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
+Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**, **Interwały**, **Rytm**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
 
 W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie. Pod nutami stoi pociąg w krajobrazie tonacji; ruszy w rytm pulsu, gdy w **Ustawieniach** włączysz **Ruchomy krajobraz** (domyślnie wyłączony).
 
@@ -64,3 +64,5 @@ W trybie **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 
 Wybierz **Pełny ekran**, żeby powiększyć planszę. Wrócisz do zwykłego widoku przyciskiem **✕** lub klawiszem **Escape**. Przyciskiem **Odsłuch** możesz zwinąć lub rozwinąć sterowanie krokami i odsłuchem bez przerywania odtwarzania. Na ekranach węższych niż 900 px panel jest domyślnie zwinięty w trybie **Pełna linia** i rozwija się po przełączeniu na **Krok po kroku**.
 
 W trybie **Interwały** wybierz jedno z trzech ćwiczeń. W **Rozpoznaj** nazywasz odległość między dwiema nutami na pięciolinii, w **Dograj** grasz drugą nutę na klawiaturze, a w **Z polecenia** szukasz jej według nazwy interwału albo liczby kroków. Runda ma 8 zadań, bez punktów i zegara. Po dobrej odpowiedzi zobaczysz wszystkie nuty po drodze, a **Posłuchaj** zagra obie nuty zadania. W **Ustawieniach nauczyciela** wybierzesz jeden z czterech poziomów: **Same liczby** (tercja, kwarta), **Białe klawisze** (także postać: czysta, mała, wielka i tryton), **Ze znakami** (krzyżyki, bemole i czarne klawisze) oraz **Wszystkie postacie** (także zwiększone i zmniejszone). Od drugiego poziomu w **Rozpoznaj** podajesz najpierw liczbę, potem postać, a klawiatura pokazuje półtony jako skoki po kolejnych klawiszach. Zmienisz tam też klucz, największy interwał, kierunek, półtony i dźwięk.
+
+W trybie **Rytm** klaszczesz rytm albo stukasz go na stole lub kolanach. Razem z rytmem widać zapisany puls. Aplikacja nie słucha i nie ocenia gry, a ekranu nie trzeba dotykać. Na poziomie **Sam rytm** metronom gra puls, w **Rytm i puls** jedna ręka stuka rytm, a druga puls, a w **Bez metronomu** słychać tylko takt wstępny. **Posłuchaj** gra rytm razem z pulsem, a **Nowy** losuje kolejne ćwiczenie. W **Ustawieniach nauczyciela** wybierzesz metrum, klasę, pauzy, rękę, tempo i wskazywanie miejsca w nutach.
