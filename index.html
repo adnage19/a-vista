@@ -1499,6 +1499,9 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  #nkSay{gap:8px}
  #noteApp #nkMascot{width:52px}
  #noteApp #nkMsg{font-size:16px}
+ #nkEnd>div{padding:14px 18px}
+ #noteApp #nkEndMascot{width:76px}
+ #nkApp #nkEnd button{height:50px;margin-top:8px}
 }
 @media(min-width:600px) and (min-height:521px){
  #nkCard{width:min(760px,var(--nk));padding:12px 24px;margin:8px auto 22px}
@@ -11016,8 +11019,9 @@ window.Klawisze=(()=>{
   const grand=set.clef==='grand',one=set.level===1,signs=set.acc!=='none',h=grand?4:0
   // Ze znakami nuty stoją szerzej, żeby znak nie dotykał poprzedniej główki.
   const xs=one?[7]:signs?[5.9,9.4,12.9,16.4]:[5,7.9,10.8,13.7],W=one?11:signs?18:15
-  let top=grand?-8.2:-4.3,H=grand?15.8:8.6
-  if(set.range==='ledger'){H=9.5;if(set.clef==='treble')top=-5.2}
+  // Zapas na bemol przy najwyższej i krzyżyk przy najniższej nucie zakresu.
+  let top=grand?-8.2:-4.6,H=grand?15.8:8.9
+  if(set.range==='ledger'){H=9.9;if(set.clef==='treble')top=-5.6}
   let s=''
   if(!one&&task.i<4)s+='<rect x="'+(xs[task.i]-(signs?2.35:1.3))+'" y="'+(top+.1)+'" width="'+(signs?3.55:2.6)+'" height="'+(H-.2)+'" rx=".8" fill="#fff0b8"/>'
   if(grand)s+='<path fill="#163c34" transform="scale(1 .923)" d="M-.24 -6.5 C-1.6 -5.6 -1.35 -2.35 -.8 -1.1 Q-.48 -.38 -1.55 0 Q-.48 .38 -.8 1.1 C-1.35 2.35 -1.6 5.6 -.24 6.5 C-1.15 5.35 -.96 2.55 -.53 1 Q-.25 .3 -1.2 0 Q-.25 -.3 -.53 -1 C-.96 -2.55 -1.15 -5.35 -.24 -6.5Z"/><path d="M0 -6V6" stroke="#163c34" stroke-width=".11"/>'
