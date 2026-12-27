@@ -1242,7 +1242,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 /* Przy karcie wyższej niż okno przyciski, odliczanie i komunikat po ćwiczeniu są przyklejone do dołu. */
 #ryAct{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:-8px calc(-1*var(--pad)) 0;padding:8px var(--pad) var(--foot);background:var(--card)}
 #rySay:is(.num,.miss,.end){position:sticky;bottom:var(--act,74px);box-shadow:0 0 0 8px var(--card)}
-#ryApp details[open]~#ryCard #ryAct{position:static}
+body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 #ryApp #ryAct button{min-height:52px;padding:0 16px;border-radius:26px;background:var(--soft)}
 #ryApp #ryAct #ryGo{flex:1 0 auto;padding:0 6px;background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
 #ryApp #ryAct #ryGo:hover{background:var(--go-hover)}
@@ -1437,6 +1437,8 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #theory[data-tight] #planetPlay>span{font-size:20px}
  #theory[data-tight] #planetPlay>svg{width:15px;height:17px}
  #theory[data-tight] #planetPlayText{font-size:12.5px;line-height:1.2;text-wrap:balance}
+ #theory[data-kind=tablet][data-tight] #planetPlayText{font-size:11.5px;line-height:1.1}
+ #theory[data-kind=tablet][data-tight] #planetPlay>span{font-size:18px}
  #theory[data-kind=tablet] #planetMenu #planetQuiz{padding:0 10px;gap:8px;font-size:15px}
  #theory[data-kind=tablet] #planetQuiz svg{width:27px}
  #planetQuiz>span{white-space:normal}
@@ -11441,7 +11443,11 @@ window.Rytm=(()=>{
    list=[]
    // Pauzy nigdy nie trafiają do ostatniego taktu.
    const spots=new Set
-   if(set.rests){const n=m.bars===8?2+rnd(2):1+rnd(2);while(spots.size<n)spots.add(rnd(m.bars-1))}
+   if(set.rests){
+    const n=m.bars===8?2+rnd(2):1+rnd(2),single=restBars().length===1
+    // Przy jednym wzorze z pauzą trzy sąsiednie miejsca dałyby trzy takie same takty.
+    do{spots.clear();while(spots.size<n)spots.add(rnd(m.bars-1))}while(single&&[...spots].some(b=>spots.has(b+1)&&spots.has(b+2)))
+   }
    for(let b=0;b<m.bars;b++){
     const end=b===m.bars-1||m.bars===8&&b===3
     list.push([...pick(spots.has(b)?restBars():bars(end),b)])
