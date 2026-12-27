@@ -3874,18 +3874,19 @@ const Studio = (()=>{
       if(outer!==1||inner===5||span>2){
         if(span<3)return Infinity
         const slurred=a.legato&&!a.phraseEnd&&!a.staccato
-        const shiftBase=a.phraseEnd?6:slurred?(outer===1?26:75):(b.tick===0?19:27)
+        const shiftBase=a.phraseEnd?6:slurred?(outer===1?40:75):(b.tick===0?19:27)
         return shiftBase+3*(outer-1)+(inner===5?3:0)
       }
       return (inner===3?3.5:inner===4?4.3:6)+(span-1)*6+
-        (isBlackKey(thumb.step,thumb.acc)?7:0)+(grade<=2?5:0)
+        (isBlackKey(thumb.step,thumb.acc)?7:0)+(grade<=2?9:0)
     }
     const gap=outer-inner
     const stretch=span-gap
     let cost=stretch===0?0:stretch<0?-stretch*2.7:
       inner===1?stretch*1.05:stretch*(inner===2?2.3:3.3)
     // A wide interval is easier with the thumb than between adjacent fingers.
-    const limit=inner===1?[0,8,10,11,12][gap]:[0,3,5,7][gap]
+    // Up to grade III a slim hand opens less between 3–4 and 3–5.
+    const limit=inner===1?[0,8,10,11,12][gap]:grade<=3&&inner===3?[0,2,4][gap]:[0,3,5,7][gap]
     if(semitones>limit)cost+=7*(semitones-limit)
     if(inner===4&&semitones>2)cost+=3
     if(inner>=2&&gap===1&&semitones>3)cost+=(grade<=3?34:12)*(semitones-3)
@@ -3972,11 +3973,13 @@ const Studio = (()=>{
             if(!Number.isFinite(prior.cost))continue
             const a=phrase[i-1]
             let step=moveCost(a,e,prior.fs,fs,dir,grade)
-            // A new broken chord in the right hand may start with the finger
-            // that ended the bar before: the hand lands in a new position.
-            if(step===Infinity&&!left&&!e.tick&&!a.legato&&expected.has(e)&&
-               a.notes.length===1&&prior.fs[0]===fs[0]&&a.notes[0].midi!==e.notes[0].midi)
-              step=Math.abs(e.notes[0].step-a.notes[0].step)<=1?14:10
+            // A new broken chord may start in a new position: with the finger
+            // that ended the bar before, or with another one on the same key.
+            if(step===Infinity&&!e.tick&&!a.legato&&expected.has(e)&&a.notes.length===1){
+              const same=a.notes[0].midi===e.notes[0].midi
+              if(same!==(prior.fs[0]===fs[0]))
+                step=same?8:Math.abs(e.notes[0].step-a.notes[0].step)<=1?14:10
+            }
             let total=prior.cost+step+own
             if(waltzBass.has(a)&&prior.fs[0]<=fs[0])total+=90
             if(!Number.isFinite(total))continue
@@ -4050,6 +4053,16 @@ const Studio = (()=>{
       }
     }
     if(reference.size)phrases.forEach((phrase,i)=>plan(phrase,paths[i]))
+    // A waltz bass and its two upper thirds stay in one hand position.
+    if(left)bars.forEach((bar,i)=>{
+      const [bass,u,v]=bar.events
+      if(!bar.waltz||bar.events.length!==3||!waltzBass.has(bass)||bass.fingering[0]!==5||
+         bars[i+1]?.events[0]?.notes.length>1||v.notes.length!==2||
+         !u.notes.every((n,k)=>n.step-bass.notes[0].step===2+2*k&&n.midi===v.notes[k].midi))return
+      const upper=triadShape(bass.notes[0].step,u.notes[0].step,u.notes[1].step,true,triad).slice(1)
+      u.fingering=upper.slice()
+      v.fingering=upper.slice()
+    })
     for(const phrase of phrases){
       for(let i=0;i<phrase.length;i++){
         const e=phrase[i],prev=phrase[i-1]
@@ -6612,9 +6625,9 @@ const Duet=(()=>{
   }
   // Exercise number: AV<format>G<generator>-, then 16 base-32 digits: parameters (6),
   // seed (7), fingerprint of the visible score (2), typing check (1).
-  // Raise codeGenerator whenever the same seed starts to give different notes.
+  // Raise codeGenerator whenever the same seed starts to give different notes or fingers.
   // Raise codeFormat whenever codeFields or the layout of the digits changes.
-  const codeFormat=1,codeGenerator=4,codePrefix='AV'+codeFormat+'G'+codeGenerator
+  const codeFormat=1,codeGenerator=5,codePrefix='AV'+codeFormat+'G'+codeGenerator
   const codeDigits='0123456789ABCDEFGHJKMNPQRSTVWXYZ',restValues=[false,'one','two']
   const codeFields=[
    ['keyId',Array.from({length:30},(_,v)=>scale(v).name)],['grade',[1,2,3,4,5,6]],
