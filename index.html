@@ -672,29 +672,44 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media screen and (min-width:701px) and (max-width:800px) and (orientation:portrait){
  #noteApp .nt-answers[data-count="7"] .nt-answer{flex:0 1 calc((100% - 27px)/4);min-width:54px;max-width:104px}
 }
+/* Telefon pionowo: mniejsza nutka i odstępy oddają miejsce na przełącznik ćwiczeń, żeby „Następna nuta” była widoczna. */
+@media screen and (max-width:560px) and (max-height:840px) and (orientation:portrait){
+ body:not(.nk) #nkModes{margin-bottom:6px}
+ #noteApp .nt-panel summary{min-height:44px;padding:4px 14px}
+ #noteApp .nt-panel-kicker{display:none}
+ #noteApp .nt-hero{gap:10px}
+ #noteApp .nt-mascot-wrap{flex-basis:62px;width:62px;max-width:62px}
+ #noteApp .nt-feedback{max-width:none;min-height:0;line-height:1.3}
+ #noteApp .nt-progress-head{min-height:18px}
+ /* Miejsce na najdłuższą podpowiedź, żeby po pomyłce nuty i odpowiedzi się nie przesuwały. */
+ @media (max-width:359px){#noteApp .nt-hero{min-height:68px}}
+ #noteApp .nt-card:has(#ntStaff[data-clef="grand"]) .nt-hero{min-height:85px}
+ #noteApp #ntStaff[data-clef="grand"]{width:92%}
+}
 @media screen and (max-width:560px) and (max-height:700px) and (orientation:portrait){
  #noteApp{margin:2px 0 8px}
- #noteApp .nt-workspace{gap:8px}
- #noteApp .nt-panel summary{min-height:44px;padding:4px 14px}
- #noteApp .nt-card{padding:10px 11px}
- #noteApp .nt-hero{gap:4px;margin-bottom:4px}
- #noteApp .nt-mascot-wrap{flex-basis:98px;width:98px;max-width:98px}
+ #noteApp .nt-workspace{gap:6px}
+ #noteApp .nt-card{padding:8px 11px 10px}
+ #noteApp .nt-hero{margin-bottom:2px}
  #noteApp .nt-progress-head{margin-bottom:3px}
- #noteApp .nt-progress{margin-bottom:9px}
+ #noteApp .nt-progress{margin-bottom:6px}
  #noteApp .nt-prompt{margin-bottom:3px}
- #noteApp .nt-staff-wrap{margin-bottom:7px}
- #noteApp .nt-answers{margin-bottom:7px}
- #noteApp .nt-actions{gap:4px}
+ #noteApp .nt-staff-wrap{margin-bottom:5px}
+ #noteApp .nt-answers{margin-bottom:5px}
+ #noteApp .nt-actions{gap:2px}
 }
 @media screen and (max-width:340px) and (max-height:600px) and (orientation:portrait){
+ body:not(.nk) #nkModes{margin-bottom:4px}
  #noteApp{margin-bottom:0}
  #noteApp .nt-workspace{gap:3px}
  #noteApp .nt-card{padding:4px 10px}
- #noteApp .nt-hero{gap:3px;margin-bottom:0}
- #noteApp .nt-progress-head{margin-bottom:0}
- #noteApp .nt-progress{margin-bottom:4px}
+ #noteApp .nt-hero{gap:8px;margin-bottom:0}
+ #noteApp .nt-progress-head{min-height:0;margin-bottom:0}
+ #noteApp .nt-progress{margin-bottom:3px}
  #noteApp .nt-prompt{margin-bottom:0}
- #noteApp .nt-staff-wrap{margin-bottom:3px}
+ #noteApp .nt-staff-wrap{margin-bottom:3px;padding-block:0}
+ #noteApp #ntStaff{max-width:91%}
+ #noteApp #ntStaff[data-clef="grand"]{width:90%}
  #noteApp .nt-answers{margin-bottom:3px}
  #noteApp .nt-actions{gap:2px}
 }
@@ -1514,6 +1529,17 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  body.nk #nkModes{width:min(340px,86%);margin-right:0}
  #nkOpts{width:min(440px,86%);margin-left:0}
  #nkEnd{grid-row:2/4}
+}
+/* Niskie okno komputera i tabletu: nuty obok komunikatu, karta szerokości klawiatury. */
+@media screen and (min-width:600px) and (min-height:521px) and (max-height:700px) and (orientation:landscape){
+ #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:24px;width:min(980px,var(--nk))}
+ #nkSay{height:auto}
+ #nkStaff{grid-area:1/2/3/3;height:100%}
+ @media (max-width:759px){
+  #nkCard{padding-inline:14px;column-gap:14px}
+  #noteApp #nkMascot{width:50px}
+  #noteApp #nkMsg{font-size:15px}
+ }
 }
 /* Niski ekran poziomy: przełączniki w jednym rzędzie, nuty obok komunikatu. */
 @media screen and (max-height:520px) and (orientation:landscape){

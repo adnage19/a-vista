@@ -199,7 +199,7 @@ Drugie ćwiczenie „Poznaj nuty”. Kod jest w skrypcie `klawisze.js`, HTML w `
 - **Klawiatura.** Liczy się klawisz, na którym palec zostanie puszczony (`keyAt()`); drugi palec i `pointercancel` są pomijane. `click` obsługuje Enter, spację i czytnik ekranu, a kliknięcie tuż po `pointerup` jest pomijane, żeby nie liczyć dotyku dwa razy. Wskaźnik omija osłonę `click`, dlatego `pointerdown` sam sprawdza `calmUntil`.
 - **Nie ujawniaj odpowiedzi.** Do rozwiązania w DOM nie ma nazwy, numeru klawisza ani atrybutu zależnego od nuty; różni się tylko rysunek. `viewBox` i opis pięciolinii zależą wyłącznie od ustawień.
 - **Dźwięk.** Każdy klawisz gra przez `sharedAudio.playSingle(midi, 'Note', …)`. `hush()` anuluje tylko sesję `Note`.
-- **Układ.** `body.nk` rozciąga `main` na całą szerokość i wysokość okna; `#nkApp` ma `display:contents`, więc przełączniki, karta i klawiatura są komórkami siatki `#noteApp`. Wysokość `#nkSay` jest stała, żeby komunikat nie zmieniał wielkości nut. Po wydłużeniu tekstów sprawdź 320×568 i 667×375. W „Nazwij nutę” na niskim ekranie poziomym przełącznik stoi obok zwiniętych ustawień.
+- **Układ.** `body.nk` rozciąga `main` na całą szerokość i wysokość okna; `#nkApp` ma `display:contents`, więc przełączniki, karta i klawiatura są komórkami siatki `#noteApp`. Wysokość `#nkSay` jest stała, żeby komunikat nie zmieniał wielkości nut, a w poziomie do 700 px wysokości komunikat stoi w osobnej kolumnie obok nut. Po wydłużeniu tekstów sprawdź 320×568, 667×375 i 1024×600. W „Nazwij nutę” na niskim ekranie poziomym przełącznik stoi obok zwiniętych ustawień.
 
 ## Tonacje i ekran startowy
 
