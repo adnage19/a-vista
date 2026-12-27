@@ -1347,14 +1347,15 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  header h1{font-size:18px}
  header.fit4>#panelSwitch{min-width:44px;width:44px;flex:none}
 }
-/* „Poznaj nuty” ma najdłuższy tytuł i skróty, np. „oba klucze · 12 nut”. */
-@media screen and (orientation:portrait) and (max-width:404px){
+/* „Poznaj nuty” ma najdłuższy tytuł i skróty, np. „oba klucze · 22 nuty”. */
+@media screen and (orientation:portrait) and (max-width:419px){
  [data-mode=notes] header h1{margin-left:2px;font-size:18px}
- [data-mode=notes] header>#panelSwitch{padding:0 9px}
+ [data-mode=notes] header>#panelSwitch{padding:0 8px}
+ [data-mode=notes] #pieceBrief{letter-spacing:-.02em}
 }
 @media screen and (orientation:portrait) and (max-width:379px){
- [data-mode=notes] header h1{font-size:17px}
- [data-mode=notes] header>#panelSwitch{padding:0 7px}
+ [data-mode=notes] header h1{margin-left:0;font-size:17px}
+ [data-mode=notes] header>#panelSwitch{padding:0 6px}
 }
 /* Do 599 px „Dźwięk i pomoc” to znak „?” w każdym trybie. */
 @media screen and (max-width:599px){
