@@ -874,6 +874,28 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media print{#guide,#pianoNotice,#mazeHelp,#help{display:none!important}}
 /* „Dwie ręce”: górny rząd, karta z nutami, dolny pasek, „Więcej” i pulpit */
 body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:none!important}
+/* „Po kawałku” (body.pieces) zastępuje górny pasek, ustawienia i przyciski na dole. */
+body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSeq,#panel,#analysis,#duetSigns,#listen,#pulse,#parts,#more){display:none!important}
+@media screen{
+ .pieces .workspace{grid-template-columns:minmax(0,1fr)}
+ #partTop{min-width:0;margin-right:auto;padding-left:8px}
+ #partTop h2{margin:0;font:600 18px/1.25 var(--font);letter-spacing:normal}
+ #partDots{display:flex;gap:6px;margin-top:7px}
+ #partDots i{width:8px;height:8px;border-radius:4px;background:#7a76bd}
+ #partDots i.done{background:var(--card)}
+ #partDots i.now{width:24px;background:var(--go)}
+ #partName{margin-right:auto;padding:6px 0 6px 16px;font-size:14px;font-weight:600}
+ .partGlow{fill:#fff7d6}
+ .partVeil{fill:#fff;fill-opacity:.76}
+ .partGlow,.partVeil{pointer-events:none}
+ .partHit{fill:transparent;cursor:pointer;outline:none;touch-action:manipulation}
+ .partHit.held{stroke:var(--focus);stroke-width:6}
+ .pieces .bar-highlight.active{fill:#ffd23f;fill-opacity:.5}
+ #partDone{position:fixed;left:5%;right:5%;bottom:calc(var(--deck,64px) + 12px + var(--above,0px));z-index:999;width:fit-content;margin:auto;padding:10px 16px;border-radius:12px;background:var(--navy);color:white;border:2px solid white;text-align:center;pointer-events:none}
+ #partDone:empty{display:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){#partDots i{transition:width .2s}}
+@media print{#partDone{display:none}}
 @media screen{
  .both main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:0}
  .both #practice{display:flex;flex-direction:column;flex:1 0 auto}
@@ -902,6 +924,12 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #studio #deck #listen{min-width:122px;font-family:var(--display);font-weight:700;background:var(--go);border-color:var(--go)}
  #studio #deck #listen:hover{background:var(--go-hover)}
  #studio #deck #pulse{min-width:116px}
+ #studio #deck button:disabled{opacity:.5;cursor:default}
+ #studio #deck button:disabled:hover{background:var(--navy-2)}
+ #studio #deck .partOnly{min-width:104px}
+ #studio #deck #partPlay{min-width:124px}
+ #studio #deck .go{background:var(--go);border-color:var(--go);color:var(--navy);font-weight:700}
+ #studio #deck .go:hover{background:var(--go-hover)}
  #studio #deck .icon{width:44px;height:44px;padding:0;font-size:20px}
  #deck .iconStop,#deck .on .iconStart{display:none}
  #deck .on .iconStop{display:block}
@@ -959,6 +987,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .briefShort{display:inline}
  #scoreBar{gap:0 8px}
  #scoreBar #duetSigns{padding:4px 0 4px 10px;font-size:12px}
+ #partName{padding:4px 0 4px 10px}
  #scoreBar .beats{gap:3px;padding:3px 7px 3px 0}
  #scoreBar .beats i{width:24px;height:21px;font-size:12px}
  #songStatus{padding:4px 10px;font-size:12px}
@@ -972,29 +1001,49 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  #moreBox{inset:auto 0 0;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0 14px 14px;border-radius:18px 18px 0 0}
  .moreTop{margin:0 -14px;padding-inline:14px}
 }
-/* Narrow columns: tighter buttons leave at least 100 px for the tempo. */
-@media screen and (min-width:591px) and (max-width:669px),screen and (min-width:1000px) and (max-width:1089px){
+/* Too little room, one thing after another: only the arrow on „Więcej”, then no
+   start and stop icons and tighter buttons. The tempo slider keeps at least 100 px. */
+@media screen and (max-width:519px),screen and (min-width:660px) and (max-width:839px),screen and (min-width:1100px) and (max-width:1239px),
+ screen and (max-height:520px) and (orientation:landscape) and (max-width:839px),screen and (max-height:520px) and (orientation:landscape) and (min-width:1000px) and (max-width:1239px){
+ .both #more span{display:none}
+ #studio #deck #more{width:44px;padding:0}
+}
+@media screen and (max-width:459px),screen and (min-width:660px) and (max-width:767px),screen and (min-width:1100px) and (max-width:1187px),
+ screen and (max-height:520px) and (orientation:landscape) and (max-width:767px),screen and (max-height:520px) and (orientation:landscape) and (min-width:1000px) and (max-width:1187px){
  .both:not(.stand) #deck{gap:6px}
  .both:not(.stand) .deckPace{gap:4px}
- .both:not(.stand) #studio #deck button:not(.icon){min-width:0;padding:0 8px;font-size:13px}
- #more svg{display:none}
-}
-@media screen and (min-width:1000px) and (max-width:1039px){
- .both:not(.stand) #deck{gap:4px;padding-inline:7px}
- .both:not(.stand) .deckPace{gap:3px}
- .both:not(.stand) #songBpm{font-size:13px}
- .both:not(.stand) #studio #deck button:not(.icon){gap:5px;padding:0 5px}
+ .both:not(.stand) #studio #deck button:not(.icon,#more){min-width:0;padding:0 8px;font-size:13px}
+ .both:not(.stand) #deck :is(#listen,#pulse) svg{display:none}
 }
 @media screen and (max-width:720px){
  .stand .bpmUnit,.stand .wideText{display:none}
  .stand #songBpm{min-width:28px;text-align:center}
  .stand #studio #deck button:not(.icon){padding:0 8px}
 }
-/* Two rows of controls; controls.js keeps the same order for the keyboard. */
-@media screen and (max-width:590px) and (orientation:portrait),screen and (max-width:590px) and (min-height:521px),screen and (max-width:430px){
+/* Two rows of controls; controls.js keeps the same order for the keyboard.
+   The list of widths must stay the same as twoRows there. */
+@media screen and (max-width:659px) and (orientation:portrait),screen and (max-width:659px) and (min-height:521px),screen and (max-width:459px),
+ screen and (min-width:1000px) and (max-width:1099px) and (min-height:521px){
  .both:not(.stand) #deck{flex-wrap:wrap}
- #studio #deck #listen,#studio #deck #pulse{flex:1 1 0;padding:0 6px}
+ .both:not(.stand) #studio #deck button:not(.icon){flex:1 1 auto;padding-inline:6px}
+ .both:not(.stand) #studio #deck #more{flex:none}
+ .both:not(.stand) #studio #deck #partPlay{flex-grow:1.6}
  .both:not(.stand) .deckPace{flex:1 0 100%}
+ .both:not(.stand) .deckPace input{flex:1 1 0}
+}
+@media screen and (max-width:359px){
+ .both:not(.stand) #studio #deck button:not(.icon,#more){padding-inline:3px}
+}
+/* A low landscape screen has no height for a second row. Where the slider
+   would be shorter than 100 px, the − and + buttons and the number remain. */
+@media screen and (min-width:460px) and (max-width:649px) and (max-height:520px) and (orientation:landscape),screen and (min-width:1000px) and (max-width:1039px) and (max-height:520px){
+ .both:not(.stand,.pieces) .deckPace input{display:none}
+}
+@media screen and (min-width:460px) and (max-width:519px) and (max-height:520px) and (orientation:landscape){
+ .pieces .deckPace input{display:none}
+}
+/* The music stand on a phone. */
+@media screen and (max-width:590px) and (orientation:portrait),screen and (max-width:590px) and (min-height:521px),screen and (max-width:430px){
  .deckPace input{flex:1 1 0}
  .stand #deck{gap:3px}
  .stand #deck .deckPace{flex:0 0 auto;gap:1px}
@@ -1012,7 +1061,7 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
  .both #studio #deck button:not(.icon){padding:0 6px}
  .both .deckPace{gap:3px}
  #songBpm{min-width:26px}
- .bpmUnit,#more svg,#listen svg,#pulse svg{display:none!important}
+ .bpmUnit,#listen svg,#pulse svg{display:none!important}
 }
 @media screen and (prefers-reduced-motion:no-preference){
  #moreBox[open]{animation:raiseMore .18s ease-out}
@@ -1498,7 +1547,9 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 <button id="panelSwitch" hidden aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
 <button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
 <button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
-<button id="newSeq" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button></header>
+<button id="newSeq" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button>
+<div id="partTop" class="partOnly"><h2>Po kawałku</h2><div id="partDots" role="img"></div></div>
+<button id="partExit" class="partOnly">Zakończ</button></header>
 
 <div id="practice" hidden>
 <div class="solo" id="soloBrief"></div>
@@ -1588,16 +1639,20 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
  <div id="scoreCard">
   <div id="scoreBar">
-   <div id="duetSigns" class="keyNames" hidden></div>
+   <div id="duetSigns" class="keyNames" hidden></div><b id="partName" class="partOnly" aria-live="polite"></b>
    <div class="beats" id="songBeats" aria-hidden="true"></div><small id="songStatus"></small>
   </div>
   <div id="sheet"></div>
  </div>
  <div id="deck">
+  <button id="partPlay" class="partOnly">Zagraj</button>
+  <button id="partHear" class="partOnly">Posłuchaj</button>
+  <button id="partNext" class="partOnly">Dalej</button>
   <button id="listen"><svg class="iconStart" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 .8L13 7L2 13.2Z"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="listenText">Odsłuchaj</span></button>
   <button id="pulse"><svg class="iconStart" width="19" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21L9 3H14L18 21ZM10 18L21 5M15 8L19 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="pulseText">Metronom</span></button>
   <div class="deckPace"><button id="slower" class="icon" aria-label="Wolniej">−</button><input id="songTempo" type="range" min="20" max="160" value="72" aria-label="Tempo miniatury"><button id="faster" class="icon" aria-label="Szybciej">+</button><small id="songBpm"></small></div>
-  <button id="more" class="fullOnly" aria-haspopup="dialog" aria-controls="moreBox">Więcej<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8l4-4l4 4"/></svg></button>
+  <button id="parts" class="fullOnly">Po kawałku</button>
+  <button id="more" class="fullOnly" aria-label="Więcej" aria-haspopup="dialog" aria-controls="moreBox"><span>Więcej</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8l4-4l4 4"/></svg></button>
   <button id="standNew" class="standOnly" aria-label="Nowe nuty"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe<span class="wideText"> nuty</span></span></button>
   <button id="standClose" class="standOnly"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span>Zamknij</span></button>
  </div>
@@ -1922,6 +1977,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 
 <dialog id="drawer" aria-label="Ustawienia ćwiczenia"><div class="row drawerTitle"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
 <div id="pianoNotice" aria-live="polite"></div>
+<div id="partDone" role="status"></div>
 <dialog id="guide" aria-labelledby="guideTitle">
  <div class="guideTop"><strong id="guideTitle">Dźwięk i pomoc</strong><button id="closeHelp" autofocus>Zamknij</button></div>
  <div class="guideBody">
@@ -1968,6 +2024,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     <div>
      <p>W „Ustawieniach” wybierz tonację, klasę, metrum i liczbę taktów. Przy losowaniu pole „Tonacja” znika, a tonacje wybierasz w „Puli tonacji”. „Odsłuchaj” gra ćwiczenie.</p>
      <p>W „Więcej” ustawisz, która ręka zagra w odsłuchu; drugą dograj samodzielnie. Są tam też „Rozpoznaj tonację”, numer ćwiczenia i „Drukuj / PDF”.</p>
+     <p>Coś nie wyszło? „Po kawałku” dzieli ćwiczenie na krótkie odcinki. Zagraj każdy z metronomem, a potem połącz je w całość. Możesz też dotknąć taktów, które chcesz powtórzyć.</p>
     </div>
    </details>
    <details data-guide="notes">
@@ -6382,10 +6439,14 @@ class DuetPlayer{
   constructor(report,audio=new PianoAudioEngine()){
     this.audio=audio
     this.report=report
-    this.mode=''
+    this.mode=this.done=''
+    this.from=0
   }
-  stop(natural=false){
-    this.mode=''
+  // done: the mode that has just reached the end of its range. natural alone
+  // also covers a session lost to another player.
+  stop(natural=false,done=''){
+    this.mode='';this.done=done
+    this.run=null
     clearInterval(this.interval)
     cancelAnimationFrame(this.frameId)
     if(natural)this.audio.finishSession(this.session)
@@ -6395,27 +6456,38 @@ class DuetPlayer{
     this.audio.idle?.()
     this.report(null)
   }
-  async start(ex,mode,bpm,opt){
+  // Modes: song, pulse (an endless metronome) and drill (like song, but the
+  // pupil plays: the caller passes hands:'click' and no samples are needed).
+  // The limits stay in ticks of the whole piece, unlike origin, which change() moves.
+  async start(ex,mode,bpm,opt,first=0,last=ex.bars-1){
     this.stop()
     this.ex=ex;this.mode=mode;this.opt=opt
-    const m=ex.meterInfo
+    const m=ex.meterInfo,run=this.run={}
+    this.from=first*m.barTicks
+    this.end=mode==='pulse'?Infinity:(last+1)*m.barTicks
     this.rate=bpm*m.beatTicks/60
     this.pending=true
     this.report({starting:true})
     // Even a muted hand can be enabled halfway through the score.
-    const midis=mode==='pulse'?[]:[...ex.rhBars,...ex.lhBars].flatMap(bar=>
+    const midis=mode!=='song'?[]:[ex.rhBars,ex.lhBars].flatMap(bars=>bars.slice(first,last+1)).flatMap(bar=>
       bar.events.flatMap(e=>e.isRest?[]:e.notes.map(n=>n.midi)))
     const failed=()=>{this.stop();this.report({error:true})}
-    const s=await this.audio.prepareSession(midis,'DuetPlayer',{failed})
-    if(!s||this.audio.session!==s)return
+    const ready=this.audio.prepareSession(midis,'DuetPlayer',{failed}),claim=this.audio.session
+    // Another player may take the session over while the samples still load.
+    // Leave its sound alone and do not wait for them.
+    if(this.run===run)this.interval=setInterval(()=>{if(this.audio.session!==claim)this.stop(true)},30)
+    const s=await ready
+    // Stopped or started again in the meantime.
+    if(this.run!==run)return
+    clearInterval(this.interval)
+    if(!s||this.audio.session!==s){this.stop(true);return}
     this.session=s
     this.pending=false
     const ctx=this.audio.ctx
     try{this.audio.mix(this.opt)}catch{this.audio.fail(s);return}
     this.anchor=ctx.currentTime+.08
-    this.origin=mode==='song'&&this.opt.countIn?-m.barTicks:0
+    this.origin=this.from-(mode!=='pulse'&&this.opt.countIn?m.barTicks:0)
     this.next=this.origin
-    this.end=mode==='song'?ex.bars*m.barTicks:Infinity
     this.lastShown=NaN
     this.interval=setInterval(()=>this.pump(),30)
     this.pump()
@@ -6423,10 +6495,10 @@ class DuetPlayer{
     const paint=()=>{
       if(!this.mode||this.session!==s)return
       let tick=Math.floor(this.position())
-      if(tick>=this.end){this.stop(true);return}
+      if(tick>=this.end){this.stop(true,this.audio.session===s?mode:'');return}
       if(tick!==this.lastShown&&ctx.currentTime>=this.anchor){
         this.lastShown=tick
-        if(tick>=-m.barTicks)this.report({tick,bar:Math.floor(tick/m.barTicks),beat:Math.floor(((tick%m.barTicks+m.barTicks)%m.barTicks)/m.beatTicks)})
+        if(tick>=this.from-m.barTicks)this.report({tick,bar:Math.floor(tick/m.barTicks),beat:Math.floor(((tick%m.barTicks+m.barTicks)%m.barTicks)/m.beatTicks)})
       }
       this.frameId=requestAnimationFrame(paint)
     }
@@ -6479,8 +6551,8 @@ class DuetPlayer{
     this.next=Math.max(this.next,Math.ceil(position-.04*this.rate))
     while(this.next<this.end&&this.next<=position+.2*this.rate){
       const t=this.next++,at=Math.max(ctx.currentTime,this.anchor+(t-this.origin)/this.rate)
-      if(t%m.beatTicks===0&&(this.mode==='pulse'||this.opt.hands==='click'||this.opt.clickSong||t<0))this.audio.scheduleClick(at,t%m.barTicks===0)
-      if(t<0||this.mode==='pulse'||this.opt.hands==='click')continue
+      if(t%m.beatTicks===0&&(this.mode==='pulse'||this.opt.hands==='click'||this.opt.clickSong||t<this.from))this.audio.scheduleClick(at,t%m.barTicks===0)
+      if(t<this.from||this.mode==='pulse'||this.opt.hands==='click')continue
       const bar=Math.floor(t/m.barTicks),tick=t%m.barTicks
       const vel=this.opt.dyn?velocityAt(ex,bar,tick):.72
       for(const bars of [ex.rhBars,ex.lhBars]){
@@ -6521,12 +6593,12 @@ const Duet=(()=>{
    }
    const heard={right:'tylko prawa ręka',left:'tylko lewa ręka',click:'sam metronom'}[$('hands').value]
    $('more').classList.toggle('marked',Boolean(heard))
-   if(heard)$('more').setAttribute('aria-label','Więcej, odsłuch: '+heard)
-   else $('more').removeAttribute('aria-label')
+   // Often only the arrow is visible, so the button always carries its name.
+   $('more').setAttribute('aria-label',heard?'Więcej, odsłuch: '+heard:'Więcej')
  }
  function setMix(){
    mixLabels();persist()
-   player.change(val('songTempo'),options())
+   player.change(val('songTempo'),playerOptions())
  }
  function singlePractice(){
    restoredFor=null
@@ -6740,7 +6812,7 @@ const Duet=(()=>{
    return ''
   }
   function show(ex){
-   player.stop();stopTimer()
+   player.stop();stopTimer();closeParts()
    scoreData=ex
    solved=!quizOn;hints=0;mistakes.clear()
    choices=Studio.buildQuizChoices(ex.keyObj)
@@ -6857,21 +6929,28 @@ const Duet=(()=>{
    const format=[columns(),hidden,$('cautionary').checked,$('art').checked,$('dyn').checked,$('fingers').value,triadChoice(),ex.restBeats].join('/')
    if(renderedPiece===ex&&renderedFormat===format){
      // After a rotation the played system may have moved out of sight.
-     if(renderedWidth!==$('sheet').clientWidth)previousBar=-1
+     const turned=renderedWidth!==$('sheet').clientWidth
+     if(turned)previousBar=-1
      renderedWidth=$('sheet').clientWidth
-     fit();window.Land?.update();return
+     fit();window.Land?.update()
+     if(turned&&!player.mode)revealPart()
+     return
    }
    clearLights()
+   const held=document.activeElement?.closest?.('.partHit')?.dataset.step
    $('sheet').innerHTML=markup(ex)
    renderedPiece=ex;renderedFormat=format;renderedWidth=$('sheet').clientWidth
    fit();window.Land?.update()
+   drawHits();showPart()
+   if(!player.mode)revealPart()
+   if(held)$('sheet').querySelector('.partHit[tabindex][data-step="'+held+'"]')?.focus({preventScroll:true})
    previousBar=-1
    if(player.mode&&position)report(position)
  }
  // What the landscape behind the card may show. Null when there is no landscape.
  function landState(){
    if(tab!=='duet'||stand||!scoreData)return null
-   return {keyObj:scoreData.keyObj,hidden:quizOn&&!solved,playing:player.mode==='song'}
+   return {keyObj:scoreData.keyObj,hidden:quizOn&&!solved,playing:heardOrPlayed()}
  }
  // On the music stand a small reduction may save scrolling. Only the width of
  // the systems changes, so the music is never engraved again.
@@ -6892,6 +6971,7 @@ const Duet=(()=>{
    $('recognition').textContent=quizOn?'Zakończ quiz':'Rozpoznaj tonację'
    $('recognition').setAttribute('aria-pressed',String(quizOn))
    $('quizPanel').hidden=!quizOn
+   $('parts').disabled=quizOn
    if(!quizOn)return
    const key=scoreData.keyObj
    $('quizPrompt').textContent=solved?'Tonacja: '+key.name+' · '+Studio.getKeySignatureTextPl(key.acc):'Sprawdź znaki przy kluczu i zakończenie melodii. Jaka to tonacja?'
@@ -6964,14 +7044,16 @@ const Duet=(()=>{
    position=pos
    lastBeat=pos?.beat??-1
    pulseDisplay()
-   const song=player.mode==='song',pulse=player.mode==='pulse'
+   const song=heardOrPlayed(),pulse=player.mode==='pulse'
+   if(player.done==='drill')partPlayed=true
+   partButtons()
    $('land').classList.toggle('song',song)
    $('pulse').classList.toggle('on',pulse)
    $('pulse').setAttribute('aria-pressed',String(pulse))
    $('listen').classList.toggle('on',song)
    setLabel('listenText',song?'Zatrzymaj':'Odsłuchaj')
    setLabel('pulseText',pulse?'Wyłącz':'Metronom')
-   if(!song||!(pos?.tick>=0))clearLights()
+   if(!song||!(pos?.tick>=player.from))clearLights()
    if(pos?.starting){status('Start…','start');return}
    if(!pos||pos.error){
      if(pos?.error)status('Dźwięk niedostępny. Spróbuj ponownie.','error')
@@ -6979,28 +7061,17 @@ const Duet=(()=>{
      previousBar=-1;return
    }
    const m=scoreData.meterInfo
-   status((pulse?'Puls':pos.tick<0?'Wstęp':'Takt '+(pos.bar+1))+' · '+(pos.beat+1)+'/'+m.beatsPerBar,'count')
-   if(!song||pos.tick<0)return
+   status((pulse?'Puls':pos.tick<player.from?'Wstęp':'Takt '+(pos.bar+1))+' · '+(pos.beat+1)+'/'+m.beatsPerBar,'count')
+   if(!song||pos.tick<player.from)return
    cover($('hideBar').checked&&pos.tick%m.barTicks>=m.barTicks/2?pos.bar:null)
    if(previousBar!==pos.bar){
      const highlight=$('sheet').querySelector('.bar-highlight[data-bar="'+pos.bar+'"]')
      light('bar',highlight)
-     if(highlight){
-       // The free area lies between the bar, if it sticks to the top edge, and
-       // the controls at the bottom. A system slightly taller than that loses
-       // only its blank margins.
-       const bar=$('scoreBar'),top=4+(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)
-       const bottom=window.innerHeight-$('deck').offsetHeight-4
-       const row=highlight.ownerSVGElement.getBoundingClientRect()
-       if(row.bottom>bottom||row.top<top){
-         // The room kept for the landscape is no reason to scroll further down.
-         const room=parseFloat($('scoreCard').style.getPropertyValue('--room'))||0
-         const end=document.documentElement.scrollHeight-window.innerHeight-room
-         window.scrollBy({top:Math.min((row.top+row.bottom-top-bottom)/2,Math.max(0,end-window.scrollY)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-       }
-     }
+     if(highlight)scrollToMusic(highlight.ownerSVGElement.getBoundingClientRect())
    }
    previousBar=pos.bar
+   // „Zagraj” shows the bar only. Following single notes is the pupil's task.
+   if(player.mode==='drill')return
    for(const [hand,bars] of [['rh',scoreData.rhBars],['lh',scoreData.lhBars]]){
      const tick=pos.tick%m.barTicks
      const e=bars[pos.bar].events.find(x=>x.tick<=tick&&x.tick+x.dur16>tick)
@@ -7009,10 +7080,149 @@ const Duet=(()=>{
        light(hand,$('sheet').querySelector('.score-event[data-bar="'+pos.bar+'"][data-hand="'+hand+'"][data-tick="'+e.tick+'"]'))
    }
  }
+ // The free area lies between the bar, if it sticks to the top edge, and
+ // the controls at the bottom. A system slightly taller than that loses
+ // only its blank margins; a part of the piece shows its beginning instead.
+ function scrollToMusic(row,fromStart=false){
+   const bar=$('scoreBar'),top=4+(getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)
+   const bottom=window.innerHeight-$('deck').offsetHeight-4
+   if(row.bottom<=bottom&&row.top>=top)return
+   // The room kept for the landscape is no reason to scroll further down.
+   const room=parseFloat($('scoreCard').style.getPropertyValue('--room'))||0
+   const end=document.documentElement.scrollHeight-window.innerHeight-room
+   const by=fromStart&&row.bottom-row.top>bottom-top?row.top-top:(row.top+row.bottom-top-bottom)/2
+   window.scrollBy({top:Math.min(by,Math.max(0,end-window.scrollY)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ // „Po kawałku”: the same piece in short parts, then the parts joined together.
+ // Each step is [first bar, last bar]; part is the current step or -1 outside.
+ const partPlans={
+   4:[[0,1],[2,3],[0,3]],
+   8:[[0,1],[2,3],[0,3],[4,5],[6,7],[4,7],[0,7]],
+   12:[[0,3],[4,7],[0,7],[8,11],[0,11]],
+   16:[[0,3],[4,7],[0,7],[8,11],[12,15],[8,15],[0,15]]
+ }
+ let part=-1,partPlayed=false,doneTimer=0
+ const partPlan=()=>partPlans[scoreData.bars]
+ const heardOrPlayed=()=>player.mode==='song'||player.mode==='drill'
+ // What the player gets. The pupil's own settings stay as they are.
+ function playerOptions(mode=player.mode){
+   const opt=options()
+   if(part<0)return opt
+   if(mode==='drill')return {...opt,hands:'click',countIn:true}
+   return opt.hands==='click'?{...opt,hands:'both'}:opt
+ }
+ function partButtons(){
+   if(part<0)return
+   const drill=player.mode==='drill',ready=partPlayed&&!player.mode
+   setLabel('partPlay',drill?'Zatrzymaj':partPlayed?'Jeszcze raz':'Zagraj')
+   setLabel('partHear',player.mode==='song'?'Zatrzymaj':'Posłuchaj')
+   setLabel('partNext',part===partPlan().length-1?'Gotowe':'Dalej')
+   $('partPlay').classList.toggle('go',!ready);$('partNext').classList.toggle('go',ready)
+ }
+ // The bars of one system with their edges in the units of its viewBox. The
+ // outer bars reach the edges of the drawing; inner is where the notes begin.
+ function barsOf(svg){
+   const list=[...svg.querySelectorAll('.bar-highlight')].map(el=>{
+     const x=el.x.baseVal.value-1
+     return {bar:+el.dataset.bar,x,inner:x,end:x+el.width.baseVal.value+2}
+   })
+   list[0].x=0;list.at(-1).end=svg.viewBox.baseVal.width
+   return list
+ }
+ function addRect(svg,cls,x,end,before=null){
+   const el=document.createElementNS('http://www.w3.org/2000/svg','rect')
+   for(const [name,value] of Object.entries({class:cls,x,y:0,width:Math.max(0,end-x),height:svg.viewBox.baseVal.height}))el.setAttribute(name,value)
+   svg.insertBefore(el,before)
+   return el
+ }
+ // Touch areas over the short parts. A part in two systems has two areas, but
+ // only the first one is a button for the keyboard and for screen readers.
+ function drawHits(){
+   if(part<0)return
+   const plan=partPlan(),size=scoreData.bars<=8?2:4,named=new Set()
+   for(const svg of $('sheet').children){
+     let last=null
+     for(const {bar,x,end} of barsOf(svg)){
+       const i=plan.findIndex(([a,z])=>z-a===size-1&&a<=bar&&bar<=z)
+       if(last?.dataset.step===String(i)){last.setAttribute('width',end-last.getAttribute('x'));continue}
+       last=addRect(svg,'partHit',x,end)
+       last.dataset.step=i
+       if(named.has(i))continue
+       named.add(i)
+       last.setAttribute('tabindex',0);last.setAttribute('role','button')
+       last.setAttribute('aria-label','Ćwicz takty '+plan[i].map(b=>b+1).join('–'))
+     }
+   }
+ }
+ // Everything that depends on the current step. The veil covers the whole
+ // height of a system from bar line to bar line, so it also cuts slurs,
+ // hairpins and fingering at the edge of the part.
+ function showPart(){
+   if(part<0)return
+   const plan=partPlan(),[first,last]=plan[part],whole=part===plan.length-1
+   setLabel('partName',whole?'Całość':'Takty '+(first+1)+'–'+(last+1))
+   const dots=$('partDots')
+   if(dots.children.length!==plan.length)dots.innerHTML='<i></i>'.repeat(plan.length)
+   for(const [i,dot] of [...dots.children].entries())dot.className=i<part?'done':i===part?'now':''
+   dots.setAttribute('aria-label','Krok '+(part+1)+' z '+plan.length)
+   partButtons()
+   for(const el of $('sheet').querySelectorAll('.partGlow,.partVeil'))el.remove()
+   for(const svg of $('sheet').children){
+     const row=barsOf(svg),lit=row.filter(b=>b.bar>=first&&b.bar<=last)
+     const hits=svg.querySelector('.partHit')
+     if(!lit.length){addRect(svg,'partVeil',0,row.at(-1).end,hits);continue}
+     if(whole)continue
+     const {x,bar}=lit[0],{end,bar:z}=lit.at(-1)
+     // Half of the bar line belongs to the part, so it stays sharp.
+     if(bar!==row[0].bar)addRect(svg,'partVeil',row[0].inner,x-.6,hits)
+     if(z!==row.at(-1).bar)addRect(svg,'partVeil',end+.6,row.at(-1).end,hits)
+     const width=row.at(-1).end
+     addRect(svg,'partGlow',x||4,end===width?end-4:end,svg.firstChild).setAttribute('rx',12)
+   }
+ }
+ function revealPart(){
+   if(part<0)return
+   const [top,bottom]=partPlan()[part].map(bar=>$('sheet').querySelector('.bar-highlight[data-bar="'+bar+'"]').ownerSVGElement.getBoundingClientRect())
+   scrollToMusic({top:top.top,bottom:bottom.bottom},true)
+ }
+ function goPart(i){
+   player.stop()
+   part=i;partPlayed=false
+   showPart();revealPart()
+ }
+ function openParts(){
+   if(part>=0||quizOn||!scoreData)return
+   pauseAll();sayDone('')
+   part=0;partPlayed=false
+   document.body.classList.add('pieces')
+   fitBar();drawHits();render();goPart(0)
+   $('partPlay').focus({preventScroll:true})
+   calmScreen()
+ }
+ // The state only. The caller redraws the view and takes care of the focus.
+ function closeParts(){
+   sayDone('')
+   if(part<0)return
+   player.stop()
+   part=-1
+   document.body.classList.remove('pieces')
+   for(const el of $('sheet').querySelectorAll('.partGlow,.partVeil,.partHit'))el.remove()
+ }
+ function exitParts(focus='parts'){
+   closeParts();render();fitBar()
+   $(focus).focus({preventScroll:focus==='parts'})
+   calmScreen()
+ }
+ function sayDone(text){
+   clearTimeout(doneTimer)
+   setLabel('partDone',text)
+   if(text)doneTimer=setTimeout(()=>sayDone(''),3000)
+ }
  function toggle(mode){
    stopTimer()
    if(player.mode===mode){player.stop();return}
-   player.start(scoreData,mode,val('songTempo'),options())
+   revealPart()
+   player.start(scoreData,mode,val('songTempo'),playerOptions(mode),...(part<0?[]:partPlan()[part]))
  }
  function tempoLabel(){
    $('songBpm').innerHTML='<span class="bpmUnit">'+beatIcon(scoreData?.meter)+' = </span>'+val('songTempo')
@@ -7026,9 +7236,9 @@ const Duet=(()=>{
    if(defer){
      if(tempoFrame===null)tempoFrame=requestAnimationFrame(()=>{
        tempoFrame=null
-       if(player.mode)player.change(val('songTempo'),options())
+       if(player.mode)player.change(val('songTempo'),playerOptions())
      })
-   }else player.change(val('songTempo'),options())
+   }else player.change(val('songTempo'),playerOptions())
  }
  function pauseAll(){player.stop();stopTimer()}
  function setStand(value){
@@ -7048,7 +7258,7 @@ const Duet=(()=>{
    if(!$('moreBox').open)return
    $('moreBox').close();moreClosed()
  }
- function leave(){pauseAll();setStand(false)}
+ function leave(){pauseAll();setStand(false);closeParts()}
  let printRequest=null
  function paper(count,blind,requestedPieces){
    if(!scoreData)return
@@ -7087,7 +7297,7 @@ const Duet=(()=>{
      slider.value=Number.isFinite(level)&&level>=0&&level<=1?Math.round(level*100):100
      slider.oninput=()=>{
        mixLabels()
-       if(player.mode)player.audio.mix(options())
+       if(player.mode)player.audio.mix(playerOptions())
        persist()
      }
    }
@@ -7142,7 +7352,7 @@ const Duet=(()=>{
          Studio.setEnding(scoreData,restChoice())
          render();return
        }
-       player.change(val('songTempo'),options());render()
+       player.change(val('songTempo'),playerOptions());render()
      }
    }
    mixLabels()
@@ -7199,6 +7409,34 @@ const Duet=(()=>{
    $('timeDone').onclick=()=>{stopTimer();$('analysis').hidden=true}
    $('listen').onclick=()=>toggle('song')
    $('pulse').onclick=()=>toggle('pulse')
+   $('parts').onclick=openParts
+   $('partExit').onclick=()=>exitParts()
+   $('partPlay').onclick=()=>toggle('drill')
+   $('partHear').onclick=()=>toggle('song')
+   $('partNext').onclick=()=>{
+     if(part<partPlan().length-1){goPart(part+1);return}
+     exitParts('newSeq');sayDone('Całość gotowa. Czas na nowe nuty.')
+   }
+   const hitOf=e=>part>=0?e.target.closest('.partHit'):null
+   $('sheet').onclick=e=>{const hit=hitOf(e);if(hit)goPart(+hit.dataset.step)}
+   // A tap on the music leaves the focus where it was.
+   $('sheet').onmousedown=e=>{if(hitOf(e))e.preventDefault()}
+   $('sheet').onkeydown=e=>{
+     const hit=hitOf(e)
+     if(!hit||e.key!=='Enter'&&e.key!==' ')return
+     e.preventDefault()
+     if(!e.repeat)goPart(+hit.dataset.step)
+   }
+   // Show the keyboard focus on both systems of a part.
+   for(const type of ['focusin','focusout'])$('sheet').addEventListener(type,e=>{
+     const on=type==='focusin'&&hitOf(e)?.matches(':focus-visible')&&hitOf(e).dataset.step
+     for(const el of $('sheet').querySelectorAll('.partHit'))el.classList.toggle('held',el.dataset.step===on)
+   })
+   // The message stands above a notice about the sound, never on it.
+   new ResizeObserver(()=>{
+     const h=$('pianoNotice').offsetHeight
+     $('partDone').style.setProperty('--above',h?h+8+'px':'0px')
+   }).observe($('pianoNotice'))
    $('songTempo').oninput=()=>changeTempo(0,false,true)
    $('slower').onclick=()=>changeTempo(-4);$('faster').onclick=()=>changeTempo(4)
    $('stand').onclick=()=>setStand(true)
@@ -7236,14 +7474,15 @@ const Duet=(()=>{
       if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab!=='moving'&&tab!=='duet'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
      if(e.code==='Escape'){
        if(stand)setStand(false)
+       else if(part>=0)exitParts()
        else if(document.body.classList.contains('focus'))$('focusBtn').click()
        return
      }
      const el=e.target
      if(el.isContentEditable||['SELECT','TEXTAREA'].includes(el.tagName)||
         (el.tagName==='INPUT'&&el.type!=='range'))return
-     if(e.code==='KeyN')$('newSeq').click()
-     if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab==='duet'?'listen':'play').click()}
+     if(e.code==='KeyN'&&part<0)$('newSeq').click()
+     if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab!=='duet'?'play':part<0?'listen':'partPlay').click()}
    })
  }
  return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState}
@@ -7840,7 +8079,7 @@ $('click').onclick=()=>{
 $('reset').onclick=reset
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#ryApp'))button.blur()
+ if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#ryApp,#partNext'))button.blur()
 })
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
@@ -8069,7 +8308,7 @@ document.fonts?.ready.then(fitBar)
  window.syncChoices()
  // Keep the visual order and the keyboard order identical when the tempo
  // moves to the second row of the controls.
- const twoRows=matchMedia('(max-width:590px) and (orientation:portrait),(max-width:590px) and (min-height:521px),(max-width:430px)')
+ const twoRows=matchMedia('(max-width:659px) and (orientation:portrait),(max-width:659px) and (min-height:521px),(max-width:459px),(min-width:1000px) and (max-width:1099px) and (min-height:521px)')
  const pace=$('deck').querySelector('.deckPace')
  function placePace(){$(twoRows.matches?'more':'pulse').after(pace)}
  if(twoRows.addEventListener)twoRows.addEventListener('change',placePace)
@@ -11824,6 +12063,7 @@ const Back=(()=>{
   [()=>isOpen('moreBox'),()=>$('closeMore').click()],
   [()=>$('mazeApp').classList.contains('mz-fullscreen'),()=>$('mazeFsBtn').click()],
   [()=>document.body.classList.contains('stand'),()=>$('standClose').click()],
+  [()=>document.body.classList.contains('pieces'),()=>$('partExit').click()],
   [()=>document.body.classList.contains('focus'),()=>$('focusBtn').click()],
   [()=>tab!=='learn',()=>switchTo('learn')],
   [()=>['quiz','end'].includes($('theory').dataset.view),()=>$('planetExit').click()]
