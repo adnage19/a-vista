@@ -672,29 +672,44 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media screen and (min-width:701px) and (max-width:800px) and (orientation:portrait){
  #noteApp .nt-answers[data-count="7"] .nt-answer{flex:0 1 calc((100% - 27px)/4);min-width:54px;max-width:104px}
 }
+/* Telefon pionowo: mniejsza nutka i odstępy oddają miejsce na przełącznik ćwiczeń, żeby „Następna nuta” była widoczna. */
+@media screen and (max-width:560px) and (max-height:840px) and (orientation:portrait){
+ body:not(.nk) #nkModes{margin-bottom:6px}
+ #noteApp .nt-panel summary{min-height:44px;padding:4px 14px}
+ #noteApp .nt-panel-kicker{display:none}
+ #noteApp .nt-hero{gap:10px}
+ #noteApp .nt-mascot-wrap{flex-basis:62px;width:62px;max-width:62px}
+ #noteApp .nt-feedback{max-width:none;min-height:0;line-height:1.3}
+ #noteApp .nt-progress-head{min-height:18px}
+ /* Miejsce na najdłuższą podpowiedź, żeby po pomyłce nuty i odpowiedzi się nie przesuwały. */
+ @media (max-width:359px){#noteApp .nt-hero{min-height:68px}}
+ #noteApp .nt-card:has(#ntStaff[data-clef="grand"]) .nt-hero{min-height:85px}
+ #noteApp #ntStaff[data-clef="grand"]{width:92%}
+}
 @media screen and (max-width:560px) and (max-height:700px) and (orientation:portrait){
  #noteApp{margin:2px 0 8px}
- #noteApp .nt-workspace{gap:8px}
- #noteApp .nt-panel summary{min-height:44px;padding:4px 14px}
- #noteApp .nt-card{padding:10px 11px}
- #noteApp .nt-hero{gap:4px;margin-bottom:4px}
- #noteApp .nt-mascot-wrap{flex-basis:98px;width:98px;max-width:98px}
+ #noteApp .nt-workspace{gap:6px}
+ #noteApp .nt-card{padding:8px 11px 10px}
+ #noteApp .nt-hero{margin-bottom:2px}
  #noteApp .nt-progress-head{margin-bottom:3px}
- #noteApp .nt-progress{margin-bottom:9px}
+ #noteApp .nt-progress{margin-bottom:6px}
  #noteApp .nt-prompt{margin-bottom:3px}
- #noteApp .nt-staff-wrap{margin-bottom:7px}
- #noteApp .nt-answers{margin-bottom:7px}
- #noteApp .nt-actions{gap:4px}
+ #noteApp .nt-staff-wrap{margin-bottom:5px}
+ #noteApp .nt-answers{margin-bottom:5px}
+ #noteApp .nt-actions{gap:2px}
 }
 @media screen and (max-width:340px) and (max-height:600px) and (orientation:portrait){
+ body:not(.nk) #nkModes{margin-bottom:4px}
  #noteApp{margin-bottom:0}
  #noteApp .nt-workspace{gap:3px}
  #noteApp .nt-card{padding:4px 10px}
- #noteApp .nt-hero{gap:3px;margin-bottom:0}
- #noteApp .nt-progress-head{margin-bottom:0}
- #noteApp .nt-progress{margin-bottom:4px}
+ #noteApp .nt-hero{gap:8px;margin-bottom:0}
+ #noteApp .nt-progress-head{min-height:0;margin-bottom:0}
+ #noteApp .nt-progress{margin-bottom:3px}
  #noteApp .nt-prompt{margin-bottom:0}
- #noteApp .nt-staff-wrap{margin-bottom:3px}
+ #noteApp .nt-staff-wrap{margin-bottom:3px;padding-block:0}
+ #noteApp #ntStaff{max-width:91%}
+ #noteApp #ntStaff[data-clef="grand"]{width:90%}
  #noteApp .nt-answers{margin-bottom:3px}
  #noteApp .nt-actions{gap:2px}
 }
@@ -1416,6 +1431,158 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 }
 @media print{header{display:none!important}}
 
+/* „Znajdź klawisz” w „Poznaj nuty”. Rysuje je klawisze.js, a body.nk włącza układ na wysokość okna. */
+.nkSeg{display:flex;gap:4px;padding:3px;border-radius:16px;background:var(--card)}
+.nkSeg button{flex:1 1 auto;min-width:0;height:44px;padding:0 8px;border:0;border-radius:13px;background:none;font:600 15px/1.2 var(--font);white-space:nowrap}
+#nkModes{max-width:480px;margin:0 auto 10px}
+:is(#nkModes,#nkApp,#nkSet) :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media screen{
+ body.nk{--nk:94%}
+ @media(max-width:590px),(max-height:520px) and (orientation:landscape){body.nk{--nk:96%}}
+ html:has(body.nk){scrollbar-gutter:auto}
+ /* Pasek i karta zachowują szerokość z pozostałych widoków, klawiatura sięga brzegów okna. */
+ body.nk main{display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;min-height:540px}
+ body.nk header{width:min(1360px,var(--nk));margin-inline:auto}
+ body.nk #noteApp{flex:1;min-height:0;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:6px 14px;margin:0}
+ body.nk #noteApp>:is(.nt-intro,.nt-workspace){display:none}
+ body.nk #nkApp{display:contents}
+ body.nk #nkModes,#nkOpts{width:min(480px,var(--nk));max-width:none;margin:0 auto}
+ body.nk #pianoNotice:not(:empty){top:6px;bottom:auto}
+}
+#nkOpts{display:flex;gap:6px}
+#nkLevel{flex:1.75}
+#nkClef{flex:1}
+#nkClef button{flex:1 1 0;padding:0 2px}
+#nkClef svg{height:30px;fill:currentColor}
+#nkCard{grid-column:1/-1;display:flex;flex-direction:column;width:var(--nk);min-height:0;margin:2px auto 8px;padding:6px 12px;border-radius:22px;background:var(--card);box-shadow:0 8px 24px #17153f14}
+#nkHead{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+#nkRoom{position:relative;flex:1;display:flex;align-items:center;min-height:32px}
+#nkBar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+#nkBar i{display:block;height:100%;width:0;border-radius:9px;background:var(--navy)}
+#nkSound{position:absolute;inset:0;display:grid;place-items:center;margin:0;background:var(--card);color:var(--warn);font-size:13px;line-height:1.2;text-align:center}
+#nkSound:empty{display:none}
+#nkApp #nkSettings{height:44px;padding:0 12px;border:0;background:var(--soft);font-size:14px}
+#nkSay{display:flex;align-items:center;gap:10px;height:66px}
+#noteApp #nkMascot{flex:none;width:62px}
+#noteApp #nkMsg{flex:1;margin:0;color:var(--navy);font-size:17px;font-weight:600;line-height:1.28;text-wrap:balance}
+#noteApp #nkSay[data-mood=happy] p{color:#0e5c41}
+#nkStaff{flex:1;min-height:0;width:100%}
+#nkStaff .nkNote{fill:#111}
+#nkStaff .nkNote path{stroke:#111}
+#nkStaff .done{fill:#1c8a5d}
+#nkStaff .done path{stroke:#1c8a5d}
+#nkStaff .nkSign path{stroke:none}
+#nkBoard{grid-column:1/-1;padding:5px 0 max(6px,env(safe-area-inset-bottom));background:var(--navy);--focus:var(--focus-on-navy)}
+#noteApp #nkLegend{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 5px;color:white;font-size:13px;line-height:1.2}
+#nkLegend i{width:9px;height:9px;border-radius:50%;background:white}
+#nkKeys{position:relative;width:100%;max-width:980px;height:clamp(120px,min(26vh,40vw),200px);height:clamp(120px,min(26dvh,40vw),200px);margin:auto;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#nkKeys button{position:absolute;top:0;display:flex;align-items:flex-end;justify-content:center;min-width:0;height:auto;padding:0;border:0;color:var(--navy);font:700 17px/1.1 var(--font);touch-action:none;transform:none}
+#nkKeys .w{bottom:0;padding-bottom:12px;border-radius:0 0 7px 7px;background:#fff;box-shadow:inset 0 -5px 0 #e3e1f2}
+#nkKeys .b{z-index:2;height:61%;padding-bottom:10px;border-radius:0 0 5px 5px;background:#0c0a2a;box-shadow:inset 0 -5px 0 #34316d;font-size:clamp(11px,3vw,17px)}
+#nkKeys .mid::after{content:"";position:absolute;bottom:11px;width:10px;height:10px;border-radius:50%;background:var(--navy)}
+#nkKeys .mid.good::after{bottom:36px}
+#nkKeys .good{background:#9fe3c0;box-shadow:inset 0 -5px 0 #6cc79b}
+#nkKeys .bad{background:#ffd9cc;box-shadow:inset 0 -5px 0 #f3b9a6}
+#nkKeys .b.bad{background:#a12c0c;box-shadow:inset 0 -5px 0 #7c2008}
+#nkKeys .target{background:var(--go);box-shadow:inset 0 -5px 0 #e2b21c}
+#nkKeys .over{background:#c9c5f2;box-shadow:inset 0 -5px 0 #a7a1e4}
+#nkKeys .b.over{background:#6a64c4;box-shadow:inset 0 -5px 0 #4d479f}
+#nkKeys button:focus-visible{z-index:1;outline:3px solid var(--orange);outline-offset:-4px}
+#nkKeys .b:focus-visible{z-index:3;outline-color:var(--go)}
+#nkKeys .b.target:focus-visible{outline-color:var(--orange)}
+#nkEnd{grid-column:1/-1;grid-row:3/5;display:grid;place-items:center;padding:8px 14px;overflow:auto}
+#nkEnd>div{width:min(400px,100%);padding:20px 22px;border-radius:26px;background:var(--card);box-shadow:0 8px 24px #17153f1a;text-align:center}
+#noteApp #nkEndMascot{width:110px;margin:auto}
+#noteApp #nkEnd h2{margin:6px 0 10px;font-size:21px;line-height:1.2}
+#nkEnd h2:focus{outline:0}
+#noteApp #nkEnd p{margin:0 0 8px;color:var(--navy)}
+#nkApp #nkEnd button{width:100%;height:54px;margin-top:10px;border:0;border-radius:18px;background:var(--soft);font-size:17px;font-weight:700}
+#nkApp #nkEnd #nkAgain{background:var(--go)}
+#nkApp #nkEnd #nkAgain:hover{background:var(--go-hover)}
+#nkSet{width:min(440px,94vw);max-height:92vh;max-height:92dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
+#nkSet .row strong{font:700 18px/1.2 var(--display)}
+#nkSet fieldset{min-width:0;margin:16px 0 0;padding:0;border:0}
+#nkSet legend{margin-bottom:6px;padding:0;font-size:14px;font-weight:600}
+#nkSet p{margin:6px 0 0;font-size:14px}
+#nkSet .nkSeg{flex-wrap:wrap;background:var(--soft)}
+#nkSet .nkSeg button{flex-basis:40%;height:auto;min-height:44px;padding:6px 8px;white-space:normal}
+@media(max-width:374px){
+ .nkSeg button{padding:0 4px;font-size:14px}
+ #nkLevel button,#nkClef button{font-size:13px}
+ #nkCard{padding:4px 10px}
+ #nkHead{gap:8px;font-size:13px}
+ #nkSay{gap:8px}
+ #noteApp #nkMascot{width:52px}
+ #noteApp #nkMsg{font-size:16px}
+ #nkEnd>div{padding:14px 18px}
+ #noteApp #nkEndMascot{width:76px}
+ #nkApp #nkEnd button{height:50px;margin-top:8px}
+}
+@media(min-width:600px) and (min-height:521px){
+ #nkCard{width:min(760px,var(--nk));padding:12px 24px;margin:8px auto 22px}
+ #nkSay{height:84px}
+ #noteApp #nkMascot{width:84px}
+ #noteApp #nkMsg{font-size:20px}
+}
+@media screen and (min-width:1000px) and (min-height:521px){
+ body.nk #noteApp{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.35fr)}
+ body.nk #nkModes{width:min(340px,86%);margin-right:0}
+ #nkOpts{width:min(440px,86%);margin-left:0}
+ #nkEnd{grid-row:2/4}
+}
+/* Niskie okno komputera i tabletu: nuty obok komunikatu, karta szerokości klawiatury. */
+@media screen and (min-height:521px) and (max-height:700px) and (orientation:landscape){
+ body.nk main{min-height:0}
+ #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:24px;width:min(980px,var(--nk));margin:4px auto 10px;padding-block:8px}
+ #nkSay{height:auto}
+ #nkStaff{grid-area:1/2/3/3;height:100%}
+ @media (max-width:999px) and (max-height:599px){
+  #noteApp #nkMascot{width:62px}
+  #noteApp #nkMsg{font-size:17px}
+ }
+ @media (max-width:759px){
+  #nkCard{padding-inline:14px;column-gap:14px}
+  #noteApp #nkMascot{width:50px}
+  #noteApp #nkMsg{font-size:15px}
+ }
+ @media (max-height:599px){
+  #nkEnd{padding:4px 14px}
+  #nkEnd>div{padding:10px 22px}
+  #noteApp #nkEndMascot{width:68px}
+  #nkApp #nkEnd button{height:50px;margin-top:8px}
+ }
+}
+/* Niski ekran poziomy: przełączniki w jednym rzędzie, nuty obok komunikatu. */
+@media screen and (max-height:520px) and (orientation:landscape){
+ body.nk main{min-height:330px}
+ body.nk #noteApp{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.5fr);gap:4px 6px}
+ body.nk #nkModes{width:auto;margin:0 0 0 2vw}
+ #nkOpts{width:auto;margin:0 2vw 0 0}
+ .nkSeg{padding:1px}
+ #nkModes button,#nkOpts button{padding:0 4px;font-size:14px}
+ #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:12px;margin:0 auto 4px;padding:3px 12px;border-radius:16px}
+ #nkSay{height:auto;gap:8px}
+ #noteApp #nkMascot{width:50px}
+ #noteApp #nkMsg{font-size:15px;line-height:1.25}
+ #nkStaff{grid-area:1/2/3/3;height:100%}
+ #noteApp #nkLegend{display:none}
+ #nkBoard{padding-top:3px}
+ #nkKeys{height:36vh;height:36dvh}
+ #nkEnd{grid-row:2/4;padding:4px 14px}
+ #nkEnd>div{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;width:min(560px,100%);padding:8px 20px 12px}
+ #nkEnd>div>:not(button){grid-column:1/-1}
+ #noteApp #nkEndMascot{width:60px}
+ #noteApp #nkEnd h2{margin:0 0 4px}
+ #nkApp #nkEnd button{height:46px;margin-top:4px;padding:0 8px;font-size:15px}
+}
+/* „Nazwij nutę” na niskim ekranie poziomym: przełącznik obok zwiniętych ustawień, bez dodatkowego rzędu. */
+@media screen and (max-height:620px) and (orientation:landscape){
+ body:not(.nk) #noteApp:has(#ntPanel:not([open])){position:relative}
+ body:not(.nk) #noteApp:has(#ntPanel:not([open])) #nkModes{position:absolute;top:0;right:0;width:calc(50% - 4px);max-width:none;margin:0;padding:1px}
+ body:not(.nk) #noteApp #ntPanel:not([open]){margin-right:calc(50% + 4px)}
+ body:not(.nk) #nkModes{margin-bottom:4px}
+}
+
 /* Ekran startowy („Tonacje”): planeta, tryby i quiz. Położenie elementów wylicza layout() w planet.js. */
 @media screen{
  body.planet{background:var(--sky);transition:background-color .8s}
@@ -1790,6 +1957,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
 </div>
 <div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
+ <div class="nkSeg" id="nkModes" role="group" aria-label="Ćwiczenie"></div>
  <div class="nt-intro">
   <p class="nt-intro-copy">Przyjrzyj się nutce, wybierz jej nazwę i ucz się we własnym tempie. Tu nie ma zegara ani punktów karnych.</p>
  </div>
@@ -1973,9 +2141,23 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
    </div>
   </div>
  </div>
+ <div id="nkApp" hidden>
+  <div id="nkOpts">
+   <div class="nkSeg" id="nkLevel" role="group" aria-label="Poziom"></div>
+   <div class="nkSeg" id="nkClef" role="group" aria-label="Klucz"></div>
+  </div>
+  <div id="nkCard">
+   <div id="nkHead"><span id="nkCount"></span><div id="nkRoom"><div id="nkBar" aria-hidden="true"><i></i></div><p id="nkSound" role="status"></p></div><button type="button" id="nkSettings" aria-haspopup="dialog">Ustawienia</button></div>
+   <div id="nkSay"><div id="nkMascot" class="nt-mascot" data-mood="idle" aria-hidden="true"></div><p id="nkMsg" role="status"></p></div>
+   <svg id="nkStaff" role="img"></svg>
+  </div>
+  <div id="nkBoard"><p id="nkLegend"><i></i>środkowe C</p><div id="nkKeys" role="group" aria-label="Klawiatura. Strzałki wybierają klawisz, Enter go naciska."></div></div>
+  <div id="nkEnd" hidden><div><div id="nkEndMascot" class="nt-mascot" data-mood="happy" aria-hidden="true"></div><h2 id="nkEndTitle" tabindex="-1"></h2><p id="nkEndText"></p><button type="button" id="nkAgain">Jeszcze raz</button><button type="button" id="nkOther"></button></div></div>
+ </div>
 </div></main>
 
 <dialog id="drawer" aria-label="Ustawienia ćwiczenia"><div class="row drawerTitle"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
+<dialog id="nkSet" aria-label="Ustawienia ćwiczenia „Znajdź klawisz”"><div class="row"><strong>Ustawienia</strong><button type="button" id="nkSetClose">Gotowe</button></div><div id="nkFields"></div></dialog>
 <div id="pianoNotice" aria-live="polite"></div>
 <div id="partDone" role="status"></div>
 <dialog id="guide" aria-labelledby="guideTitle">
@@ -2032,6 +2214,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     <div>
      <p>Przyjrzyj się nucie i wybierz jej nazwę. Nie ma zegara ani punktów karnych, możesz próbować kilka razy.</p>
      <p>Nauczyciel wybierze w ustawieniach klucz, zakres nut, liczbę odpowiedzi i długość rundy.</p>
+     <p>W „Znajdź klawisz” zagraj nutę we właściwej oktawie. Kropka pokazuje środkowe C. Możesz przesuwać palec po klawiszach, liczy się ten, na którym go puścisz.</p>
     </div>
    </details>
    <details data-guide="maze">
@@ -8140,7 +8323,7 @@ function fitBar(){
 function switchTo(t){
  if(t===tab)return
  const from=tab
- if(tab==='notes')window.PoznajNuty?.leave()
+ if(tab==='notes')window.Klawisze?.leave()
  if(tab==='maze')window.Labirynt?.leave()
  if(tab==='intervals')window.Interwaly?.leave()
  if(tab==='rhythm')window.Rytm?.leave()
@@ -8163,7 +8346,7 @@ function switchTo(t){
  if(t==='maze')window.Labirynt?.enter()
  else if(t==='intervals')window.Interwaly?.enter()
  else if(t==='rhythm')window.Rytm?.enter()
- else if(t==='notes'){window.PoznajNuty?.enter();window.syncChoices?.()}
+ else if(t==='notes'){window.Klawisze?.enter();window.syncChoices?.()}
  else{
   // Coming back from a playing mode, the planet shows what was played.
   if(t==='learn')window.Tonacje.enter(from==='duet'||from==='moving')
@@ -9231,14 +9414,16 @@ window.Park=(()=>{
   const {width:W,height:H}=art.getBoundingClientRect(),k=phone.matches||H<900?.85:1.25
   // Dolna krawędź w układzie strony, niezależna od przewinięcia.
   const end=el=>el.offsetHeight?el.getBoundingClientRect().bottom+scrollY:0
-  const free=H-end(card)
+  const free=H-end(card),keys=notes&&document.body.classList.contains('nk')
   // W maleńkim oknie brama (156 jednostek) sięgałaby tekstu nad planszą, więc zostaje samo niebo.
   const bare=low.matches||!notes&&end(text)>H-160*k
-  const parts=notes?[free>80,free>260&&Math.round(free),free>265*k]:[]
-  const next=bare?tab:[tab,W,H,k,...parts].join()
+  // „Znajdź klawisz”: łąka stoi tuż nad klawiaturą, a po rundzie na dole okna. Zależy tylko od rozmiaru okna.
+  const board=keys&&$('nkBoard').offsetHeight,ground=board?Math.round($('nkBoard').getBoundingClientRect().top+scrollY):H
+  const parts=keys?[false,0,false]:notes?[free>80,free>260&&Math.round(free),free>265*k]:[]
+  const next=bare?tab:[tab,W,H,ground,k,...parts].join()
   if(next===drawn)return
   drawn=next
-  art.innerHTML=bare?'':notes?meadow(W,H,k,...parts):garden(W,H,k)
+  art.innerHTML=bare?'':notes?meadow(W,ground,k,...parts):garden(W,H,k)
  }
 
  let queued=0
@@ -10712,6 +10897,331 @@ window.Park=(()=>{
  Object.defineProperty(window,'PoznajNuty',{value:api,writable:false,configurable:true});
 })()
 </script>
+<!-- klawisze.js -->
+<script>
+window.Klawisze=(()=>{
+ const storeKey='avista.keys.v1',N=15,rnd=n=>Math.floor(Math.random()*n)
+ const {accidentals,catalog,expandNotes}=window.PoznajNuty
+ // Położenie nuty: C razkreślne = 28. first to pierwszy z 15 białych klawiszy, pozostałe pola to zakresy nut.
+ const CLEFS={
+  treble:{first:28,five:[28,32],staff:[28,39],ledger:[28,42],label:'wiolinowy'},
+  bass:{first:14,five:[24,28],staff:[17,28],ledger:[14,28],label:'basowy'},
+  grand:{first:21,five:[24,32],staff:[21,35],label:'wiolinowy i basowy'}
+ }
+ const OPTS=[
+  ['range','Zakres nut',[['five','Pięć nut od środkowego\u00a0C'],['staff','Na pięciolinii'],['ledger','Z liniami dodanymi']]],
+  ['acc','Znaki przygodne',accidentals.modes.map(v=>[v,accidentals.labels[v]])],
+  ['sound','Dźwięk klawiszy',[[true,'Tak'],[false,'Nie']]]
+ ]
+ const FIELDS=[['task',[['name'],['keys']]],['level',[[1],[4]]],['clef',Object.keys(CLEFS).map(v=>[v])],...OPTS.map(o=>[o[0],o[2]])]
+ const set={task:'name',level:1,clef:'treble',range:'staff',acc:'none',sound:true}
+ const fixRange=()=>{if(!CLEFS[set.clef][set.range])set.range='staff'}
+ try{
+  const saved=JSON.parse(localStorage.getItem(storeKey))||{}
+  for(const [key,values] of FIELDS)if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
+ }catch{}
+ fixRange()
+ function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+
+ /* ===== Materiał ===== */
+ // Nazwy, znaki i wysokości pochodzą z „Poznaj nuty”, więc nie ma Eis, His, Ces ani Fes.
+ const STEPS=new Map([...catalog.bass,...catalog.treble].map(n=>[n.step,n]))
+ const natural=p=>STEPS.get(p).midi
+ function forms(p,mode,first){
+  const lo=natural(first),hi=natural(first+N-1)
+  return expandNotes([STEPS.get(p)],mode).map(n=>({p,acc:n.acc||0,midi:n.midi,name:n.name})).filter(n=>n.midi>=lo&&n.midi<=hi)
+ }
+ // Środkowe C w „Oba” staje losowo na jednej z dwóch pięciolinii.
+ const onBass=(p,clef)=>clef==='bass'||clef==='grand'&&(p<28||p===28&&rnd(2)===0)
+ const pick=list=>list[rnd(list.length)]
+ let bag=[],bagFor='',last=[]
+ function makeOne(o){
+  const {first,[o.range]:[lo,hi]}=CLEFS[o.clef],key=[o.clef,o.range].join(),all=Array.from({length:hi-lo+1},(_,i)=>lo+i)
+  if(bagFor!==key){bag=[];bagFor=key}
+  if(!bag.length){
+   bag=[...all]
+   for(let i=bag.length;i>1;){const j=rnd(i--);[bag[i],bag[j]]=[bag[j],bag[i]]}
+   // Worek opróżniamy od końca.
+   if(bag.at(-1)===last.at(-1)?.p)bag.unshift(bag.pop())
+  }
+  const p=bag.pop(),[plain,...signed]=forms(p,o.acc,first),fresh=signed.filter(n=>n.midi!==last.at(-1)?.midi)
+  // Znak ma mieć ok. 1/3 wszystkich pytań, a nie wszystkie nuty mogą go dostać.
+  const share=all.filter(q=>forms(q,o.acc,first).length>1).length/all.length
+  return [fresh.length&&Math.random()<1/3/share?pick(fresh):plain]
+ }
+ function makeFour(o){
+  const {first,[o.range]:[lo,hi]}=CLEFS[o.clef]
+  for(;;){
+   const ps=[lo+rnd(hi-lo+1)]
+   while(ps.length<4){
+    const d=pick([1,1,1,2,2,3,4]),next=[ps.at(-1)+d,ps.at(-1)-d].filter(p=>p>=lo&&p<=hi)
+    if(next.length)ps.push(pick(next))
+   }
+   if(new Set(ps).size<3||ps.join()===last.map(n=>n.p).join())continue
+   const notes=ps.map(p=>forms(p,'none',first)[0])
+   if(o.acc!=='none'){
+    const spots=[]
+    ps.forEach((p,i)=>{
+     if(ps.filter(q=>q===p).length>1)return
+     const good=forms(p,o.acc,first).filter(n=>n.acc&&n.midi!==notes[i-1]?.midi&&n.midi!==notes[i+1]?.midi)
+     if(good.length)spots.push([i,good])
+    })
+    if(!spots.length)continue
+    const [i,good]=pick(spots)
+    notes[i]=pick(good)
+   }
+   return notes
+  }
+ }
+ function make(o){
+  last=(o.level===1?makeOne(o):makeFour(o)).map(n=>({...n,bass:onBass(n.p,o.clef)}))
+  return last
+ }
+
+ /* ===== Runda ===== */
+ // due: czas do następnego zadania po rozwiązaniu, 0 w trakcie zadania.
+ // judged: ostatnio oceniony klawisz i czas, żeby podwójne stuknięcie nie było pomyłką.
+ let active=false,round=null,task=null,due=0,timer=0,judged=null
+ const blocked=()=>!active||document.hidden||$('guide').open||$('nkSet').open
+ // Przejście nigdy nie dzieje się pod oknem, w ukrytej karcie ani po wyjściu. Po powrocie odliczanie rusza od nowa.
+ function arm(){
+  clearTimeout(timer)
+  if(blocked()){drop();return}
+  if(due)timer=setTimeout(next,due)
+ }
+ function start(){
+  round={total:set.level===1?10:5,no:0,first:0,notes:0,hard:[]}
+  $('nkEnd').hidden=true;$('nkCard').hidden=$('nkBoard').hidden=false
+  drawKeys();next();window.Park?.update()
+ }
+ function next(){
+  clearTimeout(timer);due=0;judged=null
+  if(round.no===round.total)return finish()
+  round.no++
+  task={notes:make(set),i:0,miss:0}
+  clearKeys()
+  $('nkCount').textContent=(set.level===1?'Nuta ':'Grupa ')+round.no+' z '+round.total
+  $('nkBar').firstChild.style.width=(round.no-1)/round.total*100+'%'
+  drawStaff();say(set.level===1?'Zagraj tę nutę na klawiaturze.':'Zagraj nuty po kolei, od lewej.','idle')
+ }
+ function finish(){
+  const hard=[...new Set(round.hard)]
+  $('nkEndTitle').textContent=round.first===round.notes?'Wszystko od razu!':'Runda skończona'
+  $('nkEndText').textContent='Za pierwszym razem: '+round.first+' z '+round.notes+' nut.'+(hard.length?' Do powtórzenia: '+hard.join(', ')+'.':'')
+  $('nkOther').textContent=set.level===1?'Spróbuj czterech nut':'Wróć do jednej nuty'
+  $('nkCard').hidden=$('nkBoard').hidden=true;$('nkEnd').hidden=false
+  // Szybkie dotknięcie klawiatury nie może trafić w przyciski podsumowania.
+  calmScreen();window.Park?.update()
+  $('nkEndTitle').focus({preventScroll:true})
+ }
+ function say(text,mood){
+  $('nkMsg').textContent=text
+  $('nkMascot').dataset.mood=$('nkSay').dataset.mood=mood
+ }
+ function press(midi,at){
+  if(!active||due||!task||$('nkBoard').hidden)return
+  const n=task.notes[task.i],el=keyOf(midi)
+  play(midi)
+  // Pominięte stuknięcie nie przedłuża tego czasu.
+  if(judged?.midi===midi&&at-judged.at<=400)return
+  judged={midi,at}
+  if(midi===n.midi){
+   if(task.miss)round.hard.push(n.name)
+   else round.first++
+   round.notes++;task.i++;task.miss=0
+   clearKeys();el.classList.add('good');el.textContent=n.name
+   drawStaff()
+   if(task.i<task.notes.length)return say(pick(['Dobrze, dalej.','Tak! Następna.','Zgadza się.']),'happy')
+   say(set.level===1?'Tak, to '+n.name+'!':'Brawo, cała grupa!','happy')
+   due=set.level===1?1000:1500
+   return arm()
+  }
+  task.miss++
+  for(const k of $('nkKeys').querySelectorAll('.bad'))k.classList.remove('bad')
+  el.classList.add('bad')
+  if(task.miss>1)keyOf(n.midi).classList.add('target')
+  say(task.miss>1?'Dotknij żółtego klawisza i spójrz, gdzie leży ta nuta.':hint(n,task.notes[task.i-1],midi),'oops')
+ }
+ function hint(n,before,midi){
+  const seek='Szukaj '+(n.midi>midi?'wyżej, w prawo.':'niżej, w lewo.'),black=isBlack(midi)
+  if((n.midi-midi)%12===0)return 'To też '+n.name+', ale w innej oktawie. '+seek
+  if(n.acc&&midi===n.midi-n.acc)return n.acc>0?'Krzyżyk podwyższa. Zagraj najbliższy klawisz w prawo.':'Bemol obniża. Zagraj najbliższy klawisz w lewo.'
+  if(black&&!n.acc)return 'To czarny klawisz. '+seek
+  const d=before&&!n.acc&&!before.acc?n.p-before.p:0,side=d>0?'w prawo':'w lewo'
+  if(Math.abs(d)===1)return 'Ta nuta jest tuż obok poprzedniej, '+side+'.'
+  if(Math.abs(d)===2)return 'Od poprzedniej nuty '+side+', omiń jeden biały klawisz.'
+  if(Math.abs(d)===3)return 'Od poprzedniej nuty '+side+', omiń dwa białe klawisze.'
+  return black?seek:'To '+WHITE[midi%12]+'. '+seek
+ }
+
+ /* ===== Zapis nutowy ===== */
+ // Jednostka to odstęp między liniami. Wymiary zależą tylko od ustawień, nigdy od nuty.
+ function drawStaff(){
+  const grand=set.clef==='grand',one=set.level===1,signs=set.acc!=='none',h=grand?4:0
+  // Ze znakami nuty stoją szerzej, żeby znak nie dotykał poprzedniej główki.
+  const xs=one?[7]:signs?[5.9,9.4,12.9,16.4]:[5,7.9,10.8,13.7],W=one?11:signs?18:15
+  // Zapas na bemol przy najwyższej i krzyżyk przy najniższej nucie zakresu.
+  let top=grand?-8.2:-4.6,H=grand?15.8:8.9
+  if(set.range==='ledger'){H=9.9;if(set.clef==='treble')top=-5.6}
+  let s=''
+  if(!one&&task.i<4)s+='<rect x="'+(xs[task.i]-(signs?2.35:1.3))+'" y="'+(top+.1)+'" width="'+(signs?3.55:2.6)+'" height="'+(H-.2)+'" rx=".8" fill="#fff0b8"/>'
+  if(grand)s+='<path fill="#163c34" transform="scale(1 .923)" d="M-.24 -6.5 C-1.6 -5.6 -1.35 -2.35 -.8 -1.1 Q-.48 -.38 -1.55 0 Q-.48 .38 -.8 1.1 C-1.35 2.35 -1.6 5.6 -.24 6.5 C-1.15 5.35 -.96 2.55 -.53 1 Q-.25 .3 -1.2 0 Q-.25 -.3 -.53 -1 C-.96 -2.55 -1.15 -5.35 -.24 -6.5Z"/><path d="M0 -6V6" stroke="#163c34" stroke-width=".11"/>'
+  for(const bass of grand?[false,true]:[set.clef==='bass'])s+='<g fill="#163c34" transform="translate(0 '+(bass?h:-h)+')">'+header({f:0},bass,0,W)+'</g>'
+  task.notes.forEach((n,i)=>{
+   const y=heightOf(n,n.bass),sign=n.acc>0?'♯':'♭'
+   s+='<g class="nkNote'+(i<task.i?' done':'')+'" transform="translate(0 '+(n.bass?h:-h)+')">'+
+    (n.acc?'<g class="nkSign">'+path(sign,xs[i]-(Math.abs(y)>=3?1.8:1.56),y,n.acc>0?2.15:2.45)+'</g>':'')+
+    glyph({p:n.p,time:0,len:2},xs[i],n.bass,null,0)+'</g>'
+  })
+  $('nkStaff').setAttribute('viewBox',[grand?-1.8:-.3,top,W+(grand?2.1:.6),H].join(' '))
+  $('nkStaff').setAttribute('aria-label',(one?'Jedna nuta':'Cztery nuty')+', klucz '+CLEFS[set.clef].label)
+  $('nkStaff').innerHTML=s
+ }
+
+ /* ===== Klawiatura ===== */
+ const WHITE={0:'C',2:'D',4:'E',5:'F',7:'G',9:'A',11:'H'},BLACK={1:'Cis lub Des',3:'Dis lub Es',6:'Fis lub Ges',8:'Gis lub As',10:'Ais lub B'}
+ const OCTAVES=['wielka','mała','razkreślna','dwukreślna','trzykreślna']
+ const isBlack=midi=>midi%12 in BLACK
+ const keyOf=midi=>$('nkKeys').querySelector('[data-midi="'+midi+'"]')
+ function drawKeys(){
+  const {first}=CLEFS[set.clef],w=100/N
+  let s=''
+  for(let i=0;i<N;i++){
+   const midi=natural(first+i)
+   const key=(m,cls,left,width)=>'<button type="button" class="'+cls+'" data-midi="'+m+'" tabindex="'+(m===60?0:-1)+'" aria-label="'+(WHITE[m%12]||BLACK[m%12])+', oktawa '+OCTAVES[Math.floor(m/12)-3]+(m===60?', środkowe C':'')+'" style="left:'+left+';width:'+width+'"></button>'
+   s+=key(midi,midi===60?'w mid':'w','calc('+i*w+'% + 1px)','calc('+w+'% - 2px)')
+   if(i<N-1&&isBlack(midi+1))s+=key(midi+1,'b',(i+1)*w-.31*w+'%',.62*w+'%')
+  }
+  $('nkKeys').innerHTML=s
+  drop()
+ }
+ function clearKeys(){for(const k of $('nkKeys').children){k.classList.remove('good','bad','target');k.textContent=''}}
+ // Klawisz pod palcem albo null poza klawiaturą.
+ function keyAt(e){
+  const r=$('nkKeys').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*N,y=(e.clientY-r.top)/r.height
+  if(x<0||x>=N||y<0||y>1)return null
+  const {first}=CLEFS[set.clef],j=Math.round(x)
+  if(y<.61&&j>0&&j<N&&Math.abs(x-j)<.31&&isBlack(natural(first+j-1)+1))return natural(first+j-1)+1
+  return natural(first+Math.floor(x))
+ }
+ let finger=null,over=null,upAt=-1e4
+ function hover(midi){
+  if(midi===over)return
+  if(over!==null)keyOf(over)?.classList.remove('over')
+  over=midi
+  if(midi!==null)keyOf(midi).classList.add('over')
+ }
+ function drop(){finger=null;hover(null)}
+ function focusKeys(){$('nkKeys').querySelector('[tabindex="0"]').focus({preventScroll:true})}
+ const kb=$('nkKeys')
+ kb.addEventListener('pointerdown',e=>{
+  // Drugi z dwóch szybkich dotyków (np. po wejściu z planety) nie może zagrać.
+  if(finger!==null||due||e.button||e.pointerType!=='mouse'&&performance.now()<calmUntil)return
+  e.preventDefault()
+  try{kb.setPointerCapture(e.pointerId)}catch{}
+  finger=e.pointerId;hover(keyAt(e))
+ })
+ kb.addEventListener('pointermove',e=>{if(e.pointerId===finger)hover(keyAt(e))})
+ kb.addEventListener('pointerup',e=>{
+  upAt=e.timeStamp
+  if(e.pointerId!==finger)return
+  const midi=keyAt(e)
+  drop()
+  if(midi!==null)press(midi,e.timeStamp)
+ })
+ kb.addEventListener('pointercancel',e=>{if(e.pointerId===finger)drop()})
+ kb.addEventListener('contextmenu',e=>e.preventDefault())
+ // Enter, spacja i czytnik ekranu. Kliknięcie tuż po puszczeniu palca już się policzyło.
+ kb.addEventListener('click',e=>{
+  if(e.detail&&e.timeStamp-upAt<400)return
+  const key=e.target.closest('[data-midi]')
+  if(key)press(+key.dataset.midi,e.timeStamp)
+ })
+ kb.addEventListener('keydown',e=>{
+  if(e.repeat&&e.key==='Enter')return e.preventDefault()
+  const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key]
+  if(!step||e.ctrlKey||e.altKey||e.metaKey)return
+  e.preventDefault()
+  keyOf(+e.target.dataset.midi+step)?.focus({preventScroll:true})
+ })
+ kb.addEventListener('focusin',e=>{
+  kb.querySelector('[tabindex="0"]').tabIndex=-1
+  e.target.tabIndex=0
+ })
+
+ /* ===== Dźwięk ===== */
+ // playSingle() zatrzymuje poprzednią nutę, także oczekującą. Awarię zgłaszamy raz, do pierwszego udanego dźwięku.
+ let silent=false,infoTimer=0
+ function failed(){
+  if(silent)return
+  silent=true;$('nkSound').textContent='Dźwięk niedostępny.'
+  clearTimeout(infoTimer);infoTimer=setTimeout(()=>{$('nkSound').textContent=''},5000)
+ }
+ function hush(){try{if(sharedAudio.session?.owner==='Note')sharedAudio.cancel()}catch{}}
+ async function play(midi){
+  if(!set.sound)return
+  try{if(await sharedAudio.playSingle(midi,'Note',.9,failed))silent=false}catch{failed()}
+ }
+
+ /* ===== Sterowanie ===== */
+ const button=(key,v,t)=>'<button type="button" data-o="'+key+'" data-v="'+v+'">'+t+'</button>'
+ function reflect(){
+  for(const b of document.querySelectorAll('#nkModes button,#nkOpts button,#nkFields button'))b.setAttribute('aria-pressed',String(String(set[b.dataset.o])===b.dataset.v))
+  const ledger=$('nkFields').querySelector('[data-v=ledger]'),off=!CLEFS[set.clef].ledger
+  ledger.disabled=off
+  ledger.closest('fieldset').querySelector('p').hidden=!off
+ }
+ function choose(e){
+  const b=e.target.closest('[data-o]')
+  if(!b)return
+  const key=b.dataset.o,v=FIELDS.find(f=>f[0]===key)[1].find(x=>String(x[0])===b.dataset.v)[0]
+  if(v===set[key])return
+  set[key]=v;fixRange();save();reflect()
+  if(key==='task')show()
+  else if(key==='sound'){if(!v)hush()}
+  else start()
+ }
+ // Działa zawsze tylko jedno z dwóch ćwiczeń. Drugie czeka w pamięci.
+ function show(){
+  const keys=set.task==='keys'
+  active=keys
+  document.body.classList.toggle('nk',keys)
+  $('nkApp').hidden=!keys
+  window.scrollTo(0,0)
+  if(keys){
+   window.PoznajNuty.leave()
+   if(!round)start()
+  }else{hush();window.PoznajNuty.enter()}
+  arm();window.Park?.update()
+ }
+ function leave(){
+  if(active)hush()
+  active=false;arm()
+  document.body.classList.remove('nk')
+  window.PoznajNuty.leave()
+ }
+
+ const clef=(sign,y,h,box)=>'<svg viewBox="'+box+'" aria-hidden="true">'+path(sign,1.62,y,h)+'</svg>'
+ $('nkModes').innerHTML=button('task','name','Nazwij nutę')+button('task','keys','Znajdź klawisz')
+ $('nkLevel').innerHTML=button('level',1,'Jedna nuta')+button('level',4,'Cztery nuty')
+ $('nkClef').innerHTML=button('clef','treble',clef('𝄞',0,7.22,'0 -4.2 3.2 8.2'))+button('clef','bass',clef('𝄢',-.5,3.15,'0 -3.2 3.4 6.2'))+button('clef','grand','Oba')
+ $('nkClef').children[0].setAttribute('aria-label','Wiolinowy');$('nkClef').children[1].setAttribute('aria-label','Basowy')
+ $('nkFields').innerHTML=OPTS.map(([key,title,values])=>'<fieldset><legend>'+title+'</legend><div class="nkSeg">'+values.map(([v,t])=>button(key,v,t)).join('')+'</div>'+(key==='range'?'<p>Linie dodane wybierzesz w jednym kluczu.</p>':'')+'</fieldset>').join('')
+ for(const id of ['nkMascot','nkEndMascot'])$(id).append($('ntMascot').querySelector('svg').cloneNode(true))
+ $('nkModes').onclick=$('nkOpts').onclick=$('nkFields').onclick=choose
+ $('nkSettings').onclick=()=>{hush();$('nkSet').showModal();$('nkSet').scrollTop=0}
+ $('nkSetClose').onclick=()=>$('nkSet').close()
+ const again=()=>{start();calmScreen();focusKeys()}
+ $('nkAgain').onclick=again
+ $('nkOther').onclick=()=>{set.level=set.level===1?4:1;save();reflect();again()}
+ // Pomoc, ustawienia i ukrycie strony wstrzymują przejście do następnej nuty.
+ const watch=new MutationObserver(arm)
+ for(const id of ['guide','nkSet'])watch.observe($(id),{attributes:true,attributeFilter:['open']})
+ document.addEventListener('visibilitychange',arm)
+ reflect()
+ return {enter:show,leave,make,getTask:()=>structuredClone({...task,round,due})}
+})()
+</script>
 <!-- maze-s1a.js -->
 <script>
 (()=>{
@@ -12059,6 +12569,7 @@ const Back=(()=>{
  const layers=[
   [()=>isOpen('exportBox'),()=>$('exportBox').close()],
   [()=>isOpen('guide'),()=>$('guide').close()],
+  [()=>isOpen('nkSet'),()=>$('nkSet').close()],
   [()=>isOpen('drawer'),()=>$('closeDrawer').click()],
   [()=>isOpen('moreBox'),()=>$('closeMore').click()],
   [()=>$('mazeApp').classList.contains('mz-fullscreen'),()=>$('mazeFsBtn').click()],
@@ -12099,7 +12610,7 @@ const Back=(()=>{
  })
  const watch=new MutationObserver(later)
  for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],
-  ...['exportBox','guide','drawer','moreBox'].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
+  ...['exportBox','guide','nkSet','drawer','moreBox'].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
  for(const id of ['practice','noteApp','mazeApp','ivApp','ryApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
  later()
 })()
