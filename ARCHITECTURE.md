@@ -19,8 +19,18 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 `switchTo(t)` przełącza widoki (`t`: `learn`, `moving`, `duet`, `notes`, `maze`, `intervals`, `rhythm`), ustawia `body.dataset.mode`, tytuł `#title` i fokus (po wejściu na `h1`, po powrocie na przycisk zapamiętany przez `openMode()`), po czym przewija stronę na początek. Dla `notes` wywołuje `window.Klawisze.enter()` lub `leave()` (wybiera jedno z dwóch ćwiczeń), dla `maze` `window.Labirynt`, dla `intervals` `window.Interwaly`, dla `rhythm` `window.Rytm`, a dla `learn` `window.Tonacje.enter()`. Przy zmianie kontrolek sprawdź też `commonSettings` i `window.syncChoices`.
 
 - **Osłona 400 ms**. `calmScreen()` po wejściu do trybu, powrocie oraz otwarciu i zamknięciu quizu przez ok. 400 ms ignoruje kliknięcia palcem i rysikiem (`pointerType` ostatniego `pointerdown`), a myszą tylko kolejne kliknięcie serii (`detail>1`). Klawiatura i `.click()` z kodu (`detail === 0`) działają od razu.
-- **„Wstecz”**. `Back` w ostatnim skrypcie daje każdej otwartej warstwie (tryb lub quiz, okno, pulpit, „Po kawałku”, skupienie, pełny ekran Labiryntu) jeden wpis w historii; adres się nie zmienia. Warstwy liczy ze stanu DOM (lista `layers` od najwyższej, obserwowana przez `MutationObserver`). Okno ustawień „Znajdź klawisz” to `#nkSet`. Nową warstwę dopisz do `layers` i, jeśli trzeba, do obserwatora. Trzy zabezpieczenia zostają: brak nowych wpisów w reakcji na samo „Wstecz”, odblokowanie po 500 ms bez `popstate` i `scrollRestoration='manual'`.
-- **Górny pasek** `header` jest widoczny tylko w trybach (`body.planet header{display:none}`). Przyciski są jedne w dokumencie: `placeHelp()` przenosi `#help` między niebem na starcie a paskiem (w „W ruchu” na telefonie pionowo stoi przed `#focusBtn`, żeby kolejność Tab zgadzała się z widokiem). Gdy brakuje miejsca, `fitBar()` dodaje po kolei klasy `fit1`–`fit3` (ikony „Ustawień” i „Nowych nut”, tytuł tylko dla czytników, sama ikona pulpitu), a w „W ruchu” `fit4` (sama ikona „Ustawień”); skrót `#pieceBrief` skraca wielokropek. W trybie skupienia na pasku zostaje tylko `#focusBtn`.
+- **Ustawienia** otwiera w każdym trybie `#panelSwitch`. Wspólny moduł w `controls.js` ma tabelę `views`: okno, panel i próg szerokości.
+
+  | Widok | Do progu: wysuwane okno | Powyżej progu |
+  | --- | --- | --- |
+  | W ruchu, Dwie ręce | do 999 px, `#drawer` z `#panel` | stała kolumna |
+  | Nazwij nutę, Labirynt | do 1179 px, `#ntSet` z `#ntPanel`, `#mazeSet` z `#mazePanel` | stała kolumna, na starcie otwarta; przycisk ją chowa i pokazuje |
+  | Znajdź klawisz, Interwały, Rytm | zawsze `#nkSet`, `#ivSet`, `#rySet` | to samo okno |
+
+  Okno to `<dialog class="drawer">` z nagłówkiem `.windowTop` i przyciskiem „Gotowe”. Otwarcie wywołuje `stopAll()` i niczego nie losuje, a przekroczenie progu zamyka okno. Dotknięcie obok rozpoznaje `pointerdown` po prawdziwych współrzędnych, bo na telefonie `click` z wąskiego paska potrafi trafić w kontrolkę panelu. Stan kolumny nie jest zapisywany.
+- **Pola ustawień.** Natywny `select` lub `checkbox` jest źródłem prawdy w `#panel`, `#ntPanel` i `#mazePanel`; kafelki z list podanych w `specs` buduje `controls.js`, a po zmianie z kodu odświeża je `window.syncChoices()`. Pola „Znajdź klawisz”, „Interwałów” i „Rytmu” opisuje tablica, z której `Options.html()` składa kafelki i przełączniki; `Options` zachowuje fokus i przewinięcie. Opcja włącz/wyłącz to `label.switch` z prawdziwym polem wyboru. Wyjątki: pula tonacji i okno wydruku.
+- **„Wstecz”**. `Back` w ostatnim skrypcie daje każdej otwartej warstwie (tryb lub quiz, okno, pulpit, „Po kawałku”, skupienie, pełny ekran Labiryntu) jeden wpis w historii; adres się nie zmienia. Warstwy liczy ze stanu DOM (lista `layers` od najwyższej, obserwowana przez `MutationObserver`). Okna ustawień też są warstwami, więc pierwsze „Wstecz” zamyka okno, a drugie tryb. Stała kolumna warstwą nie jest. Nową warstwę dopisz do `layers` i, jeśli trzeba, do obserwatora. Trzy zabezpieczenia zostają: brak nowych wpisów w reakcji na samo „Wstecz”, odblokowanie po 500 ms bez `popstate` i `scrollRestoration='manual'`.
+- **Górny pasek** `header` jest widoczny tylko w trybach (`body.planet header{display:none}`). Przyciski są jedne w dokumencie: `placeHelp()` przenosi `#help` między niebem na starcie a paskiem (w „W ruchu” na telefonie pionowo stoi przed `#focusBtn`, żeby kolejność Tab zgadzała się z widokiem). Gdy brakuje miejsca, `fitBar()` dodaje po kolei klasy `fit1`–`fit3` (ikony „Ustawień” i „Nowych nut”, tytuł tylko dla czytników, sama ikona pulpitu), a w „W ruchu” `fit4` (sama ikona „Ustawień”); skrót `#pieceBrief` skraca wielokropek. Skrót ustawia `setBrief(widok, długi, krótki)` po każdej zmianie ustawień; kod widoku to `moving`, `duet`, `name`, `keys`, `maze`, `intervals` lub `rhythm`. Do 599 px szerokości `#help` to „?” z pełną nazwą dla czytnika. W trybie skupienia na pasku zostaje tylko `#focusBtn`.
 
 | Obszar | Klucz localStorage | Odczyt i zapis |
 | --- | --- | --- |
@@ -75,7 +85,7 @@ Tryb wewnątrz „Dwóch rąk”: to samo ćwiczenie krótkimi odcinkami, potem 
 - **Droga** to 34 px na uderzenie `beat`; wzgórza jadą 0,4 tej prędkości, podkłady 1,6. Każda warstwa ma szerokość okna i jednego okresu pętli. Fale mają własny okres 92 px. Ruch włączony w trakcie gry rusza z miejsca, w którym obraz stoi (`origin`).
 - **Przełącznik** `#rideOn` jest domyślnie wyłączony. Przy `prefers-reduced-motion` jest nieaktywny, `#rideWhy` podaje powód, a zapisany wybór się nie zmienia.
 - **Położenie.** Gdy pod podpowiedziami jest co najmniej 150 px, scena stoi na dole okna (`.bottom`). W przeciwnym razie leży pod kartą i przewija się ze stroną, a zmienna `--ride-room` na `#stage` odsuwa podpowiedzi na ziemię. Miejsce liczy się z układu bez tego odsunięcia, więc jego dodanie nie zmienia wyniku. W skupieniu i na niskim ekranie poziomym jest samo niebo.
-- **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi i `#soloBrief` nie zmienia odstępów w pionie.
+- **Karta** ma tę samą wielkość i położenie co bez krajobrazu. Białe tło podpowiedzi nie zmienia odstępów w pionie.
 - **Awaria** krajobrazu usuwa go do przeładowania strony, a nuty i metronom działają dalej.
 
 ### Tło w „Poznaj nuty”, „Labiryncie”, „Interwałach” i „Rytmie”
@@ -89,7 +99,6 @@ Tryb wewnątrz „Dwóch rąk”: to samo ćwiczenie krótkimi odcinkami, potem 
 - **Ogród** ma pod planszą stałe miejsce: dolny margines `#mazeApp` 130 px (szerokość do 599 px) lub 175 px. Nie ma go na niskim ekranie poziomym, w pełnym ekranie i na wydruku.
 - **Wzgórza** rysuje `updateHills()`. Nie wchodzą za `#ivCard`: przy małym miejscu maleją, a gdy zostaje go mniej niż ok. 26 px, jest samo niebo. Drzewa pojawiają się powyżej 105 px (na szerokim oknie odpowiednio więcej). Miejsce liczy się dla najwyższej karty możliwej przy danym ćwiczeniu i poziomie (`data-task` i `data-level` na `#ivApp`): najwyższego komunikatu `#ivSay`, dwóch wierszy polecenia i klawiatury pod postaciami. Komunikaty o dźwięku pod przyciskami się nie liczą, więc treść zadania i dźwięk nie zmieniają tła. Po wydłużeniu komunikatów lub zmianie wysokości kafelków i klawiszy sprawdź stałe w tej funkcji.
 - **Klocki** rysuje `updateBlocks()`. Nie wchodzą za `#ryCard`: przy małym miejscu maleją, a przy braku miejsca jest samo niebo. `Rytm.spare()` podaje, o ile wyższa mogłaby być karta z innym ćwiczeniem przy tych samych ustawieniach, więc „Nowy” nie zmienia tła. Od „Start” do końca rysunek stoi w miejscu.
-- **Teksty wprowadzające** leżą wprost na niebie i mają kolor `--navy`. Żaden element rysunku nie może pod nie wejść; w maleńkim oknie, w którym brama sięgałaby tekstu, zostaje samo niebo.
 
 ## Kolory i pismo
 
@@ -104,12 +113,13 @@ Paleta jest w `:root` na początku pierwszego arkusza po `<style id="fonts">`. B
 | `--warn`, `--warn-bg`, `--orange` | Ostrzeżenie i jego tło; pierwsze uderzenie taktu i fokus |
 | `--focus`, `--focus-on-navy` | Obrys fokusu. `header`, `.controls` i `#deck` ustawiają `--focus` na wersję dla granatu. `#theory` ma własny, podwójny obrys. |
 
-- **Żółty znaczy „zacznij”**: `#play`, `#listen`, `#mazePlay`, `#mazeFsPlay` i `.nt-next`, także jako „Pauza” lub „Zatrzymaj”. Nie oznacza wybranej opcji. Jedyny wyjątek to wybrana litera na planecie.
-- **Granat znaczy nowy materiał albo wybraną opcję.** Na granatowym pasku aktywny element (włączony `#pulse`) jest biały; na górnym pasku białe są `#learn` i „Nowe nuty”.
+- **Żółty to główna czynność ekranu**: `#play`, `#listen`, `#mazePlay`, `#mazeFsPlay`, `.nt-next`, „Dalej” w „Interwałach” i „Start” w „Rytmie”, także jako „Pauza” lub „Zatrzymaj”. Nie oznacza wybranej opcji. Jedyny wyjątek to wybrana litera na planecie.
+- **Granat znaczy wybraną opcję** oraz „Gotowe” i „Zamknij” w nagłówku okna. **Liliowy** (`--soft`, na granatowym pasku `--navy-2`) to czynność pomocnicza, także „Nowy labirynt” i „Nowy”. Na granatowym pasku aktywny element (włączony `#pulse` i `#click`) jest biały; na górnym pasku białe są `#learn` i „Nowe nuty”.
+- **Kształty.** Przyciski w obszarze ćwiczenia to pastylki, na górnym pasku zaokrąglone prostokąty. Karty ćwiczeń nie mają obwódki, a ich promień 22 px i cień są wspólne. Przełącznik ćwiczenia `.seg.modeBar` stoi nad kartą jako biały pasek.
 - Tło `header` sięga krawędzi okna dzięki `border-image`, które nie zmienia układu ani nie tworzy przewijania. Górny pasek ma wysokość 64 px (telefon pionowo), 72 px (tablet i komputer) lub 52 px (telefon poziomo).
 - Kolory wewnątrz SVG z nutami są niezależne od palety. `.sharp` i `.flat` powtarzają barwy znaków przy kluczu. Arkusz `#paper` ma własne pismo i kolory, aby wydruk nie zależał od wyglądu aplikacji.
 
-`--font` (Onest) służy całemu interfejsowi, a `--display` (Unbounded) tylko logo, `h1`, `h2`, „Start”, „Odsłuchaj”, „Następna nuta”, cyfrom klas, literom odpowiedzi oraz literom i nazwom tonacji na planecie. Oba pisma są osadzone w `<style id="fonts">` jako `data:font/woff2`, po jednej deklaracji `@font-face` w wierszu, więc nie ma ich w `PRECACHE`. Licencje: `FONTS-LICENSE.txt`.
+`--font` (Onest) służy całemu interfejsowi, a `--display` (Unbounded) tylko logo, `h1`, `h2`, pytaniom, „Start”, „Posłuchaj” na paskach odtwarzania, „Dalej”, cyfrom klas, literom odpowiedzi oraz literom i nazwom tonacji na planecie. Oba pisma są osadzone w `<style id="fonts">` jako `data:font/woff2`, po jednej deklaracji `@font-face` w wierszu, więc nie ma ich w `PRECACHE`. Licencje: `FONTS-LICENSE.txt`.
 
 Podzbiory pochodzą z plików `*-wght-normal.woff2` pakietów npm `@fontsource-variable/onest` 5.3.2 i `@fontsource-variable/unbounded` 5.3.1. Odtworzysz je poleceniem (wymaga `fonttools` i `brotli`):
 
@@ -199,7 +209,7 @@ Drugie ćwiczenie „Poznaj nuty”. Kod jest w skrypcie `klawisze.js`, HTML w `
 - **Klawiatura.** Liczy się klawisz, na którym palec zostanie puszczony (`keyAt()`); drugi palec i `pointercancel` są pomijane. `click` obsługuje Enter, spację i czytnik ekranu, a kliknięcie tuż po `pointerup` jest pomijane, żeby nie liczyć dotyku dwa razy. Wskaźnik omija osłonę `click`, dlatego `pointerdown` sam sprawdza `calmUntil`. `press()` ocenia ten sam klawisz ponownie dopiero po ponad 400 ms od ostatniej oceny (`judged`); wcześniej klawisz tylko brzmi. Inny klawisz jest oceniany od razu, a nowe zadanie zeruje `judged`.
 - **Nie ujawniaj odpowiedzi.** Do rozwiązania w DOM nie ma nazwy, numeru klawisza ani atrybutu zależnego od nuty; różni się tylko rysunek. `viewBox` i opis pięciolinii zależą wyłącznie od ustawień.
 - **Dźwięk.** Każdy klawisz gra przez `sharedAudio.playSingle(midi, 'Note', …)`. `hush()` anuluje tylko sesję `Note`.
-- **Układ.** `body.nk` rozciąga `main` na całą szerokość i wysokość okna; `#nkApp` ma `display:contents`, więc przełączniki, karta i klawiatura są komórkami siatki `#noteApp`. Wysokość `#nkSay` jest stała, żeby komunikat nie zmieniał wielkości nut, a w poziomie do 700 px wysokości komunikat stoi w osobnej kolumnie obok nut. `main` ma tam wysokość okna, bez dolnej granicy 540 px (do 520 px granicą jest 330 px). Po wydłużeniu tekstów sprawdź 320×568, 667×375, 667×521 i 1024×600. W „Nazwij nutę” na niskim ekranie poziomym przełącznik stoi obok zwiniętych ustawień.
+- **Układ.** `body.nk` rozciąga `main` na całą szerokość i wysokość okna; `#nkApp` ma `display:contents`, więc przełączniki, karta i klawiatura są komórkami siatki `#noteApp`. Wysokość `#nkSay` jest stała, żeby komunikat nie zmieniał wielkości nut, a w poziomie do 700 px wysokości komunikat stoi w osobnej kolumnie obok nut. `main` ma tam wysokość okna, bez dolnej granicy 540 px (do 520 px granicą jest 330 px). Po wydłużeniu tekstów sprawdź 320×568, 667×375, 667×521 i 1024×600.
 
 ## Tonacje i ekran startowy
 
@@ -253,10 +263,10 @@ Kafelek `#ivTab` otwiera `#ivApp` przez `switchTo('intervals')`. Kod jest w skry
 Kafelek `#rhythmTab` otwiera `#ryApp` przez `switchTo('rhythm')`. Kod jest w skrypcie `rytm.js`, a `window.Rytm` udostępnia `enter()`, `leave()`, `stop()`, `isPlaying()` i `spare()`. Tryb tylko wyświetla i odtwarza ćwiczenie: nie słucha, nie ocenia i nie reaguje na stukanie. Ćwiczenie żyje w pamięci do zamknięcia strony, do `localStorage` trafiają tylko ustawienia.
 
 - **Materiał** składa `make()` z `Studio.getRhRhythmTemplates()` i `Studio.restPatterns()`. Drugiej funkcji używa też `rhythmPlan()`, więc jej zmiana zmienia nuty w „Dwóch rękach” i wymaga podniesienia `codeGenerator`. Ostatni takt jest kadencyjny i bez pauz.
-- **Zapis** rysuje `draw()`: `slotsOf()` daje miejsca w takcie, `plans()` wielkości nut i liczbę taktów w wierszu, a `wide()` dobiera największe nuty dla tabletu i komputera w poziomie. Liczba 378 w `rowsRoom()` to wysokość reszty ekranu przed startem razem z górnym paskiem i dolnym odstępem. Zmierz ją ponownie po każdej zmianie wysokości lub odstępów w tym układzie.
+- **Zapis** rysuje `draw()`: `slotsOf()` daje miejsca w takcie, `plans()` wielkości nut i liczbę taktów w wierszu, a `wide()` dobiera największe nuty dla tabletu i komputera w poziomie. Liczba 320 w `rowsRoom()` to wysokość reszty ekranu przed startem razem z górnym paskiem i dolnym odstępem. Zmierz ją ponownie po każdej zmianie wysokości lub odstępów w tym układzie.
 - **Przebieg**. `mode` ma wartość `idle`, `wait`, `play` lub `hear`, a każdy przebieg własny obiekt `run`, więc spóźnione wznowienie audio niczego nie uruchomi. Kończy go tylko `halt()`. Czas liczy `tick()` z zegara audio z poprawką na `outputLatency`.
 - **Dźwięk**. Wszystkie źródła powstają od razu po starcie, mają `solo` i są zgłoszone w `sharedAudio.track()`. `hush()` zatrzymuje wyłącznie źródła z `live`. Na poziomie 3 po takcie wstępnym nie ma żadnych źródeł, dlatego `sharedAudio.busy` pyta o `Rytm.isPlaying()`. Bez tego audio zasnęłoby po 12 s i zatrzymało zegar.
-- **Przyklejony dół**. `#ryAct` trzyma się dolnej krawędzi okna (przy otwartych ustawieniach tylko w trakcie ćwiczenia), a nad nim cyfry odliczania i komunikat po ćwiczeniu. `#ryCard` ma `overflow:clip`, bo `hidden` wyłączyłoby przyklejanie. `reveal()` przewija tylko przy wejściu w nowy wiersz i tylko wtedy, gdy dalszych wierszy nie widać w całości.
+- **Przyklejony dół**. `#ryAct` trzyma się dolnej krawędzi okna, a nad nim cyfry odliczania i komunikat po ćwiczeniu. `#ryCard` ma `overflow:clip`, bo `hidden` wyłączyłoby przyklejanie. `reveal()` przewija tylko przy wejściu w nowy wiersz i tylko wtedy, gdy dalszych wierszy nie widać w całości.
 - **Fokus** po kliknięciu zostaje na przycisku, bo wspólna obsługa `click` w `main.js` pomija `#ryApp`. Spacja i Enter działają wyłącznie na przycisk z fokusem.
 
 ## Testy dobrane do zmiany
@@ -272,13 +282,13 @@ Kafelek `#rhythmTab` otwiera `#ryApp` przez `switchTo('rhythm')`. Kod jest w skr
 | Interwały | Rozegraj rundę każdego ćwiczenia z pomyłkami, w obu kluczach, na poziomie 1 i na zmienionym. Sprawdź numery, półtony, 10 i 15 klawiszy, ciszę po „Dalej” i wyjściu oraz 667×375. |
 | Rytm | Zagraj ćwiczenie do końca na każdym poziomie, w tym poziom 3 w 2/4 przy tempie 50. Sprawdź sumy taktów, ciszę po „Zatrzymaj”, „Wstecz” i pomocy, przewijanie wierszy przy 320×568 oraz 1280×800 bez przewijania. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
-| Ustawienia | Zmień opcję, przełącz widok i przeładuj stronę. Sprawdź też starszy zapis. |
+| Ustawienia | W każdym z 7 widoków otwórz panel i zamknij go przez „Gotowe”, Esc, „Wstecz” i dotknięcie obok przy 360 px. Zmień opcję: panel, fokus i przewinięcie zostają, a skrót na pasku się zmienia. Przekrocz 1000 i 1180 px przy otwartym panelu. Przeładuj stronę i sprawdź starszy zapis. |
 
 ## PWA — procedura wydania
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-keys-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-ui-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.

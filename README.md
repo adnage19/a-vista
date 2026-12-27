@@ -14,7 +14,7 @@ A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowani
 ## Nowości w v23.1
 
 - Nowy tryb **Interwały** z trzema ćwiczeniami: **Rozpoznaj**, **Dograj** i **Z polecenia**. Znajdziesz go kafelkiem na ekranie startowym. Runda ma 8 zadań, bez punktów i zegara.
-- W **Ustawieniach nauczyciela** wybierzesz jeden z czterech poziomów: od samych liczb (tercja, kwarta), przez postacie na białych klawiszach, po krzyżyki, bemole, czarne klawisze oraz interwały zwiększone i zmniejszone.
+- W **Ustawieniach** wybierzesz jeden z czterech poziomów: od samych liczb (tercja, kwarta), przez postacie na białych klawiszach, po krzyżyki, bemole, czarne klawisze oraz interwały zwiększone i zmniejszone.
 - Od drugiego poziomu klawiatura pokazuje półtony jako skoki po kolejnych klawiszach. Możesz je ukryć.
 - Po dobrej odpowiedzi przycisk **Posłuchaj** zagra obie nuty zadania.
 
@@ -62,7 +62,7 @@ W module **Poznaj nuty** możesz ćwiczyć rozpoznawanie nut w kluczu wiolinowym
 
 Przełącznik **Kafelki / Klawiatura** pozwala odpowiadać na kafelkach lub na jednooktawowej klawiaturze fortepianowej. Widok możesz zmienić w trakcie rundy bez utraty postępów.
 
-Możesz też ćwiczyć rozpoznawanie nut ze znakami przygodnymi. Wybierz **Krzyżyki (♯)**, **Bemole (♭)** lub tryb mieszany **Krzyżyki i bemole (♯, ♭)**.
+Możesz też ćwiczyć rozpoznawanie nut ze znakami przygodnymi. Wybierz **Krzyżyki (♯)**, **Bemole (♭)** lub tryb mieszany **Krzyżyki i bemole**.
 
 Włącz **Dźwięk rozpoznanej nuty**, aby po poprawnej odpowiedzi usłyszeć nutę na właściwej wysokości. Przycisk **Posłuchaj** pozwala odtworzyć ją ponownie. Domyślnie dźwięk jest wyłączony.
 
@@ -72,6 +72,6 @@ W trybie **Labirynt** czytasz ćwierćnuty, podążając ścieżką przez 4, 6, 
 
 Wybierz **Pełny ekran**, żeby powiększyć planszę. Wrócisz do zwykłego widoku przyciskiem **✕** lub klawiszem **Escape**. Przyciskiem **Odsłuch** możesz zwinąć lub rozwinąć sterowanie krokami i odsłuchem bez przerywania odtwarzania. Na ekranach węższych niż 900 px panel jest domyślnie zwinięty w trybie **Pełna linia** i rozwija się po przełączeniu na **Krok po kroku**.
 
-W trybie **Interwały** wybierz jedno z trzech ćwiczeń. W **Rozpoznaj** nazywasz odległość między dwiema nutami na pięciolinii, w **Dograj** grasz drugą nutę na klawiaturze, a w **Z polecenia** szukasz jej według nazwy interwału albo liczby kroków. Runda ma 8 zadań, bez punktów i zegara. Po dobrej odpowiedzi zobaczysz wszystkie nuty po drodze, a **Posłuchaj** zagra obie nuty zadania. W **Ustawieniach nauczyciela** wybierzesz jeden z czterech poziomów: **Same liczby** (tercja, kwarta), **Białe klawisze** (także postać: czysta, mała, wielka i tryton), **Ze znakami** (krzyżyki, bemole i czarne klawisze) oraz **Wszystkie postacie** (także zwiększone i zmniejszone). Od drugiego poziomu w **Rozpoznaj** podajesz najpierw liczbę, potem postać, a klawiatura pokazuje półtony jako skoki po kolejnych klawiszach. Zmienisz tam też klucz, największy interwał, kierunek, półtony i dźwięk.
+W trybie **Interwały** wybierz jedno z trzech ćwiczeń. W **Rozpoznaj** nazywasz odległość między dwiema nutami na pięciolinii, w **Dograj** grasz drugą nutę na klawiaturze, a w **Z polecenia** szukasz jej według nazwy interwału albo liczby kroków. Runda ma 8 zadań, bez punktów i zegara. Po dobrej odpowiedzi zobaczysz wszystkie nuty po drodze, a **Posłuchaj** zagra obie nuty zadania. W **Ustawieniach** wybierzesz jeden z czterech poziomów: **Same liczby** (tercja, kwarta), **Białe klawisze** (także postać: czysta, mała, wielka i tryton), **Ze znakami** (krzyżyki, bemole i czarne klawisze) oraz **Wszystkie postacie** (także zwiększone i zmniejszone). Od drugiego poziomu w **Rozpoznaj** podajesz najpierw liczbę, potem postać, a klawiatura pokazuje półtony jako skoki po kolejnych klawiszach. Zmienisz tam też klucz, największy interwał, kierunek, półtony i dźwięk.
 
-W trybie **Rytm** klaszczesz rytm albo stukasz go na stole lub kolanach. Razem z rytmem widać zapisany puls. Aplikacja nie słucha i nie ocenia gry, a ekranu nie trzeba dotykać. Na poziomie **Sam rytm** metronom gra puls, w **Rytm i puls** jedna ręka stuka rytm, a druga puls, a w **Bez metronomu** słychać tylko takt wstępny. **Posłuchaj** gra rytm razem z pulsem, a **Nowy** losuje kolejne ćwiczenie. W **Ustawieniach nauczyciela** wybierzesz metrum, klasę, pauzy, rękę, tempo i wskazywanie miejsca w nutach.
+W trybie **Rytm** klaszczesz rytm albo stukasz go na stole lub kolanach. Razem z rytmem widać zapisany puls. Aplikacja nie słucha i nie ocenia gry, a ekranu nie trzeba dotykać. Na poziomie **Sam rytm** metronom gra puls, w **Rytm i puls** jedna ręka stuka rytm, a druga puls, a w **Bez metronomu** słychać tylko takt wstępny. **Posłuchaj** gra rytm razem z pulsem, a **Nowy** losuje kolejne ćwiczenie. W **Ustawieniach** wybierzesz metrum, klasę, pauzy, rękę, tempo i wskazywanie miejsca w nutach.
