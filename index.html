@@ -6382,10 +6382,14 @@ class DuetPlayer{
   constructor(report,audio=new PianoAudioEngine()){
     this.audio=audio
     this.report=report
-    this.mode=''
+    this.mode=this.done=''
+    this.from=0
   }
-  stop(natural=false){
-    this.mode=''
+  // done: the mode that has just reached the end of its range. natural alone
+  // also covers a session lost to another player.
+  stop(natural=false,done=''){
+    this.mode='';this.done=done
+    this.run=null
     clearInterval(this.interval)
     cancelAnimationFrame(this.frameId)
     if(natural)this.audio.finishSession(this.session)
@@ -6395,27 +6399,38 @@ class DuetPlayer{
     this.audio.idle?.()
     this.report(null)
   }
-  async start(ex,mode,bpm,opt){
+  // Modes: song, pulse (an endless metronome) and drill (like song, but the
+  // pupil plays: the caller passes hands:'click' and no samples are needed).
+  // The limits stay in ticks of the whole piece, unlike origin, which change() moves.
+  async start(ex,mode,bpm,opt,first=0,last=ex.bars-1){
     this.stop()
     this.ex=ex;this.mode=mode;this.opt=opt
-    const m=ex.meterInfo
+    const m=ex.meterInfo,run=this.run={}
+    this.from=first*m.barTicks
+    this.end=mode==='pulse'?Infinity:(last+1)*m.barTicks
     this.rate=bpm*m.beatTicks/60
     this.pending=true
     this.report({starting:true})
     // Even a muted hand can be enabled halfway through the score.
-    const midis=mode==='pulse'?[]:[...ex.rhBars,...ex.lhBars].flatMap(bar=>
+    const midis=mode!=='song'?[]:[ex.rhBars,ex.lhBars].flatMap(bars=>bars.slice(first,last+1)).flatMap(bar=>
       bar.events.flatMap(e=>e.isRest?[]:e.notes.map(n=>n.midi)))
     const failed=()=>{this.stop();this.report({error:true})}
-    const s=await this.audio.prepareSession(midis,'DuetPlayer',{failed})
-    if(!s||this.audio.session!==s)return
+    const ready=this.audio.prepareSession(midis,'DuetPlayer',{failed}),claim=this.audio.session
+    // Another player may take the session over while the samples still load.
+    // Leave its sound alone and do not wait for them.
+    if(this.run===run)this.interval=setInterval(()=>{if(this.audio.session!==claim)this.stop(true)},30)
+    const s=await ready
+    // Stopped or started again in the meantime.
+    if(this.run!==run)return
+    clearInterval(this.interval)
+    if(!s||this.audio.session!==s){this.stop(true);return}
     this.session=s
     this.pending=false
     const ctx=this.audio.ctx
     try{this.audio.mix(this.opt)}catch{this.audio.fail(s);return}
     this.anchor=ctx.currentTime+.08
-    this.origin=mode==='song'&&this.opt.countIn?-m.barTicks:0
+    this.origin=this.from-(mode!=='pulse'&&this.opt.countIn?m.barTicks:0)
     this.next=this.origin
-    this.end=mode==='song'?ex.bars*m.barTicks:Infinity
     this.lastShown=NaN
     this.interval=setInterval(()=>this.pump(),30)
     this.pump()
@@ -6423,10 +6438,10 @@ class DuetPlayer{
     const paint=()=>{
       if(!this.mode||this.session!==s)return
       let tick=Math.floor(this.position())
-      if(tick>=this.end){this.stop(true);return}
+      if(tick>=this.end){this.stop(true,this.audio.session===s?mode:'');return}
       if(tick!==this.lastShown&&ctx.currentTime>=this.anchor){
         this.lastShown=tick
-        if(tick>=-m.barTicks)this.report({tick,bar:Math.floor(tick/m.barTicks),beat:Math.floor(((tick%m.barTicks+m.barTicks)%m.barTicks)/m.beatTicks)})
+        if(tick>=this.from-m.barTicks)this.report({tick,bar:Math.floor(tick/m.barTicks),beat:Math.floor(((tick%m.barTicks+m.barTicks)%m.barTicks)/m.beatTicks)})
       }
       this.frameId=requestAnimationFrame(paint)
     }
@@ -6479,8 +6494,8 @@ class DuetPlayer{
     this.next=Math.max(this.next,Math.ceil(position-.04*this.rate))
     while(this.next<this.end&&this.next<=position+.2*this.rate){
       const t=this.next++,at=Math.max(ctx.currentTime,this.anchor+(t-this.origin)/this.rate)
-      if(t%m.beatTicks===0&&(this.mode==='pulse'||this.opt.hands==='click'||this.opt.clickSong||t<0))this.audio.scheduleClick(at,t%m.barTicks===0)
-      if(t<0||this.mode==='pulse'||this.opt.hands==='click')continue
+      if(t%m.beatTicks===0&&(this.mode==='pulse'||this.opt.hands==='click'||this.opt.clickSong||t<this.from))this.audio.scheduleClick(at,t%m.barTicks===0)
+      if(t<this.from||this.mode==='pulse'||this.opt.hands==='click')continue
       const bar=Math.floor(t/m.barTicks),tick=t%m.barTicks
       const vel=this.opt.dyn?velocityAt(ex,bar,tick):.72
       for(const bars of [ex.rhBars,ex.lhBars]){
