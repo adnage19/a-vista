@@ -372,6 +372,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
 #mazeApp .mz-work{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
 #mazeApp .mz-practice{min-width:0;background:var(--card);border-radius:22px;box-shadow:0 8px 24px #17153f14}
 #mazeApp .mz-practice button{justify-content:center;height:auto;padding:4px 14px;border:0;border-radius:22px;background:var(--soft);font-size:14px;line-height:1.15}
+#mazeApp .mz-practice button[aria-pressed=true]{background:var(--navy)}
 #mazeApp .mz-practice button:disabled{opacity:.5;cursor:default}
 #mazeApp :focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 #mazeApp .mz-toolbar{flex-wrap:wrap;padding:10px;justify-content:center}
@@ -440,6 +441,7 @@ body.mz-fs-lock{overflow:hidden}
 }
 #mazeApp.mz-fullscreen .mz-toolbar{flex:none;padding:5px;gap:5px;background:var(--mz-mint)}
 #mazeApp.mz-fullscreen .mz-toolbar button{flex:1 0 44px;max-width:100px;padding:2px}
+#mazeApp.mz-fullscreen .mz-toolbar button:not([aria-pressed]){background:var(--card)}
 #mazeApp.mz-fullscreen .mz-only-fs{display:flex;font-size:18px;font-variant-emoji:text}
 #mazeApp.mz-fullscreen #mazeTransportToggle{display:none}
 #mazeApp.mz-fullscreen .mz-viewport{overflow:auto;overscroll-behavior:contain}
@@ -645,7 +647,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media screen and (max-width:599px) and (orientation:portrait){
  #noteApp .nt-card{grid-template-areas:"top" "hero" "main"}
  #noteApp .nt-top{flex-wrap:nowrap;margin-bottom:6px}
- #noteApp .nt-progress-label{flex:none;font:600 14px/1.3 var(--font);letter-spacing:0}
+ #noteApp .nt-progress-label{flex:0 1 auto;font:600 14px/1.3 var(--font);letter-spacing:0}
  #noteApp .nt-progress{flex:1 1 0;order:1;height:8px}
  #noteApp .nt-end-round{order:2}
  #noteApp .nt-prompt{font-size:clamp(18px,5vw,25px)}
