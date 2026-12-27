@@ -1531,14 +1531,25 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  #nkEnd{grid-row:2/4}
 }
 /* Niskie okno komputera i tabletu: nuty obok komunikatu, karta szerokości klawiatury. */
-@media screen and (min-width:600px) and (min-height:521px) and (max-height:700px) and (orientation:landscape){
- #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:24px;width:min(980px,var(--nk))}
+@media screen and (min-height:521px) and (max-height:700px) and (orientation:landscape){
+ body.nk main{min-height:0}
+ #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:24px;width:min(980px,var(--nk));margin:4px auto 10px;padding-block:8px}
  #nkSay{height:auto}
  #nkStaff{grid-area:1/2/3/3;height:100%}
+ @media (max-width:999px) and (max-height:599px){
+  #noteApp #nkMascot{width:62px}
+  #noteApp #nkMsg{font-size:17px}
+ }
  @media (max-width:759px){
   #nkCard{padding-inline:14px;column-gap:14px}
   #noteApp #nkMascot{width:50px}
   #noteApp #nkMsg{font-size:15px}
+ }
+ @media (max-height:599px){
+  #nkEnd{padding:4px 14px}
+  #nkEnd>div{padding:10px 22px}
+  #noteApp #nkEndMascot{width:68px}
+  #nkApp #nkEnd button{height:50px;margin-top:8px}
  }
 }
 /* Niski ekran poziomy: przełączniki w jednym rzędzie, nuty obok komunikatu. */
@@ -10969,7 +10980,8 @@ window.Klawisze=(()=>{
 
  /* ===== Runda ===== */
  // due: czas do następnego zadania po rozwiązaniu, 0 w trakcie zadania.
- let active=false,round=null,task=null,due=0,timer=0
+ // judged: ostatnio oceniony klawisz i czas, żeby podwójne stuknięcie nie było pomyłką.
+ let active=false,round=null,task=null,due=0,timer=0,judged=null
  const blocked=()=>!active||document.hidden||$('guide').open||$('nkSet').open
  // Przejście nigdy nie dzieje się pod oknem, w ukrytej karcie ani po wyjściu. Po powrocie odliczanie rusza od nowa.
  function arm(){
@@ -10983,7 +10995,7 @@ window.Klawisze=(()=>{
   drawKeys();next();window.Park?.update()
  }
  function next(){
-  clearTimeout(timer);due=0
+  clearTimeout(timer);due=0;judged=null
   if(round.no===round.total)return finish()
   round.no++
   task={notes:make(set),i:0,miss:0}
@@ -11006,10 +11018,13 @@ window.Klawisze=(()=>{
   $('nkMsg').textContent=text
   $('nkMascot').dataset.mood=$('nkSay').dataset.mood=mood
  }
- function press(midi){
+ function press(midi,at){
   if(!active||due||!task||$('nkBoard').hidden)return
   const n=task.notes[task.i],el=keyOf(midi)
   play(midi)
+  // Pominięte stuknięcie nie przedłuża tego czasu.
+  if(judged?.midi===midi&&at-judged.at<=400)return
+  judged={midi,at}
   if(midi===n.midi){
    if(task.miss)round.hard.push(n.name)
    else round.first++
@@ -11112,7 +11127,7 @@ window.Klawisze=(()=>{
   if(e.pointerId!==finger)return
   const midi=keyAt(e)
   drop()
-  if(midi!==null)press(midi)
+  if(midi!==null)press(midi,e.timeStamp)
  })
  kb.addEventListener('pointercancel',e=>{if(e.pointerId===finger)drop()})
  kb.addEventListener('contextmenu',e=>e.preventDefault())
@@ -11120,7 +11135,7 @@ window.Klawisze=(()=>{
  kb.addEventListener('click',e=>{
   if(e.detail&&e.timeStamp-upAt<400)return
   const key=e.target.closest('[data-midi]')
-  if(key)press(+key.dataset.midi)
+  if(key)press(+key.dataset.midi,e.timeStamp)
  })
  kb.addEventListener('keydown',e=>{
   if(e.repeat&&e.key==='Enter')return e.preventDefault()
