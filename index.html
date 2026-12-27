@@ -28,7 +28,7 @@
  --focus:var(--orange);--focus-on-navy:var(--go);
  --font:Onest,system-ui,sans-serif;--display:Unbounded,system-ui,sans-serif
 }
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:700 16px var(--display)}#play:hover{background:var(--go-hover)}#click[aria-pressed=true]{border-color:var(--line)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus .settings,body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:800 16px var(--display);letter-spacing:-.02em}#play:hover{background:var(--go-hover)}.controls #click{border-radius:23px}.controls #click[aria-pressed=true]{background:var(--card);color:var(--navy);border-color:var(--card)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus .settings,body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
 @media(max-width:780px){.controls{padding:13px;gap:10px}.pace{order:3;justify-content:center;width:100%}input{width:34vw}.settings{grid-template-columns:repeat(2,1fr)}section{margin-top:14px}button{padding:0 11px;font-size:14px}section .row{padding:10px 14px}#score{height:195px}#play{min-width:122px}.settings{gap:9px}select{margin-top:3px}}
 @media(max-height:520px) and (orientation:landscape){body.focus section{margin:4px 0}body.focus #score{height:calc(100dvh - 185px);min-height:110px}.controls{flex-wrap:nowrap;padding:6px}.pace{order:0;width:auto}input{width:10vw}section .row{padding:4px 14px}}
 </style><style>
@@ -125,10 +125,8 @@ h1{font-size:clamp(23px,2.7vw,34px)}
 #panel select{font-size:14px;border-radius:10px;padding:0 5px;color:var(--navy);height:44px}
 #panel .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));align-items:start}
 .options .inline{margin:0}
-.options label,.checkLine{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;font-size:14px;color:var(--navy)}
-.options label input,.checkLine input{flex-shrink:0}
+.options label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;font-size:14px;color:var(--navy)}
 .options label{background:var(--soft)}
-.checkLine{margin:10px 0 -7px}
 #pool{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
 #pool div{grid-template-columns:30px 1fr 1fr}
 #pool small{font-size:13px}
@@ -197,8 +195,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  #stage .controls{padding:6px}
  #stage .controls .pace{width:auto}
 }
-#soloBrief{display:none}
-.folded:not(.both):not(.focus) #soloBrief{display:block;color:var(--navy);font-size:14px;font-weight:600;line-height:1.55;margin-bottom:12px}
 #panel summary{min-height:44px}
 #panel .settings select{max-width:100%}
 @media(min-width:1000px) and (max-width:1150px){
@@ -221,12 +217,14 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 /* Lesson controls */
 #panel .choiceField,#textureField,#dialogueField,#panel #minor{grid-column:1/-1}
 #panel .choiceField:has(#level){order:-1}
-.fieldTitle{display:block;color:var(--muted);font-size:14px;font-weight:600;margin:0 0 6px}
+.fieldTitle,.fields legend{display:block;padding:0;color:var(--muted);font-size:14px;line-height:1.3;font-weight:600;margin:0 0 6px}
 .chooseGrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px}
-.chooseGrid button{flex-direction:column;gap:2px;min-width:0;height:44px;background:var(--soft);padding:0 3px;border-radius:10px;font-size:14px}
+.chooseGrid button{flex-direction:column;justify-content:center;gap:2px;min-width:0;height:44px;background:var(--soft);padding:0 3px;border-radius:10px;font-size:14px}
+.fields .chooseGrid button{height:auto;min-height:44px;padding:4px 5px;line-height:1.2}
+.fields .chooseGrid button:last-child:nth-child(3){grid-column:var(--last,auto)}
 .chooseGrid.level button{height:57px;font:700 17px var(--display)}
 .chooseGrid.level small{font:500 11px var(--font);letter-spacing:-.25px;color:inherit}
-.chooseGrid button[aria-checked=true]{box-shadow:0 2px 6px #17153f17}
+.chooseGrid button:is([aria-checked=true],[aria-pressed=true]){box-shadow:0 2px 6px #17153f17}
 .chooseGrid button:disabled{opacity:.48;cursor:default}
 .chooseGrid.style button,.chooseGrid.handMode button{font-size:13px;letter-spacing:-.3px}
 .chooseGrid.handMode button{white-space:nowrap;padding-inline:2px}
@@ -234,7 +232,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 #panel .settings{grid-template-columns:repeat(2,minmax(0,1fr))}
 #panel #textureHelp{margin:10px 0 0}
 #panel .gradeNote{margin-bottom:12px}
-#panel .checkLine{margin:7px 0 0}
 .both #singleKey{grid-column:1/-1}
 #panel .settings #textureField{grid-column:1/-1}
 #panel .settings:has(#textureField) label:has(#pieceRhythm){grid-column:1/-1}
@@ -247,13 +244,43 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 .beatIcon{display:inline-block;vertical-align:middle;flex-shrink:0}
 .printPage h3 .beatIcon{height:14px;width:auto;vertical-align:text-bottom}
 .drawerOpen{overflow:hidden}
-#drawer{padding:0;margin:0;border-radius:0 18px 18px 0;width:min(410px,96vw);max-width:100%;height:100%;max-height:100dvh;overscroll-behavior:contain}
-.drawerTitle{position:sticky;top:0;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--rule);z-index:4;font-size:18px}
-.drawerTitle button{background:var(--navy);color:white}
+.drawer{padding:0;margin:0;border-radius:0 18px 18px 0;width:min(410px,96vw);max-width:100%;height:100%;max-height:100dvh;background:var(--card);overscroll-behavior:contain}
+/* Nagłówek ustawień, pomocy i „Więcej”. */
+.windowTop{position:sticky;top:0;z-index:4;display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 20px;background:var(--soft);border-bottom:1px solid var(--rule)}
+.windowTop strong,.sidePanel h2{font:700 18px/1.2 var(--display);letter-spacing:-.02em}
+.windowTop>:is(button,#closeHelp){width:auto;height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--navy);color:white;font:600 14px/1 var(--font)}
+.windowTop>:is(button,#closeHelp):hover{background:var(--navy-hover)}
 #drawer #panel{border:0;border-radius:0;max-height:none;position:static;padding:16px 16px max(24px,env(safe-area-inset-bottom))}
-#drawer[open]{animation:slidePanel .18s ease-out}
+.drawer[open]{animation:slidePanel .18s ease-out}
 @keyframes slidePanel{from{transform:translateX(-20px);opacity:.6}}
-@media(prefers-reduced-motion:reduce){#drawer[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.drawer[open]{animation:none}}
+/* Pola ustawień poza „W ruchu” i „Dwiema rękami”: w oknie i w stałej kolumnie. */
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 16px max(28px,env(safe-area-inset-bottom));line-height:1.35}
+.fields fieldset{min-width:0;margin:0;padding:0;border:0}
+.fields p{margin:0;font-size:14px;line-height:1.4}
+.fields fieldset p{margin-top:8px}
+.fields label:not(.switch){font-size:14px;line-height:1.3}
+.fields select{height:48px;margin-top:6px;padding:0 10px;border-radius:12px;color:var(--navy);font-size:16px}
+#nkFields{--last:1/-1}
+.sidePanel{align-self:start;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.sidePanel h2{margin:0;padding:15px 16px;background:var(--soft);border-bottom:1px solid var(--rule)}
+.drawer .sidePanel{border:0;border-radius:0}
+.drawer .sidePanel h2{display:none}
+@media(min-width:1180px){.sidePanel{position:sticky;top:10px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}}
+/* Przełącznik: napis po lewej, prawdziwe pole wyboru po prawej. */
+label.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;margin:0;color:var(--navy);font-size:15px;line-height:1.3;cursor:pointer}
+.switch small{display:block;margin-top:2px;font-weight:500;line-height:1.35}
+.switch input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:46px;height:28px;margin:0;border-radius:14px;background:#a5a1cc;transition:background .15s;cursor:pointer}
+.switch input[type=checkbox]::before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .15s}
+.switch input[type=checkbox]:checked{background:var(--navy)}
+.switch input[type=checkbox]:checked::before{transform:translateX(18px)}
+@media(prefers-reduced-motion:reduce){.switch input[type=checkbox],.switch input[type=checkbox]::before{transition:none}}
+@media(forced-colors:active){.switch input[type=checkbox]{-webkit-appearance:auto;appearance:auto}.switch input[type=checkbox]::before{display:none}}
+/* Przełącznik ćwiczenia: biały pasek, nad kartą albo obok drugiego paska. */
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card)}
+.seg button{flex:1 1 auto;justify-content:center;min-width:0;height:44px;padding:0 8px;border:0;border-radius:12px;background:none;font:600 15px/1.2 var(--font);white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--navy)}
+.modeBar{margin:0 0 10px}
 @media(min-width:1000px){.workspace{grid-template-columns:clamp(326px,27vw,370px) minmax(0,1fr)}}
 @media(max-width:365px){.chooseGrid.level small{font-size:10px}.chooseGrid.style button,.chooseGrid.handMode button{font-size:12px}#drawer #panel{padding:12px}}
 
@@ -304,12 +331,11 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  #stage .controls .icon{width:44px;height:44px;flex:none;padding:0}
  #stage .controls .pace input{margin-inline:0}
  #stage .controls .pace{gap:4px}
- .chooseGrid button[aria-checked=true]{background:var(--accent);color:white;border-color:var(--accent)}
+ .chooseGrid button:is([aria-checked=true],[aria-pressed=true]){background:var(--accent);color:white;border-color:var(--accent)}
  .chooseGrid button:focus-visible{position:relative;z-index:1}
 }
 @media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
  main{width:96%}
- .folded:not(.both):not(.focus) #soloBrief{font-size:12px;line-height:1.25;margin:3px 0}
  #stage>section.solo>.row{padding:3px 6px;gap:3px}
  #stage .controls{gap:4px;padding:5px}
  #stage .controls .row{gap:4px}
@@ -342,24 +368,19 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 }
 
 #mazeApp{margin:12px 0 24px;color:var(--navy);--mz-rule:var(--line);--mz-mint:var(--soft);--mz-green:var(--navy)}
-#mazeApp .mz-intro,#mazeApp .mz-toolbar,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout,#mazeApp .mz-check{display:flex;align-items:center;gap:6px}
-#mazeApp .mz-intro{justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-#mazeApp p{margin:0;color:var(--navy);font-size:14px}
+#mazeApp .mz-toolbar,#mazeApp .mz-bar,#mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo,#mazeApp .mz-readout{display:flex;align-items:center;gap:6px}
 #mazeApp .mz-work{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
-#mazeApp #mazePanel,#mazeApp .mz-practice{margin:0;padding:0;background:var(--card);border:1px solid var(--mz-rule);border-radius:18px;box-shadow:0 6px 20px #17153f14;min-width:0}
-#mazeApp .mz-practice{border-radius:22px}
-#mazeApp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;color:var(--mz-green);font:700 15px/1.2 var(--font)}
-#mazeApp .mz-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px;padding:8px 16px 14px}
-#mazeApp .mz-check{min-height:44px;align-self:end;cursor:pointer}
-#mazeApp input{accent-color:var(--mz-green)}
-#mazeApp select,#mazeApp button{min-height:44px;height:auto;min-width:44px;padding:4px 10px;font-size:14px;line-height:1.15}
-#mazeApp button:disabled{opacity:.5;cursor:default}
+#mazeApp .mz-practice{min-width:0;background:var(--card);border-radius:22px;box-shadow:0 8px 24px #17153f14}
+#mazeApp .mz-practice button{justify-content:center;height:auto;padding:4px 14px;border:0;border-radius:22px;background:var(--soft);font-size:14px;line-height:1.15}
+#mazeApp .mz-practice button[aria-pressed=true]{background:var(--navy)}
+#mazeApp .mz-practice button:disabled{opacity:.5;cursor:default}
 #mazeApp :focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 #mazeApp .mz-toolbar{flex-wrap:wrap;padding:10px;justify-content:center}
-#mazeApp #mazeNew{color:white;background:var(--mz-green);border-color:var(--mz-green)}
-#mazeApp :is(#mazePlay,#mazeFsPlay){color:var(--navy);background:var(--go);border-color:var(--go)}
-#mazeApp #mazePlay{font-family:var(--display);font-weight:700}
+#mazeApp .mz-practice :is(#mazePlay,#mazeFsPlay){background:var(--go);color:var(--navy)}
+#mazeApp .mz-practice :is(#mazePlay,#mazeFsPlay):hover{background:var(--go-hover)}
+#mazeApp #mazePlay{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
 #mazeApp .mz-bar{position:sticky;top:0;z-index:1;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--mz-mint);border-block:1px solid var(--mz-rule)}
+#mazeApp .mz-bar button{background:var(--card)}
 #mazeApp .mz-readout{font-weight:700;font-variant-numeric:tabular-nums;justify-content:center}
 #mazeApp #mazeName{color:var(--navy);font-size:18px;min-width:1.4em}
 #mazeApp #mazePrev,#mazeApp #mazeNext,#mazeApp #mazePlus,#mazeApp #mazeMinus{font-size:20px;padding:0}
@@ -378,24 +399,21 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 #mazeApp .mz-note:focus-visible{outline:none}
 #mazeApp .mz-note:focus-visible .mz-hit{stroke:var(--focus);stroke-width:3}
 @media(min-width:1180px){
- #mazeApp .mz-work{grid-template-columns:270px minmax(0,1fr);gap:18px}
+ #mazeApp .mz-work:has(>.sidePanel:not([hidden])){grid-template-columns:270px minmax(0,1fr);gap:18px}
 }
 @media(max-width:590px),(max-height:520px){
  #mazeApp{margin-top:5px}
- #mazeApp .mz-intro{margin:0 4px 6px}
- #mazeApp .mz-intro p{font-size:12px}
  #mazeApp .mz-work{gap:6px}
  #mazeApp .mz-bar{padding:12px 5px;gap:11px}
  #mazeApp .mz-toolbar{padding:5px;gap:4px}
  #mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo{gap:4px}
- #mazeApp button{font-size:13px;padding:3px 6px}
+ #mazeApp .mz-practice button{font-size:13px;padding:3px 10px}
  #mazeApp .mz-listen button{flex:1 1 0}
  #mazeApp .mz-listen{flex:1 1 250px;max-width:330px}
  #mazeApp .mz-steps{flex:1 1 280px;max-width:345px}
  #mazeApp .mz-readout{flex:1;gap:3px;font-size:14px}
 }
 @media(max-height:520px){
- #mazeApp .mz-intro{display:none}
  #mazeApp .mz-tempo{display:grid;grid-template-columns:44px minmax(44px,1fr) 60px 44px}
  #mazeApp #mazeBpm{width:100%}
 }
@@ -417,12 +435,13 @@ body.mz-fs-lock{overflow:hidden}
  display:flex;flex-direction:column;margin:0;overflow:hidden;background:white;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
 }
-#mazeApp.mz-fullscreen :is(.mz-intro,#mazePanel,#mazeTransport,.mz-long){display:none}
+#mazeApp.mz-fullscreen :is(#mazePanel,#mazeTransport,.mz-long){display:none}
 #mazeApp.mz-fullscreen :is(.mz-work,.mz-practice,.mz-viewport){
  display:flex;flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:0;border:0;border-radius:0;box-shadow:none
 }
 #mazeApp.mz-fullscreen .mz-toolbar{flex:none;padding:5px;gap:5px;background:var(--mz-mint)}
 #mazeApp.mz-fullscreen .mz-toolbar button{flex:1 0 44px;max-width:100px;padding:2px}
+#mazeApp.mz-fullscreen .mz-toolbar button:not([aria-pressed=true]){background:var(--card)}
 #mazeApp.mz-fullscreen .mz-only-fs{display:flex;font-size:18px;font-variant-emoji:text}
 #mazeApp.mz-fullscreen #mazeTransportToggle{display:none}
 #mazeApp.mz-fullscreen .mz-viewport{overflow:auto;overscroll-behavior:contain}
@@ -448,67 +467,49 @@ body.mz-fs-lock{overflow:hidden}
 #noteApp h1,#noteApp h2,#noteApp p,#noteApp dl,#noteApp dd,#noteApp dt{margin-top:0}
 body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp h1,#noteApp h2{color:var(--nt-ink)}
-#noteApp .nt-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 30px;margin:0 0 14px}
-#noteApp .nt-intro-copy{max-width:560px;margin:0;color:var(--nt-ink);font-size:15px;line-height:1.52}
 #noteApp .nt-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-#noteApp .nt-panel{margin:0;padding:0;background:var(--card);border:1px solid var(--nt-line);border-radius:18px;box-shadow:0 6px 20px rgba(23,21,63,.045);overflow:hidden;min-width:0;color:var(--nt-ink)}
-#noteApp .nt-panel summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:11px 16px;cursor:pointer;color:var(--nt-green);font:700 15px/1.25 var(--font);touch-action:manipulation}
-#noteApp .nt-panel summary::-webkit-details-marker{display:none}
-#noteApp .nt-panel summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;border-radius:16px}
-#noteApp .nt-panel-title{display:block}
-#noteApp .nt-panel-kicker{display:block;margin-bottom:2px;color:var(--nt-muted);font:700 10.5px/1.25 var(--font);letter-spacing:.11em;text-transform:uppercase}
-#noteApp .nt-panel-chev{flex:0 0 auto;width:10px;height:10px;margin:0 5px 5px 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s ease}
-#noteApp .nt-panel[open] .nt-panel-chev{transform:rotate(-135deg);margin-bottom:0;margin-top:5px}
-#noteApp .nt-panel-body{display:flex;flex-direction:column;gap:12px;padding:13px 16px 16px;border-top:1px solid var(--nt-line)}
-#noteApp .nt-field{display:flex;flex-direction:column;gap:5px;margin:0;color:var(--nt-muted);font:700 13px/1.35 var(--font)}
-#noteApp .nt-field select{display:block;width:100%;height:46px;min-height:44px;margin:0;padding:0 34px 0 11px;border:1px solid var(--nt-line);border-radius:11px;background:var(--card);color:var(--nt-ink);font:600 15px/1.25 var(--font);cursor:pointer}
-#noteApp .nt-field select:hover{border-color:var(--muted)}
-#noteApp .nt-custom{padding:11px;border:1px solid var(--nt-line);border-radius:12px;background:var(--soft)}
-#noteApp .nt-custom-title{margin:0 0 8px;color:var(--nt-ink);font:700 13px/1.35 var(--font)}
-#noteApp .nt-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}
-#noteApp .nt-preset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:auto;padding:4px 7px;border:1px solid var(--nt-line);border-radius:10px;background:var(--card);color:var(--nt-ink);font:650 12.5px/1.2 var(--font);white-space:normal;box-shadow:none}
-#noteApp .nt-preset[data-preset="triad"],#noteApp .nt-preset[data-preset="all"]{grid-column:1/-1}
-#noteApp .nt-preset[data-preset="triad"]{white-space:nowrap}
-#noteApp .nt-preset:hover{background:var(--soft);border-color:var(--muted)}
-#noteApp .nt-custom-octave+.nt-custom-octave{margin-top:9px}
-#noteApp .nt-octave-label{margin:0 0 5px;color:var(--nt-muted);font:700 12px/1.3 var(--font)}
-#noteApp .nt-octave-notes{display:grid;grid-template-columns:repeat(4,44px);gap:6px;justify-content:start}
-#noteApp .nt-note-chip{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--nt-line);border-radius:10px;background:var(--card);color:var(--nt-ink);font:700 19px/1 var(--font);box-shadow:none}
-#noteApp .nt-note-chip[aria-pressed=true]{background:var(--nt-green);border-color:var(--nt-green);color:#fff;box-shadow:0 2px 5px rgba(23,21,63,.18)}
-#noteApp .nt-custom-help{min-height:2.9em;margin:7px 0 0;color:var(--nt-muted);font-size:12px;font-weight:600;line-height:1.4}
-#noteApp .nt-custom-help.is-notice{color:var(--warn)}
-#noteApp .nt-range-now{margin:0;padding:2px 0 2px 10px;border-left:3px solid var(--nt-gold-bright);color:var(--nt-muted);font-size:13px;line-height:1.45}
-#noteApp .nt-range-now strong{color:var(--nt-ink);font-weight:700}
-#noteApp .nt-toggle{display:flex;align-items:flex-start;gap:10px;margin:0;padding:10px 11px;border-radius:12px;background:var(--soft);color:var(--nt-ink);cursor:pointer}
-#noteApp .nt-toggle input[type=checkbox]{display:inline-block;flex:0 0 auto;width:20px;height:20px;min-width:20px;margin:2px 0 0;padding:0;accent-color:var(--nt-green)}
-#noteApp .nt-toggle b{display:block;font-size:13px;line-height:1.35}
-#noteApp .nt-toggle small{display:block;margin-top:2px;color:var(--nt-muted);font-size:12px;font-weight:600;line-height:1.38}
-#noteApp .nt-panel-foot{margin:0;color:var(--nt-muted);font-size:12px;line-height:1.42}
+#ntPanel .nt-custom{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#ntPanel .nt-custom-title{margin:0 0 8px;color:var(--navy);font:700 13px/1.35 var(--font)}
+#ntPanel .nt-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}
+#ntPanel .nt-preset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:auto;padding:4px 7px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--navy);font:650 12.5px/1.2 var(--font);white-space:normal;box-shadow:none}
+#ntPanel .nt-preset[data-preset="triad"],#ntPanel .nt-preset[data-preset="all"]{grid-column:1/-1}
+#ntPanel .nt-preset[data-preset="triad"]{white-space:nowrap}
+#ntPanel .nt-preset:hover{background:var(--soft);border-color:var(--muted)}
+#ntPanel .nt-custom-octave+.nt-custom-octave{margin-top:9px}
+#ntPanel .nt-octave-label{margin:0 0 5px;color:var(--muted);font:700 12px/1.3 var(--font)}
+#ntPanel .nt-octave-notes{display:grid;grid-template-columns:repeat(4,44px);gap:6px;justify-content:start}
+#ntPanel .nt-note-chip{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--navy);font:700 19px/1 var(--font);box-shadow:none}
+#ntPanel .nt-note-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 5px rgba(23,21,63,.18)}
+#ntPanel .nt-custom-help{min-height:2.9em;margin:7px 0 0;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4}
+#ntPanel .nt-custom-help.is-notice{color:var(--warn)}
+#ntPanel .nt-range-now{margin:-6px 0 0;padding:2px 0 2px 10px;border-left:3px solid var(--go);color:var(--muted);font-size:13px;line-height:1.45}
+#ntPanel .nt-range-now strong{color:var(--navy);font-weight:700}
 #noteApp .nt-stage{min-width:0}
-#noteApp .nt-card{position:relative;display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:8px 24px;padding:22px 24px 20px;background:var(--nt-cream);border:1px solid var(--nt-line);border-radius:24px;box-shadow:0 8px 24px rgba(23,21,63,.055);overflow:hidden}
-#noteApp .nt-hero{display:flex;flex-direction:column;align-items:center;min-width:0;padding-top:3px}
+#noteApp .nt-card{position:relative;display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr);grid-template-areas:"hero top" "hero main";grid-template-rows:auto 1fr;gap:0 24px;padding:22px 24px 20px;background:var(--nt-cream);border-radius:22px;box-shadow:0 8px 24px #17153f14;overflow:hidden}
+#noteApp .nt-hero{grid-area:hero;display:flex;flex-direction:column;align-items:center;min-width:0;padding-top:3px}
 #noteApp .nt-mascot-wrap{position:relative;width:100%;max-width:204px;margin:0 auto}
 #noteApp .nt-mascot{position:relative;width:100%;aspect-ratio:260/250;isolation:isolate}
 #noteApp .nt-mascot-svg{display:block;width:100%;height:100%;overflow:visible}
 #noteApp .nt-feedback{max-width:204px;min-height:3.25em;margin:3px 0 0;color:var(--nt-ink);font:650 14px/1.42 var(--font);text-align:center}
 #noteApp .nt-feedback[data-tone=happy]{color:#0e5c41}
 #noteApp .nt-feedback[data-tone=try]{color:#784923}
-#noteApp .nt-main{min-width:0}
+#noteApp .nt-main{grid-area:main;min-width:0}
 #noteApp .nt-play{min-width:0}
-#noteApp .nt-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin:0 0 7px}
-#noteApp .nt-progress-head:has(#ntEndRound:not([hidden])){margin-bottom:0}
-#noteApp .nt-progress-label{color:var(--nt-ink);font:700 13px/1.35 var(--font);letter-spacing:.01em}
+#noteApp .nt-top{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 10px;min-width:0;margin:0 0 13px}
+#noteApp .nt-top[hidden]{display:none}
+#noteApp .nt-top:has(#ntEndRound:not([hidden])){row-gap:0}
+#noteApp .nt-progress-label{display:flex;align-items:center;min-height:28px;color:var(--nt-ink);font:700 13px/1.35 var(--font);letter-spacing:.01em}
 #noteApp .nt-end-round{flex:0 0 auto;min-height:44px;height:44px;padding:0 12px;border:1px solid var(--nt-line);border-radius:10px;background:var(--card);color:var(--nt-ink);font:650 12px/1.2 var(--font)}
 #noteApp .nt-end-round:hover{background:var(--soft)}
-#noteApp .nt-progress{position:relative;width:100%;height:9px;margin:0 0 13px;border-radius:99px;background:var(--nt-line);overflow:hidden}
+#noteApp .nt-progress{position:relative;flex:1 0 100%;height:9px;border-radius:99px;background:var(--nt-line);overflow:hidden}
 #noteApp .nt-progress-fill{width:0;height:100%;border-radius:inherit;background:var(--navy);transition:width .3s ease}
 #noteApp .nt-progress.is-unlimited .nt-progress-fill{width:100%;background:repeating-linear-gradient(110deg,var(--muted) 0,var(--muted) 11px,var(--line) 11px,var(--line) 22px);opacity:.7}
-#noteApp .nt-prompt{margin:0 0 7px;color:var(--nt-ink);font-size:clamp(18px,1.8vw,23px);line-height:1.18;letter-spacing:-.03em}
+#noteApp .nt-prompt{margin:0 0 7px;color:var(--nt-ink);font:800 clamp(18px,1.8vw,23px)/1.18 var(--display);letter-spacing:-.03em}
 #noteApp .nt-staff-wrap{width:100%;margin:0 0 12px;padding:2px 4px;border:1px solid var(--nt-line);border-radius:18px;background:var(--card)}
 #noteApp #ntStaff{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;overflow:visible}
 #noteApp #ntStaff[data-clef="grand"]{width:100%;max-width:472px;height:auto}
-#noteApp .nt-clef-group h3{margin:14px 0 6px;font:700 14px/1.3 var(--font);color:var(--nt-green)}
-#noteApp .nt-clef-group .nt-octave-notes{grid-template-columns:repeat(auto-fit,44px)}
+#ntPanel .nt-clef-group h3{margin:14px 0 6px;font:700 14px/1.3 var(--font);color:var(--navy)}
+#ntPanel .nt-clef-group .nt-octave-notes{grid-template-columns:repeat(auto-fit,44px)}
 #noteApp #ntStaff .nt-note path{stroke:#111}
 #noteApp #ntStaff .nt-accidental path{stroke:none}
 #noteApp #ntStaff .nt-hint-layer{pointer-events:none}
@@ -531,12 +532,12 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 #noteApp .nt-answer.is-wrong{background:repeating-linear-gradient(135deg,#fff3e5 0,#fff3e5 8px,#ffe8d0 8px,#ffe8d0 11px);border-color:#cd8a58;color:#7a4421;box-shadow:0 2px 0 #efd6bd}
 #noteApp .nt-answer:disabled{cursor:default}
 #noteApp .nt-answer:disabled:not(.is-correct){opacity:.52}
-#noteApp .nt-answer:focus-visible,#noteApp .nt-replay:focus-visible,#noteApp .nt-next:focus-visible,#noteApp .nt-restart:focus-visible,#noteApp .nt-end-round:focus-visible,#noteApp .nt-note-chip:focus-visible,#noteApp .nt-preset:focus-visible{outline:3px solid var(--focus);outline-offset:3px;position:relative;z-index:2}
+#noteApp .nt-answer:focus-visible,#noteApp .nt-replay:focus-visible,#noteApp .nt-next:focus-visible,#noteApp .nt-restart:focus-visible,#noteApp .nt-end-round:focus-visible,#ntPanel .nt-note-chip:focus-visible,#ntPanel .nt-preset:focus-visible{outline:3px solid var(--focus);outline-offset:3px;position:relative;z-index:2}
 #noteApp .nt-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px}
 #noteApp .nt-mini-tip{margin:0;color:var(--nt-muted);font-size:12px;line-height:1.4}
 #noteApp .nt-action-row{display:contents}
 #noteApp .nt-action-row:has(.nt-replay:not([hidden])){display:flex;align-items:center;gap:8px;flex:none}
-#noteApp .nt-replay{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;height:52px;padding:0 12px;border:1px solid var(--nt-line);border-radius:26px;background:var(--soft);color:var(--nt-ink);font:700 14px var(--font);cursor:pointer}
+#noteApp .nt-replay{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:44px;min-height:44px;height:52px;padding:0 12px;border:0;border-radius:26px;background:var(--soft);color:var(--nt-ink);font:700 14px var(--font);cursor:pointer}
 #noteApp .nt-replay[hidden]{display:none}
 #noteApp .nt-replay:disabled{opacity:.55;cursor:default}
 #noteApp .nt-replay:enabled:hover{background:var(--line)}
@@ -544,10 +545,10 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-replay-label{display:none}
  #noteApp .nt-replay{width:52px;padding:0}
 }
-#noteApp .nt-next{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;height:52px;padding:0 24px;border:0;border-radius:28px;background:var(--go);color:var(--navy);font:700 15px/1.1 var(--display);box-shadow:0 3px 0 rgba(23,21,63,.18)}
+#noteApp .nt-next{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:52px;height:52px;padding:0 24px;border:0;border-radius:26px;background:var(--go);color:var(--navy);font:800 16px/1.1 var(--display);letter-spacing:-.02em;}
 #noteApp .nt-next .nt-next-arrow{font-family:var(--font);font-size:22px;line-height:.8;margin-top:-1px}
 #noteApp .nt-next:not(:disabled):hover{background:var(--go-hover)}
-#noteApp .nt-next:disabled{box-shadow:none;cursor:default}
+#noteApp .nt-next:disabled{cursor:default}
 #noteApp .nt-summary{padding:2px 0 0}
 #noteApp .nt-summary-kicker{margin:0 0 4px;color:var(--nt-muted);font:700 11px/1.3 var(--font);letter-spacing:.12em;text-transform:uppercase}
 #noteApp .nt-summary h2{margin:0 0 6px;font-size:clamp(20px,2.2vw,27px);line-height:1.1;letter-spacing:-.025em}
@@ -617,22 +618,14 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 
 @media (min-width:1180px){
- #noteApp .nt-workspace{grid-template-columns:minmax(274px,304px) minmax(0,1fr);gap:20px}
- #noteApp .nt-workspace:has(#ntPanel:not([open])){grid-template-columns:minmax(0,1fr)}
- #noteApp .nt-panel[open]{position:sticky;top:10px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
-}
-@media (max-width:860px){
- #noteApp .nt-intro{align-items:flex-start;flex-direction:column;gap:5px}
- #noteApp .nt-intro-copy{max-width:650px;font-size:14px}
+ #noteApp .nt-workspace:has(>.sidePanel:not([hidden])){grid-template-columns:minmax(274px,304px) minmax(0,1fr);gap:20px}
 }
 @media (max-width:700px){
- #noteApp .nt-intro{margin-bottom:10px}
- #noteApp .nt-intro-copy{display:none}
- #noteApp .nt-card{grid-template-columns:minmax(0,1fr);gap:0;padding:15px 14px 15px;border-radius:21px}
+ #noteApp .nt-card{grid-template:"hero" "top" "main"/minmax(0,1fr);gap:0;padding:15px 14px 15px}
  #noteApp .nt-hero{flex-direction:row;justify-content:center;align-items:center;gap:10px;padding-top:0;margin:0 0 5px}
  #noteApp .nt-mascot-wrap{flex:0 0 132px;width:132px;max-width:132px;margin:0}
  #noteApp .nt-feedback{flex:1 1 auto;max-width:250px;min-height:3.25em;margin:0;text-align:left;font-size:14px}
- #noteApp .nt-progress-head{margin-bottom:5px}
+ #noteApp .nt-top{row-gap:5px}
  #noteApp .nt-staff-wrap{margin-bottom:10px;border-radius:15px;padding:1px 2px}
  #noteApp .nt-prompt{margin-bottom:5px;font-size:clamp(16px,4.9vw,23px)}
  #noteApp .nt-answers{gap:7px;margin-bottom:10px}
@@ -650,6 +643,15 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-result dd{font-size:24px}
  #noteApp .nt-restart{width:100%}
 }
+/* Telefon pionowo: licznik i pasek postępu w jednym wierszu na górze karty, jak w „Znajdź klawisz”. */
+@media screen and (max-width:599px) and (orientation:portrait){
+ #noteApp .nt-card{grid-template-areas:"top" "hero" "main"}
+ #noteApp .nt-top{flex-wrap:nowrap;margin-bottom:6px}
+ #noteApp .nt-progress-label{flex:0 1 auto;font:600 14px/1.3 var(--font);letter-spacing:0}
+ #noteApp .nt-progress{flex:1 1 0;order:1;height:8px}
+ #noteApp .nt-end-round{order:2}
+ #noteApp .nt-prompt{font-size:clamp(18px,5vw,25px)}
+}
 @media (max-width:400px){
  #noteApp .nt-hero{gap:4px}
  #noteApp .nt-mascot-wrap{flex-basis:112px;width:112px;max-width:112px}
@@ -658,11 +660,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-result dt{font-size:10.5px;line-height:1.35}
  #noteApp .nt-result dd{font-size:22px}
  #noteApp .nt-card{padding-left:11px;padding-right:11px}
- #noteApp .nt-progress-label{font-size:12px}
 }
 @media (max-width:560px){
  #noteApp{margin:6px 0 18px}
- #noteApp .nt-intro{display:none}
  #noteApp .nt-answer.is-long.is-correct{padding-left:4px;padding-right:14px}
  #noteApp .nt-answer.is-long.is-correct::after{top:3px;right:5px;font-size:11px}
  #noteApp .nt-answers[data-count="5"] .nt-answer,
@@ -672,15 +672,12 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 @media screen and (min-width:701px) and (max-width:800px) and (orientation:portrait){
  #noteApp .nt-answers[data-count="7"] .nt-answer{flex:0 1 calc((100% - 27px)/4);min-width:54px;max-width:104px}
 }
-/* Telefon pionowo: mniejsza nutka i odstępy oddają miejsce na przełącznik ćwiczeń, żeby „Następna nuta” była widoczna. */
+/* Telefon pionowo: mniejsza nutka i odstępy oddają miejsce na przełącznik ćwiczeń, żeby „Dalej” było widoczne. */
 @media screen and (max-width:560px) and (max-height:840px) and (orientation:portrait){
  body:not(.nk) #nkModes{margin-bottom:6px}
- #noteApp .nt-panel summary{min-height:44px;padding:4px 14px}
- #noteApp .nt-panel-kicker{display:none}
  #noteApp .nt-hero{gap:10px}
  #noteApp .nt-mascot-wrap{flex-basis:62px;width:62px;max-width:62px}
  #noteApp .nt-feedback{max-width:none;min-height:0;line-height:1.3}
- #noteApp .nt-progress-head{min-height:18px}
  /* Miejsce na najdłuższą podpowiedź, żeby po pomyłce nuty i odpowiedzi się nie przesuwały. */
  @media (max-width:359px){#noteApp .nt-hero{min-height:68px}}
  #noteApp .nt-card:has(#ntStaff[data-clef="grand"]) .nt-hero{min-height:85px}
@@ -691,8 +688,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-workspace{gap:6px}
  #noteApp .nt-card{padding:8px 11px 10px}
  #noteApp .nt-hero{margin-bottom:2px}
- #noteApp .nt-progress-head{margin-bottom:3px}
- #noteApp .nt-progress{margin-bottom:6px}
  #noteApp .nt-prompt{margin-bottom:3px}
  #noteApp .nt-staff-wrap{margin-bottom:5px}
  #noteApp .nt-answers{margin-bottom:5px}
@@ -704,8 +699,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-workspace{gap:3px}
  #noteApp .nt-card{padding:4px 10px}
  #noteApp .nt-hero{gap:8px;margin-bottom:0}
- #noteApp .nt-progress-head{min-height:0;margin-bottom:0}
- #noteApp .nt-progress{margin-bottom:3px}
  #noteApp .nt-prompt{margin-bottom:0}
  #noteApp .nt-staff-wrap{margin-bottom:3px;padding-block:0}
  #noteApp #ntStaff{max-width:91%}
@@ -715,24 +708,20 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
 }
 @media screen and (orientation:landscape) and (max-height:820px){
  #noteApp{margin:2px 0 10px}
- #noteApp .nt-intro{display:none}
  #noteApp .nt-workspace{gap:9px}
  #noteApp #ntStaff{max-width:560px}
 }
 @media screen and (max-height:620px) and (orientation:landscape){
  #noteApp{margin:0}
- #noteApp .nt-intro{display:none}
  #noteApp .nt-workspace{gap:2px}
- #noteApp .nt-panel summary{min-height:44px;padding:6px 14px}
- #noteApp .nt-panel-kicker{display:none}
- #noteApp .nt-card{grid-template-columns:114px minmax(0,1fr);gap:4px 11px;padding:3px 11px;border-radius:19px}
+ #noteApp .nt-card{grid-template:"hero top" auto "hero main" 1fr/114px minmax(0,1fr);gap:0 11px;padding:3px 11px}
  #noteApp .nt-hero{padding-top:3px;margin:0;flex-direction:column;gap:2px}
  #noteApp .nt-mascot-wrap{width:100%;max-width:110px;flex-basis:auto}
  #noteApp .nt-feedback{flex:none;max-width:114px;min-height:3.2em;margin:0;text-align:center;font-size:11.5px;line-height:1.3}
- #noteApp .nt-progress-head{min-height:0;margin:0}
+ #noteApp .nt-top{row-gap:0;margin-bottom:1px}
  #noteApp .nt-progress-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- #noteApp .nt-progress{height:5px;margin-bottom:1px}
- #noteApp .nt-progress-head #ntEndRound{position:absolute;left:11px;bottom:5px;width:114px;min-height:44px;height:44px;padding:0 5px;font-size:11px;z-index:2}
+ #noteApp .nt-progress{height:5px}
+ #noteApp .nt-top #ntEndRound{position:absolute;left:11px;bottom:5px;width:114px;min-height:44px;height:44px;padding:0 5px;font-size:11px;z-index:2}
  #noteApp .nt-prompt{margin:0 0 1px;font-size:clamp(14px,2.3vw,17px);line-height:1.1}
  #noteApp .nt-staff-wrap{margin:0 0 2px;padding:0 2px;border-radius:13px}
  #noteApp #ntStaff{width:auto;max-width:100%;height:clamp(134px,37vh,175px);height:clamp(134px,37dvh,175px);margin:0 auto}
@@ -746,8 +735,8 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  @media (min-width:640px) and (max-height:460px){
   #noteApp .nt-play:not([hidden]):has(.nt-replay:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
   #noteApp .nt-play> *{grid-column:1 / -1}
-  #noteApp .nt-play .nt-staff-wrap{grid-column:1;grid-row:4}
-  #noteApp .nt-play .nt-actions{grid-column:2;grid-row:4;align-self:center}
+  #noteApp .nt-play .nt-staff-wrap{grid-column:1;grid-row:2}
+  #noteApp .nt-play .nt-actions{grid-column:2;grid-row:2;align-self:center}
   #noteApp .nt-replay:not([hidden]) + .nt-next,#noteApp .nt-action-row .nt-replay{padding-inline:9px;font-size:13px}
  }
  #noteApp .nt-next{width:auto;min-height:44px;height:44px;padding:0 18px;font-size:13px}
@@ -760,7 +749,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-result dd small{font-size:10px}
  #noteApp .nt-summary-detail{display:none}
  #noteApp .nt-restart{min-height:44px;height:44px;padding:0 20px;font-size:14px}
- #noteApp .nt-panel-body{gap:9px;padding:11px 14px 13px}
 }
 /* N2c — opcjonalny widok odpowiedzi na klawiaturze 1-oktawowej. */
 #noteApp .nt-answers[data-view="keyboard"]{display:block}
@@ -852,8 +840,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  header :is(#help,#focusBtn):not([aria-pressed=true]):hover{background:var(--navy-hover)}
  #guide{width:520px;max-width:94vw;max-height:92vh;max-height:92dvh;padding:0;overflow:hidden;background:var(--card)}
  #guide[open]{display:flex;flex-direction:column}
- .guideTop{--focus:var(--focus-on-navy);display:flex;flex:none;gap:8px;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;background:var(--navy);color:white}
- .guideTop strong{font:700 18px/1.2 var(--display);letter-spacing:-.02em}
  .guideBody{overflow:auto;overscroll-behavior:contain;padding:18px 16px 22px;font-size:15px;line-height:1.45}
  #guide fieldset{margin:0 0 12px;padding:0;border:none;min-width:0}
  #guide legend{font-weight:700;font-size:18px;padding:0;margin-bottom:8px}
@@ -862,8 +848,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #guide #pianoStatus{margin:8px 2px 0;font-size:14px;color:var(--muted)}
  #guide button,#guide a{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;font:600 15px/1.25 var(--font);border-radius:12px}
  #pianoModes{display:grid;gap:8px}
- #guide #closeHelp{background:var(--navy-2);border-color:var(--navy-2);color:white;padding-inline:16px}
- #guide #closeHelp:hover{background:var(--navy-hover)}
  #guide #pianoRetry{margin-top:8px}
  #guide #pianoModes button{justify-content:flex-start;gap:16px;min-height:52px;padding:10px 14px;border-color:var(--line);text-align:left}
  #guide #pianoModes button::before{content:"";flex:none;box-sizing:border-box;width:20px;height:20px;border:2px solid var(--muted);border-radius:50%}
@@ -871,12 +855,11 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #guide #pianoModes button[aria-pressed=true]::before{border:6px solid var(--navy)}
  #guide details{margin:8px 0;padding:0}
  #guide summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px 8px 10px;border-radius:14px;font-weight:700}
- #guide summary::-webkit-details-marker,#mazeApp summary::-webkit-details-marker{display:none}
+ #guide summary::-webkit-details-marker{display:none}
  #guide details>div{padding:0 14px 10px;font-size:15px}
  .guideTile{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px}
- /* Strzałka w nagłówkach pomocy i ustawień labiryntu, jak w „Ustawieniach nauczyciela”. */
- :is(#guide,#mazeApp) summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
- :is(#guide,#mazeApp) details[open]>summary::after{margin:5px 6px 0 auto;transform:rotate(-135deg)}
+ #guide summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ #guide details[open]>summary::after{margin:5px 6px 0 auto;transform:rotate(-135deg)}
  .bankActions{display:flex;gap:8px;flex-wrap:wrap}
  .bankActions>*{flex:1 1 190px}
  #guide button:disabled{opacity:1;color:var(--muted);background:var(--soft);border:2px dashed var(--muted);cursor:not-allowed}
@@ -933,10 +916,10 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 
  #deck{--focus:var(--focus-on-navy);--bleed:3.1915%;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;margin:10px calc(-1*var(--bleed)) 0;padding:8px var(--bleed);background:var(--navy);color:white;border-top:1px solid var(--navy)}
  #deck input{accent-color:var(--go)}
- #studio #deck button{flex:none;height:46px;gap:7px;white-space:nowrap;background:var(--navy-2);border-color:var(--navy-2)}
+ #studio #deck button{flex:none;height:46px;gap:7px;border-radius:23px;white-space:nowrap;background:var(--navy-2);border-color:var(--navy-2)}
  #studio #deck button:hover{background:var(--navy-hover)}
  #studio #deck #pulse.on{background:var(--card);color:var(--navy);border-color:var(--card)}
- #studio #deck #listen{min-width:122px;font-family:var(--display);font-weight:700;background:var(--go);border-color:var(--go)}
+ #studio #deck #listen{min-width:122px;font-family:var(--display);font-weight:800;letter-spacing:-.02em;background:var(--go);border-color:var(--go)}
  #studio #deck #listen:hover{background:var(--go-hover)}
  #studio #deck #pulse{min-width:116px}
  #studio #deck button:disabled{opacity:.5;cursor:default}
@@ -958,8 +941,8 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #quizPanel button,#analysis button{scroll-margin-block:12px 130px}
 
  #moreBox{position:fixed;inset:auto 3% calc(var(--deck,64px) + 10px) auto;width:min(420px,94%);max-width:none;margin:0;padding:0 18px 18px;max-height:calc(100vh - var(--deck,64px) - 20px);max-height:calc(100dvh - var(--deck,64px) - 20px);overflow:auto;overscroll-behavior:contain;border-radius:18px;background:var(--card);box-shadow:0 10px 34px #17153f33}
- .moreTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px;padding:12px 18px 8px;background:var(--card);font-size:18px}
- #studio #moreBox button{padding:0 12px}
+ #moreBox .windowTop{margin:0 -18px 14px;padding:12px 16px 12px 18px}
+ #studio #moreBox button:where(:not(#closeMore)){padding:0 12px}
  #moreBox label,#moreBox .fieldTitle{color:var(--muted);font-size:13px}
  #moreBox select{font-size:16px;color:var(--navy)}
  #moreBox .chooseGrid{display:flex}
@@ -1014,7 +997,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #scoreBar[data-status=start] #songBeats:not([hidden])~#songStatus{display:block;position:absolute;right:0}
  #scoreBar[data-status=error] #songBeats~#songStatus{display:block}
  #moreBox{inset:auto 0 0;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0 14px 14px;border-radius:18px 18px 0 0}
- .moreTop{margin:0 -14px;padding-inline:14px}
+ #moreBox .windowTop{margin-inline:-14px;padding-inline:14px}
 }
 /* Too little room, one thing after another: only the arrow on „Więcej”, then no
    start and stop icons and tighter buttons. The tempo slider keeps at least 100 px. */
@@ -1113,12 +1096,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  /* Teksty na niebie i ziemi leżą na bieli. Dopełnienie i marginesy dają te same odstępy co 12 px bez tła. */
  [data-mode=moving] #stage>p{background:var(--card);border-radius:10px;padding:4px 12px;margin:4px 0 8px}
  [data-mode=moving] #stage>#info{margin:var(--ride-room,8px) 0 4px}
- /* Ujemne marginesy zwracają miejsce zajęte przez dopełnienie, więc skrót zawija się jak bez tła. */
- [data-mode=moving] #soloBrief{width:fit-content;background:var(--card);border-radius:9px;padding:0 8px;margin-right:-16px}
  [data-mode=moving] #message{background:var(--card);box-shadow:0 0 0 5px var(--card)}
-}
-@media screen and (max-width:590px),screen and (max-height:520px) and (orientation:landscape){
- [data-mode=moving] #soloBrief{padding:0 5px;margin-inline:-5px}
 }
 #panel #rideWhy{margin:0;font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){body.both,#landScene,#landSky .orb{transition:none!important}}
@@ -1144,24 +1122,10 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #ivApp{--iv-ok:#0f4537;--iv-ok-bg:#d3f3e2;--iv-goal:#1e7257;max-width:880px;margin:0 auto;line-height:1.35}
 #ivApp *{min-width:0}
 #ivApp :is(h2,p){margin:0}
-#ivApp button{justify-content:center;gap:8px;height:auto;padding:4px 6px;border:0;font:600 15px/1.2 var(--font);color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#ivApp button{justify-content:center;gap:8px;height:auto;padding:4px 6px;border:0;font:600 15px/1.2 var(--font);touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #ivApp :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #ivApp h2:focus{outline:0}
-#ivTop{display:grid;gap:10px;margin-bottom:10px}
-#ivApp details{margin:0;padding:0;border:0;border-radius:16px}
-#ivApp summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;min-height:48px;padding:12px 16px;border-radius:16px;font-size:16px;font-weight:650;list-style:none}
-#ivApp summary::-webkit-details-marker{display:none}
-#ivApp summary span{color:var(--muted);font-weight:500;font-size:14px}
-#ivOpts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0 16px 16px}
-#ivApp fieldset{margin:0;padding:0;border:0}
-#ivOpts .full{grid-column:1/-1}
-#ivOpts p{margin-top:8px;color:var(--muted);font-size:14px}
-#ivApp legend{margin-bottom:6px;padding:0;font-weight:600;font-size:14px}
-.ivSeg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
-#ivApp .ivSeg button{flex:1 1 auto;min-height:44px;border-radius:12px;background:none}
-#ivApp .ivSeg [aria-pressed=true]{background:var(--navy);color:white}
-#ivModes{background:var(--card)}
-#ivCard{padding:12px 12px 14px;border-radius:22px;background:var(--card)}
+#ivCard{padding:12px 12px 14px;border-radius:22px;background:var(--card);box-shadow:0 8px 24px #17153f14}
 #ivGame{display:grid;gap:8px}
 #ivHead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
 #ivDots{display:flex;gap:5px}
@@ -1244,10 +1208,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #ivApp #ivOther{background:var(--soft)}
 @media(max-height:520px) and (orientation:landscape){
  [data-mode=intervals] main{padding-bottom:0}
- #ivTop{grid-template-columns:1fr 1fr;gap:4px 8px;margin-bottom:4px}
- #ivTop details[open]{grid-column:1/-1}
- #ivApp summary{min-height:52px;padding:6px 14px}
- #ivCard{padding:5px 10px 4px;border-radius:18px}
+ #ivCard{padding:5px 10px 4px}
  #ivGame{grid-template:auto auto 1fr auto/1fr 1fr;gap:4px 10px}
  #ivHead{grid-area:1/2}
  #ivPrompt{grid-area:1/1;font-size:clamp(14px,1.9vw,16px)}
@@ -1274,31 +1235,18 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #ivKeys i{font-size:12px;line-height:12px}
 }
 
-/* „Rytm”. Rysuje go rytm.js. Karta ma węższe marginesy niż main, a górny pasek stoi tam, gdzie w innych trybach. */
+/* „Rytm”. Rysuje go rytm.js. */
 @media screen{
- [data-mode=rhythm] main{width:100%}
- [data-mode=rhythm] header{width:min(1360px,94%);margin-inline:auto}
- @media (max-width:590px),(max-height:520px) and (orientation:landscape){[data-mode=rhythm] header{width:96%}}
  /* Przy powiększonym tekście napis łamie się, zamiast wypychać pasek poza okno. */
  [data-mode=rhythm] header>#help{flex:0 1 auto;min-width:0;white-space:normal}
 }
-#ryApp{--pad:12px;--foot:14px;width:min(880px,100% - 20px);margin:0 auto;line-height:1.35}
+#ryApp{--pad:12px;--foot:14px;max-width:880px;margin:0 auto;line-height:1.35}
 #ryApp *{min-width:0}
-#ryApp button{height:auto;border:0;font:600 15px/1.2 var(--font);color:inherit;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ryApp button{height:auto;border:0;font:600 15px/1.2 var(--font);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #ryApp button:disabled{opacity:.45;cursor:default}
 #ryApp :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-#ryApp details{margin:0 0 10px;padding:0;border:0;border-radius:16px}
-#ryApp summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:14px 16px;border-radius:16px;font-weight:650;list-style:none}
-#ryApp summary::-webkit-details-marker{display:none}
-#ryApp summary span{color:var(--muted);font-weight:500;font-size:14px}
-#ryOpts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0 16px 16px}
-#ryApp fieldset{margin:0;padding:0;border:0}
-#ryApp legend{margin-bottom:6px;padding:0;font-weight:600;font-size:14px}
-.rySeg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:16px;background:var(--soft)}
-#ryApp .rySeg button{flex:1 1 auto;min-width:44px;min-height:44px;padding:4px 6px;border-radius:12px;background:none}
-#ryApp .rySeg [aria-pressed=true]{background:var(--navy);color:white}
 /* clip, bo overflow:hidden zablokowałoby przyklejanie przycisków. */
-#ryCard{display:grid;gap:8px;padding:10px var(--pad) 0;border-radius:22px;background:var(--card);overflow:clip}
+#ryCard{display:grid;gap:8px;padding:12px var(--pad) 0;border-radius:22px;background:var(--card);box-shadow:0 8px 24px #17153f14;overflow:clip}
 #ryScore{width:100%}
 #rySay{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 12px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:500}
 #rySay.miss{background:var(--warn-bg);color:var(--warn)}
@@ -1306,11 +1254,10 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 /* Przy karcie wyższej niż okno przyciski, odliczanie i komunikat po ćwiczeniu są przyklejone do dołu. */
 #ryAct{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:-8px calc(-1*var(--pad)) 0;padding:8px var(--pad) var(--foot);background:var(--card)}
 #rySay:is(.num,.miss,.end){position:sticky;bottom:var(--act,74px);box-shadow:0 0 0 8px var(--card)}
-body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 #ryApp #ryAct button{min-height:52px;padding:0 16px;border-radius:26px;background:var(--soft)}
 #ryApp #ryAct #ryGo{flex:1 0 auto;padding:0 6px;background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
 #ryApp #ryAct #ryGo:hover{background:var(--go-hover)}
-.ryPlay :is(#rySet,#ryLevels){display:none}
+.ryPlay #ryLevels{display:none}
 @media(max-width:359px){
  #ryApp #ryLevels button{padding:4px 2px;font-size:14px;letter-spacing:-.02em}
  #ryApp #ryAct button{padding:0 11px}
@@ -1319,9 +1266,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 /* Tablet i komputer w poziomie: karta na szerokość okna, większe napisy i przyciski. */
 @media(min-width:900px) and (min-height:521px) and (orientation:landscape){
  [data-mode=rhythm] main{padding-bottom:12px}
- #ryApp{width:min(1360px,100% - 40px);--pad:20px;--foot:16px}
- #ryCard{padding-top:12px}
- #ryApp .rySeg button{font-size:17px}
+ #ryApp{max-width:none;--pad:20px;--foot:16px}
+ #ryApp #ryLevels button{font-size:17px}
  #rySay{padding:8px 18px;font-size:19px}
  #ryAct{gap:12px}
  #ryApp #ryAct button{min-height:60px;padding:0 28px;border-radius:30px;font-size:17px}
@@ -1353,7 +1299,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  header button[aria-pressed=true]:not(#click){background:var(--card);color:var(--navy);border-color:var(--card)}
  header #panelSwitch[aria-expanded=true]{background:var(--navy-2);border-color:var(--navy-2)}
  header #panelSwitch[aria-expanded=true]:hover{background:var(--navy-hover)}
- header>#panelSwitch{flex:0 1 auto;min-width:132px;margin-left:auto;justify-content:flex-start;text-align:left}
+ header>#panelSwitch{flex:0 1 auto;min-width:104px;justify-content:flex-start;text-align:left}
  header>#focusBtn{width:48px;padding:0}
  header>#help{gap:6px;border:2px solid var(--navy-2);line-height:1.2}
  .switchText{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;max-width:100%;line-height:1.2}
@@ -1381,7 +1327,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  header h1{font-size:20px}
  body:is([data-mode=moving],[data-mode=duet]) header h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
  header :is(#newSeq,#panelSwitch)>svg{display:none}
- header>#panelSwitch{flex:1 1 auto;min-width:0;padding:0 9px}
+ header>#panelSwitch{padding:0 11px}
+ :is([data-mode=moving],[data-mode=duet]) header>#panelSwitch{flex:1 1 auto;min-width:0;padding:0 9px}
  header #newSeq{padding:0 11px}
  body[data-mode=duet] header>#panelSwitch{min-width:104px}
  header #stand{width:48px;min-width:48px;padding:0}
@@ -1401,6 +1348,25 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  header>#focusBtn,header #stand,body:is([data-mode=moving],[data-mode=duet]) header #help{width:44px;min-width:44px;padding:0}
  header h1{font-size:18px}
  header.fit4>#panelSwitch{min-width:44px;width:44px;flex:none}
+}
+/* „Poznaj nuty” ma najdłuższy tytuł i skróty, np. „oba klucze · 22 nuty”. */
+@media screen and (orientation:portrait) and (max-width:419px){
+ [data-mode=notes] header h1{margin-left:2px;font-size:18px}
+ [data-mode=notes] header>#panelSwitch{padding:0 8px}
+ [data-mode=notes] #pieceBrief{letter-spacing:-.02em}
+}
+@media screen and (orientation:portrait) and (max-width:379px){
+ [data-mode=notes] header h1{margin-left:0;font-size:17px}
+ [data-mode=notes] header>#panelSwitch{padding:0 6px}
+}
+/* Do 599 px „Dźwięk i pomoc” to znak „?” w każdym trybie. */
+@media screen and (max-width:599px){
+ body:not(.planet) header>#help{flex:none;width:48px;min-width:48px;padding:0}
+ body:not(.planet) header>#help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body:not(.planet) header>#help .helpMark{display:block}
+}
+@media screen and (max-width:379px),screen and (max-width:599px) and (max-height:520px) and (orientation:landscape){
+ body:not(.planet) header>#help{width:44px;min-width:44px}
 }
 @media screen and (max-width:590px) and (orientation:portrait){
  body[data-mode=duet] header #help{display:none}
@@ -1432,10 +1398,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 @media print{header{display:none!important}}
 
 /* „Znajdź klawisz” w „Poznaj nuty”. Rysuje je klawisze.js, a body.nk włącza układ na wysokość okna. */
-.nkSeg{display:flex;gap:4px;padding:3px;border-radius:16px;background:var(--card)}
-.nkSeg button{flex:1 1 auto;min-width:0;height:44px;padding:0 8px;border:0;border-radius:13px;background:none;font:600 15px/1.2 var(--font);white-space:nowrap}
-#nkModes{max-width:480px;margin:0 auto 10px}
-:is(#nkModes,#nkApp,#nkSet) :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#nkModes{max-width:480px;margin-inline:auto}
+:is(#nkModes,#nkApp) :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media screen{
  body.nk{--nk:94%}
  @media(max-width:590px),(max-height:520px) and (orientation:landscape){body.nk{--nk:96%}}
@@ -1444,7 +1408,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  body.nk main{display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;min-height:540px}
  body.nk header{width:min(1360px,var(--nk));margin-inline:auto}
  body.nk #noteApp{flex:1;min-height:0;display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:6px 14px;margin:0}
- body.nk #noteApp>:is(.nt-intro,.nt-workspace){display:none}
+ body.nk #noteApp>.nt-workspace{display:none}
  body.nk #nkApp{display:contents}
  body.nk #nkModes,#nkOpts{width:min(480px,var(--nk));max-width:none;margin:0 auto}
  body.nk #pianoNotice:not(:empty){top:6px;bottom:auto}
@@ -1461,7 +1425,6 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 #nkBar i{display:block;height:100%;width:0;border-radius:9px;background:var(--navy)}
 #nkSound{position:absolute;inset:0;display:grid;place-items:center;margin:0;background:var(--card);color:var(--warn);font-size:13px;line-height:1.2;text-align:center}
 #nkSound:empty{display:none}
-#nkApp #nkSettings{height:44px;padding:0 12px;border:0;background:var(--soft);font-size:14px}
 #nkSay{display:flex;align-items:center;gap:10px;height:66px}
 #noteApp #nkMascot{flex:none;width:62px}
 #noteApp #nkMsg{flex:1;margin:0;color:var(--navy);font-size:17px;font-weight:600;line-height:1.28;text-wrap:balance}
@@ -1499,15 +1462,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 #nkApp #nkEnd button{width:100%;height:54px;margin-top:10px;border:0;border-radius:18px;background:var(--soft);font-size:17px;font-weight:700}
 #nkApp #nkEnd #nkAgain{background:var(--go)}
 #nkApp #nkEnd #nkAgain:hover{background:var(--go-hover)}
-#nkSet{width:min(440px,94vw);max-height:92vh;max-height:92dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
-#nkSet .row strong{font:700 18px/1.2 var(--display)}
-#nkSet fieldset{min-width:0;margin:16px 0 0;padding:0;border:0}
-#nkSet legend{margin-bottom:6px;padding:0;font-size:14px;font-weight:600}
-#nkSet p{margin:6px 0 0;font-size:14px}
-#nkSet .nkSeg{flex-wrap:wrap;background:var(--soft)}
-#nkSet .nkSeg button{flex-basis:40%;height:auto;min-height:44px;padding:6px 8px;white-space:normal}
 @media(max-width:374px){
- .nkSeg button{padding:0 4px;font-size:14px}
+ .seg button{padding:0 4px;font-size:14px}
  #nkLevel button,#nkClef button{font-size:13px}
  #nkCard{padding:4px 10px}
  #nkHead{gap:8px;font-size:13px}
@@ -1558,9 +1514,9 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  body.nk #noteApp{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1.5fr);gap:4px 6px}
  body.nk #nkModes{width:auto;margin:0 0 0 2vw}
  #nkOpts{width:auto;margin:0 2vw 0 0}
- .nkSeg{padding:1px}
+ .seg{padding:1px}
  #nkModes button,#nkOpts button{padding:0 4px;font-size:14px}
- #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:12px;margin:0 auto 4px;padding:3px 12px;border-radius:16px}
+ #nkCard{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.2fr);column-gap:12px;margin:0 auto 4px;padding:3px 12px}
  #nkSay{height:auto;gap:8px}
  #noteApp #nkMascot{width:50px}
  #noteApp #nkMsg{font-size:15px;line-height:1.25}
@@ -1575,13 +1531,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  #noteApp #nkEnd h2{margin:0 0 4px}
  #nkApp #nkEnd button{height:46px;margin-top:4px;padding:0 8px;font-size:15px}
 }
-/* „Nazwij nutę” na niskim ekranie poziomym: przełącznik obok zwiniętych ustawień, bez dodatkowego rzędu. */
-@media screen and (max-height:620px) and (orientation:landscape){
- body:not(.nk) #noteApp:has(#ntPanel:not([open])){position:relative}
- body:not(.nk) #noteApp:has(#ntPanel:not([open])) #nkModes{position:absolute;top:0;right:0;width:calc(50% - 4px);max-width:none;margin:0;padding:1px}
- body:not(.nk) #noteApp #ntPanel:not([open]){margin-right:calc(50% + 4px)}
- body:not(.nk) #nkModes{margin-bottom:4px}
-}
+@media screen and (max-height:620px) and (orientation:landscape){.modeBar{margin-bottom:4px}}
 
 /* Ekran startowy („Tonacje”): planeta, tryby i quiz. Położenie elementów wylicza layout() w planet.js. */
 @media screen{
@@ -1681,7 +1631,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  #planetSteps i{width:10px;height:10px;border:2px solid;border-radius:50%}
  #planetSteps .on{background:currentColor}
  #planetCard{display:flex;flex-direction:column;padding:14px 16px;border-radius:24px;background:var(--card);box-shadow:0 6px 18px #17153f26}
- #planetCard h2{font:700 min(20px,calc(var(--inner)*.0585))/24px var(--font);letter-spacing:0;margin:0}
+ #planetCard h2{font:800 min(17px,calc(var(--inner)*.05))/24px var(--display);letter-spacing:-.03em;margin:0}
  #planetCard h2.miss{color:var(--warn)}
  #planetCard p{min-height:40px;text-wrap:pretty;font-size:15px;line-height:20px}
  #planetRow,#planetEnd{display:flex;align-items:center;gap:16px}
@@ -1691,7 +1641,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  #planetStaff{flex:0 1 193px;width:47%;min-width:0}
  #theory:is([data-kind=phone],[data-kind=low]) #planetStaff{flex-basis:168px}
  #theory #planetCard button{flex:1 1 0;min-width:0;height:56px;padding:0 6px;border-radius:20px;font-size:15px;white-space:nowrap;border:2px solid var(--line)}
- #theory #planetCard #planetGo{min-width:142px}
+ #theory #planetCard #planetGo{min-width:142px;border:0;border-radius:28px;background:var(--soft)}
+ #theory #planetCard #planetGo:hover{background:var(--line)}
  #theory #planetCard .next{font-size:17px;background:var(--go);border-color:var(--go)}
  #theory #planetCard .next:hover{background:var(--go-hover)}
  /* Podwójny obrys jest widoczny na granacie, bieli i każdym kolorze nieba. */
@@ -1711,7 +1662,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 }
 </style>
 <body class="planet" data-mode="learn"><div id="land" aria-hidden="true"><svg id="landSky"></svg><svg id="landScene" height="0"></svg><div id="landSize"></div></div><div id="ride" aria-hidden="true"><svg id="rideSky"></svg><div id="rideScene"></div><div id="rideSize"></div></div><div id="park" aria-hidden="true"><svg id="parkArt"></svg></div><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
-<button id="panelSwitch" hidden aria-expanded="true" aria-controls="panel"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief" class="duetOnly"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
+<button id="panelSwitch" hidden aria-expanded="false" aria-controls="drawer"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
 <button id="stand" class="duetOnly" aria-label="Pulpit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>Pulpit</span></button>
 <button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
 <button id="newSeq" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button>
@@ -1719,7 +1670,6 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 <button id="partExit" class="partOnly">Zakończ</button></header>
 
 <div id="practice" hidden>
-<div class="solo" id="soloBrief"></div>
 <div class="workspace"><aside id="panel" aria-label="Ustawienia ćwiczenia">
 <div class="gradeNote"><strong id="levelName"></strong><p id="levelHelp"></p></div>
 <div class="settings">
@@ -1749,9 +1699,9 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 <p>Wybierz odległości między stopniami gamy. Przy samej tercji zobaczysz np. ruch C–E–G. Własny wybór zastępuje limit klasy.</p>
 </details>
 <p class="pair" id="textureHelp"></p>
-<label class="checkLine"><input type="checkbox" id="showSigns" checked> Pokaż znaki przykluczowe z nazwami</label>
-<label class="checkLine"><input type="checkbox" id="visual" checked> Wizualny metronom</label>
-<label class="checkLine solo"><input type="checkbox" id="rideOn"> Ruchomy krajobraz</label>
+<label class="switch">Pokaż znaki przykluczowe z nazwami<input type="checkbox" id="showSigns" checked></label>
+<label class="switch">Wizualny metronom<input type="checkbox" id="visual" checked></label>
+<label class="switch solo">Ruchomy krajobraz<input type="checkbox" id="rideOn"></label>
 <p class="solo" id="rideWhy" hidden>Ruch jest wyłączony, bo urządzenie ma włączone ograniczenie animacji.</p>
 <div class="pair">
  <details id="notation">
@@ -1761,11 +1711,11 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
    <label>Głośność lewej ręki <output id="leftValue" for="leftVolume">100%</output><input id="leftVolume" aria-label="Głośność lewej ręki" type="range" min="0" max="100" step="5" value="100"></label>
   </div>
   <div class="chips options">
-   <label><input id="dyn" checked type="checkbox"> Dynamika</label>
-   <label><input id="art" checked type="checkbox"> Łuki i artykulacja</label>
-   <label><input id="cautionary" type="checkbox"> Znaki ostrzegawcze w nawiasach</label>
-   <label><input id="fadeHand" type="checkbox"> Przygaś wyciszoną rękę</label>
-   <label><input id="hideBar" type="checkbox"> Ukryj nuty w połowie granego taktu</label>
+   <label class="switch">Dynamika<input id="dyn" checked type="checkbox"></label>
+   <label class="switch">Łuki i artykulacja<input id="art" checked type="checkbox"></label>
+   <label class="switch">Znaki ostrzegawcze w nawiasach<input id="cautionary" type="checkbox"></label>
+   <label class="switch">Przygaś wyciszoną rękę<input id="fadeHand" type="checkbox"></label>
+   <label class="switch">Ukryj nuty w połowie granego taktu<input id="hideBar" type="checkbox"></label>
    <label class="inline wrap">Palcowanie
     <select id="fingers">
      <option value="off">Wyłączone</option>
@@ -1775,10 +1725,10 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
    </label>
    <label class="inline wrap" id="triadWrap"><span id="triadLabel">Trójdźwięki lewej ręki</span>
     <select id="triad"><option value="auto">Automatycznie</option><option value="531">5–3–1</option><option value="521">5–2–1</option></select></label>
-   <label><input id="endRest" type="checkbox"> Pauza na końcu melodii</label>
+   <label class="switch">Pauza na końcu melodii<input id="endRest" type="checkbox"></label>
    <label id="releaseWrap" class="inline wrap">Długość pauzy<select id="release"><option value="one">1 uderzenie</option><option value="two">2 uderzenia w 4/4</option><option value="vary">Losowo, także bez pauzy</option></select></label>
-   <label><input id="countIn" checked type="checkbox"> Takt wstępny</label>
-   <label><input id="clickSong" type="checkbox"> Metronom przy odsłuchu</label>
+   <label class="switch">Takt wstępny<input id="countIn" checked type="checkbox"></label>
+   <label class="switch">Metronom przy odsłuchu<input id="clickSong" type="checkbox"></label>
   </div>
   <p>W trybie „Najważniejsze miejsca” cyfry wskazują początek frazy, zmiany pozycji i przełożenia palców. W akordach czytaj je od dołu do góry. Wybrane palcowanie trójdźwięku dotyczy też akordów rozłożonych i figury Albertiego. Dopasuj palcowanie do dłoni ucznia. Pauza skraca ostatni dźwięk melodii. Akompaniament gra do końca taktu. W wariancie „Melodia w lewej” pauza przypada lewej ręce.</p>
   <p>Rytm punktowany możesz wybrać od klasy III. Od klasy IV dostępne są też synkopy w metrach ćwierćnutowych oraz metrum 6/8. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką.</p>
@@ -1815,7 +1765,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
   <button id="partPlay" class="partOnly">Zagraj</button>
   <button id="partHear" class="partOnly">Posłuchaj</button>
   <button id="partNext" class="partOnly">Dalej</button>
-  <button id="listen"><svg class="iconStart" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 .8L13 7L2 13.2Z"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="listenText">Odsłuchaj</span></button>
+  <button id="listen"><svg class="iconStart" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 .8L13 7L2 13.2Z"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="listenText">Posłuchaj</span></button>
   <button id="pulse"><svg class="iconStart" width="19" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21L9 3H14L18 21ZM10 18L21 5M15 8L19 11" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="iconStop" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="1.5"/></svg><span id="pulseText">Metronom</span></button>
   <div class="deckPace"><button id="slower" class="icon" aria-label="Wolniej">−</button><input id="songTempo" type="range" min="20" max="160" value="72" aria-label="Tempo miniatury"><button id="faster" class="icon" aria-label="Szybciej">+</button><small id="songBpm"></small></div>
   <button id="parts" class="fullOnly">Po kawałku</button>
@@ -1824,7 +1774,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
   <button id="standClose" class="standOnly"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg><span>Zamknij</span></button>
  </div>
  <dialog id="moreBox" aria-labelledby="moreTitle">
-  <div class="moreTop"><strong id="moreTitle">Więcej</strong><button id="closeMore">Zamknij</button></div>
+  <div class="windowTop"><strong id="moreTitle">Więcej</strong><button id="closeMore">Zamknij</button></div>
   <label>W odsłuchu zagra<select id="hands"><option value="both">Obie ręce</option><option value="right">Prawa</option><option value="left">Lewa</option><option value="click">Sam metronom</option></select></label>
   <div class="moreLine"><span id="suggested"></span><button id="suggest">Przywróć</button></div>
   <div class="moreSection moreHalves">
@@ -1846,7 +1796,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
   </div>
  </dialog>
 </div>
-<section class="solo"><div id="movingSigns" class="keyNames" hidden></div><div class="row"><div id="state">Gotowe</div><div class="beats" id="soloBeats" aria-hidden="true"></div><b id="time"></b></div>
+<section class="solo"><div id="movingSigns" class="keyNames" hidden></div><div class="row"><div id="state">Naciśnij Start</div><div class="beats" id="soloBeats" aria-hidden="true"></div><b id="time"></b></div>
 <p id="soundWarning" hidden role="status">Brak dźwięku metronomu. Wstrzymaj i wznów grę lub wyłącz metronom.</p><svg id="score" role="img" aria-label="Pięciolinia z przesuwającymi się nutami"></svg><div id="bar"></div>
 <div class="controls"><div class="pace"><button id="down" class="icon" aria-label="Wolniej">−</button><input id="tempo" type="range" min="20" max="160" value="60" aria-label="Tempo"><button id="up" class="icon" aria-label="Szybciej">+</button><small id="bpm"></small></div>
 <div class="row"><button id="reset" class="icon" aria-label="Od początku" title="Od początku">↶</button><button id="play">▶︎　Start</button></div>
@@ -1870,18 +1820,15 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
 <div id="planetMenu"><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="planetQuiz"><span>Quiz tonacji<small>8 pytań</small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="ivTab">Interwały</button><button id="rhythmTab">Rytm</button></div>
 </div>
 <div id="mazeApp" hidden>
- <div class="mz-intro">
-  <p>Podążaj za linią od góry. Obróć planszę, by przeczytać ją od drugiego końca.</p>
- </div>
  <div class="mz-work">
-  <details id="mazePanel">
-   <summary>Ustawienia labiryntu</summary>
-   <div class="mz-fields">
+  <aside id="mazePanel" class="sidePanel" aria-label="Ustawienia ćwiczenia">
+   <h2>Ustawienia</h2>
+   <div class="fields">
     <label>Klucz
      <select id="mazeClef"><option value="treble">Wiolinowy</option><option value="bass">Basowy</option></select>
     </label>
     <label>Zakres
-     <select id="mazeRange"><option value="staff">Tylko pięciolinia</option><option value="ledger1">Do 1 linii dodanej</option><option value="ledger2">Do 2 linii dodanych</option></select>
+     <select id="mazeRange"><option value="staff">Pięciolinia</option><option value="ledger1">1 linia dodana</option><option value="ledger2">2 linie dodane</option></select>
     </label>
     <label>Pięciolinie
      <select id="mazeLanes"><option>4</option><option>6</option><option>8</option><option>10</option></select>
@@ -1892,16 +1839,16 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     <label>Ścieżka
      <select id="mazePath"><option value="full">Pełna linia</option><option value="step">Krok po kroku</option></select>
     </label>
-    <label class="mz-check"><input id="mazeMetro" type="checkbox">Metronom</label>
+    <label class="switch">Metronom<input id="mazeMetro" type="checkbox"></label>
    </div>
-  </details>
+  </aside>
   <div class="mz-practice">
    <div class="mz-toolbar">
     <button id="mazeNew" aria-label="Nowy labirynt">Nowy<span class="mz-long">labirynt</span></button>
     <button id="mazeRotate" aria-pressed="false" aria-label="Obróć 180°"><span class="mz-long">Obróć</span>180°</button>
     <button id="mazeQuick" title="Zmień klucz">𝄞<span class="mz-long"></span></button>
     <button id="mazeTransportToggle" aria-expanded="false" aria-controls="mazeTransport">Odsłuch<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
-    <button id="mazeFsPlay" class="mz-only-fs" aria-label="Odsłuchaj" aria-pressed="false">▶︎</button>
+    <button id="mazeFsPlay" class="mz-only-fs" aria-label="Posłuchaj" aria-pressed="false">▶︎</button>
     <button id="mazeHelp" class="mz-only-fs" aria-label="Dźwięk i pomoc" aria-haspopup="dialog" aria-controls="guide">♫</button>
     <button id="mazeFsBtn" aria-label="Tryb pełnoekranowy" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mz-expand" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><path class="mz-close" d="M4 4l12 12M16 4L4 16"/></svg><span class="mz-long">Pełny ekran</span></button>
    </div>
@@ -1913,8 +1860,8 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
      <button id="mazeNext" aria-label="Następna nuta">→</button>
     </div>
     <div class="mz-listen">
-     <button id="mazeSingle">Posłuchaj nuty</button>
-     <button id="mazePlay">▶︎ Odsłuchaj</button>
+     <button id="mazeSingle">Jedna nuta</button>
+     <button id="mazePlay">▶︎ Posłuchaj</button>
     </div>
     <div class="mz-tempo">
      <button id="mazeMinus" aria-label="Zwolnij">−</button>
@@ -1931,10 +1878,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
 </div>
 <div id="ivApp" hidden>
- <div id="ivTop">
-  <details><summary>Ustawienia nauczyciela <span id="ivBrief"></span></summary><div id="ivOpts"></div></details>
-  <div class="ivSeg" id="ivModes" role="group" aria-label="Ćwiczenie"></div>
- </div>
+ <div class="seg modeBar" id="ivModes" role="group" aria-label="Ćwiczenie"></div>
  <div id="ivCard">
   <div id="ivGame">
    <div id="ivHead"><span id="ivCount"></span><span id="ivDots" aria-hidden="true"></span></div>
@@ -1948,27 +1892,23 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
 </div>
 <div id="ryApp" hidden>
- <details id="rySet"><summary>Ustawienia nauczyciela <span id="ryBrief"></span></summary><div id="ryOpts"></div></details>
+ <div class="seg modeBar" id="ryLevels" role="group" aria-label="Poziom"></div>
  <div id="ryCard">
-  <div class="rySeg" id="ryLevels" role="group" aria-label="Poziom"></div>
   <svg id="ryScore" role="img"></svg>
   <div id="rySay" role="status"></div>
   <div id="ryAct"><button id="ryGo">Start</button><button id="ryHear">Posłuchaj</button><button id="ryNew">Nowy</button></div>
  </div>
 </div>
 <div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
- <div class="nkSeg" id="nkModes" role="group" aria-label="Ćwiczenie"></div>
- <div class="nt-intro">
-  <p class="nt-intro-copy">Przyjrzyj się nutce, wybierz jej nazwę i ucz się we własnym tempie. Tu nie ma zegara ani punktów karnych.</p>
- </div>
+ <div class="seg modeBar" id="nkModes" role="group" aria-label="Ćwiczenie"></div>
  <div class="nt-workspace" id="ntWorkspace">
-  <details id="ntPanel" class="nt-panel">
-   <summary><span class="nt-panel-title"><span class="nt-panel-kicker">Dla nauczyciela</span>Ustawienia nauczyciela</span><span class="nt-panel-chev" aria-hidden="true"></span></summary>
-   <div class="nt-panel-body">
-    <label class="nt-field">Klucz
-     <select id="ntClef" autocomplete="off"><option value="treble">Wiolinowy</option><option value="bass">Basowy</option><option value="grand">Wielka pięciolinia</option></select>
+  <aside id="ntPanel" class="sidePanel" aria-label="Ustawienia ćwiczenia">
+   <h2>Ustawienia</h2>
+   <div class="fields">
+    <label>Klucz
+     <select id="ntClef" autocomplete="off"><option value="treble">Wiolinowy</option><option value="bass">Basowy</option><option value="grand">Oba</option></select>
     </label>
-    <label class="nt-field">Zakres materiału
+    <label>Zakres materiału
      <select id="ntRange" autocomplete="off">
       <option value="first3">Pierwsze trzy nuty</option>
       <option value="next5">Pięć kolejnych nut</option>
@@ -1989,29 +1929,29 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
      <div id="ntCustomGrid" role="group" aria-labelledby="ntCustomTitle"></div>
      <p id="ntCustomHelp" class="nt-custom-help" aria-live="polite">Wybierz nuty z różnych oktaw, nawet niesąsiadujące. Potrzebne są co najmniej dwie różne nazwy.</p>
     </div>
-    <label class="nt-field">Znaki przygodne
+    <label>Znaki przygodne
      <select id="ntAcc" autocomplete="off">
       <option value="none" selected>Bez znaków</option>
       <option value="sharps">Krzyżyki (♯)</option>
       <option value="flats">Bemole (♭)</option>
-      <option value="both">Krzyżyki i bemole (♯, ♭)</option>
+      <option value="both">Krzyżyki i bemole</option>
      </select>
     </label>
     <p id="ntRangeNow" class="nt-range-now">Materiał: c¹–e¹ · 3 nuty</p>
-    <label class="nt-field">Liczba odpowiedzi
+    <label>Liczba odpowiedzi
      <select id="ntChoices" autocomplete="off">
-      <option value="3">3 odpowiedzi</option>
-      <option value="5">5 odpowiedzi</option>
-      <option value="7">Wszystkie dostępne nazwy (maksymalnie 7)</option>
+      <option value="3">3</option>
+      <option value="5">5</option>
+      <option value="7">Wszystkie</option>
      </select>
     </label>
-    <label class="nt-field">Widok odpowiedzi
+    <label>Widok odpowiedzi
      <select id="ntView" autocomplete="off">
       <option value="tiles">Kafelki</option>
-      <option value="keyboard">Klawiatura (1 oktawa)</option>
+      <option value="keyboard">Klawiatura</option>
      </select>
     </label>
-    <label class="nt-field">Długość rundy
+    <label>Długość rundy
      <select id="ntRound" autocomplete="off">
       <option value="5">5 nut</option>
       <option value="10">10 nut</option>
@@ -2019,13 +1959,17 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
       <option value="0">Bez limitu</option>
      </select>
     </label>
-    <label class="nt-toggle"><input type="checkbox" id="ntAnim" checked><span><b>Animacje postaci</b><small>Wyłącz, jeśli ruch nie jest potrzebny. Wyraz twarzy i kolory odpowiedzi zostaną.</small></span></label>
-    <label class="nt-toggle"><input type="checkbox" id="ntSound"><span><b>Dźwięk rozpoznanej nuty</b><small>Odtwarza właściwą wysokość po poprawnej odpowiedzi. Domyślnie wyłączony — wygodnie przy fortepianie.</small></span></label>
-    <p class="nt-panel-foot">Ustawienia zapisują się lokalnie, tylko w tej przeglądarce.</p>
+    <label class="switch"><span>Animacje postaci<small>Wyłącz, jeśli ruch nie jest potrzebny. Wyraz twarzy i kolory odpowiedzi zostaną.</small></span><input type="checkbox" id="ntAnim" checked></label>
+    <label class="switch"><span>Dźwięk rozpoznanej nuty<small>Odtwarza właściwą wysokość po poprawnej odpowiedzi. Domyślnie wyłączony — wygodnie przy fortepianie.</small></span><input type="checkbox" id="ntSound"></label>
+    <p>Ustawienia zapisują się lokalnie, tylko w tej przeglądarce.</p>
    </div>
-  </details>
+  </aside>
   <div id="ntStage" class="nt-stage">
    <div id="ntGame" class="nt-card">
+    <div id="ntTop" class="nt-top">
+     <span id="ntProgressLabel" class="nt-progress-label">Nuta 1 z 10</span><button id="ntEndRound" class="nt-end-round" type="button" hidden>Zakończ rundę</button>
+     <div id="ntProgress" class="nt-progress" role="progressbar" aria-label="Postęp rundy" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="ntProgressFill" class="nt-progress-fill"></div></div>
+    </div>
     <div class="nt-hero">
      <div class="nt-mascot-wrap">
       <div id="ntMascot" class="nt-mascot" data-mood="idle" role="img" aria-label="Sympatyczna nutka czeka na Twoją odpowiedź">
@@ -2102,8 +2046,6 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     </div>
     <div class="nt-main">
      <div id="ntPlay" class="nt-play">
-      <div class="nt-progress-head"><span id="ntProgressLabel" class="nt-progress-label">Nuta 1 z 10</span><button id="ntEndRound" class="nt-end-round" type="button" hidden>Zakończ rundę</button></div>
-      <div id="ntProgress" class="nt-progress" role="progressbar" aria-label="Postęp rundy" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="ntProgressFill" class="nt-progress-fill"></div></div>
       <h2 id="ntPrompt" class="nt-prompt"><span id="ntPromptBadge" class="nt-prompt-badge" aria-hidden="true" hidden></span>Jak nazywa się ta nuta?</h2>
       <div class="nt-staff-wrap"><svg id="ntStaff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 304" role="img" aria-label="Pięciolinia z jedną nutą"></svg></div>
       <div id="ntAnswers" class="nt-answers" data-view="tiles" role="group" aria-labelledby="ntPrompt"></div>
@@ -2114,7 +2056,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
          <span class="nt-replay-label">Posłuchaj</span>
         </button>
-        <button id="ntNext" class="nt-next" type="button" disabled><span id="ntNextLabel">Następna nuta</span><span class="nt-next-arrow" aria-hidden="true">→</span></button>
+        <button id="ntNext" class="nt-next" type="button" disabled><span id="ntNextLabel">Dalej</span><span class="nt-next-arrow" aria-hidden="true">→</span></button>
        </div>
       </div>
      </div>
@@ -2143,11 +2085,11 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
  <div id="nkApp" hidden>
   <div id="nkOpts">
-   <div class="nkSeg" id="nkLevel" role="group" aria-label="Poziom"></div>
-   <div class="nkSeg" id="nkClef" role="group" aria-label="Klucz"></div>
+   <div class="seg" id="nkLevel" role="group" aria-label="Poziom"></div>
+   <div class="seg" id="nkClef" role="group" aria-label="Klucz"></div>
   </div>
   <div id="nkCard">
-   <div id="nkHead"><span id="nkCount"></span><div id="nkRoom"><div id="nkBar" aria-hidden="true"><i></i></div><p id="nkSound" role="status"></p></div><button type="button" id="nkSettings" aria-haspopup="dialog">Ustawienia</button></div>
+   <div id="nkHead"><span id="nkCount"></span><div id="nkRoom"><div id="nkBar" aria-hidden="true"><i></i></div><p id="nkSound" role="status"></p></div></div>
    <div id="nkSay"><div id="nkMascot" class="nt-mascot" data-mood="idle" aria-hidden="true"></div><p id="nkMsg" role="status"></p></div>
    <svg id="nkStaff" role="img"></svg>
   </div>
@@ -2156,12 +2098,16 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
  </div>
 </div></main>
 
-<dialog id="drawer" aria-label="Ustawienia ćwiczenia"><div class="row drawerTitle"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
-<dialog id="nkSet" aria-label="Ustawienia ćwiczenia „Znajdź klawisz”"><div class="row"><strong>Ustawienia</strong><button type="button" id="nkSetClose">Gotowe</button></div><div id="nkFields"></div></dialog>
+<dialog id="drawer" class="drawer" aria-label="Ustawienia ćwiczenia"><div class="windowTop"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
+<dialog id="ntSet" class="drawer" aria-label="Ustawienia ćwiczenia „Nazwij nutę”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div></dialog>
+<dialog id="nkSet" class="drawer" aria-label="Ustawienia ćwiczenia „Znajdź klawisz”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div><div id="nkFields" class="fields"></div></dialog>
+<dialog id="mazeSet" class="drawer" aria-label="Ustawienia ćwiczenia „Labirynt”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div></dialog>
+<dialog id="ivSet" class="drawer" aria-label="Ustawienia ćwiczenia „Interwały”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div><div id="ivOpts" class="fields"></div></dialog>
+<dialog id="rySet" class="drawer" aria-label="Ustawienia ćwiczenia „Rytm”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div><div id="ryOpts" class="fields"></div></dialog>
 <div id="pianoNotice" aria-live="polite"></div>
 <div id="partDone" role="status"></div>
 <dialog id="guide" aria-labelledby="guideTitle">
- <div class="guideTop"><strong id="guideTitle">Dźwięk i pomoc</strong><button id="closeHelp" autofocus>Zamknij</button></div>
+ <div class="windowTop"><strong id="guideTitle">Dźwięk i pomoc</strong><button id="closeHelp" autofocus>Zamknij</button></div>
  <div class="guideBody">
   <fieldset>
    <legend>Brzmienie</legend>
@@ -2204,7 +2150,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
    <details data-guide="duet">
     <summary><span class="guideTile" style="background:#ffd23f" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14v12H3zM7.700 4v7M12.300 4v7"/></svg></span>Dwie ręce</summary>
     <div>
-     <p>W „Ustawieniach” wybierz tonację, klasę, metrum i liczbę taktów. Przy losowaniu pole „Tonacja” znika, a tonacje wybierasz w „Puli tonacji”. „Odsłuchaj” gra ćwiczenie.</p>
+     <p>W „Ustawieniach” wybierz tonację, klasę, metrum i liczbę taktów. Przy losowaniu pole „Tonacja” znika, a tonacje wybierasz w „Puli tonacji”. „Posłuchaj” gra ćwiczenie.</p>
      <p>W „Więcej” ustawisz, która ręka zagra w odsłuchu; drugą dograj samodzielnie. Są tam też „Rozpoznaj tonację”, numer ćwiczenia i „Drukuj / PDF”.</p>
      <p>Coś nie wyszło? „Po kawałku” dzieli ćwiczenie na krótkie odcinki. Zagraj każdy z metronomem, a potem połącz je w całość. Możesz też dotknąć taktów, które chcesz powtórzyć.</p>
     </div>
@@ -2221,7 +2167,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     <summary><span class="guideTile" style="background:#5fd9a0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h14v14H7M3 3v14M7 7h6v6H7V9.500"/></svg></span>Labirynt</summary>
     <div>
      <p>Idź za linią od góry i czytaj kolejne nuty. Dotknij nuty, żeby ją zaznaczyć.</p>
-     <p>Przycisk „180°” odwraca planszę: czytasz ją od drugiego końca. Całą drogę gra żółty przycisk ▶︎ („Odsłuchaj”). Jeśli go nie widać, naciśnij „Odsłuch”.</p>
+     <p>Przycisk „180°” odwraca planszę: czytasz ją od drugiego końca. Całą drogę gra żółty przycisk ▶︎ („Posłuchaj”). Jeśli go nie widać, naciśnij „Odsłuch”.</p>
     </div>
    </details>
    <details data-guide="intervals">
@@ -2230,7 +2176,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
      <p>Interwał to odległość między dwiema nutami. Możesz go rozpoznać na pięciolinii, dograć drugą nutę na klawiaturze albo zagrać z polecenia.</p>
      <p>Nazwa liczy także pierwszą nutę. Od C do E są trzy dźwięki, więc to tercja, a kroki są dwa.</p>
      <p>Na wyższych poziomach podajesz też postać. Decyduje o niej liczba półtonów: tercja mała ma 3, wielka 4. Półton to skok na najbliższy klawisz, także czarny.</p>
-     <p>Poziom, klucz, wielkość interwałów, kierunek, półtony i dźwięk zmienisz w „Ustawieniach nauczyciela”.</p>
+     <p>Poziom, klucz, wielkość interwałów, kierunek, półtony i dźwięk zmienisz w „Ustawieniach”.</p>
     </div>
    </details>
    <details data-guide="rhythm">
@@ -2238,7 +2184,7 @@ body:not(.ryPlay) #ryApp details[open]~#ryCard #ryAct{position:static}
     <div>
      <p>Klaszcz rytm albo stukaj go na stole lub kolanach. Telefon lub tablet postaw na pulpicie, ekranu nie trzeba dotykać.</p>
      <p>Zacznij od „Sam rytm”. W „Rytm i puls” jedna ręka stuka rytm, a druga równy puls. W „Bez metronomu” słyszysz tylko takt wstępny i dalej liczysz samodzielnie.</p>
-     <p>„Posłuchaj” gra rytm razem z pulsem. Metrum, klasę, pauzy, rękę i tempo zmienisz w „Ustawieniach nauczyciela”.</p>
+     <p>„Posłuchaj” gra rytm razem z pulsem. Metrum, klasę, pauzy, rękę i tempo zmienisz w „Ustawieniach”.</p>
     </div>
    </details>
    <details>
@@ -7093,9 +7039,9 @@ const Duet=(()=>{
    }
    $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z '+UI_KEYS.length:'Pula tonacji'
  $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
-   const [longBrief,shortBrief]=$('pieceBrief').children,grade=ex.gradeSpec.label.replace('Klasa ','')
-   longBrief.textContent=[hidden?'Tonacja ukryta':ex.keyObj.name,'klasa '+grade,ex.meter,ex.bars+(ex.bars===4?' takty':' taktów')].join(' · ')
-   shortBrief.textContent=hidden?'Tonacja ukryta':[ex.keyObj.name,'kl. '+grade,ex.meter,ex.bars+' t.'].join(' · ')
+   const grade=ex.gradeSpec.label.replace('Klasa ','')
+   setBrief('duet',[hidden?'Tonacja ukryta':ex.keyObj.name,'klasa '+grade,ex.meter,ex.bars+(ex.bars===4?' takty':' taktów')].join(' · '),
+     hidden?'Tonacja ukryta':[ex.keyObj.name,'kl. '+grade,ex.meter,ex.bars+' t.'].join(' · '))
    $('pieceCode').textContent=hidden?'':codeOf(ex)
    $('codeShown').hidden=!$('pieceCode').textContent
    showPool()
@@ -7234,7 +7180,7 @@ const Duet=(()=>{
    $('pulse').classList.toggle('on',pulse)
    $('pulse').setAttribute('aria-pressed',String(pulse))
    $('listen').classList.toggle('on',song)
-   setLabel('listenText',song?'Zatrzymaj':'Odsłuchaj')
+   setLabel('listenText',song?'Zatrzymaj':'Posłuchaj')
    setLabel('pulseText',pulse?'Wyłącz':'Metronom')
    if(!song||!(pos?.tick>=player.from))clearLights()
    if(pos?.starting){status('Start…','start');return}
@@ -7978,13 +7924,6 @@ $('visual').onchange=()=>{
 }
 $('rideOn').checked=saved.ride===true
 $('rideOn').onchange=()=>{save();window.Ride?.turn()}
-$('panelSwitch').onclick=()=>{
- $('panel').hidden=!$('panel').hidden
- $('panelSwitch').setAttribute('aria-expanded',String(!$('panel').hidden))
- document.body.classList.toggle('folded',$('panel').hidden)
- if(tab==='duet')Duet.render()
- else layout()
-}
 const stepNames=['Sekunda','Tercja','Kwarta','Kwinta','Seksta','Septyma','Oktawa']
 function steps(){return custom??[1,2,3,4,5,6,7].slice(0,[1,2,3,4,5,7][l])}
 stepNames.forEach((s,i)=>{
@@ -8028,7 +7967,7 @@ function prepare(reuse=false){
  $('autoMode').textContent='Auto · '+formNames[autoIndex]
  mixed=$('mode').value==='auto'?autoIndex:$('mode').selectedIndex
  describeLevel()
- $('soloBrief').textContent=[k.name,Studio.grade[l].label,bass?'Klucz basowy':'Klucz wiolinowy',m===6?(equal?'Równe nuty · 6/8':'6/8'):m?m+'/4':'Równe nuty'].join(' · ')
+ setBrief('moving',k.name+' · kl. '+Studio.grade[l].label.replace('Klasa ',''))
  $('minor').hidden=!k.minor;$('meterWrap').hidden=!m&&!six&&tab!=='duet'
  let manual=val('manual')
  $('loBox').hidden=$('hiBox').hidden=!manual
@@ -8136,7 +8075,7 @@ function draw(){
  soloPulse()
  setLabel('time',Math.floor(t/60)+':'+String(t%60).padStart(2,'0'))
  $('bar').style.width=(dur?Math.min(100,elapsed/dur*100):0)+'%'
- setLabel('state',ended?'Koniec ćwiczenia':run?(beat<0?'Odliczanie · '+Math.ceil(-beat):'Graj'):(beat===-leadBeats()?'Gotowe':'Pauza'))
+ setLabel('state',ended?'Koniec ćwiczenia':run?(beat<0?'Odliczanie · '+Math.ceil(-beat):'Graj'):(beat===-leadBeats()?'Naciśnij Start':'Pauza'))
 }
 // Plan clicks against the audio clock independently of the display frame rate.
 // Both clocks use the same beat at "last" (a performance timestamp in ms).
@@ -8213,7 +8152,7 @@ function frame(now){
 function pause(){
  run=false;syncScreenLock();cancelAnimationFrame(raf);cancelClicks();sharedAudio.idle();soundStatus()
  $('play').textContent=ended?'▶︎ Powtórz':beat===-leadBeats()?'▶︎　Start':'▶︎　Wznów'
- document.querySelectorAll('select:not(#gapMode,#mazeApp select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=false)
+ document.querySelectorAll('select:not(#gapMode,#mazePanel select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=false)
  $('gapMode').disabled=$('gapField').hidden||!gapAvailable()
  window.syncChoices?.()
  draw();window.Ride?.settle()
@@ -8234,7 +8173,7 @@ $('play').onclick=()=>{
  if(!g.size)return
  if($('click').getAttribute('aria-pressed')==='true')unlockAudio()
  run=true;syncScreenLock();$('play').textContent='Ⅱ　Pauza'
- document.querySelectorAll('select:not(#mazeApp select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=true)
+ document.querySelectorAll('select:not(#mazePanel select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=true)
  window.syncChoices?.()
  speed=val('tempo')/60
  last=performance.now()
@@ -8262,7 +8201,7 @@ $('click').onclick=()=>{
 $('reset').onclick=reset
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#ryApp,#partNext'))button.blur()
+ if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,.sidePanel,#ryApp,#partNext'))button.blur()
 })
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
@@ -8310,13 +8249,23 @@ function placeHelp(){
  parent.insertBefore(help,next)
  if(focused)help.focus({preventScroll:true})
 }
+// Skrót ustawień pod napisem przycisku. Każdy widok podaje swój, a pasek pokazuje skrót otwartego.
+const briefs={}
+const viewNow=()=>tab==='notes'?document.body.classList.contains('nk')?'keys':'name':tab
+function setBrief(view,long,short=long){briefs[view]=[long,short];showBrief()}
+function showBrief(){
+ const texts=briefs[viewNow()]
+ if(texts)[...$('pieceBrief').children].forEach((el,i)=>{if(el.textContent!==texts[i])el.textContent=texts[i]})
+}
 // When the top bar is too narrow, give up one thing at a time.
 function fitBar(){
  topBar.classList.remove('fit1','fit2','fit3','fit4')
  if(tab==='learn')return
  const brief=$('pieceBrief')
- const tight=()=>topBar.scrollWidth>topBar.clientWidth||brief.scrollWidth>brief.clientWidth
- for(let i=1;i<4&&tight();i++)topBar.classList.add('fit'+i)
+ // Poza trybami gry tytuł zostaje, a za długi skrót kończy się wielokropkiem.
+ const playing=tab==='moving'||tab==='duet'
+ const tight=i=>topBar.scrollWidth>topBar.clientWidth||(playing||i===1)&&brief.scrollWidth>brief.clientWidth
+ for(let i=1;i<4&&tight(i);i++)topBar.classList.add('fit'+i)
  const settings=$('panelSwitch')
  if(tab==='moving'&&(topBar.scrollWidth>topBar.clientWidth||settings.scrollWidth>settings.clientWidth))topBar.classList.add('fit4')
 }
@@ -8333,7 +8282,7 @@ function switchTo(t){
  document.body.classList.toggle('planet',t==='learn')
  $('practice').hidden=t!=='moving'&&t!=='duet';$('theory').hidden=t!=='learn';$('noteApp').hidden=t!=='notes'
  $('focusBtn').hidden=t!=='moving'
- $('panelSwitch').hidden=$('newSeq').hidden=t!=='moving'&&t!=='duet'
+ $('panelSwitch').hidden=t==='learn';$('newSeq').hidden=t!=='moving'&&t!=='duet'
  $('mazeApp').hidden=t!=='maze';$('ivApp').hidden=t!=='intervals';$('ryApp').hidden=t!=='rhythm'
  if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':t==='intervals'?'Interwały':'Rytm'
  placeHelp()
@@ -8353,7 +8302,7 @@ function switchTo(t){
   else prepare(true)
   window.syncChoices?.()
  }
- fitBar()
+ window.Settings?.reflect();showBrief();fitBar()
  window.Ride?.update()
  window.Park?.update()
  if(t==='learn')homeOpener?.focus({preventScroll:true})
@@ -8367,11 +8316,15 @@ $('ivTab').onclick=()=>openMode('intervals',$('ivTab'))
 $('rhythmTab').onclick=()=>openMode('rhythm',$('rhythmTab'))
 $('focusBtn').onclick=()=>{const active=document.body.classList.toggle('focus');$('focusBtn').setAttribute('aria-pressed',String(active));fitBar();layout()}
 const guideSections=[...$('guideHow').children]
-function openGuide(opener){
- const guide=$('guide'),here=guideSections.find(section=>section.dataset.guide===tab)
+// Pomoc i ustawienia otwierają się w ciszy. Zadanie i runda zostają.
+function stopAll(){
  window.Labirynt?.stopPlayback();window.Interwaly?.stop();window.Rytm?.stop()
  pause();Duet.pause()
  if(sharedAudio.session?.owner==='Note')sharedAudio.cancel()
+}
+function openGuide(opener){
+ const guide=$('guide'),here=guideSections.find(section=>section.dataset.guide===tab)
+ stopAll()
  guide.onclose=()=>opener.focus({preventScroll:true})
  // Sekcja otwartego trybu jest rozwinięta i pierwsza, pozostałe są zwinięte w stałej kolejności.
  $('guideHow').append(...guideSections)
@@ -8395,6 +8348,8 @@ new ResizeObserver(layout).observe(svg)
 window.addEventListener('resize',()=>{if(tab==='duet')Duet.render();placeHelp();fitBar()})
 new MutationObserver(fitBar).observe($('pieceBrief'),{childList:true,subtree:true,characterData:true})
 document.fonts?.ready.then(fitBar)
+// Pismo wczytane dopiero po wejściu do trybu zmienia szerokość napisów.
+document.fonts?.addEventListener?.('loadingdone',fitBar)
 
 </script>
 <!-- controls.js -->
@@ -8403,13 +8358,13 @@ document.fonts?.ready.then(fitBar)
 // disabled options, keyboard shortcuts and all modes of the generator.
 ;(()=>{
  const groups=[]
- const panel=$('panel'),drawer=$('drawer'),toggle=$('panelSwitch')
- const home=panel.parentNode,stage=$('stage')
- const narrow=matchMedia('(max-width: 999px)')
+ const panel=$('panel')
  const specs={
    level:['Klasa',3], meter:['Metrum',3],pieceMeter:['Metrum',4],
    bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2],
-   hands:['W odsłuchu zagra',4]
+   hands:['W odsłuchu zagra',4],
+   mazeClef:['Klucz',2],mazeRange:['Zakres',3],mazeLanes:['Pięciolinie',4],mazeCount:['Liczba nut',4],mazePath:['Ścieżka',2],
+   ntClef:['Klucz',3],ntAcc:['Znaki przygodne',2],ntChoices:['Liczba odpowiedzi',3],ntView:['Widok odpowiedzi',2],ntRound:['Długość rundy',4]
  }
  for(const [id,[title,cols]] of Object.entries(specs)){
    const select=$(id),label=select.parentNode
@@ -8442,6 +8397,8 @@ document.fonts?.ready.then(fitBar)
      }
      b.onclick=()=>{
        if(select.disabled||o.disabled||select.selectedIndex===i)return
+       // Safari nie ustawia fokusu po kliknięciu.
+       b.focus({preventScroll:true})
        select.selectedIndex=i
        select.dispatchEvent(new Event('change',{bubbles:true}))
      }
@@ -8497,48 +8454,102 @@ document.fonts?.ready.then(fitBar)
  if(twoRows.addEventListener)twoRows.addEventListener('change',placePace)
  else twoRows.addListener(placePace)
  placePace()
- const desktopToggle=toggle.onclick
- let folded=false
- function closePanel(){
-   if(drawer.open){drawer.close();Duet.drawerClosed()}
-   panel.hidden=true
-   toggle.setAttribute('aria-expanded','false')
-   document.body.classList.remove('drawerOpen')
+ // Jeden wzór ustawień. Panel z polem narrow stoi na szerokim ekranie obok ćwiczenia, a na wąskim leży w wysuwanym oknie.
+ const toggle=$('panelSwitch')
+ const view=(dialog,panel,narrow)=>({dialog:$(dialog),panel:panel&&$(panel),narrow:narrow&&matchMedia(narrow),folded:false})
+ const playing=view('drawer','panel','(max-width: 999px)')
+ const views={moving:playing,duet:playing,name:view('ntSet','ntPanel','(max-width: 1179px)'),maze:view('mazeSet','mazePanel','(max-width: 1179px)'),
+  keys:view('nkSet'),intervals:view('ivSet'),rhythm:view('rySet')}
+ const inWindow=v=>!v.narrow||v.narrow.matches
+ let opened=null
+ function reflect(){
+   const v=views[viewNow()]
+   if(!v)return
+   const over=inWindow(v)
+   toggle.setAttribute('aria-controls',(over?v.dialog:v.panel).id)
+   toggle.setAttribute('aria-expanded',String(over?v.dialog.open:!v.folded))
+   if(over)toggle.setAttribute('aria-haspopup','dialog')
+   else toggle.removeAttribute('aria-haspopup')
  }
- function align(){
-   closePanel()
-   if(narrow.matches){
-     drawer.append(panel)
-     toggle.setAttribute('aria-haspopup','dialog')
-   }else{
-     home.insertBefore(panel,stage)
-     toggle.removeAttribute('aria-haspopup')
-     panel.hidden=folded
-     toggle.setAttribute('aria-expanded',String(!folded))
-   }
-   document.body.classList.toggle('folded',narrow.matches||folded)
+ function redraw(v){
+   if(v!==playing)return
+   document.body.classList.toggle('folded',inWindow(v)||v.folded)
    if(tab==='duet')Duet.render()
    else layout()
  }
- toggle.onclick=()=>{
-   if(!narrow.matches){desktopToggle();folded=panel.hidden;return}
-   if(run)pause()
-   Duet.pause()
-   panel.hidden=false
-   drawer.showModal()
-   drawer.scrollTop=0
+ function open(v){
+   stopAll()
+   v.dialog.showModal()
+   v.dialog.scrollTop=0
+   opened=v
    document.body.classList.add('drawerOpen')
-   toggle.setAttribute('aria-expanded','true')
+   reflect()
  }
- $('closeDrawer').onclick=closePanel
- drawer.oncancel=e=>{e.preventDefault();closePanel()}
- drawer.onclick=e=>{
-   if(e.target===drawer&&e.clientX>drawer.getBoundingClientRect().right)closePanel()
+ function close(){
+   const v=opened
+   if(!v)return
+   opened=null
+   v.dialog.close()
+   document.body.classList.remove('drawerOpen')
+   reflect()
+   toggle.focus({preventScroll:true})
+   if(v===playing)Duet.drawerClosed()
  }
- if(narrow.addEventListener)narrow.addEventListener('change',align)
- else narrow.addListener(align)
- align()
+ toggle.onclick=()=>{
+   const v=views[viewNow()]
+   if(inWindow(v))return open(v)
+   v.folded=v.panel.hidden=!v.folded
+   reflect()
+   redraw(v)
+ }
+ for(const v of new Set(Object.values(views))){
+   const {dialog,panel,narrow}=v
+   dialog.querySelector('.windowTop button').onclick=close
+   dialog.oncancel=e=>{e.preventDefault();close()}
+   // Drugi Esc z rzędu przeglądarka może obsłużyć bez zdarzenia cancel.
+   dialog.onclose=()=>{if(opened===v&&!dialog.open)close()}
+   // Dotyk przy krawędzi Chrome przypisuje najbliższej kontrolce, więc o zamknięciu decyduje miejsce, w którym palec dotknął ekranu.
+   let beside=false
+   dialog.addEventListener('pointerdown',e=>{beside=e.clientX>dialog.getBoundingClientRect().right},true)
+   for(const type of ['mousedown','click'])dialog.addEventListener(type,e=>{
+     if(!beside||!e.detail)return
+     e.preventDefault();e.stopImmediatePropagation()
+     if(type==='click'){beside=false;close()}
+   },true)
+   if(!panel)continue
+   const home=panel.parentNode,next=panel.nextElementSibling
+   const align=()=>{
+     if(opened===v)close()
+     if(narrow.matches){dialog.append(panel);panel.hidden=false}
+     else{home.insertBefore(panel,next);panel.hidden=v.folded}
+     reflect()
+     redraw(v)
+   }
+   if(narrow.addEventListener)narrow.addEventListener('change',align)
+   else narrow.addListener(align)
+   align()
+ }
+ window.Settings={reflect}
 })()
+// Pola paneli „Znajdź klawisz”, „Interwały” i „Rytm”: [klucz, napis, wartości, liczba kolumn, dopisek].
+// Bez kolumn pole jest przełącznikiem, a jego wartości to kolejno: włączony, wyłączony.
+const Options={
+ html:([key,title,values,cols,note=''])=>cols?
+  '<fieldset><legend>'+title+'</legend><div class="chooseGrid" style="--cols:'+cols+'">'+values.map(([v,t])=>'<button type="button" data-o="'+key+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>'+(note&&'<p>'+note+'</p>')+'</fieldset>':
+  '<label class="switch"><span>'+title+(note&&'<small>'+note+'</small>')+'</span><input type="checkbox" data-o="'+key+'"></label>',
+ reflect(root,set){
+  for(const el of root.querySelectorAll('[data-o]')){
+   if(el.type==='checkbox')el.checked=!!set[el.dataset.o]
+   else el.setAttribute('aria-pressed',String(String(set[el.dataset.o])===el.dataset.v))
+  }
+ },
+ // Wywołuje choose(klucz, wartość, kontrolka) po kliknięciu kafelka i po zmianie przełącznika.
+ listen(root,fields,choose){
+  const pick=(el,find)=>{if(el)choose(el.dataset.o,fields.find(f=>f[0]===el.dataset.o)[2].find(find)[0],el)}
+  root.addEventListener('click',e=>{const b=e.target.closest('button[data-o]');pick(b,([v])=>String(v)===b.dataset.v)})
+  root.addEventListener('change',e=>pick(e.target.closest('input[data-o]'),([v])=>!!v===e.target.checked))
+ }
+}
 
 </script>
 <!-- planet.js -->
@@ -9305,7 +9316,7 @@ window.Ride=(()=>{
  let queued=0
  const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;api.update()})}
  const watch=new ResizeObserver(later)
- for(const el of [size,card,...hints,$('soloBrief'),$('message'),document.querySelector('header'),document.querySelector('main')])watch.observe(el)
+ for(const el of [size,card,...hints,$('message'),document.querySelector('header'),document.querySelector('main')])watch.observe(el)
  window.addEventListener('resize',later)
  if(still.addEventListener)still.addEventListener('change',api.turn)
  else still.addListener(api.turn)
@@ -9318,7 +9329,7 @@ window.Ride=(()=>{
 // Rysunek zależy tylko od trybu, rozmiaru okna i miejsca pod kartą, nigdy od nuty ani odpowiedzi.
 // Powstaje na nowo, gdy zmieni się wynik pomiaru. Nie wpływa na układ strony, więc obserwator nie wpada w pętlę.
 window.Park=(()=>{
- const art=$('parkArt'),card=$('ntGame'),text=$('mazeApp').querySelector('.mz-intro p')
+ const art=$('parkArt'),card=$('ntGame')
  const phone=matchMedia('(max-width:599px)'),low=matchMedia('(max-height:520px) and (orientation:landscape)')
  const oneRow=matchMedia('(min-width:600px) and (min-height:521px)')
  const at=(x,y,k,inner)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+inner+'</g>'
@@ -9415,8 +9426,8 @@ window.Park=(()=>{
   // Dolna krawędź w układzie strony, niezależna od przewinięcia.
   const end=el=>el.offsetHeight?el.getBoundingClientRect().bottom+scrollY:0
   const free=H-end(card),keys=notes&&document.body.classList.contains('nk')
-  // W maleńkim oknie brama (156 jednostek) sięgałaby tekstu nad planszą, więc zostaje samo niebo.
-  const bare=low.matches||!notes&&end(text)>H-160*k
+  // W maleńkim oknie brama (156 jednostek) sięgałaby górnego paska, więc zostaje samo niebo.
+  const bare=low.matches||!notes&&end(document.querySelector('header'))>H-160*k
   // „Znajdź klawisz”: łąka stoi tuż nad klawiaturą, a po rundzie na dole okna. Zależy tylko od rozmiaru okna.
   const board=keys&&$('nkBoard').offsetHeight,ground=board?Math.round($('nkBoard').getBoundingClientRect().top+scrollY):H
   const parts=keys?[false,0,false]:notes?[free>80,free>260&&Math.round(free),free>265*k]:[]
@@ -9429,7 +9440,6 @@ window.Park=(()=>{
  let queued=0
  const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;update()})}
  const watch=new ResizeObserver(later)
- // Moduły zmieniają wysokość także po otwarciu ustawień, które przesuwa kartę.
  for(const el of [art,card,$('noteApp'),$('mazeApp'),$('ivApp'),$('ryApp'),document.querySelector('header')])watch.observe(el)
  window.addEventListener('resize',later)
  return {update}
@@ -9447,7 +9457,7 @@ window.Park=(()=>{
  const LETTERS=Object.freeze(['C','D','E','F','G','A','H']);
  const SEMITONES=Object.freeze([0,2,4,5,7,9,11]);
  const ACCIDENTAL_MODES=Object.freeze(['none','sharps','flats','both']);
- const ACCIDENTAL_LABELS=Object.freeze({none:'Bez znaków',sharps:'Krzyżyki (♯)',flats:'Bemole (♭)',both:'Krzyżyki i bemole (♯, ♭)'});
+ const ACCIDENTAL_LABELS=Object.freeze({none:'Bez znaków',sharps:'Krzyżyki (♯)',flats:'Bemole (♭)',both:'Krzyżyki i bemole'});
  const ACCIDENTAL_SUFFIX=Object.freeze({none:'',sharps:'krzyżyki',flats:'bemole',both:'krzyżyki i bemole'});
  const ANSWER_VIEWS=Object.freeze(['tiles','keyboard']);
  const ANSWER_VIEW_LABELS=Object.freeze({tiles:'Kafelki',keyboard:'Klawiatura (1 oktawa)'});
@@ -10305,7 +10315,7 @@ window.Park=(()=>{
  }
  function cacheElements(){
   for(const [key,id] of Object.entries({
-   app:'noteApp',game:'ntGame',panel:'ntPanel',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
+   app:'noteApp',game:'ntGame',top:'ntTop',clef:'ntClef',range:'ntRange',acc:'ntAcc',customBox:'ntCustomBox',
    customPresets:'ntCustomPresets',customGrid:'ntCustomGrid',customHelp:'ntCustomHelp',rangeNow:'ntRangeNow',choices:'ntChoices',view:'ntView',
    round:'ntRound',anim:'ntAnim',sound:'ntSound',replay:'ntReplay',mascot:'ntMascot',feedback:'ntFeedback',progressLabel:'ntProgressLabel',
    endRound:'ntEndRound',progress:'ntProgress',progressFill:'ntProgressFill',promptBadge:'ntPromptBadge',staff:'ntStaff',
@@ -10349,6 +10359,7 @@ window.Park=(()=>{
   el.app.dataset.answerView=settings.answerView;
   el.answers.dataset.view=settings.answerView;
   applyAnimationSetting();
+  window.syncChoices();
  }
  function readFormSettings(){
   return normalizeSettings({
@@ -10407,6 +10418,8 @@ window.Park=(()=>{
    if(alterableCount(notes,settings.accidentals)===0)rangeText+=' · brak znaków w tym zakresie';
   }
   el.rangeNow.textContent=rangeText;
+  const material=settings.clef==='grand'?'oba klucze':formatMaterial(notes);
+  setBrief('name',(material.length>12?isCustom?'wybrane':'linie dodane':material)+' · '+pluralNotes(notes.length));
  }
  function resetCustomHelp(){
   el.customHelp.textContent=settings.clef==='grand'?'Wybierz nuty z obu pięciolinii i co najmniej dwie różne nazwy.':CUSTOM_HELP;
@@ -10499,7 +10512,7 @@ window.Park=(()=>{
  function nextState(s){
   el.replay.disabled=!s.current.solved;
   el.next.disabled=!s.current.solved;
-  el.nextLabel.textContent=s.effectiveRoundLength>0&&s.questionIndex+1>=s.effectiveRoundLength?'Zobacz wynik':'Następna nuta';
+  el.nextLabel.textContent=s.effectiveRoundLength>0&&s.questionIndex+1>=s.effectiveRoundLength?'Zobacz wynik':'Dalej';
  }
  const kbPercent=(value,total)=>((value/total)*100).toFixed(4)+'%';
  function setKeyGeometry(node,x,y,width,height){
@@ -10621,7 +10634,7 @@ window.Park=(()=>{
   nextState(s);
  }
  function playView(s){
-  el.play.hidden=false;el.summary.hidden=true;
+  el.play.hidden=el.top.hidden=false;el.summary.hidden=true;
   progressState(s);
   const key=s.roundId+':'+s.questionIndex+':'+s.current.id;
   if(el.answers.dataset.key!==key)buildQuestion(s);
@@ -10713,7 +10726,7 @@ window.Park=(()=>{
  function showSummary(s,celebrate,focusTitle){
   stopNote();
   el.replay.disabled=true;
-  el.play.hidden=true;el.summary.hidden=false;
+  el.play.hidden=el.top.hidden=true;el.summary.hidden=false;
   el.answers.dataset.key='';
   fillSummary(s);
   if(celebrate&&active)setMood('celebrate');else setMood('idle');
@@ -10721,7 +10734,7 @@ window.Park=(()=>{
  }
  function renderAll(s,options={}){
   if(s.phase==='finished'){showSummary(s,!!options.celebrate,!!options.focus);return;}
-  el.play.hidden=false;el.summary.hidden=true;
+  el.play.hidden=el.top.hidden=false;el.summary.hidden=true;
   playView(s);
  }
  function focusFirstAnswer(){
@@ -10861,7 +10874,6 @@ window.Park=(()=>{
   settings=loadSettings()||defaultSettings();
   engine=createEngine({settings});
   syncFormControls();refreshPanel();resetCustomHelp();bindUi();
-  if(window.matchMedia)el.panel.open=window.matchMedia('(min-width:1180px)').matches;
   el.answers.dataset.key='';
   renderAll(engine.snapshot(),{celebrate:false,focus:false});
  }
@@ -10909,16 +10921,17 @@ window.Klawisze=(()=>{
   grand:{first:21,five:[24,32],staff:[21,35],label:'wiolinowy i basowy'}
  }
  const OPTS=[
-  ['range','Zakres nut',[['five','Pięć nut od środkowego\u00a0C'],['staff','Na pięciolinii'],['ledger','Z liniami dodanymi']]],
-  ['acc','Znaki przygodne',accidentals.modes.map(v=>[v,accidentals.labels[v]])],
-  ['sound','Dźwięk klawiszy',[[true,'Tak'],[false,'Nie']]]
+  ['range','Zakres nut',[['five','Pięć nut od środkowego\u00a0C'],['staff','Na pięciolinii'],['ledger','Z liniami dodanymi']],2,'Linie dodane wybierzesz w jednym kluczu.'],
+  ['acc','Znaki przygodne',accidentals.modes.map(v=>[v,accidentals.labels[v]]),2],
+  ['sound','Dźwięk klawiszy',[[true],[false]]]
  ]
- const FIELDS=[['task',[['name'],['keys']]],['level',[[1],[4]]],['clef',Object.keys(CLEFS).map(v=>[v])],...OPTS.map(o=>[o[0],o[2]])]
+ const BRIEF={five:'5 nut od c¹',staff:'na pięciolinii',ledger:'z liniami dodanymi'}
+ const FIELDS=[['task','',[['name'],['keys']]],['level','',[[1],[4]]],['clef','',Object.keys(CLEFS).map(v=>[v])],...OPTS]
  const set={task:'name',level:1,clef:'treble',range:'staff',acc:'none',sound:true}
  const fixRange=()=>{if(!CLEFS[set.clef][set.range])set.range='staff'}
  try{
   const saved=JSON.parse(localStorage.getItem(storeKey))||{}
-  for(const [key,values] of FIELDS)if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
+  for(const [key,,values] of FIELDS)if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  fixRange()
  function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
@@ -11166,15 +11179,15 @@ window.Klawisze=(()=>{
  /* ===== Sterowanie ===== */
  const button=(key,v,t)=>'<button type="button" data-o="'+key+'" data-v="'+v+'">'+t+'</button>'
  function reflect(){
-  for(const b of document.querySelectorAll('#nkModes button,#nkOpts button,#nkFields button'))b.setAttribute('aria-pressed',String(String(set[b.dataset.o])===b.dataset.v))
+  for(const id of ['nkModes','nkOpts','nkFields'])Options.reflect($(id),set)
   const ledger=$('nkFields').querySelector('[data-v=ledger]'),off=!CLEFS[set.clef].ledger
   ledger.disabled=off
   ledger.closest('fieldset').querySelector('p').hidden=!off
+  setBrief('keys',BRIEF[set.range])
  }
- function choose(e){
-  const b=e.target.closest('[data-o]')
-  if(!b)return
-  const key=b.dataset.o,v=FIELDS.find(f=>f[0]===key)[1].find(x=>String(x[0])===b.dataset.v)[0]
+ function choose(key,v,b){
+  // Safari nie ustawia fokusu po kliknięciu.
+  b.focus({preventScroll:true})
   if(v===set[key])return
   set[key]=v;fixRange();save();reflect()
   if(key==='task')show()
@@ -11192,6 +11205,7 @@ window.Klawisze=(()=>{
    window.PoznajNuty.leave()
    if(!round)start()
   }else{hush();window.PoznajNuty.enter()}
+  window.Settings?.reflect();showBrief()
   arm();window.Park?.update()
  }
  function leave(){
@@ -11206,11 +11220,9 @@ window.Klawisze=(()=>{
  $('nkLevel').innerHTML=button('level',1,'Jedna nuta')+button('level',4,'Cztery nuty')
  $('nkClef').innerHTML=button('clef','treble',clef('𝄞',0,7.22,'0 -4.2 3.2 8.2'))+button('clef','bass',clef('𝄢',-.5,3.15,'0 -3.2 3.4 6.2'))+button('clef','grand','Oba')
  $('nkClef').children[0].setAttribute('aria-label','Wiolinowy');$('nkClef').children[1].setAttribute('aria-label','Basowy')
- $('nkFields').innerHTML=OPTS.map(([key,title,values])=>'<fieldset><legend>'+title+'</legend><div class="nkSeg">'+values.map(([v,t])=>button(key,v,t)).join('')+'</div>'+(key==='range'?'<p>Linie dodane wybierzesz w jednym kluczu.</p>':'')+'</fieldset>').join('')
+ $('nkFields').innerHTML=OPTS.map(Options.html).join('')
  for(const id of ['nkMascot','nkEndMascot'])$(id).append($('ntMascot').querySelector('svg').cloneNode(true))
- $('nkModes').onclick=$('nkOpts').onclick=$('nkFields').onclick=choose
- $('nkSettings').onclick=()=>{hush();$('nkSet').showModal();$('nkSet').scrollTop=0}
- $('nkSetClose').onclick=()=>$('nkSet').close()
+ for(const id of ['nkModes','nkOpts','nkFields'])Options.listen($(id),FIELDS,choose)
  const again=()=>{start();calmScreen();focusKeys()}
  $('nkAgain').onclick=again
  $('nkOther').onclick=()=>{set.level=set.level===1?4:1;save();reflect();again()}
@@ -11437,7 +11449,7 @@ window.Klawisze=(()=>{
  if(typeof document==='undefined')return;
 
  const el=id=>document.getElementById('maze'+id);
- const board=el('Board'),panel=el('Panel'),wide=matchMedia('(min-width:1180px)');
+ const board=el('Board');
  const fields={Clef:'clef',Range:'range',Lanes:'lanes',Count:'nodeCount',Path:'pathMode'};
  let engine,playing=false,playSessionId=0,frameId=0;
  function clefs(clef,g){
@@ -11518,12 +11530,14 @@ window.Klawisze=(()=>{
   el('Metro').disabled=el('Bpm').disabled=playing;
   el('Minus').disabled=playing||s.bpm===40;
   el('Plus').disabled=playing||s.bpm===120;
-  el('Play').textContent=playing?'■ Zatrzymaj':'▶︎ Odsłuchaj';
+  el('Play').textContent=playing?'■ Zatrzymaj':'▶︎ Posłuchaj';
   el('TransportToggle').classList.toggle('mz-playing',playing);
   el('FsPlay').textContent=playing?'■':'▶︎';
-  el('FsPlay').setAttribute('aria-label',playing?'Zatrzymaj':'Odsłuchaj');
+  el('FsPlay').setAttribute('aria-label',playing?'Zatrzymaj':'Posłuchaj');
   el('FsPlay').setAttribute('aria-pressed',String(playing));
   el('Play').setAttribute('aria-pressed',String(playing));
+  window.syncChoices();
+  setBrief('maze',name.toLowerCase()+' · '+s.nodeCount+' nut');
  }
  function refresh(rebuild=false){
   const s=engine.snapshot();
@@ -11723,8 +11737,6 @@ window.Klawisze=(()=>{
    else restart(code==='KeyR');
   }
  });
- panel.open=wide.matches;
- wide.addEventListener('change',()=>{panel.open=wide.matches;});
  new ResizeObserver(([entry])=>{
   board.style.setProperty('--mz-bar-height',(entry.target.offsetHeight+6)+'px');
  }).observe(el('App').querySelector('.mz-bar'));
@@ -11807,12 +11819,12 @@ window.Interwaly=(()=>{
   [2,'Białe klawisze','Liczba i postać: czysta, mała, wielka. Na białych klawiszach jest też tryton: F–H i H–F.'],
   [3,'Ze znakami','Czyste, małe, wielkie i tryton, także ze znakami: cis, dis, fis, gis, ais oraz des, es, ges, as, b.'],
   [4,'Wszystkie postacie','Także zwiększone i zmniejszone, bez sekundy zmniejszonej. Dochodzi pryma oraz eis, his, ces i fes.']]
- const OPTS=[['level','Poziom',LEVELS],['clef','Klucz',[['treble','Wiolinowy'],['bass','Basowy']]],
-  ['max','Interwały',[[2,'Do tercji'],[4,'Do kwinty'],[7,'Do oktawy']]],
-  ['dir','Kierunek',[['up','W górę'],['down','W dół'],['both','Oba']]],
-  ['words','Polecenia',[['name','„Tercję w górę”'],['deg','„O 2 kroki w górę”']]],
-  ['semi','Półtony na klawiaturze',[[true,'Pokazuj'],[false,'Ukryj']]],
-  ['sound','Dźwięk',[[true,'Tak'],[false,'Nie']]]]
+ const OPTS=[['level','Poziom',LEVELS,2],['clef','Klucz',[['treble','Wiolinowy'],['bass','Basowy']],2],
+  ['max','Interwały',[[2,'Do tercji'],[4,'Do kwinty'],[7,'Do oktawy']],3],
+  ['dir','Kierunek',[['up','W górę'],['down','W dół'],['both','Oba']],3],
+  ['words','Polecenia',[['name','„Tercję w górę”'],['deg','„O 2 kroki w górę”']],2],
+  ['semi','Półtony na klawiaturze',[[true],[false]]],
+  ['sound','Dźwięk',[[true],[false]]]]
  const set={mode:'read',level:1,clef:'treble',max:4,dir:'both',words:'name',semi:true,sound:true}
  try{
   const saved=JSON.parse(localStorage.getItem(storeKey))||{}
@@ -12151,12 +12163,10 @@ window.Interwaly=(()=>{
  }
  function controls(){
   $('ivModes').innerHTML=MODES.map(([v,t])=>'<button data-mode="'+v+'" aria-pressed="'+(set.mode===v)+'">'+t+'</button>').join('')
-  $('ivOpts').innerHTML=OPTS.filter(([key])=>key==='words'?set.mode==='cmd'&&set.level===1:key!=='semi'||set.level>1).map(([key,title,values])=>
-   '<fieldset'+(key==='level'?' class="full"':'')+'><legend>'+title+'</legend><div class="ivSeg">'+values.map(([v,t])=>
-    '<button data-o="'+key+'" data-v="'+v+'" aria-pressed="'+(set[key]===v)+'">'+t+'</button>').join('')+'</div>'+(key==='level'?'<p>Poziom '+set.level+'. '+LEVELS[set.level-1][2]+'</p>':'')+'</fieldset>').join('')
-  // Skrót ma jeden wiersz także przy 667 px. Poziomu 1 nie podaje.
-  $('ivBrief').textContent=(set.level>1?'poziom '+set.level+', ':'')+(set.clef==='bass'?'basowy':'wiolinowy')+', '+OPTS.find(o=>o[0]==='max')[2].find(x=>x[0]===set.max)[1].toLowerCase()+
-   (set.dir==='both'?'':set.dir==='up'?', w górę':', w dół')
+  $('ivOpts').innerHTML=OPTS.filter(([key])=>key==='words'?set.mode==='cmd'&&set.level===1:key!=='semi'||set.level>1).map(o=>
+   Options.html(o[0]==='level'?[...o,'Poziom '+set.level+'. '+LEVELS[set.level-1][2]]:o)).join('')
+  Options.reflect($('ivOpts'),set)
+  setBrief('intervals','poz. '+set.level+' · '+OPTS.find(o=>o[0]==='max')[2].find(x=>x[0]===set.max)[1].toLowerCase())
  }
  function changeMode(mode){set.mode=mode;save();controls();start()}
  $('ivModes').onclick=e=>{
@@ -12164,18 +12174,16 @@ window.Interwaly=(()=>{
   if(!mode||mode===set.mode)return
   changeMode(mode);$('ivModes').querySelector('[data-mode='+mode+']').focus()
  }
- $('ivOpts').onclick=e=>{
-  const b=e.target.closest('button')
-  if(!b)return
-  const key=b.dataset.o,v=OPTS.find(o=>o[0]===key)[2].find(x=>String(x[0])===b.dataset.v)[0]
+ Options.listen($('ivOpts'),OPTS,(key,v)=>{
   if(v===set[key])return
   set[key]=v;save();controls()
-  $('ivOpts').querySelector('[data-o='+key+'][data-v="'+v+'"]').focus()
+  // Pola powstały od nowa, więc fokus wraca na zmienioną kontrolkę.
+  $('ivOpts').querySelector('input[data-o='+key+'],[data-o='+key+'][data-v="'+v+'"]').focus({preventScroll:true})
   if(key==='sound'){stop();soundInfo('');$('ivHear').disabled=!q.done||!v}
   // Półtony nie zmieniają zadania: odświeżają klawiaturę i bieżący tekst.
   else if(key==='semi'){stop();if(!$('ivGame').hidden){render();say(...said)}}
   else start()
- }
+ })
  $('ivArea').onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
@@ -12206,12 +12214,12 @@ window.Rytm=(()=>{
  const LEVELS=[[1,'Sam rytm'],[2,'Rytm i puls'],[3,'Bez metronomu']]
  const HELP={1:'Klaszcz rytm albo wystukaj go na stole. Metronom gra puls.',2:'Jedna ręka stuka rytm, druga puls. Metronom pomaga.',3:'Metronom gra tylko takt wstępny. Potem puls trzymasz samodzielnie.'}
  const OPTS=[
-  ['meter','Metrum',Object.keys(M).map(k=>[k,k])],
-  ['grade','Klasa',[[1,'I'],[2,'II'],[3,'III'],[4,'IV'],[5,'V–VI']]],
-  ['rests','Pauzy',[[0,'Bez'],[1,'Z pauzami']]],
-  ['hand','Rytm gra',[['L','Lewa ręka'],['R','Prawa ręka']]],
-  ['bpm','Tempo pulsu',[[50,'50'],[60,'60'],[72,'72'],[84,'84'],[100,'100']]],
-  ['guide','Wskazuj miejsce w nutach (tylko z metronomem)',[[0,'Nie'],[1,'Tak']]]
+  ['meter','Metrum',Object.keys(M).map(k=>[k,k]),4],
+  ['grade','Klasa',[[1,'I'],[2,'II'],[3,'III'],[4,'IV'],[5,'V–VI']],5],
+  ['rests','Pauzy',[[0,'Bez'],[1,'Z pauzami']],2],
+  ['hand','Rytm gra',[['L','Lewa ręka'],['R','Prawa ręka']],2],
+  ['bpm','Tempo pulsu',[[50,'50'],[60,'60'],[72,'72'],[84,'84'],[100,'100']],5],
+  ['guide','Wskazuj miejsce w nutach',[[1],[0]],0,'Tylko z metronomem.']
  ]
  const INK='#17153f'
  const set={level:1,meter:'4/4',grade:2,rests:0,hand:'R',bpm:60,guide:0}
@@ -12279,9 +12287,9 @@ window.Rytm=(()=>{
    return true
   }
  }
- // Tablet i komputer w poziomie. 378 px zajmuje reszta ekranu przed startem; tę samą wielkość nut zachowujemy podczas gry.
+ // Tablet i komputer w poziomie. 320 px zajmuje reszta ekranu przed startem; tę samą wielkość nut zachowujemy podczas gry.
  const spacious=()=>innerWidth>=900&&innerHeight>520&&innerWidth>innerHeight
- const rowsRoom=()=>innerHeight-378
+ const rowsRoom=()=>innerHeight-320
  // Największe nuty, przy których całe ćwiczenie mieści się w oknie.
  function wide(n,fits){
   if(!spacious())return null
@@ -12497,25 +12505,22 @@ window.Rytm=(()=>{
  }
 
  /* ===== Sterowanie ===== */
- const button=(key,v,t)=>`<button data-o="${key}" data-v="${v}">${t}</button>`
  const choose=(root,key,v)=>root.querySelector(`[data-o="${key}"][data-v="${v}"]`)
  function controls(){
   if(!$('ryLevels').firstChild){
-   $('ryLevels').innerHTML=LEVELS.map(([v,t])=>button('level',v,t)).join('')
-   $('ryOpts').innerHTML=OPTS.map(([key,title,values])=>`<fieldset><legend>${title}</legend><div class="rySeg">${values.map(([v,t])=>button(key,v,t)).join('')}</div></fieldset>`).join('')
+   $('ryLevels').innerHTML=LEVELS.map(([v,t])=>`<button data-o="level" data-v="${v}">${t}</button>`).join('')
+   $('ryOpts').innerHTML=OPTS.map(Options.html).join('')
   }
-  for(const b of $('ryApp').querySelectorAll('[data-o]'))b.setAttribute('aria-pressed',String(String(set[b.dataset.o])===b.dataset.v))
+  for(const id of ['ryLevels','ryOpts'])Options.reflect($(id),set)
   const meter=choose($('ryOpts'),'meter','6/8'),bpm=choose($('ryOpts'),'bpm',60)
   meter.disabled=tooHard('6/8',set.grade)
   meter.closest('fieldset').firstChild.textContent='Metrum'+(meter.disabled?' (6/8 od klasy IV)':'')
   bpm.closest('fieldset').firstChild.textContent='Tempo pulsu'+(set.meter==='6/8'?' (ćwierćnuta z kropką, licz na dwa)':'')
-  $('ryBrief').textContent=`${set.meter}, kl. ${OPTS[1][2].find(x=>x[0]===set.grade)[1]}, ${set.bpm}`
+  setBrief('rhythm',`kl. ${OPTS[1][2].find(x=>x[0]===set.grade)[1]} · ${set.meter} · ${set.bpm}`)
  }
  function fresh(){draw();reflect();say(HELP[set.level]);Park.update()}
- $('ryLevels').onclick=$('ryOpts').onclick=e=>{
-  const b=e.target.closest('button')
-  if(!b||mode!=='idle')return
-  const key=b.dataset.o,v=(key==='level'?LEVELS:OPTS.find(x=>x[0]===key)[2]).find(x=>String(x[0])===b.dataset.v)[0]
+ for(const id of ['ryLevels','ryOpts'])Options.listen($(id),[['level','',LEVELS],...OPTS],(key,v,b)=>{
+  if(mode!=='idle')return
   // Safari nie ustawia fokusu po kliknięciu.
   b.focus({preventScroll:true})
   if(v===set[key])return
@@ -12524,7 +12529,7 @@ window.Rytm=(()=>{
   save();controls()
   if(['meter','grade','rests'].includes(key))make()
   played=false;fresh()
- }
+ })
  $('ryGo').onclick=()=>{
   if(mode==='idle')return begin('play',$('ryGo'))
   $('ryGo').focus({preventScroll:true})
@@ -12564,13 +12569,12 @@ else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.ho
 // „Wstecz” przeglądarki i telefonu. Każda otwarta warstwa ma jeden wpis w historii.
 // Warstwy liczymy ze stanu widoku, więc nie trzeba niczego dopisywać w miejscach, które je otwierają.
 const Back=(()=>{
- const isOpen=id=>$(id).open
+ const isOpen=id=>$(id).open,drawers=['drawer','ntSet','nkSet','mazeSet','ivSet','rySet']
  // Od najwyższej warstwy. Tryb i quiz są zawsze najniżej i wykluczają się.
  const layers=[
   [()=>isOpen('exportBox'),()=>$('exportBox').close()],
   [()=>isOpen('guide'),()=>$('guide').close()],
-  [()=>isOpen('nkSet'),()=>$('nkSet').close()],
-  [()=>isOpen('drawer'),()=>$('closeDrawer').click()],
+  ...drawers.map(id=>[()=>isOpen(id),()=>$(id).querySelector('.windowTop button').click()]),
   [()=>isOpen('moreBox'),()=>$('closeMore').click()],
   [()=>$('mazeApp').classList.contains('mz-fullscreen'),()=>$('mazeFsBtn').click()],
   [()=>document.body.classList.contains('stand'),()=>$('standClose').click()],
@@ -12610,7 +12614,7 @@ const Back=(()=>{
  })
  const watch=new MutationObserver(later)
  for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],
-  ...['exportBox','guide','nkSet','drawer','moreBox'].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
+  ...['exportBox','guide','moreBox',...drawers].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
  for(const id of ['practice','noteApp','mazeApp','ivApp','ryApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
  later()
 })()
