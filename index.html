@@ -1214,8 +1214,9 @@ body:not(.both) .duetOnly,body:not(.stand) .standOnly,.stand .fullOnly{display:n
 @media screen{
  [data-mode=rhythm] main{width:100%}
  [data-mode=rhythm] header{width:min(1360px,94%);margin-inline:auto}
+ @media (max-width:590px),(max-height:520px) and (orientation:landscape){[data-mode=rhythm] header{width:96%}}
  /* Przy powiększonym tekście napis łamie się, zamiast wypychać pasek poza okno. */
- [data-mode=rhythm] header>#help{flex:0 1 auto;min-width:0;min-height:fit-content;white-space:normal}
+ [data-mode=rhythm] header>#help{flex:0 1 auto;min-width:0;white-space:normal}
 }
 #ryApp{--pad:12px;--foot:14px;width:min(880px,100% - 20px);margin:0 auto;line-height:1.35}
 #ryApp *{min-width:0}
