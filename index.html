@@ -4115,8 +4115,10 @@ const Studio = (()=>{
     ['Adagio cantabile','Andante dolce','Andante cantabile','Andantino espressivo','Andante con moto','Moderato cantabile'],
     ['Andante marcato','Andante con moto','Moderato deciso','Allegretto','Allegretto vivo','Allegro moderato']
   ]
-  function tempoFor(grade,style){
-    return {tempoMark:tempi[style][grade-1],suggestedBpm:GRADE_LEVELS[grade-1].defaultBpm+[0,-8,8][style]}
+  // In 6/8 the beat is a dotted crotchet. Two thirds keep the quavers as fast as in simple time.
+  function tempoFor(grade,style,meter){
+    const bpm=GRADE_LEVELS[grade-1].defaultBpm+[0,-8,8][style]
+    return {tempoMark:tempi[style][grade-1],suggestedBpm:meter==='6/8'?Math.round(bpm*2/3):bpm}
   }
   function autoMinor(grade){return grade===1?'natural':grade<=3?'harmonic':'mixed'}
   function setEnding(ex,rest){
@@ -4196,9 +4198,11 @@ const Studio = (()=>{
       }
       if(base)return grade===1&&meter==='4/4'&&rhythm!=='pulse'?U([...base,[8,8],[4,4,8]]):base
       if(meter==='6/8')return U([[6,6],[6,2,2,2],[2,2,2,6],[2,2,2,2,2,2]])
-      if(meter==='2/4')return U([[4,4],[2,2,4],[4,2,2],[2,2,2,2]])
-      if(meter==='3/4')return U([[4,4,4],[4,2,2,4],[2,2,4,4],[4,4,2,2],[8,4]])
-      return U([[4,4,4,4],[4,4,2,2,4],[2,2,4,4,4],[8,4,4],[4,2,2,8],[2,2,4,4,4]])
+      // Class III promises dotted rhythm, so its usual set contains it too.
+      const dotted=grade!==3?[]:meter==='2/4'?[[6,2]]:meter==='3/4'?[[6,2,4],[4,6,2]]:[[6,2,4,4],[4,4,6,2]]
+      if(meter==='2/4')return U([[4,4],[2,2,4],[4,2,2],[2,2,2,2],...dotted])
+      if(meter==='3/4')return U([[4,4,4],[4,2,2,4],[2,2,4,4],[4,4,2,2],[8,4],...dotted])
+      return U([[4,4,4,4],[4,4,2,2,4],[2,2,4,4,4],[8,4,4],[4,2,2,8],[2,2,4,4,4],...dotted])
     }
     let trainSeen=false,sixteenthSeen=false,activeMask=null,fallbacks=0
     const augOf=(a,z)=>Math.abs(a-z)===1&&Math.min(((a%7)+7)%7,((z%7)+7)%7)===5
@@ -4655,7 +4659,7 @@ const Studio = (()=>{
         hp.endTick=Math.max(0,...onsets)
       }
       return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
-        style,texture,gapMode,handMode,dialogueKind:resolved,...tempoFor(grade,style)},o.endRest)
+        style,texture,gapMode,handMode,dialogueKind:resolved,...tempoFor(grade,style,meter)},o.endRest)
     }
     // mixed: akompaniament pochodzi z Dawnego generatora, a sekcje dialogowe
     // są budowane tym samym generatorem dialogu. Result jest jednym ćwiczeniem.
@@ -5056,7 +5060,7 @@ const Studio = (()=>{
     fingers(rhBars,false,grade);fingers(lhBars,true,grade,o.triad)
     for(const hp of expression.hairpins){const onsets=[rhBars,lhBars].flatMap(part=>part[hp.endBar].events.filter(e=>!e.isRest).map(e=>e.tick));hp.endTick=Math.max(0,...onsets)}
     return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
-      style,texture:legacy.texture,gapMode,handMode,dialogueKind:resolved,handSections:plan.slice(),...tempoFor(grade,style)},o.endRest)
+      style,texture:legacy.texture,gapMode,handMode,dialogueKind:resolved,handSections:plan.slice(),...tempoFor(grade,style,meter)},o.endRest)
   }
   function brokenUpperPart(texture){
     return ['alberti','compound','broken_quarters','broken_eighths','walking_bass'].includes(texture)
@@ -5288,7 +5292,7 @@ const Studio = (()=>{
       hp.endTick=Math.max(0,...onsets)
     }
     return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
-      style,texture,resolvedTexture,gapMode,handMode,melodyHand:'lh',...tempoFor(grade,style)},endRest)
+      style,texture,resolvedTexture,gapMode,handMode,melodyHand:'lh',...tempoFor(grade,style,meter)},endRest)
   }
 
   function generateExercise({keyId='C-dur',grade=2,meter='4/4',bars=8,minorForm='harmonic',style=0,rhythm='auto',texture='auto',gapMode='limit',endRest=false,triad='auto',handMode='accomp',dialogueKind='auto',forcedProgression=null,rawLegacy=false}={}){
@@ -5355,7 +5359,7 @@ const Studio = (()=>{
       hp.endTick=Math.max(0,...onsets)
     }
     return setEnding({keyObj,grade,gradeSpec,rhythm,meter,meterInfo:METERS[meter],bars,minorForm,progression,rhBars,lhBars,...expression,
-      style,texture,gapMode,...tempoFor(grade,style)},endRest)
+      style,texture,gapMode,...tempoFor(grade,style,meter)},endRest)
   }
 
 return {ALL_KEYS,KEY_BY_ID,tempoFor,autoMinor,setEnding,grade: GRADE_LEVELS, METERS, textures, textureAllowed, rhythmModes, rhythmAllowed, getRhRhythmTemplates, restPatterns, generateExercise, fingers, getKeyRecognitionHint, getKeySignatureTextPl, getAccBadgeLabel, buildQuizChoices, pitchToMidi, stepToParts, getKeySigMap}
@@ -6525,12 +6529,14 @@ const Duet=(()=>{
    player.change(val('songTempo'),options())
  }
  function singlePractice(){
+   restoredFor=null
    // Select the theory example without discarding the teacher's pool.
    quizOn=false;solved=true;quizReturn=null
    $('randomize').checked=false;persist()
  }
  // „Losuj” on the home screen. The pool is private, so the draw happens here.
  function randomPractice(target){
+   restoredFor=null
    if(!$('randomize').checked){
      $('randomize').checked=true;persist()
      // Newly switched on: „Dwie ręce” draws new notes, even if the old key is in the pool.
@@ -6568,7 +6574,9 @@ const Duet=(()=>{
    if(scoreData)showBeat('songBeats',scoreData.meterInfo.beatsPerBar,lastBeat)
  }
  function defaultTempo(){
-   if(!manualTempo)$('songTempo').value=Studio.tempoFor(val('level')+1,$('style').selectedIndex).suggestedBpm
+   const grade=val('level')+1,meter=$('pieceMeter').value
+   // preparePiece() replaces a metre missing from the class with 4/4.
+   if(!manualTempo)$('songTempo').value=Studio.tempoFor(grade,$('style').selectedIndex,Studio.grade[grade-1].meters.includes(meter)?meter:'4/4').suggestedBpm
  }
  function triadChoice(){return $('triad').value}
  function triadVisibility(){$('triadWrap').hidden=$('fingers').value==='off'||l<2}
@@ -6654,7 +6662,7 @@ const Duet=(()=>{
   // seed (7), fingerprint of the visible score (2), typing check (1).
   // Raise codeGenerator whenever the same seed starts to give different notes or fingers.
   // Raise codeFormat whenever codeFields or the layout of the digits changes.
-  const codeFormat=1,codeGenerator=5,codePrefix='AV'+codeFormat+'G'+codeGenerator
+  const codeFormat=1,codeGenerator=6,codePrefix='AV'+codeFormat+'G'+codeGenerator
   const codeDigits='0123456789ABCDEFGHJKMNPQRSTVWXYZ',restValues=[false,'one','two']
   const codeFields=[
    ['keyId',Array.from({length:30},(_,v)=>scale(v).name)],['grade',[1,2,3,4,5,6]],
@@ -7506,7 +7514,7 @@ function describeLevel(){
  const spec=Studio.grade[l]
  $('levelName').textContent=spec.label+' · poziom '+spec.tier.toLowerCase()
  const interval=['sekundy','tercji','kwarty','kwinty','seksty','oktawy'][l]
- $('levelHelp').textContent=tab==='duet'?spec.shortDesc:
+ $('levelHelp').textContent=tab==='duet'?(l===5&&$('handMode').value==='dialogue'?'Przejmuj melodię między rękami bez zatrzymywania pulsu. Zwróć uwagę na szesnastki, artykulację i zmiany harmonii.':spec.shortDesc):
   (custom||val('manual')?'Własny zakres lub interwały. Szczegóły znajdziesz w ustawieniach.':
   'Zakres '+[5,7,9,11,15,19][l]+' dźwięków. Skoki do '+interval+'.')+
   (m===6?' Licz na dwa. Każde uderzenie trwa trzy ósemki.':m?' Czytaj rytm w pulsie ćwierćnutowym.':' Graj po jednej nucie na uderzenie.')
@@ -7520,7 +7528,7 @@ function save(){
 function clickState(on){
  $('click').setAttribute('aria-pressed',String(on));$('click').lastElementChild.textContent=on?'Metronom':'Bez kliku'
 }
-for(let id of params)if(saved[id]!=null){
+for(let id of params)if(['string','number'].includes(typeof saved[id])){
  let old=$(id).value;$(id).value=saved[id];if($(id).value==='')$(id).value=old
 }
 if(![...$('handMode').options].some(o=>o.value===saved.handMode))$('handMode').value='accomp'
@@ -7849,7 +7857,7 @@ const commonSettings=['clef','key','mode','gapMode','level','duration','type','m
 commonSettings.map($).forEach(e=>e.onchange=()=>{
  if(e.id==='hands'){Duet.setMix();return}
  if(e.id==='seconds'){Duet.analysis();save();return}
- if(['level','style'].includes(e.id))Duet.defaultTempo()
+ if(['level','style','pieceMeter'].includes(e.id))Duet.defaultTempo()
  if(e.id==='level'&&tab==='moving'){custom=null;$('manual').value='0'}
  if(['clef','key','level','manual'].includes(e.id))changeRange(false,e.id==='clef'||(!val('manual')&&['level','key'].includes(e.id)))
  // A key picked by hand in „W ruchu” ends drawing from the pool.
