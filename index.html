@@ -751,6 +751,12 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-result dd small{font-size:10px}
  #noteApp .nt-summary-detail{display:none}
  #noteApp .nt-restart{min-height:44px;height:44px;padding:0 20px;font-size:14px}
+ /* Obok maskotki trzy kolumny są za wąskie na wynik, więc kafelki stoją jeden pod drugim. */
+ @media (max-width:480px){
+  #noteApp .nt-results{grid-template-columns:minmax(0,1fr);gap:4px}
+  #noteApp .nt-result{flex-direction:row-reverse;align-items:center;gap:6px;padding-block:3px}
+  #noteApp .nt-result dd{flex:0 0 4.7em}
+ }
 }
 /* N2c — opcjonalny widok odpowiedzi na klawiaturze 1-oktawowej. */
 #noteApp .nt-answers[data-view="keyboard"]{display:block}
