@@ -643,6 +643,9 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-result dd{font-size:24px}
  #noteApp .nt-restart{width:100%}
 }
+@media (max-width:480px){
+ #noteApp .nt-result dd{font-size:clamp(15px,4.8vw,22px)}
+}
 /* Telefon pionowo: licznik i pasek postępu w jednym wierszu na górze karty, jak w „Znajdź klawisz”. */
 @media screen and (max-width:599px) and (orientation:portrait){
  #noteApp .nt-card{grid-template-areas:"top" "hero" "main"}
@@ -658,7 +661,6 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-feedback{font-size:13px}
  #noteApp .nt-answer{min-height:58px;font-size:23px}
  #noteApp .nt-result dt{font-size:10.5px;line-height:1.35}
- #noteApp .nt-result dd{font-size:22px}
  #noteApp .nt-card{padding-left:11px;padding-right:11px}
 }
 @media (max-width:560px){
@@ -745,7 +747,7 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  #noteApp .nt-results{gap:6px;margin-bottom:6px}
  #noteApp .nt-result{padding:6px 7px;gap:1px;border-radius:11px}
  #noteApp .nt-result dt{font-size:10px;line-height:1.25}
- #noteApp .nt-result dd{font-size:21px}
+ #noteApp .nt-result dd{font-size:clamp(15px,4.8vw,21px)}
  #noteApp .nt-result dd small{font-size:10px}
  #noteApp .nt-summary-detail{display:none}
  #noteApp .nt-restart{min-height:44px;height:44px;padding:0 20px;font-size:14px}
@@ -1416,7 +1418,8 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #nkOpts{display:flex;gap:6px}
 #nkLevel{flex:1.75}
 #nkClef{flex:1}
-#nkClef button{flex:1 1 0;padding:0 2px}
+#nkLevel button{padding:0 4px}
+#nkClef button{flex:1 1 0;min-width:44px;padding:0 2px}
 #nkClef svg{height:30px;fill:currentColor}
 #nkCard{grid-column:1/-1;display:flex;flex-direction:column;width:var(--nk);min-height:0;margin:2px auto 8px;padding:6px 12px;border-radius:22px;background:var(--card);box-shadow:0 8px 24px #17153f14}
 #nkHead{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
@@ -1530,6 +1533,19 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #noteApp #nkEndMascot{width:60px}
  #noteApp #nkEnd h2{margin:0 0 4px}
  #nkApp #nkEnd button{height:46px;margin-top:4px;padding:0 8px;font-size:15px}
+ /* Oba przełączniki nie mieszczą się obok siebie. Drugi rząd (50 px) wydłuża stronę, a nie zmniejsza nut. */
+ @media (max-width:509px){
+  body.nk main{height:calc(100vh + 50px);height:calc(100dvh + 50px);min-height:380px}
+  body.nk #noteApp{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+  body.nk #nkModes,#nkOpts{width:var(--nk);margin:0 auto}
+  #nkEnd{grid-row:3/5}
+ }
+}
+/* Wąski pasek poziomu i klucza: przyciski klucza zachowują 44 px. */
+@media screen and (max-width:359px),screen and (min-width:510px) and (max-width:567px) and (max-height:520px) and (orientation:landscape){
+ #nkOpts{gap:4px}
+ #nkOpts .seg{gap:2px}
+ #nkOpts button{padding:0 2px;font-size:12px}
 }
 @media screen and (max-height:620px) and (orientation:landscape){.modeBar{margin-bottom:4px}}
 
@@ -1864,10 +1880,10 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
      <button id="mazePlay">▶︎ Posłuchaj</button>
     </div>
     <div class="mz-tempo">
-     <button id="mazeMinus" aria-label="Zwolnij">−</button>
+     <button id="mazeMinus" aria-label="Wolniej">−</button>
      <input id="mazeBpm" type="range" min="40" max="120" aria-label="Tempo w BPM">
      <output id="mazeTempo" for="mazeBpm"></output>
-     <button id="mazePlus" aria-label="Przyspiesz">+</button>
+     <button id="mazePlus" aria-label="Szybciej">+</button>
     </div>
     <span id="mazeMessage" role="status"></span>
    </div>
@@ -1920,7 +1936,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     </label>
     <div id="ntCustomBox" class="nt-custom" hidden>
      <p id="ntCustomTitle" class="nt-custom-title">Wybierz nuty do ćwiczenia</p>
-     <div id="ntCustomPresets" class="nt-presets" role="group" aria-label="Szybkie presety zakresu">
+     <div id="ntCustomPresets" class="nt-presets" role="group" aria-label="Szybki wybór zakresu">
       <button type="button" class="nt-preset" data-preset="triad">Trójdźwięk C–E–G</button>
       <button type="button" class="nt-preset" data-preset="lines">Linie pięciolinii</button>
       <button type="button" class="nt-preset" data-preset="spaces">Pola pięciolinii</button>
@@ -2159,7 +2175,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <summary><span class="guideTile" style="background:#ff8fb1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V4l8-1.500v10"/><ellipse cx="5.800" cy="15" rx="2.400" ry="2"/><ellipse cx="13.800" cy="12.700" rx="2.400" ry="2"/></svg></span>Poznaj nuty</summary>
     <div>
      <p>Przyjrzyj się nucie i wybierz jej nazwę. Nie ma zegara ani punktów karnych, możesz próbować kilka razy.</p>
-     <p>Nauczyciel wybierze w ustawieniach klucz, zakres nut, liczbę odpowiedzi i długość rundy.</p>
+     <p>Nauczyciel wybierze w ustawieniach klucz, zakres nut, znaki przygodne, liczbę odpowiedzi i długość rundy.</p>
      <p>W „Znajdź klawisz” zagraj nutę we właściwej oktawie. Kropka pokazuje środkowe C. Możesz przesuwać palec po klawiszach, liczy się ten, na którym go puścisz.</p>
     </div>
    </details>
@@ -2184,7 +2200,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <div>
      <p>Klaszcz rytm albo stukaj go na stole lub kolanach. Telefon lub tablet postaw na pulpicie, ekranu nie trzeba dotykać.</p>
      <p>Zacznij od „Sam rytm”. W „Rytm i puls” jedna ręka stuka rytm, a druga równy puls. W „Bez metronomu” słyszysz tylko takt wstępny i dalej liczysz samodzielnie.</p>
-     <p>„Posłuchaj” gra rytm razem z pulsem. Metrum, klasę, pauzy, rękę i tempo zmienisz w „Ustawieniach”.</p>
+     <p>„Posłuchaj” gra rytm razem z pulsem. Metrum, klasę, pauzy, rękę, tempo i wskazywanie miejsca w nutach zmienisz w „Ustawieniach”.</p>
     </div>
    </details>
    <details>
@@ -2600,7 +2616,7 @@ const Studio = (()=>{
     if (acc > 0) {
       const lastSharp = SHARP_NAMES_PL[acc - 1];
       return {
-        step1: `Ostatni krzyżyk to ${lastSharp}. Przejdź od niego o pół tonu w górę (2> ↑) → otrzymujesz ${majorName}.`,
+        step1: `Ostatni krzyżyk to ${lastSharp}. Pół tonu wyżej jest ${majorName}.`,
         step2: mode === 'major'
           ? `Sprawdź zakończenie w ostatnim takcie — tonika potwierdza tonację durową ${majorName}.`
           : `Od toniki ${majorName} zejdź o tercję małą w dół (3> ↓) → otrzymujesz paralelną tonację ${minorName} (sprawdź tonikę w ostatnim takcie i ewentualny podwyższony VII stopień!).`,
@@ -10646,7 +10662,7 @@ window.Park=(()=>{
   const interrupted=s.endedWithError;
   if(s.solved===0){
    title='Dobrze, że tu jesteś!';
-   lead=review?'Ta powtórka nie ma jeszcze rozpoznanych nut. Spróbuj ponownie, gdy będziesz gotowy.':'Zajrzyj jeszcze raz do nutki i spróbuj ponownie, gdy będziesz gotowy.';
+   lead=review?'Ta powtórka nie ma jeszcze rozpoznanych nut. Spróbuj ponownie, kiedy zechcesz.':'Zajrzyj jeszcze raz do nutki i spróbuj ponownie, kiedy zechcesz.';
    detail=review?'Wynik dotyczy wyłącznie tej powtórki. Możesz wrócić do pełnej rundy we własnym tempie.':'Tym razem nie ma jeszcze rozpoznanych nut. Zaczynasz od nowa we własnym tempie.';
   }else if(interrupted){
    title='Dobra robota!';
@@ -10654,7 +10670,7 @@ window.Park=(()=>{
    detail='Runda została zakończona wcześniej. Możesz powtórzyć ją we własnym tempie.';
   }else if(s.firstTry===s.solved){
    title='Wspaniale!';
-   lead=(review?'Wszystkie nuty z tej powtórki':'Wszystkie nuty z tej rundy')+' rozpoznałeś od razu. Tak trzymaj!';
+   lead=(review?'Wszystkie nuty z tej powtórki':'Wszystkie nuty z tej rundy')+' rozpoznane od razu. Tak trzymaj!';
    detail=(review?'Każda odpowiedź w tej powtórce':'Każda odpowiedź w tej rundzie')+' była trafna od pierwszego dotknięcia.';
   }else if(s.firstTry*2>=s.solved){
    title=review?'Dobra robota!':'Świetna robota!';
@@ -10662,7 +10678,7 @@ window.Park=(()=>{
    detail='Od razu trafnych odpowiedzi: '+s.firstTry+'. Po dodatkowej próbie rozpoznane nuty: '+(s.solved-s.firstTry)+'.';
   }else{
    title='Brawo za wytrwałość!';
-   lead=review?'Wszystkie nuty z tej powtórki są już rozpoznane. Dobrze, że wracasz do trudnych nut i próbujesz dalej.':'Rozpoznałeś wszystkie nuty z tej rundy. Dobrze, że wracasz do nutki i próbujesz dalej.';
+   lead=review?'Wszystkie nuty z tej powtórki są już rozpoznane. Dobrze, że wracasz do trudnych nut i próbujesz dalej.':'Wszystkie nuty z tej rundy są już rozpoznane. Dobrze, że wracasz do nutki i próbujesz dalej.';
    detail='Od razu trafnych odpowiedzi: '+s.firstTry+'. Po dodatkowej próbie rozpoznane nuty: '+(s.solved-s.firstTry)+'.';
   }
   return {title,lead,detail};
@@ -12113,7 +12129,7 @@ window.Interwaly=(()=>{
   const name=NAMES[q.k][0],from='od '+letter(q.a)+' do '+letter(q.b),n=size(q.k,q.f)
   say(()=>!set.semi?'Ta '+name+' jest '+(n>size(q.k,f)?'większa':'mniejsza')+' niż '+FORMS[f][0]+'.':
    miss>1?cap(from)+': '+semis(n)+'. '+cap(name)+' '+formsOf(q.k).map(x=>FORMS[x][0]+' '+size(q.k,x)).join(', ')+'.':
-   'Policz półtony '+from+'. '+cap(name)+' '+FORMS[f][0]+' ma ich '+size(q.k,f)+'.','miss')
+   'Policz półtony '+from+'. '+cap(name)+' '+FORMS[f][0]+' ma '+semis(size(q.k,f))+'.','miss')
  }
  function answerKey(m,black){
   if(black&&set.level<3){
