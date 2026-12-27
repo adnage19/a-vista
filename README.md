@@ -14,7 +14,7 @@ A vista pomaga ćwiczyć czytanie nut przy fortepianie. Po pierwszym załadowani
 - Aplikacja ma nowy wygląd i otwiera się na planecie, na której każda para tonacji ma własny krajobraz. Nowy **Quiz tonacji** sprawdza znajomość znaków przykluczowych.
 - Ćwiczenia w trybie **Dwie ręce** są układane na nowo we wszystkich czterech układach. Melodia i akompaniament lepiej do siebie pasują, a ręce rzadziej uderzają razem ostry półton. W układzie **Mieszany** jedna melodia prowadzi przez całe ćwiczenie.
 - W układzie **Melodia w lewej** ćwiczenia mają nowe, pełniejsze zakończenia.
-- Każde ćwiczenie w trybie **Dwie ręce** ma numer. Znajdziesz go w oknie **Więcej** i na wydruku. Wybierz **Odtwórz z numeru**, aby wrócić do tych samych nut. Działają numery zaczynające się od `AV1G5-`, a wcześniejsze już nie.
+- Każde ćwiczenie w trybie **Dwie ręce** ma numer. Znajdziesz go w oknie **Więcej** i na wydruku. Wybierz **Odtwórz z numeru**, aby wrócić do tych samych nut. Działają numery zaczynające się od `AV1G6-`, a wcześniejsze już nie.
 - Tryb **Dwie ręce** ma prostszy ekran z paskiem sterowania na dole i widok **Pulpit** z samymi nutami.
 - W trybach **Dwie ręce** i **W ruchu** wybierzesz tonacje mające do pięciu znaków przykluczowych.
 
