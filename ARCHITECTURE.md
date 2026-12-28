@@ -46,6 +46,25 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
 
+### Krótkie przejścia
+
+Skrypt `motion.js` pokazuje zmianę ekranu, pytania i wyniku. Ruch jest tylko obrazem: stan zmienia się od razu, a animacje (Web Animations na `opacity`, `translate` i `scale`, w quizie także kolor nakładki) nie opóźniają dotyku, klawiatury, dźwięku ani fokusu i nie zostawiają stylów ani elementów. Wszystkie czasy i przesunięcia są w tabeli `T`.
+
+| Funkcja | Kto wywołuje |
+| --- | --- |
+| `shoot()`, `enter()` | początek i koniec `switchTo()` |
+| `swap()` | `render()` w `planet.js` przy przejściu między planetą a quizem; nowy układ staje od razu przez `settle()`, bez obrotu i skali |
+| `turn()` | nowe zadanie w „Nazwij nutę”, „Znajdź klawisz” i „Interwałach”; linie i klucz stoją, a wymieniają się tylko elementy zadania (`.nt-note-wrap`, `.nkNote` z `.nkNow`, `.ivNotes`) |
+| `sheet()` | „Nowe nuty” i „Nowy” w „Rytmie” |
+| `hop()`, `results()` | dobra odpowiedź i podsumowanie rundy |
+| `finish()` | kończy cały ruch: przed następnym przejściem, startem grania, wydrukiem, po zmianie rozmiaru okna i po ukryciu strony |
+
+- **Nakładka** `.motionVeil` to tło poprzedniego ekranu, a przy planecie także kopia `#theory` z tymi samymi identyfikatorami. Leży na końcu `body` (`inert`, `aria-hidden`, bez zdarzeń wskaźnika), więc wyszukiwanie po id zwraca prawdziwy element. Jest najwyżej jedna i znika także po przerwaniu. Nie dodawaj jej do `layers` w `Back`.
+- **Kiedy bez ruchu.** Ograniczenie animacji w systemie wyłącza całość i działa bez przeładowania. „Animacje postaci” wyłączone w „Nazwij nutę” (`motionEnabled()`) wyłączają tylko ruch tego ćwiczenia. Web Animations nie reagują na `animation:none` w CSS, więc każde nowe wywołanie musi to sprawdzić samo.
+- **Pomiary** położenia kart, od których zależy krajobraz, robi się przez `Motion.box()`, bo zwykłe `getBoundingClientRect()` w trakcie wejścia podaje miejsce przesunięte.
+- **SVG.** Przesunięcia są w pikselach ekranu, a na jednostki rysunku przelicza je `unit()` według rodzica elementu.
+- **Nie ujawniaj odpowiedzi.** `old` w `turn()` włączaj tylko wtedy, gdy poprzednie zadanie jest rozwiązane. Pierwsze zadanie po wejściu do trybu ma tylko ruch wejścia.
+
 ### Widok „Dwie ręce”
 
 Reguły CSS tego widoku są ograniczone do `body.both`. Blok zaczyna się komentarzem ze słowami „górny rząd, karta z nutami”.
@@ -221,7 +240,7 @@ Drugie ćwiczenie „Poznaj nuty”. Kod jest w skrypcie `klawisze.js`, HTML w `
 - **Rysunek**. `Planet.create(svg)` składa warstwy raz i zwraca `paint({open, back, night, lamps, burst})`, które tylko przełącza ich widoczność. Moduł nie zależy od widoku. Warstwy od spodu: sylwetki całej planety, kolorowe krajobrazy z wulkanem na końcu, sylwetki przyciemniające noc, światła, granatowe koło.
 - **Sylwetki** to kopia krajobrazu z `fill` i `stroke` zamienionymi na granat. Przezroczystość ma cała grupa. Noc przyciemnia tylko krajobrazy widoczne w kolorze. Nie używaj CSS `filter` wewnątrz SVG, bo Safari obsługuje go zawodnie.
 - **Obrót** `turn` narasta bez zawijania, więc przejście biegnie krótszą drogą. Obraca się cały `<svg>` przez CSS `transform`, a litery jadą po okręgu i zostają pionowo.
-- **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. Współrzędne liczy się od góry okna, bo nad `#theory` nie ma paska. `settle()` wyłącza przejścia przy wejściu na ekran i zmianie rozmiaru okna.
+- **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. Współrzędne liczy się od góry okna, bo nad `#theory` nie ma paska. `settle()` wyłącza przejścia przy wejściu na ekran, zmianie rozmiaru okna oraz przejściu między planetą a quizem.
 - **Kafelki**. `#planetMenu` ma siatkę z sześciu kolumn: „Graj” zajmuje cztery, `#planetQuiz` dwie, a sześć trybów po trzy. Na tablecie w pionie „Graj” i quiz stoją na planecie (`play` i `quizBox` z `measure()`), a tryby w trzech kolumnach pod nią. `data-compact` i `data-tight` zmniejszają ikony i odstępy. Po zmianie sprawdź najdłuższy opis „Dwie ręce, klasa III, 16 taktów”.
 - **Tło** strony daje klasa `planet` na `body`, przełączana w `switchTo()`, i zmienna `--sky` na `<html>`, tylko na ekranie.
 - **Telefon** pokazuje dwie sąsiednie litery. Przy H i Des litera sąsiada zajmuje miejsce przy wulkanie, a wulkan ma nad rysunkiem przezroczysty przycisk (klasa `clear`).
@@ -282,6 +301,7 @@ Kafelek `#rhythmTab` otwiera `#ryApp` przez `switchTo('rhythm')`. Kod jest w skr
 | Interwały | Rozegraj rundę każdego ćwiczenia z pomyłkami, w obu kluczach, na poziomie 1 i na zmienionym. Sprawdź numery, półtony, 10 i 15 klawiszy, ciszę po „Dalej” i wyjściu oraz 667×375. |
 | Rytm | Zagraj ćwiczenie do końca na każdym poziomie, w tym poziom 3 w 2/4 przy tempie 50. Sprawdź sumy taktów, ciszę po „Zatrzymaj”, „Wstecz” i pomocy, przewijanie wierszy przy 320×568 oraz 1280×800 bez przewijania. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
+| Krótkie przejścia | Wejdź i wróć w każdym trybie i w quizie, także „Wstecz”. Przełączaj szybko z obrotem ekranu: na końcu nie ma `.motionVeil`, jest jeden `#theory` i żadnej trwającej animacji. Odpowiedz w trakcie wsuwania nuty. Powtórz przy ograniczeniu animacji i bez „Animacji postaci”. |
 | Ustawienia | W każdym z 7 widoków otwórz panel i zamknij go przez „Gotowe”, Esc, „Wstecz” i dotknięcie obok przy 360 px. Zmień opcję: panel, fokus i przewinięcie zostają, a skrót na pasku się zmienia. Przekrocz 1000 i 1180 px przy otwartym panelu. Przeładuj stronę i sprawdź starszy zapis. |
 
 ## PWA — procedura wydania
