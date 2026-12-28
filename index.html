@@ -1696,6 +1696,152 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #theory>:not(h1,#planetArt){display:none}
  #planetArt{width:160mm;height:auto;margin:5mm auto;transform:none!important}
 }
+/* „Misja na dziś”: kafelek na planecie, trasa, okno wyboru klasy i pasek zadania. Rysuje je misja.js. */
+@media screen{
+ #theory #planetMenu #msTile{grid-column:1/-1;justify-content:space-between;padding:0 18px;border-radius:20px;color:var(--navy);background:var(--card)}
+ #theory #planetMenu #msTile:hover{background:var(--soft)}
+ #msTile>span:first-child{min-width:0;font:800 17px/1.15 var(--display);letter-spacing:-.03em}
+ #msTileText{display:block;margin-top:3px;font:500 13px/1.2 var(--font);letter-spacing:0;color:var(--muted)}
+ #msTileDots{display:flex;flex:none;gap:4px}
+ #msTileDots i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+ #msTileDots.run i:not(.done){background:none;box-shadow:inset 0 0 0 2px var(--c)}
+ #theory[data-tight] #planetMenu #msTile{padding:0 12px}
+ #theory[data-tight] #msTile>span:first-child{font-size:15px}
+ #theory[data-tight] #msTileText{font-size:12.5px}
+ #theory[data-tight] #msTileDots i{width:9px;height:9px}
+
+ .onRoute{overflow:hidden}
+ html:has(.onRoute){overflow:hidden;scrollbar-gutter:auto}
+ #misja{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain;color:var(--ms-ink);background:var(--ms-sky)}
+ #msTop{flex:none;display:flex;align-items:center;gap:12px;padding:14px 16px 6px;position:relative;z-index:2}
+ #msTop>div{flex:1;min-width:0}
+ #msTitle{width:fit-content;margin:0;font:800 clamp(18px,6.2vw,24px)/1.1 var(--display);letter-spacing:-.035em}
+ #msTitle span{white-space:nowrap}
+ #misja #msSub{margin:5px 0 0;color:inherit;font-size:15px;line-height:1.3}
+ #msTop button{flex:none;height:48px;border:0;border-radius:24px;color:var(--navy);background:var(--card);font-size:14px}
+ #msTop button:hover{background:var(--soft)}
+ #msClose{width:48px;padding:0}
+ #msRoute{position:relative;flex:1 0 auto;z-index:1}
+ #msLine{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ #msRoute ol{margin:0;padding:0;list-style:none}
+ #msRoute li{position:absolute;width:max-content;max-width:75%;transform:translateY(-50%)}
+ #misja .msStop{display:flex;align-items:center;gap:14px;height:auto;padding:0;border:0;border-radius:16px;color:inherit;background:none;text-align:left}
+ .msStop:disabled{opacity:1;cursor:default}
+ .msStop:disabled:active{transform:none}
+ .msIcon{position:relative;flex:none;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;color:var(--navy);background:var(--c);box-shadow:0 0 0 4px var(--card)}
+ .msIcon>svg{width:54%;height:54%}
+ .msIcon>.msGlobe{width:76%;height:76%}
+ .msStop b{display:block;font:700 17px/1.15 var(--font)}
+ #misja .msStop small{display:block;margin-top:3px;color:inherit;font-size:14px;line-height:1.2;font-weight:500}
+ .msStop.now .msIcon{box-shadow:0 0 0 4px var(--card),0 0 0 9px var(--navy)}
+ .msStop.now b{font:800 19px/1.1 var(--display);letter-spacing:-.03em}
+ .msStop.later .msIcon{box-shadow:0 0 0 4px #ffffff8c}
+ .msStop.skip .msIcon{background:var(--card);box-shadow:0 0 0 3px var(--c)}
+ .msMark{position:absolute;right:-7px;bottom:-5px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--go);background:var(--navy);box-shadow:0 0 0 2px var(--card)}
+ .msHide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #misja[data-wide] li{width:var(--w);max-width:none;transform:translate(-50%,calc(var(--d)/-2))}
+ #misja[data-wide] .msStop{flex-direction:column;gap:12px;width:100%;text-align:center}
+ #msLand{flex:none;display:block;position:relative;width:100%;margin-bottom:-1px;overflow:hidden}
+ #msFoot{flex:none;position:sticky;bottom:0;z-index:3;display:flex;justify-content:center;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--navy);--focus:var(--focus-on-navy)}
+ #msFoot button{height:auto;min-height:56px;padding:4px 22px;border:0;border-radius:28px;color:white;background:var(--navy-2);font:700 17px/1.1 var(--font)}
+ #msFoot button:hover{background:var(--navy-hover)}
+ #msFoot #msStart{flex:0 1 420px;color:var(--navy);background:var(--go)}
+ #msFoot #msStart:hover{background:var(--go-hover)}
+ #misja :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+ /* Na niebie każdej tonacji widać granat w bieli. */
+ #msTop :focus-visible,#msRoute :focus-visible{outline-color:var(--navy);box-shadow:0 0 0 9px white}
+ #msTitle:focus-visible{border-radius:4px;color:var(--navy);background:white;box-shadow:0 0 0 3px white}
+ @media(max-width:400px){#msFoot{padding-inline:12px}#msFoot button{padding-inline:14px;font-size:16px}}
+ @media(min-width:700px){
+  #msTitle{font-size:30px}
+  #misja #msSub{font-size:17px}
+  #msTop{padding:20px 28px 6px}
+  .msStop b{font-size:19px}
+  #misja .msStop small{font-size:15px}
+  #misja[data-wide] .msStop b{font-size:clamp(14px,1.45vw,20px)}
+  #misja[data-wide] .msStop.now b{font-size:clamp(14px,1.4vw,20px);white-space:nowrap}
+  #misja[data-wide] .msStop small{font-size:clamp(13px,1.15vw,16px);text-wrap:balance}
+ }
+ /* Siedem nazw w rzędzie: szerokie pismo wchodziłoby na sąsiednie zadanie. */
+ @media(max-width:999px){#misja[data-wide] .msStop.now b{font:800 15px/1.15 var(--font);letter-spacing:-.01em;white-space:normal}}
+ @media(max-height:520px) and (orientation:landscape){
+  #msTop{padding:8px 16px 0}
+  #msTitle{font-size:20px}
+  #misja #msSub{margin-top:2px;font-size:14px}
+  #msFoot{padding-block:6px}
+  #msFoot button{min-height:46px}
+  #misja[data-wide] .msStop{gap:9px}
+ }
+
+ #msSet{position:fixed;inset:auto 0 0;width:min(100%,480px);max-width:none;max-height:100dvh;margin:0 auto;padding:22px 18px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:26px 26px 0 0;overflow:auto;color:var(--navy);background:var(--card)}
+ #msSet::backdrop{background:#17153f80}
+ #msSet h2{margin:0 0 14px;font:800 22px/1.15 var(--display);letter-spacing:-.03em}
+ #msSet h3{margin:20px 0 8px;font:600 15px/1.2 var(--font)}
+ #msSet p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+ #msGrades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+ #msLens{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #msSet button{min-width:0;height:auto;min-height:52px;padding:0;border:2px solid var(--line);border-radius:16px;font-size:17px;font-weight:700}
+ #msLens button{display:block;padding:12px 14px;text-align:left}
+ #msLens small{display:block;margin-top:4px;color:inherit;font-size:14px;font-weight:500;line-height:1.2}
+ #msSet button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+ #msSet #msSetOk{width:100%;min-height:56px;margin-top:20px;border:0;border-radius:28px;background:var(--go)}
+ #msSet #msSetOk:hover{background:var(--go-hover)}
+ #msSet #msSetOk:disabled{opacity:.5;cursor:default}
+ #msSet :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+ #msSet h2:focus-visible{outline-offset:4px;border-radius:4px}
+ @media(min-width:700px){#msSet{inset:0;height:max-content;margin:auto;border-radius:26px}}
+ @media(max-height:520px){#msSet{padding-block:14px}#msSet h2{margin-bottom:8px}#msSet h3{margin:10px 0 6px}#msSet button{min-height:44px}#msLens button{padding-block:6px}#msSet #msSetOk{min-height:48px;margin-top:10px}}
+}
+/* Zadanie misji: zostaje ćwiczenie, a znikają ustawienia, wybór materiału i nowe nuty. */
+#misja[hidden],#msSkip[hidden],#msGo[hidden]{display:none!important}
+.mission :is(#panelSwitch,#stand,#focusBtn,#newSeq,#partExit,#panel,.sidePanel,#nkModes,#nkOpts,#nkAgain,#nkOther,#ntRestart,#ntReviewBtn,#ntReviewInfo,#ivModes,#ivAgain,#ivOther,#ryLevels,#ryNew,#mazeNew,#mazeRotate,#mazeQuick,#planetSteps){display:none!important}
+@media screen{
+ .mission :is(.workspace,.mz-work,.nt-workspace){grid-template-columns:minmax(0,1fr)!important}
+ body.mission.nk #noteApp{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+ body.mission.nk #nkEnd{grid-row:1/3}
+ .mission header #learn{display:flex!important;width:48px;padding:0}
+ .mission header #learn span{display:none}
+ .mission header #title{position:static;flex:0 1 auto;width:auto;min-width:0;height:auto;margin:0 auto 0 4px;padding:0;overflow:visible;clip-path:none;font-size:17px;line-height:1.2}
+ .mission[data-mode=duet] header #help{display:flex}
+ #msDots{display:flex;gap:6px;margin-top:6px}
+ #msDots i{width:8px;height:8px;border-radius:4px;background:#7a76bd}
+ #msDots .done{background:white}
+ #msDots .now{width:22px;background:var(--go)}
+ @media(max-width:379px){.mission header #learn{width:44px}.mission header #title{margin-left:2px;font-size:15px}#msDots{gap:4px}}
+ @media(max-height:520px) and (orientation:landscape){.mission header #learn{width:44px}.mission header #title{font-size:16px}#msDots{margin-top:4px}}
+ /* W quizie pasek stoi nad kartą i ma kolor nieba. */
+ #planetBar #msDots{margin:0 auto 0 0;gap:5px}
+ #planetBar #msDots i{background:#17153f4d}
+ #planetBar #msDots :is(.done,.now){background:var(--navy)}
+ #theory[data-sky=night] #msDots i{background:#ffffff66}
+ #theory[data-sky=night] #msDots :is(.done,.now){background:white}
+ #theory #planetBar :is(#msSkip,#help){height:44px;padding:0 15px;border-radius:22px;background:var(--card);font-size:15px}
+ #theory #planetBar :is(#msSkip,#help):hover{background:var(--soft)}
+ #theory #planetBar #help{flex:none;width:44px;padding:0}
+ #planetBar #help span,#planetBar .helpSound{display:none}
+ #planetBar #help .helpMark{display:block}
+ @media(max-width:359px){#planetBar #msDots{display:none}}
+
+ #msGo{gap:8px;min-height:52px;padding:0 24px;border:0;border-radius:26px;color:var(--navy);background:var(--go);font:700 16px/1.2 var(--font)}
+ #msGo:hover{background:var(--go-hover)}
+ #noteApp #ntSummary #msGo,#nkApp #nkEnd #msGo,#ivApp #ivEnd #msGo,#ryApp #ryAct #msGo,#mazeApp #msGo{color:var(--navy);background:var(--go)}
+ :is(#noteApp #ntSummary,#nkApp #nkEnd,#ivApp #ivEnd,#ryApp #ryAct,#mazeApp) #msGo:hover{background:var(--go-hover)}
+ #noteApp #ntSummary #msGo,#ivApp #ivEnd #msGo{min-width:180px}
+ #nkApp #nkEnd #msGo{grid-column:1/-1}
+ #ryApp #ryAct #msGo{flex:1 1 auto}
+ #ryApp #ryAct:has(#msGo:not([hidden])) #ryGo{background:var(--soft)}
+ #mazeApp #msGo{display:flex;flex:none;min-width:220px;height:52px;margin:12px auto}
+ #mazeApp.mz-fullscreen #msGo{margin:6px auto}
+ #practice #msGo{flex:1 1 auto;height:48px;min-height:48px}
+ #practice:has(#msGo:not([hidden])) #click{display:none}
+ #practice:has(#msGo:not([hidden])) #play{color:white;background:var(--navy-2);border-color:var(--navy-2)}
+ #practice:has(#msGo:not([hidden])) #play:hover{background:var(--navy-hover)}
+}
+/* Na niskim ekranie poziomym kafelek misji stoi po prawej, więc pastylka zostaje nad planetą. */
+@media(max-height:520px) and (orientation:landscape){#planetNews{top:54px;right:calc(min(47.9vw,100vw - 280px) + 8px)}}
+/* Najmniejszy telefon: kafelek misji podnosi nazwę tonacji, więc pastylka mieści się nad nią w jednym wierszu. */
+@media(max-width:359px) and (max-height:620px) and (orientation:portrait){#planetNews{top:64px;left:8px;right:8px}#planetNews p{gap:8px;padding:8px 14px;font-size:13px}}
+@media print{#misja{display:none}}
 </style>
 <body class="planet" data-mode="learn"><div id="land" aria-hidden="true"><svg id="landSky"></svg><svg id="landScene" height="0"></svg><div id="landSize"></div></div><div id="ride" aria-hidden="true"><svg id="rideSky"></svg><div id="rideScene"></div><div id="rideSize"></div></div><div id="park" aria-hidden="true"><svg id="parkArt"></svg></div><main><header><button id="learn" aria-label="Wróć na planetę"><svg id="learnIcon" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true"></svg><span>Planeta</span></button><h1 id="title" tabindex="-1">W ruchu</h1>
 <button id="panelSwitch" hidden aria-expanded="false" aria-controls="drawer"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 6h4m4 0h10M1 14h10m4 0h4"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg><span class="switchText">Ustawienia<small id="pieceBrief"><span class="briefLong"></span><span class="briefShort"></span></small></span></button>
@@ -1703,7 +1849,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 <button id="focusBtn" hidden aria-pressed="false" aria-label="Tryb skupienia" title="Tryb skupienia"><svg width="20" height="20" viewBox="0 0 20 20"><path stroke="currentColor" fill="none" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button>
 <button id="newSeq" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8a7 7 0 1 0 0 5M17 2v6h-6"/></svg><span>Nowe nuty</span></button>
 <div id="partTop" class="partOnly"><h2>Po kawałku</h2><div id="partDots" role="img"></div></div>
-<button id="partExit" class="partOnly">Zakończ</button></header>
+<button id="msSkip" hidden>Pomiń</button><button id="partExit" class="partOnly">Zakończ</button></header>
 
 <div id="practice" hidden>
 <div class="workspace"><aside id="panel" aria-label="Ustawienia ćwiczenia">
@@ -1853,7 +1999,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 <div id="planetKeys" role="group" aria-label="Tonacje na planecie"></div>
 <div id="planetInfo"><div role="status"><h2 id="planetName"></h2><p id="planetSigns"></p></div>
  <div id="planetMode" role="group" aria-label="Tryb tonacji"><button id="planetMajor">Dur</button><button id="planetMinor">Moll</button><button id="planetRandom">Losuj</button></div></div>
-<div id="planetMenu"><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="planetQuiz"><span>Quiz tonacji<small>8 pytań</small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="ivTab">Interwały</button><button id="rhythmTab">Rytm</button></div>
+<div id="planetMenu"><button id="msTile"><span>Misja na dziś<small id="msTileText"></small></span><span id="msTileDots" aria-hidden="true"></span></button><button id="planetPlay"><span>Graj<small id="planetPlayText"></small></span></button><button id="planetQuiz"><span>Quiz tonacji<small>8 pytań</small></span></button><button id="moving">W ruchu</button><button id="duet">Dwie ręce</button><button id="notesTab">Poznaj nuty</button><button id="mazeTab">Labirynt</button><button id="ivTab">Interwały</button><button id="rhythmTab">Rytm</button></div>
 </div>
 <div id="mazeApp" hidden>
  <div class="mz-work">
@@ -2134,6 +2280,21 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
   <div id="nkEnd" hidden><div><div id="nkEndMascot" class="nt-mascot" data-mood="happy" aria-hidden="true"></div><h2 id="nkEndTitle" tabindex="-1"></h2><p id="nkEndText"></p><button type="button" id="nkAgain">Jeszcze raz</button><button type="button" id="nkOther"></button></div></div>
  </div>
 </div></main>
+<section id="misja" aria-labelledby="msTitle" hidden>
+ <div id="msTop"><button id="msClose" aria-label="Wróć na planetę"></button><div><h2 id="msTitle" tabindex="-1"></h2><p id="msSub" role="status"></p></div><button id="msClass"></button></div>
+ <div id="msRoute"><svg id="msLine" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 14" aria-hidden="true"></svg><ol role="list"></ol></div>
+ <svg id="msLand" aria-hidden="true"></svg>
+ <div id="msFoot"></div>
+</section>
+<dialog id="msSet" aria-labelledby="msSetTitle">
+ <h2 id="msSetTitle" tabindex="-1">W której klasie grasz?</h2>
+ <div id="msGrades" role="group" aria-label="Klasa"></div>
+ <h3>Długość misji</h3>
+ <div id="msLens" role="group" aria-label="Długość misji"></div>
+ <p id="msSetNote" aria-live="polite"></p>
+ <button id="msSetOk">Gotowe</button>
+</dialog>
+<button id="msGo" hidden>Dalej</button>
 
 <dialog id="drawer" class="drawer" aria-label="Ustawienia ćwiczenia"><div class="windowTop"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
 <dialog id="ntSet" class="drawer" aria-label="Ustawienia ćwiczenia „Nazwij nutę”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div></dialog>
@@ -2178,6 +2339,14 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
      <p>Po ukończonym ćwiczeniu w „W ruchu” i „Dwóch rękach” w krajobrazie jego tonacji coś przybywa. Zapis zostaje na tym urządzeniu.</p>
      <p id="planetClearInfo" aria-live="polite"></p>
      <div class="bankActions"><button id="planetClear">Wyczyść planetę</button></div>
+    </div>
+   </details>
+   <details>
+    <summary><span class="guideTile" style="background:#fff" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="15" cy="16" r="2"/><path d="M7.500 4H13a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h5.500"/></svg></span>Misja na dziś</summary>
+    <div>
+     <p>Codziennie czeka nowa trasa krótkich zadań. Pierwsze odkrywa tonację dnia, a w pozostałych czytasz nuty, rozpoznajesz interwały, ćwiczysz rytm i grasz na fortepianie. Zadanie możesz pominąć i dokończyć później tego samego dnia. Po wszystkich zadaniach w krajobrazie tej tonacji coś przybywa, jeśli jest tam jeszcze miejsce.</p>
+     <p>Dla nauczyciela: klasa wyznacza trudność, a uczniowie tej samej klasy mają tego dnia tę samą tonację. Klasę i długość misji zmienisz na trasie. Misja nie zmienia ustawień innych ćwiczeń. Aplikacja nie słyszy gry, więc zadania przy fortepianie uczeń zalicza samodzielnie.</p>
+     <p>Zapis misji zostaje na tym urządzeniu.</p>
     </div>
    </details>
    <details data-guide="moving">
@@ -6822,6 +6991,7 @@ const Duet=(()=>{
  function triadChoice(){return $('triad').value}
  function triadVisibility(){$('triadWrap').hidden=$('fingers').value==='off'||l<2}
  function persist(){
+   if(trial)return
    try{localStorage.setItem(storeKey,JSON.stringify({...options(),blind:blindPreference,triad:triadChoice(),manualTempo,fingers:$('fingers').value,pool:[...pool],quizOn,quizReturn,printSuggested}))}catch{}
  }
  function button(parent,title,action){
@@ -7220,7 +7390,7 @@ const Duet=(()=>{
  const rewarded=new Set()
  function reward(){
    const id=[...codeFields.map(([name])=>name).filter(name=>name!=='endRest'&&name!=='triad'),'seed'].map(name=>scoreData.recipe[name]).join()
-   if(quizOn||rewarded.has(id))return
+   if(trial||quizOn||rewarded.has(id))return
    rewarded.add(id)
    const {acc,name,mode}=scoreData.keyObj
    window.Tonacje?.finished({f:acc,name,minor:mode==='minor'})
@@ -7448,6 +7618,21 @@ const Duet=(()=>{
    $('moreBox').close();moreClosed()
  }
  function leave(){pauseAll();setStand(false);closeParts()}
+ // Zadanie misji: jedna tonacja z #key, bez quizu, z nowymi nutami i proponowanym tempem.
+ // Zwraca funkcję, która przywraca stan ucznia razem z jego ćwiczeniem. Wywołuj ją po przywróceniu pól.
+ function mission(){
+   const before={restoredFor,quizOn,solved,choices,mistakes,hints,quizReturn,config,scoreData,manualTempo,remaining}
+   const list=$('analysis'),hidden=list.hidden,boxes=[...list.querySelectorAll('input')],checked=boxes.map(box=>box.checked)
+   restoredFor=quizReturn=config=null
+   quizOn=manualTempo=false;solved=true;mistakes=new Set()
+   return ()=>{
+     ({restoredFor,quizOn,solved,choices,mistakes,hints,quizReturn,config,scoreData,manualTempo,remaining}=before)
+     list.hidden=hidden;boxes.forEach((box,i)=>{box.checked=checked[i]})
+     updateTimer()
+     // Bez wcześniejszego wejścia do „Dwóch rąk” nie ma jeszcze ćwiczenia, a panel narysuje się przy pierwszym.
+     if(scoreData)quizPanel()
+   }
+ }
  let printRequest=null
  function paper(count,blind,requestedPieces){
    if(!scoreData)return
@@ -7604,6 +7789,7 @@ const Duet=(()=>{
    $('partHear').onclick=()=>toggle('song')
    $('partNext').onclick=()=>{
      if(part<partPlan().length-1){goPart(part+1);return}
+     if(trial){trial.done();return}
      exitParts('newSeq');sayDone('Całość gotowa. Czas na nowe nuty.')
    }
    const hitOf=e=>part>=0?e.target.closest('.partHit'):null
@@ -7663,18 +7849,18 @@ const Duet=(()=>{
       if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab!=='moving'&&tab!=='duet'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
      if(e.code==='Escape'){
        if(stand)setStand(false)
-       else if(part>=0)exitParts()
+       else if(part>=0)trial?trial.exit():exitParts()
        else if(document.body.classList.contains('focus'))$('focusBtn').click()
        return
      }
      const el=e.target
      if(el.isContentEditable||['SELECT','TEXTAREA'].includes(el.tagName)||
         (el.tagName==='INPUT'&&el.type!=='range'))return
-     if(e.code==='KeyN'&&part<0)$('newSeq').click()
+     if(e.code==='KeyN'&&part<0&&!trial)$('newSeq').click()
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab!=='duet'?'play':part<0?'listen':'partPlay').click()}
    })
  }
- return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState,quizActive:()=>quizOn}
+ return {init,setMix,singlePractice,randomPractice,mission,openParts,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState,quizActive:()=>quizOn}
 })()
 
 </script>
@@ -7916,6 +8102,9 @@ function trimHistory(first){
  if(drop)notes.splice(0,drop)
 }
 let tab='learn',k,bass,m,l,mixed,g,width,edge,custom=null,movingConfig,scoreData
+// Zadanie „Misji na dziś” na czas jednego wejścia do trybu albo null. Dopóki trwa, tryb ma materiał z misji i nie zapisuje ustawień.
+// ready(): uczeń doszedł do końca, done(): zadanie zrobione, exit(): powrót na trasę bez zmiany stanu.
+let trial=null
 const params=['key','clef','level','duration','tempo','mode','size','gap','type','meter','manual','style','bars','pieceMeter','pieceRhythm','gapMode','texture','release','seconds','songTempo','handMode','dialogueKind']
 const pref='avista-v2'
 const forms=['harmonic','mixed','natural','melodic']
@@ -7948,9 +8137,12 @@ function describeLevel(){
   (m===6?' Licz na dwa. Każde uderzenie trwa trzy ósemki.':m?' Czytaj rytm w pulsie ćwierćnutowym.':' Graj po jednej nucie na uderzenie.')
 }
 
+// Wartości świeżej instalacji. Z nich misja bierze materiał, którego sama nie określa.
+const freshValues=Object.fromEntries(params.map(id=>[id,$(id).value]))
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(pref))||{}}catch{}
 function save(){
+ if(trial)return
  try{localStorage.setItem(pref,JSON.stringify({...Object.fromEntries(params.concat(['lo','hi']).map(id=>[id,$(id).value])),custom,showSigns:$('showSigns').checked,visual:$('visual').checked,click:$('click').getAttribute('aria-pressed'),ride:$('rideOn').checked}))}catch{}
 }
 function clickState(on){
@@ -8199,7 +8391,7 @@ function advance(now){
  if(duration&&elapsed>=duration-1e-8){
    beat-=(elapsed-duration)*speed
    elapsed=duration
-   if(!ended){ended=true;window.Tonacje?.finished(k)}
+   if(!ended){ended=true;trial?trial.ready():window.Tonacje?.finished(k)}
  }
 }
 function frame(now){
@@ -8305,8 +8497,8 @@ window.addEventListener('click',e=>{
 // One „Dźwięk i pomoc” button: on the sky of the home screen or in the top bar.
 const phoneUpright=matchMedia('(orientation:portrait) and (max-width:599px)')
 function placeHelp(){
- const help=$('help'),parent=tab==='learn'?$('theory'):topBar
- const next=tab==='learn'?$('planetBar'):tab==='moving'&&phoneUpright.matches?$('focusBtn'):null
+ const help=$('help'),parent=tab!=='learn'?topBar:$(trial?'planetBar':'theory')
+ const next=parent===$('theory')?$('planetBar'):!trial&&tab==='moving'&&phoneUpright.matches?$('focusBtn'):null
  if(help.parentNode===parent&&help.nextElementSibling===next)return
  const focused=document.activeElement===help
  parent.insertBefore(help,next)
@@ -8335,7 +8527,7 @@ function fitBar(){
 function switchTo(t){
  if(t===tab)return
  window.Tonacje?.hush()
- const from=tab,veil=Motion.shoot(from==='learn')
+ const from=tab,veil=Motion.shoot(from==='learn'),played=!trial&&(from==='duet'||from==='moving')
  if(tab==='notes')window.Klawisze?.leave()
  if(tab==='maze')window.Labirynt?.leave()
  if(tab==='intervals')window.Interwaly?.leave()
@@ -8348,9 +8540,11 @@ function switchTo(t){
  $('focusBtn').hidden=t!=='moving'
  $('panelSwitch').hidden=t==='learn';$('newSeq').hidden=t!=='moving'&&t!=='duet'
  $('mazeApp').hidden=t!=='maze';$('ivApp').hidden=t!=='intervals';$('ryApp').hidden=t!=='rhythm'
- if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':t==='intervals'?'Interwały':'Rytm'
+ window.Misja?.turn(t)
+ if(trial)trial.head($('title'))
+ else if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':t==='intervals'?'Interwały':'Rytm'
  placeHelp()
- if(t==='duet'||t==='moving'){
+ if(!trial&&(t==='duet'||t==='moving')){
   homeMode=t
   try{localStorage.setItem(homeKey,t)}catch{}
  }
@@ -8362,17 +8556,41 @@ function switchTo(t){
  else if(t==='notes'){window.Klawisze?.enter();window.syncChoices?.()}
  else{
   // Coming back from a playing mode, the planet shows what was played.
-  if(t==='learn')window.Tonacje.enter(from==='duet'||from==='moving')
+  if(t==='learn')window.Tonacje.enter(played)
   else prepare(true)
+  if(trial&&t==='duet')Duet.openParts()
   window.syncChoices?.()
  }
  window.Settings?.reflect();showBrief();fitBar()
  window.Ride?.update()
  window.Park?.update()
- if(t==='learn')homeOpener?.focus({preventScroll:true})
+ // Z zadania misji wraca się na trasę, a nie na planetę.
+ const route=window.Misja?.shown()
+ if(route)$('msTitle').focus({preventScroll:true})
+ else if(t==='learn')homeOpener?.focus({preventScroll:true})
  else $('title').focus({preventScroll:true})
  const wait=Motion.enter(t,veil)
- if(t==='learn')window.Tonacje.announce(wait)
+ if(t==='learn'&&!route)window.Tonacje.announce(wait)
+}
+// Materiał zadania misji w „W ruchu” i „Dwóch rękach”: podane pola, a w pozostałych świeża instalacja.
+// Ustawienia wygody zostają. Zwraca funkcję, która przywraca ustawienia ucznia i jego ćwiczenie.
+function playMission(change){
+ const comfort=['size','gap','songTempo'],switches=['randomize','endRest'].map($)
+ const values=[...params,'lo','hi'].map(id=>[id,$(id).value]),ranges=['lo','hi'].map(id=>[id,$(id).innerHTML])
+ const before={custom,brief:briefs.duet,click:$('click').getAttribute('aria-pressed')==='true',on:switches.map(box=>box.checked)}
+ const restoreDuet=Duet.mission()
+ for(const id of params)if(!comfort.includes(id))$(id).value=change[id]??freshValues[id]
+ for(const box of switches)box.checked=false
+ custom=movingConfig=null
+ changeRange(false,true);tempo(0)
+ return ()=>{
+  for(const [id,html] of ranges)$(id).innerHTML=html
+  for(const [id,value] of values)$(id).value=value
+  switches.forEach((box,i)=>{box.checked=before.on[i]})
+  custom=before.custom;movingConfig=null
+  clickState(before.click);restoreDuet();prepare(true);tempo(0)
+  briefs.duet=before.brief;window.syncChoices?.()
+ }
 }
 function openMode(t,opener){homeOpener=opener;switchTo(t)}
 $('learn').onclick=()=>switchTo('learn')
@@ -8432,6 +8650,7 @@ const Motion=(()=>{
   noteOut:220,noteIn:506,noteWait:132,noteShift:16, // następne pytanie, nowy zapis
   hop:330,                                          // dobra odpowiedź
   end:308,endStep:99,endRise:14,                    // koniec rundy
+  mark:420,markWait:160,                            // znak zrobionego zadania misji
   sprout:704,newsIn:220,news:2800,newsOut:250       // nowy dodatek na planecie i jego nazwa
  }
  const OUT='cubic-bezier(.2,.75,.25,1)',SOFT='cubic-bezier(.35,0,.25,1)'
@@ -8457,15 +8676,21 @@ const Motion=(()=>{
  const unit=el=>el.ownerSVGElement?1/(el.parentNode.getScreenCTM()?.a||1):1
 
  /* ===== Ekrany ===== */
- // Obraz opuszczanego ekranu: samo tło, a przy planecie także jego kopia.
+ // Trasa misji zakrywa cały ekran, więc gdy jest otwarta, to ona jest obrazem i tłem.
+ const ground=()=>$('misja').hidden?document.body:$('misja')
+ // Obraz opuszczanego ekranu: samo tło, a przy planecie i trasie także jego kopia.
  // Leży na końcu body, więc wyszukiwanie po id zawsze trafia w prawdziwy element.
  function shoot(home){
   finish()
   if(!on())return null
   const veil=document.createElement('div')
   veil.className='motionVeil';veil.setAttribute('inert','');veil.setAttribute('aria-hidden','true')
-  veil.style.backgroundColor=getComputedStyle(document.body).backgroundColor
-  if(home){
+  veil.style.backgroundColor=getComputedStyle(ground()).backgroundColor
+  if(ground()!==document.body){
+   const copy=ground().cloneNode(true)
+   copy.dataset.top=ground().scrollTop
+   veil.append(copy)
+  }else if(home){
    const theory=$('theory'),copy=theory.cloneNode(true)
    copy.style.top=theory.getBoundingClientRect().top+'px'
    // Ukryte warstwy planety tylko spowalniałyby pierwszą klatkę.
@@ -8480,6 +8705,11 @@ const Motion=(()=>{
   }
   return veil
  }
+ // Kopia trasy pokazuje to samo miejsce, a przewinąć ją można dopiero na stronie.
+ function hang(veil){
+  document.body.append(veil)
+  if(veil.firstChild?.dataset.top)veil.firstChild.scrollTop=veil.firstChild.dataset.top
+ }
  // Skala planety wokół jej środka. Nie rusza transform, więc nie przeszkadza w obrocie.
  function zoom(art,center,from,to,options){
   const at=s=>({scale:String(s),translate:center.map(v=>v*(1-s)+'px').join(' ')})
@@ -8490,10 +8720,11 @@ const Motion=(()=>{
  // Po zmianie trybu. Zwraca czas do końca wejścia, a bez ruchu 0.
  function enter(t,veil){
   if(!veil)return 0
-  document.body.append(veil)
+  hang(veil)
   const planet=veil.querySelector('#planetArt')
   if(planet)zoom(planet,center(),1,1.14,{duration:T.veil,easing:'ease-in',fill:'forwards'})
   run(veil,[{opacity:1},{opacity:0}],{duration:T.veil,easing:'ease-in',fill:'forwards'},()=>veil.remove())
+  if(ground()!==document.body)return 0
   if(t==='learn'){
    zoom($('planetArt'),center(),.9,1,{duration:T.planet,easing:OUT})
    fade($('planetKeys'),T.planet)
@@ -8504,18 +8735,22 @@ const Motion=(()=>{
   CARDS[t].map(s=>document.querySelector(s)).filter(shown).forEach((el,i)=>rise(el,T.cardRise,T.card,T.cardWait+i*T.cardStep))
   return 0
  }
- // Planeta i quiz mają inny układ. Stary ekran znika do samego nieba, a nowy pojawia się dopiero potem.
+ // Planeta, quiz i trasa mają inny układ. Stary ekran znika do samego nieba, a nowy pojawia się dopiero potem.
+ // Zwraca czas do końca wejścia, a bez ruchu 0.
  function swap(draw){
   const veil=shoot(true)
   draw()
-  if(!veil)return
-  const sky=[veil.style.backgroundColor,getComputedStyle(document.body).backgroundColor],easing='ease-in-out',fill='forwards'
-  document.body.append(veil)
+  if(!veil)return 0
+  const sky=[veil.style.backgroundColor,getComputedStyle(ground()).backgroundColor],easing='ease-in-out',fill='forwards'
+  hang(veil)
   run(veil.firstChild,[{opacity:1},{opacity:0}],{duration:T.quizOut,easing,fill})
   run(veil,sky.map(backgroundColor=>({backgroundColor})),{duration:T.quizOut,easing,fill})
   run(veil,[{opacity:1},{opacity:0}],{duration:T.quizIn,delay:T.quizOut,easing:'ease-out',fill},()=>veil.remove())
-  if($('theory').dataset.view==='planet')tiles(T.quizOut)
-  else rise($('planetCard'),T.cardRise,T.card,T.quizOut)
+  if(ground()===document.body){
+   if($('theory').dataset.view==='planet')tiles(T.quizOut)
+   else rise($('planetCard'),T.cardRise,T.card,T.quizOut)
+  }
+  return T.quizOut+T.quizIn
  }
 
  /* ===== Pytania i wynik ===== */
@@ -8540,6 +8775,10 @@ const Motion=(()=>{
  function hop(el,height=2){
   if(!on()||!shown(el))return
   run(el,[{translate:'0 0'},{translate:'0 '+-height*unit(el)+'px',offset:.4},{translate:'0 0'}],{duration:T.hop,easing:'ease-in-out'})
+ }
+ // Znak zrobionego zadania na trasie misji.
+ function mark(el){
+  if(on()&&shown(el))run(el,[{transform:'scale(0)'},{transform:'scale(1.25)',offset:.6},{transform:'scale(1)'}],{duration:T.mark,delay:T.markWait,easing:'ease-out',fill:'backwards'})
  }
  function results(list){
   finish()
@@ -8573,7 +8812,7 @@ const Motion=(()=>{
  window.addEventListener('beforeprint',finish)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()})
  still.addEventListener?.('change',finish)
- return {T,shoot,enter,swap,turn,sheet,hop,results,sprout,notice,finish,box}
+ return {T,shoot,enter,swap,turn,sheet,hop,mark,results,sprout,notice,finish,box}
 })()
 </script>
 <!-- controls.js -->
@@ -8983,12 +9222,18 @@ window.Tonacje=(()=>{
  function saveGrown(){
   try{localStorage.setItem(growKey,JSON.stringify({v:1,grown:Object.fromEntries(PLANET.flatMap((p,i)=>grown[i]?[[p.f,grown[i]]]:[]))}))}catch{}
  }
- // Jedyne miejsce, które dolicza dodatek. Wywołują je „W ruchu” i „Dwie ręce” po ukończonym ćwiczeniu.
- function finished({f,name,minor}){
+ // Jedyne miejsce, które dolicza dodatek. Wywołują je „W ruchu” i „Dwie ręce” po ukończonym ćwiczeniu
+ // oraz ukończona misja (gift), której nie dotyczy „Rozpoznaj tonację” ucznia.
+ function finished({f,name,minor},gift=false){
   const i=PLANET.findIndex(p=>p.f===f)
-  if(i<0||Duet.quizActive()||grown[i]>=full(i))return
+  if(i<0||!gift&&Duet.quizActive()||grown[i]>=full(i))return
   news={i,j:grown[i]++,name,minor}
   saveGrown()
+ }
+ // Czy w miejscu tonacji zmieści się jeszcze dodatek.
+ function room(f){
+  const i=PLANET.findIndex(p=>p.f===f)
+  return i>=0&&grown[i]<full(i)
  }
  // Po przejściu na planetę: ostatni dodatek wyrasta, a pastylka go nazywa.
  function announce(wait){
@@ -9060,7 +9305,16 @@ window.Tonacje=(()=>{
   Object.assign(quiz,{solved:true,won,top:placeOf(quiz.list[quiz.at])})
   render()
  }
+ // Zadanie misji: jedno pytanie o podaną tonację. Zwraca funkcję, która przywraca planetę.
+ function mission(v){
+  hush()
+  quiz={list:[v],at:0,top:0,found:[],first:0}
+  Object.assign(quiz,{bass:Math.random()<.5,wrong:[],solved:false,won:false})
+  view='quiz';settle(paint)
+  return ()=>{quiz=null;view='planet';settle(paint)}
+ }
  function closeQuiz(){
+  if(trial)return trial.exit()
   quiz=null;view='planet';render();$('planetQuiz').focus();calmScreen()
  }
  // Drugie z szybkich stuknięć może trafić w inny przycisk, dlatego karta chwilę po zmianie nie reaguje.
@@ -9068,6 +9322,7 @@ window.Tonacje=(()=>{
  const calm=action=>()=>{if(performance.now()>=ready)action()}
  $('planetGo').onclick=calm(()=>{
   if(!quiz.solved)solve(false)
+  else if(trial)trial.done()
   else if(++quiz.at<rounds)ask()
   else{quiz.top=6;view='end';render();$('planetAgain').focus()}
   ready=performance.now()+400
@@ -9166,7 +9421,7 @@ window.Tonacje=(()=>{
    const f=PLANET[wrong].f
    head=scale(keyAt(wrong,k.minor)).name+' to nie ta'
    text=(f?'Ma '+count(f)+'.':'Nie ma żadnych znaków.')+' Spróbuj jeszcze raz.'
-  }
+  }else if(trial){head='Dokąd dziś lecimy?';text='Odczytaj znaki i wskaż tonację '+(k.minor?'molową':'durową')+'.'}
   setText('planetHead',head);setText('planetText',text)
   $('planetMid').innerHTML=end?'Brawo!':solved?k.name:icon(k.minor?moon:sun)+(k.minor?'moll':'dur')
   if(end)return
@@ -9189,13 +9444,13 @@ window.Tonacje=(()=>{
    logo={x:18,y:36,size:20};help={right:18,top:14}
    if(planet){
     const u=clamp(k,1,1.2),th=54+10*t,gap=8+2*t,gh=66+14*t
-    const h=gh+3*(th+gap),under=(155+15*t)*u
+    const mh=52+8*t,h=mh+gap+gh+3*(th+gap),under=(155+15*t)*u
     s=Math.min(k,1.2)
     const disc=Math.max(92,H-26-34*t-h-under)
     cy=disc+301*s;r=284*s;L=clamp(50*s,46,60)
     info={name:disc+(32+6*t)*u,size:clamp(36*k,28,43),signs:disc+(71+4*t)*u,wide:r-L-20,text:15,mode:disc+97*u,span:Math.min(281*u,W-40)}
     const w=Math.min(W-(W<380?24:36),460)
-    menu={x:cx-w/2,y:disc+under,w,h,gap,rows:[gh,th,th,th]}
+    menu={x:cx-w/2,y:disc+under,w,h,gap,rows:[mh,gh,th,th,th]}
    }else{
     const w=Math.min(W-24,480)
     bar={x:cx-w/2,y:10+14*t,w};cardY=bar.y+54;cardH=197
@@ -9211,9 +9466,9 @@ window.Tonacje=(()=>{
     s=.86*k;r=216*k;L=Math.max(46,54*k)
     cy=466*k+Math.max(0,H-1095*k)*.4
     info={name:cy-112*k,size:48*k,signs:cy-71*k,wide:320*k,text:clamp(17*k,15,20),mode:cy-44*k,span:290*clamp(k,.85,1.1)}
-    const th=Math.max(56,78*k),gap=Math.max(8,12*k),w=Math.min(700*k,W-32),h=2*th+gap
+    const th=Math.max(56,78*k),gap=Math.max(8,12*k),w=Math.min(700*k,W-32),h=3*th+2*gap
     const y=Math.max(cy+320*k,Math.min(cy+456*k,H-h-12))
-    menu={x:cx-w/2,y,w,h,gap,rows:[th,th],play:{top:cy+Math.max(22*k,55-44*k)-y,width:286*k,height:Math.max(54,76*k)},quizBox:{top:cy+Math.max(22*k,55-44*k)-y+Math.max(54,76*k)+Math.max(6,9*k),width:Math.max(112,166*k),height:Math.max(44,47*k)}}
+    menu={x:cx-w/2,y,w,h,gap,rows:[th,th,th],play:{top:cy+Math.max(22*k,55-44*k)-y,width:286*k,height:Math.max(54,76*k)},quizBox:{top:cy+Math.max(22*k,55-44*k)-y+Math.max(54,76*k)+Math.max(6,9*k),width:Math.max(112,166*k),height:Math.max(44,47*k)}}
    }else{
     const w=Math.min(W-48,480)
     bar={x:cx-w/2,y:22,w};cardY=78;cardH=202
@@ -9231,8 +9486,8 @@ window.Tonacje=(()=>{
     cx=.3203*W;cy+=21*k
     s=.78*k;r=196*k;L=Math.max(46,52*k)
     info={name:cy-61*k,size:40*k,signs:cy-25*k,wide:270*k,text:clamp(16*k,14,20),mode:cy+7*k,span:clamp(290*k,250,300)}
-    const c=clamp(k,.9,1.25),gap=12*c,pad=16*c,rows=[100*c,76*c,76*c,84*c]
-    const h=rows.reduce((a,b)=>a+b)+3*gap+2*pad
+    const c=clamp(k,.9,1.25),gap=12*c,pad=16*c,rows=[72*c,92*c,70*c,70*c,74*c]
+    const h=rows.reduce((a,b)=>a+b)+4*gap+2*pad
     menu={x:.6172*W,y:Math.max(80,cy-12*k-h/2),w:Math.min(.3375*W,560),h,gap,pad,rows}
    }else{
     cx=.328*W;s=.74*k;r=186*k;L=Math.max(46,52*k)
@@ -9249,8 +9504,8 @@ window.Tonacje=(()=>{
     const disc=Math.min(.5*H,H-60-76*k)
     cy=disc+301*s
     info={name:disc+20*k,size:30*k,signs:disc+56*k,wide:r-L-6,text:14,mode:disc+84*k,span:Math.min(265,.38*W)}
-    const x=Math.max(.5213*W,280),th=clamp((H-188)/3,44,58),rows=[72,th,th,th]
-    menu={x,y:68,w:W-16-x,h:72+3*th+3*8+2*10,gap:8,pad:10,rows}
+    const x=Math.max(.5213*W,280),th=clamp((H-240)/3,44,58),rows=[48,64,th,th,th]
+    menu={x,y:68,w:W-16-x,h:112+3*th+4*8+2*10,gap:8,pad:10,rows}
    }else{
     r=clamp(98*H/390,88,125);s=.42*r/98;L=44
     cx=Math.max(.243*W,r+L/2+10);cy=Math.max(r+L/2+8,Math.min(.523*H,H-r-L/2-8))
@@ -9284,7 +9539,7 @@ window.Tonacje=(()=>{
    put($('planetMenu'),{left:x,top:y,width:w,height:h,gap,padding:pad,gridTemplateRows:rows.map(v=>v+'px').join(' '),gridTemplateColumns:g.kind==='tablet'?'repeat(3,minmax(0,1fr))':'repeat(6,minmax(0,1fr))'})
    put($('planetPlay'),play||{top:'',width:'',height:''});put($('planetQuiz'),quizBox||{top:'',width:'',height:''})
    // Wąskie kafelki: mniejsze ikony i odstępy.
-   root.toggleAttribute('data-compact',g.kind!=='tablet'&&(w-2*pad-gap)/2<150);root.toggleAttribute('data-tight',g.kind==='tablet'?g.k<.85:w-2*pad<345||rows[0]<72)
+   root.toggleAttribute('data-compact',g.kind!=='tablet'&&(w-2*pad-gap)/2<150);root.toggleAttribute('data-tight',g.kind==='tablet'?g.k<.85:w-2*pad<345||rows[1]<72)
   }else{
    put(root.querySelector('h1'),{left:'',top:'',fontSize:''})
    put($('planetBar'),{left:g.bar.x,top:g.bar.y,width:g.bar.w})
@@ -9383,7 +9638,7 @@ window.Tonacje=(()=>{
   settle(render)
  }
  sync();drawing.grow(grown);settle(render)
- return {enter,finished,announce,hush}
+ return {enter,finished,room,announce,hush,mission}
 })()
 </script>
 <!-- land.js: krajobraz tonacji w „Dwóch rękach” -->
@@ -10664,6 +10919,7 @@ window.Park=(()=>{
   catch{return null;}
  }
  function saveSettings(){
+  if(trial)return;
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));}catch{}
  }
  function cacheElements(){
@@ -11232,6 +11488,17 @@ window.Park=(()=>{
   el.app.dataset.paused='true';
   setMood('idle');
  }
+ // Zadanie misji: podane pola i nowa runda. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before=settings;
+  function use(next){
+   commitSettings(next);resetCustomHelp();
+   engine.reset();el.answers.dataset.key='';
+   renderAll(engine.snapshot());setMood('idle');
+  }
+  use({...settings,...change});
+  return ()=>use(before);
+ }
  function initUi(){
   cacheElements();
   reducedMotion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -11266,7 +11533,7 @@ window.Park=(()=>{
   notation:Object.freeze({staff:STAFF,grandStaff:STAFF_GRAND,make:renderStaffMarkup,hintBox,hintMarkup}),
   getSettings(){return cloneSettings(settings);},
   getSnapshot(){return engine.snapshot();},
-  enter,leave,
+  enter,leave,mission,
   on(type,fn){engine.on(type,fn);return api;},
   off(type,fn){engine.off(type,fn);return api;}
  };
@@ -11298,7 +11565,7 @@ window.Klawisze=(()=>{
   for(const [key,,values] of FIELDS)if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  fixRange()
- function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ function save(){if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
 
  /* ===== Materiał ===== */
  // Nazwy, znaki i wysokości pochodzą z „Poznaj nuty”, więc nie ma Eis, His, Ces ani Fes.
@@ -11368,7 +11635,7 @@ window.Klawisze=(()=>{
  }
  // quiet: pierwsze zadanie po wejściu ma tylko ruch wejścia.
  function start(quiet=false){
-  round={total:set.level===1?10:5,no:0,first:0,notes:0,hard:[]}
+  round={total:trial||set.level!==1?5:10,no:0,first:0,notes:0,hard:[]}
   $('nkEnd').hidden=true;$('nkCard').hidden=$('nkBoard').hidden=false
   drawKeys();next(quiet);window.Park?.update()
  }
@@ -11582,6 +11849,13 @@ window.Klawisze=(()=>{
   window.PoznajNuty.leave()
  }
 
+ // Zadanie misji: podane pola i runda 5 zadań. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before={...set}
+  Object.assign(set,change);round=null;reflect()
+  return ()=>{Object.assign(set,before);round=null;reflect()}
+ }
+
  const clef=(sign,y,h,box)=>'<svg viewBox="'+box+'" aria-hidden="true">'+path(sign,1.62,y,h)+'</svg>'
  $('nkModes').innerHTML=button('task','name','Nazwij nutę')+button('task','keys','Znajdź klawisz')
  $('nkLevel').innerHTML=button('level',1,'Jedna nuta')+button('level',4,'Cztery nuty')
@@ -11598,7 +11872,7 @@ window.Klawisze=(()=>{
  for(const id of ['guide','nkSet'])watch.observe($(id),{attributes:true,attributeFilter:['open']})
  document.addEventListener('visibilitychange',arm)
  reflect()
- return {enter:show,leave,make,getTask:()=>structuredClone({...task,round,due})}
+ return {enter:show,leave,mission,make,getTask:()=>structuredClone({...task,round,due})}
 })()
 </script>
 <!-- maze-s1a.js -->
@@ -11994,7 +12268,7 @@ window.Klawisze=(()=>{
   stopPlayback();
   engine.configure(change);
   if(change.pathMode==='step')setTransport(true);
-  try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
+  if(!trial)try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
   refresh(['clef','range','lanes','nodeCount'].some(k=>k in change));
  }
  function restart(rotate){
@@ -12078,7 +12352,7 @@ window.Klawisze=(()=>{
    event.preventDefault();
    setFullscreen(false);
   }else if(event.key==='Tab'){
-   const first=el('New'),last=board.querySelector('.mz-note:last-child');
+   const first=el(trial?'FsPlay':'New'),last=trial?document.getElementById('msGo'):board.querySelector('.mz-note:last-child');
    if(event.shiftKey?event.target===first:event.target===last){
     event.preventDefault();
     (event.shiftKey?last:first).focus();
@@ -12097,7 +12371,7 @@ window.Klawisze=(()=>{
    return;
   }
   if(code==='Space'&&target.closest('button,summary,a,[role=button]'))return;
-  if(!['Space','ArrowLeft','ArrowRight','KeyR','KeyN'].includes(code))return;
+  if(!['Space','ArrowLeft','ArrowRight',...(trial?[]:['KeyR','KeyN'])].includes(code))return;
   event.preventDefault();
   if(code==='ArrowLeft'||code==='ArrowRight')move(code==='ArrowLeft'?-1:1);
   else if(!event.repeat){
@@ -12122,7 +12396,17 @@ window.Klawisze=(()=>{
   stopPlayback();
   setFullscreen(false,false);
  }
- Object.assign(api,{enter,leave,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
+ // Zadanie misji: nowy labirynt z podanymi polami. Zwraca funkcję, która przywraca labirynt ucznia.
+ function mission(change){
+  const before=engine,open=!transport.hidden;
+  engine=createEngine({settings:{...(before?before.snapshot().settings:loadSettings()),...change}});
+  setTransport(matchMedia('(min-width:900px)').matches);
+  return ()=>{
+   engine=before;setTransport(open);
+   if(before)refresh(true);
+  };
+ }
+ Object.assign(api,{enter,leave,mission,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
 
 })();
 </script>
@@ -12130,6 +12414,8 @@ window.Klawisze=(()=>{
 <script>
 window.Interwaly=(()=>{
  const storeKey='avista.intervals.v1',ROUND=8,rnd=n=>Math.floor(Math.random()*n)
+ // Liczba zadań w bieżącej rundzie. Misja skraca ją do czterech.
+ let total=ROUND
  const LETTERS=['C','D','E','F','G','A','H'],SEMITONES=[0,2,4,5,7,9,11]
  // Mianownik, biernik i dopełniacz.
  const NAMES=[['pryma','prymę','prymy'],['sekunda','sekundę','sekundy'],['tercja','tercję','tercji'],['kwarta','kwartę','kwarty'],['kwinta','kwintę','kwinty'],
@@ -12199,7 +12485,7 @@ window.Interwaly=(()=>{
   for(const [key,values] of [['mode',MODES],...OPTS.map(o=>[o[0],o[2]])])
    if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
- const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ const save=()=>{if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
  let q=null,no=0,log=[],wrong={},wrongF={},last=[]
 
  // Dźwięk. Awaria nie blokuje ćwiczenia, a zatrzymujemy tylko własną sesję, także jeszcze oczekującą.
@@ -12421,14 +12707,14 @@ window.Interwaly=(()=>{
  const say=(text,kind='')=>{said=[text,kind];$('ivSay').className=kind;$('ivSay').innerHTML=typeof text==='function'?text():text}
  const way=()=>q.d>0?'w górę':'w dół'
  function render(){
-  $('ivCount').textContent='Zadanie '+no+' z '+ROUND
-  $('ivDots').innerHTML=Array.from({length:ROUND},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
+  $('ivCount').textContent='Zadanie '+no+' z '+total
+  $('ivDots').innerHTML=Array.from({length:total},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
   $('ivPrompt').textContent=set.mode==='read'?(q.part===2?'Jaka to '+NAMES[q.k][0]+'?':'Jaki to interwał?'):set.mode==='play'?'Zagraj drugą nutę':
    byDegree()?'Zagraj dźwięk o '+steps(q.k)+' '+way():'Zagraj '+nameOf(q.a,q.b,1)+' '+way()
   Object.assign($('ivApp').dataset,{level:set.level,task:set.mode});$('ivArea').className=hops()?'semi':''
   drawStaff();drawAnswer()
   $('ivNext').disabled=!q.done;$('ivHear').disabled=!q.done||!set.sound
-  $('ivNext').innerHTML=no===ROUND&&q.done?'Zobacz wynik':NEXT
+  $('ivNext').innerHTML=no===total&&q.done?'Zobacz wynik':NEXT
  }
  function ask(motion){
   stop();no++;make();Motion.turn($('ivStaff'),'.ivNotes',render,motion)
@@ -12524,7 +12810,9 @@ window.Interwaly=(()=>{
  }
  function finish(){
   stop();$('ivGame').hidden=true;$('ivEnd').hidden=false
-  $('ivRes').textContent='Za pierwszym razem: '+log.filter(Boolean).length+' z '+ROUND
+  // W misji w miejscu „Zobacz wynik” staje „Dalej”.
+  if(trial)calmScreen()
+  $('ivRes').textContent='Za pierwszym razem: '+log.filter(Boolean).length+' z '+total
   const next=MODES[(MODES.findIndex(m=>m[0]===set.mode)+1)%3]
   const two=set.level>1&&set.mode==='read'
   const again=[[two?'Liczba do':'Do',wrong],['Postać do',wrongF]].map(([start,names])=>[start,Object.values(names).join(', ')]).filter(x=>x[1])
@@ -12564,7 +12852,7 @@ window.Interwaly=(()=>{
   else if(b.dataset.f)answerForm(b.dataset.f)
   else answerKey(+b.dataset.midi,b.classList.contains('b'))
  }
- $('ivNext').onclick=()=>{if(no===ROUND)return finish();ask({old:true});toPrompt()}
+ $('ivNext').onclick=()=>{if(no===total)return finish();ask({old:true});toPrompt()}
  $('ivHear').onclick=playBoth
  $('ivAgain').onclick=()=>{start();toPrompt()}
  $('ivOther').onclick=()=>{changeMode($('ivOther').dataset.mode);toPrompt()}
@@ -12575,7 +12863,14 @@ window.Interwaly=(()=>{
   wide=roomy()
   if(q&&$('ivKeys'))drawAnswer()
  }).observe($('ivArea'))
- return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start(false)}},leave(){stop();document.body.append($('pianoNotice'))},stop}
+ // Zadanie misji: podane pola i runda 4 zadań. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before={...set}
+  const use=(next,n)=>{Object.assign(set,next);total=n;q=null;controls()}
+  use(change,4)
+  return ()=>use(before,ROUND)
+ }
+ return {mission,enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start(false)}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
 </script>
 <!-- rytm.js -->
@@ -12602,7 +12897,7 @@ window.Rytm=(()=>{
   for(const [key,,values] of [['level','',LEVELS],...OPTS])if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  if(tooHard(set.meter,set.grade))set.meter='4/4'
- function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ function save(){if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
 
  // mode: idle, wait (budzenie audio), play albo hear. Każdy przebieg ma własny obiekt run.
  let piece,mode='idle',played=false,run=null,raf=0
@@ -12861,7 +13156,8 @@ window.Rytm=(()=>{
   if(t>total+(mode==='hear'?0:.45*beatTime)){
    if(mode==='hear')return halt()
    played=true
-   return halt('Koniec. Powtórz ten rytm albo wybierz nowy.','end')
+   halt(trial?'Koniec. Powtórz rytm albo leć dalej.':'Koniec. Powtórz ten rytm albo wybierz nowy.','end')
+   return trial?.ready()
   }
   raf=requestAnimationFrame(tick)
   if(t<0){
@@ -12929,10 +13225,316 @@ window.Rytm=(()=>{
  const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;resize()})}
  new ResizeObserver(later).observe($('ryCard'))
  window.addEventListener('resize',later)
+ // Zadanie misji: nowy rytm z podanymi polami. Zwraca funkcję, która przywraca ustawienia ucznia i jego rytm.
+ function mission(change){
+  const before={...set},old=[piece,played]
+  Object.assign(set,change);piece=null;controls()
+  return ()=>{Object.assign(set,before);[piece,played]=old;controls()}
+ }
  return {
+  mission,
   enter(){if(!piece){controls();make()}fresh();measure()},
   leave:stop,stop,spare,isPlaying:()=>mode!=='idle'
  }
+})()
+</script>
+<!-- misja.js: „Misja na dziś”, czyli plan dnia, trasa i zadania w istniejących trybach -->
+<script>
+// Misja tylko podaje trybom parametry. Tryb zwraca funkcję, która przywraca ustawienia ucznia, a trial wstrzymuje zapis.
+window.Misja=(()=>{
+ const KEY='avista-mission-v1',body=document.body,main=document.querySelector('main'),root=$('misja')
+ const ROMAN=['I','II','III','IV','V','VI']
+
+ /* ===== Plan dnia ===== */
+ // Tonacje: liczba krzyżyków (+) lub bemoli (−). Dalej kolejno: zakres, liczba odpowiedzi i znaki w „Nazwij nutę”,
+ // zakres i znaki w „Znajdź klawisz”, level i max w „Interwałach”, level, grade i bpm w „Rytmie”, zakres w „Labiryncie”.
+ const GRADE={
+  1:{dur:[0,1,-1],moll:[],name:['next5',3,'none'],keys:['five','none'],intervals:[1,2],rhythm:[1,1,60],maze:'staff'},
+  2:{dur:[0,1,-1,2,-2],moll:[0,1,-1],name:['octave',5,'none'],keys:['staff','none'],intervals:[1,4],rhythm:[1,2,60],maze:'staff'},
+  3:{dur:[1,-1,2,-2,3,-3],moll:[0,1,-1,2,-2],name:['staff',7,'none'],keys:['staff','both'],intervals:[2,4],rhythm:[2,3,60],maze:'ledger1'},
+  4:{dur:[2,-2,3,-3,4,-4],moll:[1,-1,2,-2,3,-3],name:['staff',7,'both'],keys:['staff','both'],intervals:[2,7],rhythm:[2,4,60],maze:'ledger1'},
+  5:{dur:[2,-2,3,-3,4,-4,5,-5],moll:[2,-2,3,-3,4,-4],name:['ledger',7,'none'],keys:['ledger','none'],intervals:[3,7],rhythm:[2,5,72],maze:'ledger2'},
+  6:{dur:[3,-3,4,-4,5,-5],moll:[2,-2,3,-3,4,-4,5,-5],name:['ledger',7,'both'],keys:['ledger','both'],intervals:[4,7],rhythm:[3,5,72],maze:'ledger2'}
+ }
+ // Kolejny dzień lokalnego kalendarza. Date.UTC nie zna zmiany czasu.
+ function today(){const d=new Date;return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5}
+ const third=(d,list)=>list[Math.floor(d/3)%3]
+ // Zależy tylko od dnia, klasy i długości. Przed wyborem klasy zna samą listę zadań.
+ function plan(d,grade,long){
+  const list=long?['key',d%2?'keys':'name','intervals','rhythm','maze','moving','duet']:
+   ['key',['name','intervals','keys'][d%3],d%2?'maze':'rhythm',d%2?'moving':'duet']
+  if(!grade)return {list}
+  const g=GRADE[grade],keys=[...g.dur.map(f=>f+7),...g.moll.map(f=>f+22)],bass=grade>1&&Math.floor(d/2)%2===1
+  const clef=bass?'bass':'treble',score={level:String(grade-1),key:String(keys[(5*d+3)%keys.length])}
+  return {list,key:Number(score.key),tasks:{
+   name:{clef,range:g.name[0],answerCount:g.name[1],accidentals:g.name[2],roundLength:5},
+   keys:{task:'keys',level:1,clef,range:g.keys[0],acc:g.keys[1]},
+   intervals:{mode:third(d,['read','play','cmd']),level:g.intervals[0],max:g.intervals[1],clef,dir:'both',words:'name'},
+   rhythm:{level:g.rhythm[0],grade:g.rhythm[1],bpm:g.rhythm[2],meter:['4/4','3/4',grade>3?'6/8':'4/4'][d%3],hand:'R',rests:0},
+   maze:{clef,range:g.maze,lanes:4,nodeCount:8,pathMode:'full'},
+   moving:{...score,clef:$('clef').options[bass?1:0].value,duration:'30'},
+   duet:{...score,bars:'4'}
+  }}
+ }
+
+ /* ===== Zadania ===== */
+ // box: gdzie w trybie staje „Dalej”. late: dopiero po dojściu do końca. borrow: podaje trybowi ustawienia misji.
+ const TASKS={
+  key:{name:'Quiz tonacji',what:'1 pytanie',color:'#ffffff'},
+  name:{name:'Nazwij nutę',what:'5 nut',icon:'note',tab:'notes',box:()=>$('ntRestart').parentNode,borrow(o){
+   const task=Klawisze.mission({task:'name'}),notes=PoznajNuty.mission(o)
+   return ()=>{notes();task()}
+  }},
+  keys:{name:'Znajdź klawisz',what:'5 nut',icon:'note',tab:'notes',box:()=>$('nkAgain').parentNode,borrow:o=>Klawisze.mission(o)},
+  intervals:{name:'Interwały',what:'4 zadania',icon:'interval',tab:'intervals',box:()=>$('ivAgain').parentNode,borrow:o=>Interwaly.mission(o)},
+  rhythm:{name:'Rytm',what:'4 takty',icon:'rhythm',tab:'rhythm',late:true,box:()=>$('ryAct'),borrow:o=>Rytm.mission(o)},
+  maze:{name:'Labirynt',what:'8 nut, przy fortepianie',icon:'maze',tab:'maze',piano:true,go:'Zagrane, dalej',box:()=>$('mazeApp'),borrow:o=>Labirynt.mission(o)},
+  moving:{name:'W ruchu',what:'30 sekund, przy fortepianie',icon:'move',tab:'moving',piano:true,late:true,borrow:o=>playMission(o)},
+  duet:{name:'Dwie ręce',what:'4 takty, przy fortepianie',icon:'two',tab:'duet',piano:true,borrow:o=>playMission(o)}
+ }
+ const color=t=>t.color||HOME_TILE[t.icon]
+
+ /* ===== Stan i zapis ===== */
+ // grade 0: uczeń nie wybrał jeszcze klasy. Listę zadań i tonację zawsze wylicza plan().
+ let st={v:1,grade:0,long:true,day:today(),state:[],gift:false},now=plan(st.day,0,true)
+ function store(){if(st.grade)try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}
+ function begin(grade,long){
+  const day=today()
+  now=plan(day,grade,long)
+  st={v:1,grade,long,day,state:now.list.map(()=>''),gift:false}
+  store()
+ }
+ function load(){
+  let old
+  try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(old?.v!==1||!Number.isInteger(old.grade)||!GRADE[old.grade])return
+  const long=typeof old.long==='boolean'?old.long:old.grade>2,list=plan(old.day,0,long).list
+  if(old.day!==today()||old.long!==long||!Array.isArray(old.state)||old.state.length!==list.length||!old.state.every(x=>['','done','skip'].includes(x)))return begin(old.grade,long)
+  st={v:1,grade:old.grade,long,day:old.day,state:old.state,gift:old.gift===true}
+  now=plan(st.day,st.grade,long)
+ }
+ // Nowy dzień zaczyna się tylko poza trasą i zadaniem.
+ function wake(){
+  if(st.day===today())return
+  if(st.grade)begin(st.grade,st.long)
+  else{st.day=today();now=plan(st.day,0,true)}
+ }
+ const current=()=>st.grade?st.state.indexOf(''):0
+ const started=()=>st.state.some(Boolean),skipped=()=>st.state.filter(x=>x==='skip').length
+ const complete=()=>st.grade>0&&st.state.every(x=>x==='done')
+ const lasts=()=>now.list.length===7?'7 zadań, ok. 10 minut':'4 zadania, ok. 5 minut'
+
+ /* ===== Zadanie ===== */
+ const go=$('msGo'),skip=$('msSkip'),dots=document.createElement('span')
+ dots.id='msDots';dots.setAttribute('aria-hidden','true')
+ let at=-1,restore=null
+ function open(i){
+  const id=now.list[i],task=TASKS[id]
+  at=i
+  trial={
+   head(title){
+    title.innerHTML=task.name+'<span class="msHide">, zadanie '+(i+1)+' z '+now.list.length+'</span>'
+    title.append(dots)
+   },
+   ready(){go.hidden=false},done(){leave('done')},exit(){leave()}
+  }
+  dots.innerHTML=st.state.map((x,j)=>'<i class="'+(j===i?'now':x?'done':'')+'"></i>').join('')
+  body.classList.add('mission');skip.hidden=false
+  $('learn').setAttribute('aria-label','Wróć na trasę misji')
+  if(id==='key'){
+   Motion.swap(()=>{
+    restore=Tonacje.mission(now.key)
+    $('planetBar').append(dots,skip);hide();placeHelp()
+   })
+   $('planetHead').focus({preventScroll:true});calmScreen()
+   return
+  }
+  $('partExit').before(skip)
+  if(task.box)task.box().append(go)
+  else $('play').parentNode.after(go)
+  go.textContent=task.go||'Dalej';go.hidden=Boolean(task.late||id==='duet')
+  restore=task.borrow(now.tasks[id])
+  switchTo(task.tab)
+ }
+ // Każde wyjście z zadania prowadzi tędy: „Dalej”, „Pomiń”, ikona planety, „Zakończ”, Esc i „Wstecz”.
+ // W trybach wywołuje to switchTo('learn'), zanim planeta odczyta ustawienia ucznia.
+ function back(){
+  restore();restore=trial=null
+  body.classList.remove('mission');skip.hidden=go.hidden=true
+  $('learn').setAttribute('aria-label','Wróć na planetę')
+  placeHelp();show()
+ }
+ // Zmiana trybu w trakcie misji. Poza nią „Planeta” odświeża kafelek.
+ function turn(t){
+  if(!trial){if(t==='learn')tile()}
+  else if(t==='learn')back()
+  else hide()
+ }
+ function leave(value){
+  if(!trial)return
+  const i=at
+  if(value){
+   st.state[i]=value
+   if(complete()&&!st.gift){
+    // Zapis misji jest pierwszy, więc dodatek nie może przybyć drugi raz.
+    const k=scale(now.key)
+    st.gift=Tonacje.room(k.f);store()
+    if(st.gift)Tonacje.finished(k,true)
+   }else store()
+  }
+  if(tab==='learn'){Motion.swap(back);calmScreen()}
+  else switchTo('learn')
+  $('msTitle').focus({preventScroll:true})
+  if(value==='done')Motion.mark(root.querySelector('[data-at="'+i+'"] .msMark'))
+ }
+ skip.onclick=()=>leave('skip')
+ go.onclick=()=>leave('done')
+
+ /* ===== Trasa ===== */
+ const shown=()=>!root.hidden
+ function show(){
+  root.hidden=false;main.inert=true;body.classList.add('onRoute')
+  render();root.scrollTop=0
+ }
+ function hide(){root.hidden=true;main.inert=false;body.classList.remove('onRoute')}
+ function enter(){
+  Tonacje.hush();wake();Motion.swap(show)
+  $('msTitle').focus({preventScroll:true});calmScreen()
+  if(!st.grade)settings()
+ }
+ function close(){
+  if(!shown())return
+  const wait=Motion.swap(()=>{hide();Tonacje.enter(false)})
+  tile();$('msTile').focus({preventScroll:true});calmScreen()
+  Tonacje.announce(wait)
+ }
+ const globe='<svg class="msGlobe" viewBox="-15 -15 30 30" width="30" height="30" fill="none" stroke-width="4.5" aria-hidden="true">'+HOME_PLANET+'</svg>'
+ const picture=t=>t.icon?'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+HOME_ICONS[t.icon]+'</svg>':globe
+ const mark='<span class="msMark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 7.500l3 3l6-7"/></svg></span>'
+ function button(text,action,first){
+  const b=document.createElement('button')
+  b.textContent=text;b.onclick=action
+  if(first)b.id='msStart'
+  $('msFoot').append(b)
+ }
+ function render(){
+  const {list}=now,n=list.length,i=current(),end=i<0,next=end?null:TASKS[list[i]]
+  // Do rozwiązania albo pominięcia quizu nic na trasie nie zależy od tonacji.
+  const k=st.state[0]?scale(now.key):null,place=k&&PLANET.find(p=>p.f===k.f),night=Boolean(k?.minor)
+  root.style.setProperty('--ms-sky',place?place[night?'night':'day']:PLANET_QUIZ_SKY)
+  root.style.setProperty('--ms-ink',night?'#fff':'#17153f')
+  $('msTitle').innerHTML=complete()?'Misja ukończona!':end?'Prawie koniec':k?'Lecimy do <span>'+k.name+'</span>':'Misja na dziś'
+  $('msSub').textContent=complete()?(st.gift?'Zobacz, co przybyło na planecie. Jutro nowa misja.':'To miejsce na planecie jest już pełne. Jutro nowa misja.'):
+   end?'Dokończ pominięte zadania, a na planecie coś wyrośnie.':!started()?lasts()+'.':
+   next.piano&&!TASKS[list[i-1]].piano?'Teraz usiądź do fortepianu.':'Zadanie '+(i+1)+' z '+n+'.'
+  $('msClass').textContent=st.grade?'Klasa '+ROMAN[st.grade-1]:'Klasa'
+  $('msClass').hidden=complete()
+  $('msFoot').replaceChildren()
+  if(!end)button((started()?'Dalej: ':'Zaczynamy: ')+next.name,()=>st.grade?open(current()):settings(),true)
+  else if(complete())button('Zobacz planetę',close,true)
+  else{
+   const first=st.state.indexOf('skip')
+   button('Na planetę',close)
+   button('Dokończ: '+TASKS[list[first]].name,()=>open(first),true)
+  }
+
+  const W=root.clientWidth,H=innerHeight,wide=innerWidth>=700&&innerWidth>H,low=H<=520,tablet=W>600
+  root.toggleAttribute('data-wide',wide)
+  const landH=low?62:Math.max(56,Math.min(wide?200:130,H*(wide?.22:.15)))
+  const room=Math.max(wide?(low?150:220):n*56,H-$('msTop').offsetHeight-$('msFoot').offsetHeight-landH)
+  const d=wide?Math.min(low?48:92,Math.max(44,W/n*.45)):Math.max(40,Math.min(tablet?64:52,room/n*.62))
+  const span=Math.min((room-20)/n,tablet?120:92),top=(room-span*n)/2
+  const at=list.map((_,j)=>wide?[W/n*(j+.5),low?room*.3:room*.4+(j%2?24:-24)]:[(tablet?W/2-150:62)+(j%2?Math.min(46,W*.1):0),top+span*(j+.5)])
+  const path=at.map(([x,y],j)=>{
+   if(!j)return 'M'+x+' '+y
+   const [a,b]=at[j-1],mx=(a+x)/2,my=(b+y)/2
+   return wide?'C'+[mx,b,mx,y,x,y].join(' '):'C'+[a,my,x,my,x,y].join(' ')
+  }).join('')
+  const [x,y]=at.at(-1),tail=wide?'':'C'+[x,y+span*.6,W/2,room-10,W/2,room+landH/2].join(' ')
+  $('msRoute').style.height=room+'px'
+  $('msLine').innerHTML='<path d="'+path+tail+'"/>'
+  $('msRoute').querySelector('ol').innerHTML=list.map((id,j)=>{
+   const t=TASKS[id],value=st.state[j],live=value==='skip'||j===i&&st.grade>0
+   const text=value==='done'?'zrobione':value==='skip'?'pominięte, możesz wrócić':'<span class="msHide">niezrobione, </span>'+t.what
+   return '<li data-at="'+j+'" style="--c:'+color(t)+';--d:'+d+'px;--w:'+(W/n-8)+'px;left:'+(wide?at[j][0]:at[j][0]-d/2)+'px;top:'+at[j][1]+'px">'+
+    '<button class="msStop '+(value||(j===i?'now':'later'))+'"'+(live?'':' disabled')+(j===i?' aria-current="step"':'')+'><span class="msIcon">'+picture(t)+(value==='done'?mark:'')+'</span>'+
+    '<span><b>'+t.name+'</b><small>'+text+'</small></span></button></li>'
+  }).join('')
+  land(W,landH,place,night)
+ }
+ // Krajobraz miejsca powtórzony na szerokość okna, a przed quizem neutralne wzgórza.
+ function land(W,H,place,night){
+  const ground=16,T=H-ground,s=Math.min(1.05,T/128),step=172*s,far=Math.ceil(W/2/step)
+  const row=draw=>Array.from({length:2*far+1},(_,i)=>i-far).map(j=>'<g transform="translate('+(W/2+j*step)+' '+(T+4*s)+') scale('+(j%2?-s:s)+' '+s+')">'+draw+'</g>').join('')
+  const floor=(fill,more='')=>'<rect y="'+T+'" width="'+W+'" height="'+(ground+2)+'" fill="'+fill+'"'+more+'/>'
+  let art
+  if(place)art=row(place.land)+(night?'<g opacity=".34">'+row(planetShade(place.land))+'</g><g fill="#ffe066">'+row(place.lamps)+'</g>':'')+
+   floor(place.crust)+(night?floor('#17153f',' opacity=".34"'):'')
+  else art=Array.from({length:Math.ceil((W+200)/120)},(_,j)=>'<circle cx="'+(j*120-40)+'" cy="'+(T+60)+'" r="'+(j%2?80:104)+'" fill="'+(j%2?'#aca7ee':'#9b95e6')+'"/>').join('')+floor('#8580d6')
+  $('msLand').setAttribute('viewBox','0 0 '+W+' '+H);$('msLand').style.height=H+'px'
+  $('msLand').innerHTML=art
+ }
+ $('msRoute').onclick=e=>{const b=e.target.closest('.msStop');if(b&&!b.disabled)open(+b.parentNode.dataset.at)}
+ $('msClose').innerHTML=globe
+ $('msClose').onclick=close
+ $('msClass').onclick=settings
+ $('msTile').onclick=enter
+
+ /* ===== Klasa i długość ===== */
+ const box=$('msSet'),grades=$('msGrades'),lens=$('msLens')
+ let pick=null
+ grades.innerHTML=ROMAN.map((r,i)=>'<button value="'+(i+1)+'" aria-label="Klasa '+r+'">'+r+'</button>').join('')
+ lens.innerHTML=[['Krótka','4 zadania, ok. 5 minut',''],['Cała','7 zadań, ok. 10 minut','1']].map(([name,info,v])=>'<button value="'+v+'">'+name+'<small>'+info+'</small></button>').join('')
+ // Do pierwszego wyboru klasy długość jest nieznana (null) i podpowiada ją klasa.
+ function settings(){
+  pick={grade:st.grade,long:st.grade?st.long:null}
+  choose();box.showModal();box.scrollTop=0;$('msSetTitle').focus()
+ }
+ function choose(){
+  for(const b of grades.children)b.setAttribute('aria-pressed',String(+b.value===pick.grade))
+  for(const b of lens.children)b.setAttribute('aria-pressed',String(Boolean(b.value)===pick.long))
+  $('msSetNote').textContent=started()?'Po zmianie dzisiejsza misja zacznie się od nowa.':
+   pick.long===false?'Krótka misja prowadzi przez wszystkie tryby w ciągu trzech dni.':'Klasę podajesz tylko raz.'
+  $('msSetOk').disabled=!pick.grade
+ }
+ grades.onclick=e=>{
+  const grade=+e.target.closest('button')?.value
+  if(!grade||grade===pick.grade)return
+  if(pick.grade||pick.long===null)pick.long=grade>2
+  pick.grade=grade;choose()
+ }
+ lens.onclick=e=>{const b=e.target.closest('button');if(b){pick.long=Boolean(b.value);choose()}}
+ $('msSetOk').onclick=()=>{
+  if(pick.grade!==st.grade||pick.long!==st.long)begin(pick.grade,pick.long)
+  box.close()
+ }
+ // Dotknięcie obok okna zamyka je bez zmian. Bez wybranej klasy trasa też się zamyka.
+ box.onclick=e=>{
+  const r=box.getBoundingClientRect()
+  if(e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))box.close()
+ }
+ box.onclose=()=>{
+  if(!st.grade)return close()
+  render();$('msTitle').focus({preventScroll:true});calmScreen()
+ }
+
+ /* ===== Kafelek na planecie ===== */
+ function tile(){
+  wake()
+  const n=now.list.length,i=current()
+  $('msTileText').textContent=!started()?lasts():complete()?'Ukończona. Jutro nowa':i<0?'Zostało do dokończenia: '+skipped():'Zadanie '+(i+1)+' z '+n+', leć dalej'
+  $('msTileDots').className=started()?'run':''
+  // Biel quizu zginęłaby na białym kafelku.
+  $('msTileDots').innerHTML=now.list.map((id,j)=>'<i class="'+(st.state[j]==='done'?'done':'')+'" style="--c:'+(id==='key'?'#2a7be0':color(TASKS[id]))+'"></i>').join('')
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='learn'&&!trial&&!shown())tile()})
+ window.addEventListener('resize',()=>{if(shown())render()})
+ // W fazie przechwytywania, bo Esc w zadaniu dopiero otwiera trasę i nie może jej od razu zamknąć.
+ window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!e.defaultPrevented&&!e.repeat&&shown()&&!document.querySelector('dialog[open]'))close()
+ },true)
+ load();tile()
+ return {plan,turn,close,shown,active:()=>shown()||trial!==null}
 })()
 </script>
 <script>
@@ -12944,7 +13546,7 @@ else if('serviceWorker' in navigator&&(location.protocol==='https:'||location.ho
 // Warstwy liczymy ze stanu widoku, więc nie trzeba niczego dopisywać w miejscach, które je otwierają.
 const Back=(()=>{
  const isOpen=id=>$(id).open,drawers=['drawer','ntSet','nkSet','mazeSet','ivSet','rySet']
- // Od najwyższej warstwy. Tryb i quiz są zawsze najniżej i wykluczają się.
+ // Od najwyższej warstwy. Tryb i quiz wykluczają się i są najniżej, a w misji pod nimi jest jeszcze trasa.
  const layers=[
   [()=>isOpen('exportBox'),()=>$('exportBox').close()],
   [()=>isOpen('guide'),()=>$('guide').close()],
@@ -12952,10 +13554,14 @@ const Back=(()=>{
   [()=>isOpen('moreBox'),()=>$('closeMore').click()],
   [()=>$('mazeApp').classList.contains('mz-fullscreen'),()=>$('mazeFsBtn').click()],
   [()=>document.body.classList.contains('stand'),()=>$('standClose').click()],
-  [()=>document.body.classList.contains('pieces'),()=>$('partExit').click()],
+  // W misji „Po kawałku” jest całym zadaniem, więc zamyka je krok trybu.
+  [()=>!trial&&document.body.classList.contains('pieces'),()=>$('partExit').click()],
   [()=>document.body.classList.contains('focus'),()=>$('focusBtn').click()],
   [()=>tab!=='learn',()=>switchTo('learn')],
-  [()=>['quiz','end'].includes($('theory').dataset.view),()=>$('planetExit').click()]
+  [()=>['quiz','end'].includes($('theory').dataset.view),()=>$('planetExit').click()],
+  // Trasa misji leży pod zadaniem, a okno wyboru klasy otwiera się tylko na niej.
+  [()=>isOpen('msSet'),()=>$('msSet').close()],
+  [Misja.active,Misja.close]
  ]
  const count=()=>layers.filter(([open])=>open()).length
  const depth=()=>history.state?.avista??0
@@ -12987,8 +13593,8 @@ const Back=(()=>{
   later()
  })
  const watch=new MutationObserver(later)
- for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],
-  ...['exportBox','guide','moreBox',...drawers].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
+ for(const [el,name] of [[document.body,'class'],[$('mazeApp'),'class'],[$('theory'),'data-view'],[$('misja'),'hidden'],
+  ...['exportBox','guide','moreBox','msSet',...drawers].map(id=>[$(id),'open'])])watch.observe(el,{attributes:true,attributeFilter:[name]})
  for(const id of ['practice','noteApp','mazeApp','ivApp','ryApp'])watch.observe($(id),{attributes:true,attributeFilter:['hidden','class']})
  later()
 })()
