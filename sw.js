@@ -1,4 +1,4 @@
-const CACHE_NAME = 'avista-v23-ruch-1-salamander-audio';
+const CACHE_NAME = 'avista-v23-fix-4-salamander-audio';
 const AUDIO_CACHE = 'avista-audio-salamander-19-v1';
 const AUDIO_DIR = new URL('audio/salamander/', self.registration.scope);
 const AUDIO_URLS = new Set([
@@ -43,16 +43,17 @@ self.addEventListener('activate', event => {
 });
 
 async function networkFirstIndex(request) {
+  const own = [new URL(self.registration.scope).pathname, new URL(INDEX_URL).pathname].includes(new URL(request.url).pathname);
   const cache = await caches.open(CACHE_NAME);
   try {
     const response = await fetch(request);
-    if (response.status === 200) {
+    if (own && response.status === 200) {
       await cache.put(request, response.clone());
       await cache.put(INDEX_URL, response.clone());
     }
     return response;
   } catch (error) {
-    return (await cache.match(INDEX_URL)) || (await cache.match('./index.html')) || Response.error();
+    return (!own && await cache.match(request)) || (await cache.match(INDEX_URL)) || (await cache.match('./index.html')) || Response.error();
   }
 }
 
