@@ -382,6 +382,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
 #mazeApp .mz-bar{order:1;position:sticky;bottom:0;z-index:1;border-radius:0 0 22px 22px;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--mz-mint);border-block:1px solid var(--mz-rule)}
 #mazeApp .mz-bar button{background:var(--card)}
 #mazeApp .mz-readout{font-weight:700;font-variant-numeric:tabular-nums;justify-content:center}
+#mazeApp #mazeIndex{min-width:4.4em;text-align:center}
 #mazeApp #mazeName{color:var(--navy);font-size:18px;min-width:1.4em}
 #mazeApp #mazePrev,#mazeApp #mazeNext,#mazeApp #mazePlus,#mazeApp #mazeMinus{font-size:20px;padding:0}
 #mazeApp .mz-tempo{flex:1 1 260px;max-width:340px}
@@ -393,7 +394,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
 #mazeApp .mz-link{stroke:#b9533c;stroke-width:2.6;stroke-linecap:round;opacity:.78}
 #mazeApp .mz-link.mz-current{stroke:#a63520;stroke-width:4.6;opacity:1}
 #mazeApp .mz-link.mz-preview{stroke-dasharray:6 7;opacity:.52}
-#mazeApp .mz-note{cursor:pointer;touch-action:manipulation;scroll-margin-block:8px calc(var(--mz-bar-height,160px) + 8px)}
+#mazeApp .mz-note{cursor:pointer;touch-action:manipulation;scroll-margin-block:8px calc(var(--mz-bar-height,160px) - 6px)}
 #mazeApp .mz-ring{fill:#ffd23f;fill-opacity:.5;stroke:#17153f;stroke-width:2.5;visibility:hidden}
 #mazeApp .mz-note[aria-current=step] .mz-ring{visibility:visible}
 #mazeApp .mz-note:focus-visible{outline:none}
@@ -875,6 +876,8 @@ body:has(#noteApp:not([hidden])) main{padding-bottom:0}
  /* W „Dwóch rękach” komunikat staje nad paskiem sterowania. */
  body.both #pianoNotice:not(:empty){bottom:calc(var(--deck,64px) + 12px)}
 }
+/* W Labiryncie dół okna zajmuje pasek odsłuchu. */
+body[data-mode=maze]:not(.mz-fs-lock) #pianoNotice:not(:empty){top:6px;bottom:auto}
 @media (prefers-reduced-motion:reduce){#guide *,#pianoNotice{transition:none;animation:none;scroll-behavior:auto}}
 @media print{#guide,#pianoNotice,#mazeHelp,#help{display:none!important}}
 /* „Dwie ręce”: górny rząd, karta z nutami, dolny pasek, „Więcej” i pulpit */
