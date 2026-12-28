@@ -6822,6 +6822,7 @@ const Duet=(()=>{
  function triadChoice(){return $('triad').value}
  function triadVisibility(){$('triadWrap').hidden=$('fingers').value==='off'||l<2}
  function persist(){
+   if(trial)return
    try{localStorage.setItem(storeKey,JSON.stringify({...options(),blind:blindPreference,triad:triadChoice(),manualTempo,fingers:$('fingers').value,pool:[...pool],quizOn,quizReturn,printSuggested}))}catch{}
  }
  function button(parent,title,action){
@@ -7220,7 +7221,7 @@ const Duet=(()=>{
  const rewarded=new Set()
  function reward(){
    const id=[...codeFields.map(([name])=>name).filter(name=>name!=='endRest'&&name!=='triad'),'seed'].map(name=>scoreData.recipe[name]).join()
-   if(quizOn||rewarded.has(id))return
+   if(trial||quizOn||rewarded.has(id))return
    rewarded.add(id)
    const {acc,name,mode}=scoreData.keyObj
    window.Tonacje?.finished({f:acc,name,minor:mode==='minor'})
@@ -7448,6 +7449,21 @@ const Duet=(()=>{
    $('moreBox').close();moreClosed()
  }
  function leave(){pauseAll();setStand(false);closeParts()}
+ // Zadanie misji: jedna tonacja z #key, bez quizu, z nowymi nutami i proponowanym tempem.
+ // Zwraca funkcję, która przywraca stan ucznia razem z jego ćwiczeniem. Wywołuj ją po przywróceniu pól.
+ function mission(){
+   const before={restoredFor,quizOn,solved,choices,mistakes,hints,quizReturn,config,scoreData,manualTempo,remaining}
+   const list=$('analysis'),hidden=list.hidden,boxes=[...list.querySelectorAll('input')],checked=boxes.map(box=>box.checked)
+   restoredFor=quizReturn=config=null
+   quizOn=manualTempo=false;solved=true;mistakes=new Set()
+   return ()=>{
+     ({restoredFor,quizOn,solved,choices,mistakes,hints,quizReturn,config,scoreData,manualTempo,remaining}=before)
+     list.hidden=hidden;boxes.forEach((box,i)=>{box.checked=checked[i]})
+     updateTimer()
+     // Bez wcześniejszego wejścia do „Dwóch rąk” nie ma jeszcze ćwiczenia, a panel narysuje się przy pierwszym.
+     if(scoreData)quizPanel()
+   }
+ }
  let printRequest=null
  function paper(count,blind,requestedPieces){
    if(!scoreData)return
@@ -7604,6 +7620,7 @@ const Duet=(()=>{
    $('partHear').onclick=()=>toggle('song')
    $('partNext').onclick=()=>{
      if(part<partPlan().length-1){goPart(part+1);return}
+     if(trial){trial.done();return}
      exitParts('newSeq');sayDone('Całość gotowa. Czas na nowe nuty.')
    }
    const hitOf=e=>part>=0?e.target.closest('.partHit'):null
@@ -7663,18 +7680,18 @@ const Duet=(()=>{
       if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||tab!=='moving'&&tab!=='duet'||$('drawer').open||$('guide').open||$('exportBox').open||$('moreBox').open)return
      if(e.code==='Escape'){
        if(stand)setStand(false)
-       else if(part>=0)exitParts()
+       else if(part>=0)trial?trial.exit():exitParts()
        else if(document.body.classList.contains('focus'))$('focusBtn').click()
        return
      }
      const el=e.target
      if(el.isContentEditable||['SELECT','TEXTAREA'].includes(el.tagName)||
         (el.tagName==='INPUT'&&el.type!=='range'))return
-     if(e.code==='KeyN'&&part<0)$('newSeq').click()
+     if(e.code==='KeyN'&&part<0&&!trial)$('newSeq').click()
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab!=='duet'?'play':part<0?'listen':'partPlay').click()}
    })
  }
- return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState,quizActive:()=>quizOn}
+ return {init,setMix,singlePractice,randomPractice,mission,openParts,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState,quizActive:()=>quizOn}
 })()
 
 </script>
@@ -7916,6 +7933,9 @@ function trimHistory(first){
  if(drop)notes.splice(0,drop)
 }
 let tab='learn',k,bass,m,l,mixed,g,width,edge,custom=null,movingConfig,scoreData
+// Zadanie „Misji na dziś” na czas jednego wejścia do trybu albo null. Dopóki trwa, tryb ma materiał z misji i nie zapisuje ustawień.
+// ready(): uczeń doszedł do końca, done(): zadanie zrobione, exit(): powrót na trasę bez zmiany stanu.
+let trial=null
 const params=['key','clef','level','duration','tempo','mode','size','gap','type','meter','manual','style','bars','pieceMeter','pieceRhythm','gapMode','texture','release','seconds','songTempo','handMode','dialogueKind']
 const pref='avista-v2'
 const forms=['harmonic','mixed','natural','melodic']
@@ -7948,9 +7968,12 @@ function describeLevel(){
   (m===6?' Licz na dwa. Każde uderzenie trwa trzy ósemki.':m?' Czytaj rytm w pulsie ćwierćnutowym.':' Graj po jednej nucie na uderzenie.')
 }
 
+// Wartości świeżej instalacji. Z nich misja bierze materiał, którego sama nie określa.
+const freshValues=Object.fromEntries(params.map(id=>[id,$(id).value]))
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(pref))||{}}catch{}
 function save(){
+ if(trial)return
  try{localStorage.setItem(pref,JSON.stringify({...Object.fromEntries(params.concat(['lo','hi']).map(id=>[id,$(id).value])),custom,showSigns:$('showSigns').checked,visual:$('visual').checked,click:$('click').getAttribute('aria-pressed'),ride:$('rideOn').checked}))}catch{}
 }
 function clickState(on){
@@ -8199,7 +8222,7 @@ function advance(now){
  if(duration&&elapsed>=duration-1e-8){
    beat-=(elapsed-duration)*speed
    elapsed=duration
-   if(!ended){ended=true;window.Tonacje?.finished(k)}
+   if(!ended){ended=true;trial?trial.ready():window.Tonacje?.finished(k)}
  }
 }
 function frame(now){
@@ -8350,7 +8373,7 @@ function switchTo(t){
  $('mazeApp').hidden=t!=='maze';$('ivApp').hidden=t!=='intervals';$('ryApp').hidden=t!=='rhythm'
  if(t!=='learn')$('title').textContent=t==='moving'?'W ruchu':t==='duet'?'Dwie ręce':t==='notes'?'Poznaj nuty':t==='maze'?'Labirynt':t==='intervals'?'Interwały':'Rytm'
  placeHelp()
- if(t==='duet'||t==='moving'){
+ if(!trial&&(t==='duet'||t==='moving')){
   homeMode=t
   try{localStorage.setItem(homeKey,t)}catch{}
  }
@@ -8364,6 +8387,7 @@ function switchTo(t){
   // Coming back from a playing mode, the planet shows what was played.
   if(t==='learn')window.Tonacje.enter(from==='duet'||from==='moving')
   else prepare(true)
+  if(trial&&t==='duet')Duet.openParts()
   window.syncChoices?.()
  }
  window.Settings?.reflect();showBrief();fitBar()
@@ -8373,6 +8397,26 @@ function switchTo(t){
  else $('title').focus({preventScroll:true})
  const wait=Motion.enter(t,veil)
  if(t==='learn')window.Tonacje.announce(wait)
+}
+// Materiał zadania misji w „W ruchu” i „Dwóch rękach”: podane pola, a w pozostałych świeża instalacja.
+// Ustawienia wygody zostają. Zwraca funkcję, która przywraca ustawienia ucznia i jego ćwiczenie.
+function playMission(change){
+ const comfort=['size','gap','songTempo'],switches=['randomize','endRest'].map($)
+ const values=[...params,'lo','hi'].map(id=>[id,$(id).value]),ranges=['lo','hi'].map(id=>[id,$(id).innerHTML])
+ const before={custom,brief:briefs.duet,click:$('click').getAttribute('aria-pressed')==='true',on:switches.map(box=>box.checked)}
+ const restoreDuet=Duet.mission()
+ for(const id of params)if(!comfort.includes(id))$(id).value=change[id]??freshValues[id]
+ for(const box of switches)box.checked=false
+ custom=movingConfig=null
+ changeRange(false,true);tempo(0)
+ return ()=>{
+  for(const [id,html] of ranges)$(id).innerHTML=html
+  for(const [id,value] of values)$(id).value=value
+  switches.forEach((box,i)=>{box.checked=before.on[i]})
+  custom=before.custom;movingConfig=null
+  clickState(before.click);restoreDuet();prepare(true);tempo(0)
+  briefs.duet=before.brief;window.syncChoices?.()
+ }
 }
 function openMode(t,opener){homeOpener=opener;switchTo(t)}
 $('learn').onclick=()=>switchTo('learn')
@@ -9060,7 +9104,16 @@ window.Tonacje=(()=>{
   Object.assign(quiz,{solved:true,won,top:placeOf(quiz.list[quiz.at])})
   render()
  }
+ // Zadanie misji: jedno pytanie o podaną tonację. Zwraca funkcję, która przywraca planetę.
+ function mission(v){
+  hush()
+  quiz={list:[v],at:0,top:0,found:[],first:0}
+  Object.assign(quiz,{bass:Math.random()<.5,wrong:[],solved:false,won:false})
+  view='quiz';settle(paint)
+  return ()=>{quiz=null;view='planet';settle(paint)}
+ }
  function closeQuiz(){
+  if(trial)return trial.exit()
   quiz=null;view='planet';render();$('planetQuiz').focus();calmScreen()
  }
  // Drugie z szybkich stuknięć może trafić w inny przycisk, dlatego karta chwilę po zmianie nie reaguje.
@@ -9068,6 +9121,7 @@ window.Tonacje=(()=>{
  const calm=action=>()=>{if(performance.now()>=ready)action()}
  $('planetGo').onclick=calm(()=>{
   if(!quiz.solved)solve(false)
+  else if(trial)trial.done()
   else if(++quiz.at<rounds)ask()
   else{quiz.top=6;view='end';render();$('planetAgain').focus()}
   ready=performance.now()+400
@@ -9166,7 +9220,7 @@ window.Tonacje=(()=>{
    const f=PLANET[wrong].f
    head=scale(keyAt(wrong,k.minor)).name+' to nie ta'
    text=(f?'Ma '+count(f)+'.':'Nie ma żadnych znaków.')+' Spróbuj jeszcze raz.'
-  }
+  }else if(trial){head='Dokąd dziś lecimy?';text='Odczytaj znaki i wskaż tonację '+(k.minor?'molową':'durową')+'.'}
   setText('planetHead',head);setText('planetText',text)
   $('planetMid').innerHTML=end?'Brawo!':solved?k.name:icon(k.minor?moon:sun)+(k.minor?'moll':'dur')
   if(end)return
@@ -9383,7 +9437,7 @@ window.Tonacje=(()=>{
   settle(render)
  }
  sync();drawing.grow(grown);settle(render)
- return {enter,finished,announce,hush}
+ return {enter,finished,announce,hush,mission}
 })()
 </script>
 <!-- land.js: krajobraz tonacji w „Dwóch rękach” -->
@@ -10664,6 +10718,7 @@ window.Park=(()=>{
   catch{return null;}
  }
  function saveSettings(){
+  if(trial)return;
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));}catch{}
  }
  function cacheElements(){
@@ -11232,6 +11287,17 @@ window.Park=(()=>{
   el.app.dataset.paused='true';
   setMood('idle');
  }
+ // Zadanie misji: podane pola i nowa runda. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before=settings;
+  function use(next){
+   commitSettings(next);resetCustomHelp();
+   engine.reset();el.answers.dataset.key='';
+   renderAll(engine.snapshot());setMood('idle');
+  }
+  use({...settings,...change});
+  return ()=>use(before);
+ }
  function initUi(){
   cacheElements();
   reducedMotion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -11266,7 +11332,7 @@ window.Park=(()=>{
   notation:Object.freeze({staff:STAFF,grandStaff:STAFF_GRAND,make:renderStaffMarkup,hintBox,hintMarkup}),
   getSettings(){return cloneSettings(settings);},
   getSnapshot(){return engine.snapshot();},
-  enter,leave,
+  enter,leave,mission,
   on(type,fn){engine.on(type,fn);return api;},
   off(type,fn){engine.off(type,fn);return api;}
  };
@@ -11298,7 +11364,7 @@ window.Klawisze=(()=>{
   for(const [key,,values] of FIELDS)if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  fixRange()
- function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ function save(){if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
 
  /* ===== Materiał ===== */
  // Nazwy, znaki i wysokości pochodzą z „Poznaj nuty”, więc nie ma Eis, His, Ces ani Fes.
@@ -11368,7 +11434,7 @@ window.Klawisze=(()=>{
  }
  // quiet: pierwsze zadanie po wejściu ma tylko ruch wejścia.
  function start(quiet=false){
-  round={total:set.level===1?10:5,no:0,first:0,notes:0,hard:[]}
+  round={total:trial||set.level!==1?5:10,no:0,first:0,notes:0,hard:[]}
   $('nkEnd').hidden=true;$('nkCard').hidden=$('nkBoard').hidden=false
   drawKeys();next(quiet);window.Park?.update()
  }
@@ -11582,6 +11648,13 @@ window.Klawisze=(()=>{
   window.PoznajNuty.leave()
  }
 
+ // Zadanie misji: podane pola i runda 5 zadań. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before={...set}
+  Object.assign(set,change);round=null;reflect()
+  return ()=>{Object.assign(set,before);round=null;reflect()}
+ }
+
  const clef=(sign,y,h,box)=>'<svg viewBox="'+box+'" aria-hidden="true">'+path(sign,1.62,y,h)+'</svg>'
  $('nkModes').innerHTML=button('task','name','Nazwij nutę')+button('task','keys','Znajdź klawisz')
  $('nkLevel').innerHTML=button('level',1,'Jedna nuta')+button('level',4,'Cztery nuty')
@@ -11598,7 +11671,7 @@ window.Klawisze=(()=>{
  for(const id of ['guide','nkSet'])watch.observe($(id),{attributes:true,attributeFilter:['open']})
  document.addEventListener('visibilitychange',arm)
  reflect()
- return {enter:show,leave,make,getTask:()=>structuredClone({...task,round,due})}
+ return {enter:show,leave,mission,make,getTask:()=>structuredClone({...task,round,due})}
 })()
 </script>
 <!-- maze-s1a.js -->
@@ -11994,7 +12067,7 @@ window.Klawisze=(()=>{
   stopPlayback();
   engine.configure(change);
   if(change.pathMode==='step')setTransport(true);
-  try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
+  if(!trial)try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
   refresh(['clef','range','lanes','nodeCount'].some(k=>k in change));
  }
  function restart(rotate){
@@ -12097,7 +12170,7 @@ window.Klawisze=(()=>{
    return;
   }
   if(code==='Space'&&target.closest('button,summary,a,[role=button]'))return;
-  if(!['Space','ArrowLeft','ArrowRight','KeyR','KeyN'].includes(code))return;
+  if(!['Space','ArrowLeft','ArrowRight',...(trial?[]:['KeyR','KeyN'])].includes(code))return;
   event.preventDefault();
   if(code==='ArrowLeft'||code==='ArrowRight')move(code==='ArrowLeft'?-1:1);
   else if(!event.repeat){
@@ -12122,7 +12195,17 @@ window.Klawisze=(()=>{
   stopPlayback();
   setFullscreen(false,false);
  }
- Object.assign(api,{enter,leave,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
+ // Zadanie misji: nowy labirynt z podanymi polami. Zwraca funkcję, która przywraca labirynt ucznia.
+ function mission(change){
+  const before=engine,open=!transport.hidden;
+  engine=createEngine({settings:{...(before?before.snapshot().settings:loadSettings()),...change}});
+  setTransport(matchMedia('(min-width:900px)').matches);
+  return ()=>{
+   engine=before;setTransport(open);
+   if(before)refresh(true);
+  };
+ }
+ Object.assign(api,{enter,leave,mission,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
 
 })();
 </script>
@@ -12130,6 +12213,8 @@ window.Klawisze=(()=>{
 <script>
 window.Interwaly=(()=>{
  const storeKey='avista.intervals.v1',ROUND=8,rnd=n=>Math.floor(Math.random()*n)
+ // Liczba zadań w bieżącej rundzie. Misja skraca ją do czterech.
+ let total=ROUND
  const LETTERS=['C','D','E','F','G','A','H'],SEMITONES=[0,2,4,5,7,9,11]
  // Mianownik, biernik i dopełniacz.
  const NAMES=[['pryma','prymę','prymy'],['sekunda','sekundę','sekundy'],['tercja','tercję','tercji'],['kwarta','kwartę','kwarty'],['kwinta','kwintę','kwinty'],
@@ -12199,7 +12284,7 @@ window.Interwaly=(()=>{
   for(const [key,values] of [['mode',MODES],...OPTS.map(o=>[o[0],o[2]])])
    if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
- const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ const save=()=>{if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
  let q=null,no=0,log=[],wrong={},wrongF={},last=[]
 
  // Dźwięk. Awaria nie blokuje ćwiczenia, a zatrzymujemy tylko własną sesję, także jeszcze oczekującą.
@@ -12421,14 +12506,14 @@ window.Interwaly=(()=>{
  const say=(text,kind='')=>{said=[text,kind];$('ivSay').className=kind;$('ivSay').innerHTML=typeof text==='function'?text():text}
  const way=()=>q.d>0?'w górę':'w dół'
  function render(){
-  $('ivCount').textContent='Zadanie '+no+' z '+ROUND
-  $('ivDots').innerHTML=Array.from({length:ROUND},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
+  $('ivCount').textContent='Zadanie '+no+' z '+total
+  $('ivDots').innerHTML=Array.from({length:total},(_,i)=>'<i class="'+(log[i]===1?'d':log[i]===0?'t':'')+'"></i>').join('')
   $('ivPrompt').textContent=set.mode==='read'?(q.part===2?'Jaka to '+NAMES[q.k][0]+'?':'Jaki to interwał?'):set.mode==='play'?'Zagraj drugą nutę':
    byDegree()?'Zagraj dźwięk o '+steps(q.k)+' '+way():'Zagraj '+nameOf(q.a,q.b,1)+' '+way()
   Object.assign($('ivApp').dataset,{level:set.level,task:set.mode});$('ivArea').className=hops()?'semi':''
   drawStaff();drawAnswer()
   $('ivNext').disabled=!q.done;$('ivHear').disabled=!q.done||!set.sound
-  $('ivNext').innerHTML=no===ROUND&&q.done?'Zobacz wynik':NEXT
+  $('ivNext').innerHTML=no===total&&q.done?'Zobacz wynik':NEXT
  }
  function ask(motion){
   stop();no++;make();Motion.turn($('ivStaff'),'.ivNotes',render,motion)
@@ -12524,7 +12609,7 @@ window.Interwaly=(()=>{
  }
  function finish(){
   stop();$('ivGame').hidden=true;$('ivEnd').hidden=false
-  $('ivRes').textContent='Za pierwszym razem: '+log.filter(Boolean).length+' z '+ROUND
+  $('ivRes').textContent='Za pierwszym razem: '+log.filter(Boolean).length+' z '+total
   const next=MODES[(MODES.findIndex(m=>m[0]===set.mode)+1)%3]
   const two=set.level>1&&set.mode==='read'
   const again=[[two?'Liczba do':'Do',wrong],['Postać do',wrongF]].map(([start,names])=>[start,Object.values(names).join(', ')]).filter(x=>x[1])
@@ -12564,7 +12649,7 @@ window.Interwaly=(()=>{
   else if(b.dataset.f)answerForm(b.dataset.f)
   else answerKey(+b.dataset.midi,b.classList.contains('b'))
  }
- $('ivNext').onclick=()=>{if(no===ROUND)return finish();ask({old:true});toPrompt()}
+ $('ivNext').onclick=()=>{if(no===total)return finish();ask({old:true});toPrompt()}
  $('ivHear').onclick=playBoth
  $('ivAgain').onclick=()=>{start();toPrompt()}
  $('ivOther').onclick=()=>{changeMode($('ivOther').dataset.mode);toPrompt()}
@@ -12575,7 +12660,14 @@ window.Interwaly=(()=>{
   wide=roomy()
   if(q&&$('ivKeys'))drawAnswer()
  }).observe($('ivArea'))
- return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start(false)}},leave(){stop();document.body.append($('pianoNotice'))},stop}
+ // Zadanie misji: podane pola i runda 4 zadań. Zwraca funkcję, która przywraca ustawienia ucznia.
+ function mission(change){
+  const before={...set}
+  const use=(next,n)=>{Object.assign(set,next);total=n;q=null;controls()}
+  use(change,4)
+  return ()=>use(before,ROUND)
+ }
+ return {mission,enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start(false)}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
 </script>
 <!-- rytm.js -->
@@ -12602,7 +12694,7 @@ window.Rytm=(()=>{
   for(const [key,,values] of [['level','',LEVELS],...OPTS])if(values.some(([v])=>v===saved[key]))set[key]=saved[key]
  }catch{}
  if(tooHard(set.meter,set.grade))set.meter='4/4'
- function save(){try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
+ function save(){if(trial)return;try{localStorage.setItem(storeKey,JSON.stringify(set))}catch{}}
 
  // mode: idle, wait (budzenie audio), play albo hear. Każdy przebieg ma własny obiekt run.
  let piece,mode='idle',played=false,run=null,raf=0
@@ -12861,7 +12953,8 @@ window.Rytm=(()=>{
   if(t>total+(mode==='hear'?0:.45*beatTime)){
    if(mode==='hear')return halt()
    played=true
-   return halt('Koniec. Powtórz ten rytm albo wybierz nowy.','end')
+   halt(trial?'Koniec. Powtórz rytm albo leć dalej.':'Koniec. Powtórz ten rytm albo wybierz nowy.','end')
+   return trial?.ready()
   }
   raf=requestAnimationFrame(tick)
   if(t<0){
@@ -12929,7 +13022,14 @@ window.Rytm=(()=>{
  const later=()=>{queued||=requestAnimationFrame(()=>{queued=0;resize()})}
  new ResizeObserver(later).observe($('ryCard'))
  window.addEventListener('resize',later)
+ // Zadanie misji: nowy rytm z podanymi polami. Zwraca funkcję, która przywraca ustawienia ucznia i jego rytm.
+ function mission(change){
+  const before={...set},old=[piece,played]
+  Object.assign(set,change);piece=null;controls()
+  return ()=>{Object.assign(set,before);[piece,played]=old;controls()}
+ }
  return {
+  mission,
   enter(){if(!piece){controls();make()}fresh();measure()},
   leave:stop,stop,spare,isPlaying:()=>mode!=='idle'
  }
