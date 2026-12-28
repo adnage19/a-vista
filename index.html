@@ -1671,13 +1671,25 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #theory :focus-visible{outline:3px solid var(--navy);outline-offset:0;box-shadow:0 0 0 6px white;z-index:1}
  #theory h2:focus-visible{border-radius:4px}
  .planetStill,.planetStill #theory *{transition:none!important;animation:none!important}
+ /* Obraz opuszczanego ekranu (motion.js). Kopia planety nie zaczyna od nowa swoich animacji. */
+ .motionVeil{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
+ .motionVeil *{transition:none!important;animation:none!important}
 }
 .planetOff{opacity:0;visibility:hidden}
+.sprout{transform-box:fill-box;transform-origin:50% 100%}
+#planetNews{position:fixed;top:72px;left:16px;right:16px;z-index:45;display:flex;justify-content:center;pointer-events:none}
+#planetNews p{display:flex;align-items:center;gap:10px;margin:0;padding:11px 18px;border-radius:24px;background:var(--navy);color:#fff;font-size:15px;line-height:1.25}
+#planetNews b{font-weight:600}
+#planetNews span:not([aria-hidden]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#planetNews [aria-hidden]{display:flex;flex:none;gap:5px}
+#planetNews i{width:10px;height:10px;border:2px solid var(--go);border-radius:50%}
+#planetNews .on{background:var(--go)}
 #planetArt g{transition:opacity .8s,visibility .8s}
 #theory[data-view=end] .planetBurst{animation:planetBurst .9s .4s cubic-bezier(.2,1.4,.5,1) both}
 @keyframes planetBurst{from{transform:scale(0)}}
 @media(prefers-reduced-motion:reduce){body.planet,#theory *{transition:none!important;animation:none!important}}
 @media print{
+ #planetNews{display:none}
  #theory{height:auto!important}
  #theory>:not(h1,#planetArt){display:none}
  #planetArt{width:160mm;height:auto;margin:5mm auto;transform:none!important}
@@ -1921,6 +1933,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
   <div id="ryAct"><button id="ryGo">Start</button><button id="ryHear">Posłuchaj</button><button id="ryNew">Nowy</button></div>
  </div>
 </div>
+<div id="planetNews" role="status"></div>
 <div id="noteApp" hidden data-animate="on" data-paused="true" data-answer-view="tiles">
  <div class="seg modeBar" id="nkModes" role="group" aria-label="Ćwiczenie"></div>
  <div class="nt-workspace" id="ntWorkspace">
@@ -2160,6 +2173,9 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
      <p>Dotknij litery, żeby obrócić planetę. Wybierz Dur albo Moll. „Losuj” bierze tonacje z Twojej puli. Ustawisz ją w „Dwóch rękach”: „Ustawienia”, potem „Pula tonacji”.</p>
      <p>„Graj” otwiera ostatnio używane „Dwie ręce” albo „W ruchu” w tonacji, którą widzisz, a przy losowaniu w tonacji z puli. Przycisk z planetą i systemowe „Wstecz” prowadzą z powrotem tutaj.</p>
      <p>„Quiz tonacji” to 8 pytań. Zobacz znaki przy kluczu i wskaż tonację na planecie.</p>
+     <p>Po ukończonym ćwiczeniu w „W ruchu” i „Dwóch rękach” w krajobrazie jego tonacji coś przybywa. Zapis zostaje na tym urządzeniu.</p>
+     <p id="planetClearInfo" aria-live="polite"></p>
+     <div class="bankActions"><button id="planetClear">Wyczyść planetę</button></div>
     </div>
    </details>
    <details data-guide="moving">
@@ -7189,6 +7205,22 @@ const Duet=(()=>{
    setLabel('songStatus',text)
    $('scoreBar').dataset.status=kind
  }
+ // Ukończone całe ćwiczenie, w którym grał uczeń: „Zagraj” w ostatnim kroku, odsłuch bez jednej lub obu rąk
+ // albo tyle uderzeń metronomu, ile ma ćwiczenie (takty liczy odtwarzacz, więc zmiana tempa nie zeruje).
+ function completed(pos){
+   if(player.done==='drill')return part===partPlan().length-1
+   if(player.done==='song')return part<0&&$('hands').value!=='both'
+   return player.mode==='pulse'&&pos?.tick>=scoreData.bars*scoreData.meterInfo.barTicks
+ }
+ // Jedno ćwiczenie daje jeden dodatek, także odtworzone z numeru. Zakończenie i palcowanie można zmienić później.
+ const rewarded=new Set()
+ function reward(){
+   const id=[...codeFields.map(([name])=>name).filter(name=>name!=='endRest'&&name!=='triad'),'seed'].map(name=>scoreData.recipe[name]).join()
+   if(quizOn||rewarded.has(id))return
+   rewarded.add(id)
+   const {acc,name,mode}=scoreData.keyObj
+   window.Tonacje?.finished({f:acc,name,minor:mode==='minor'})
+ }
  function report(pos){
    if(!pos||pos.starting||pos.error)syncScreenLock()
    if(!player.mode&&tempoFrame!==null){cancelAnimationFrame(tempoFrame);tempoFrame=null}
@@ -7197,6 +7229,7 @@ const Duet=(()=>{
    pulseDisplay()
    const song=heardOrPlayed(),pulse=player.mode==='pulse'
    if(player.done==='drill')partPlayed=true
+   if(completed(pos))reward()
    partButtons()
    $('land').classList.toggle('song',song)
    $('pulse').classList.toggle('on',pulse)
@@ -7343,7 +7376,7 @@ const Duet=(()=>{
  }
  function openParts(){
    if(part>=0||quizOn||!scoreData)return
-   pauseAll();sayDone('')
+   pauseAll();sayDone('');Motion.finish()
    part=0;partPlayed=false
    document.body.classList.add('pieces')
    fitBar();drawHits();render();goPart(0)
@@ -7372,6 +7405,7 @@ const Duet=(()=>{
  function toggle(mode){
    stopTimer()
    if(player.mode===mode){player.stop();return}
+   Motion.finish()
    revealPart()
    player.start(scoreData,mode,val('songTempo'),playerOptions(mode),...(part<0?[]:partPlan()[part]))
  }
@@ -7636,7 +7670,7 @@ const Duet=(()=>{
      if(e.code==='Space'&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)){e.preventDefault();$(tab!=='duet'?'play':part<0?'listen':'partPlay').click()}
    })
  }
- return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState}
+ return {init,setMix,singlePractice,randomPractice,poolSize,drawerClosed,closeMore,prepare:preparePiece,render,pause:pauseAll,leave,analysis,defaultTempo,pulseDisplay,landState,quizActive:()=>quizOn}
 })()
 
 </script>
@@ -8160,7 +8194,8 @@ function advance(now){
  elapsed+=active
  if(duration&&elapsed>=duration-1e-8){
    beat-=(elapsed-duration)*speed
-   elapsed=duration;ended=true
+   elapsed=duration
+   if(!ended){ended=true;window.Tonacje?.finished(k)}
  }
 }
 function frame(now){
@@ -8194,6 +8229,7 @@ $('play').onclick=()=>{
  if(ended)reset()
  if(!g.size)return
  if($('click').getAttribute('aria-pressed')==='true')unlockAudio()
+ Motion.finish()
  run=true;syncScreenLock();$('play').textContent='Ⅱ　Pauza'
  document.querySelectorAll('select:not(#mazePanel select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=true)
  window.syncChoices?.()
@@ -8228,6 +8264,7 @@ document.addEventListener('click',e=>{
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
  else prepare()
+ Motion.sheet(tab==='duet'?$('sheet'):svg)
 }
 $('auto').onclick=()=>{custom=null;prepare()}
 function zoom(){
@@ -8293,7 +8330,8 @@ function fitBar(){
 }
 function switchTo(t){
  if(t===tab)return
- const from=tab
+ window.Tonacje?.hush()
+ const from=tab,veil=Motion.shoot(from==='learn')
  if(tab==='notes')window.Klawisze?.leave()
  if(tab==='maze')window.Labirynt?.leave()
  if(tab==='intervals')window.Interwaly?.leave()
@@ -8329,6 +8367,8 @@ function switchTo(t){
  window.Park?.update()
  if(t==='learn')homeOpener?.focus({preventScroll:true})
  else $('title').focus({preventScroll:true})
+ const wait=Motion.enter(t,veil)
+ if(t==='learn')window.Tonacje.announce(wait)
 }
 function openMode(t,opener){homeOpener=opener;switchTo(t)}
 $('learn').onclick=()=>switchTo('learn')
@@ -8346,7 +8386,7 @@ function stopAll(){
 }
 function openGuide(opener){
  const guide=$('guide'),here=guideSections.find(section=>section.dataset.guide===tab)
- stopAll()
+ stopAll();window.Tonacje.hush()
  guide.onclose=()=>opener.focus({preventScroll:true})
  // Sekcja otwartego trybu jest rozwinięta i pierwsza, pozostałe są zwinięte w stałej kolejności.
  $('guideHow').append(...guideSections)
@@ -8373,6 +8413,164 @@ document.fonts?.ready.then(fitBar)
 // Pismo wczytane dopiero po wejściu do trybu zmienia szerokość napisów.
 document.fonts?.addEventListener?.('loadingdone',fitBar)
 
+</script>
+<!-- motion.js: krótkie przejścia między ekranami, pytaniami i wynikiem -->
+<script>
+// Ruch jest tylko obrazem: stan aplikacji zmienia się od razu, a animacje (Web Animations) nie zostawiają
+// stylów ani elementów. Wywołują go miejsca, które zmieniają ekran, pytanie lub wynik.
+const Motion=(()=>{
+ // Wszystkie czasy w ms i przesunięcia w pikselach ekranu.
+ const T={
+  veil:198,                                         // rozpływanie się poprzedniego ekranu
+  bar:308,card:286,cardWait:121,cardStep:44,cardRise:18, // wejście do trybu
+  planet:440,tile:286,tileStep:26,tileRise:14,      // powrót na planetę
+  quizOut:154,quizIn:242,                           // planeta i quiz
+  noteOut:220,noteIn:506,noteWait:132,noteShift:16, // następne pytanie, nowy zapis
+  hop:330,                                          // dobra odpowiedź
+  end:308,endStep:99,endRise:14,                    // koniec rundy
+  sprout:704,newsIn:220,news:2800,newsOut:250       // nowy dodatek na planecie i jego nazwa
+ }
+ const OUT='cubic-bezier(.2,.75,.25,1)',SOFT='cubic-bezier(.35,0,.25,1)'
+ const CARDS={moving:['#stage'],duet:['#scoreCard'],notes:['#nkModes','#ntGame','#nkOpts','#nkCard','#nkBoard','#nkEnd'],
+  maze:['#mazeApp'],intervals:['#ivApp'],rhythm:['#ryApp']}
+ const still=matchMedia('(prefers-reduced-motion:reduce)')
+ const on=()=>!still.matches&&!document.hidden&&typeof document.body.animate==='function'
+ const shown=el=>Boolean(el?.getClientRects().length)
+ // Trwające animacje i to, co trzeba po nich sprzątnąć, także po przerwaniu.
+ const live=new Map()
+ function run(el,frames,options,after){
+  const a=el.animate(frames,options)
+  live.set(a,after)
+  a.onfinish=()=>{if(live.delete(a))after?.()}
+ }
+ // Kończy cały ruch od razu: przed następną zmianą, graniem, wydrukiem i po zmianie rozmiaru okna.
+ function finish(){
+  for(const [a,after] of [...live]){live.delete(a);a.cancel();after?.()}
+ }
+ const rise=(el,y,duration,delay=0)=>run(el,[{opacity:0,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}],{duration,delay,easing:OUT,fill:'backwards'})
+ const fade=(el,duration)=>run(el,[{opacity:0},{opacity:1}],{duration,easing:'ease-out'})
+ // Ile jednostek układu rodzica ma jeden piksel ekranu. W SVG przesunięcie liczy się w jednostkach rysunku.
+ const unit=el=>el.ownerSVGElement?1/(el.parentNode.getScreenCTM()?.a||1):1
+
+ /* ===== Ekrany ===== */
+ // Obraz opuszczanego ekranu: samo tło, a przy planecie także jego kopia.
+ // Leży na końcu body, więc wyszukiwanie po id zawsze trafia w prawdziwy element.
+ function shoot(home){
+  finish()
+  if(!on())return null
+  const veil=document.createElement('div')
+  veil.className='motionVeil';veil.setAttribute('inert','');veil.setAttribute('aria-hidden','true')
+  veil.style.backgroundColor=getComputedStyle(document.body).backgroundColor
+  if(home){
+   const theory=$('theory'),copy=theory.cloneNode(true)
+   copy.style.top=theory.getBoundingClientRect().top+'px'
+   // Ukryte warstwy planety tylko spowalniałyby pierwszą klatkę.
+   for(const el of copy.querySelectorAll('.planetOff'))el.remove()
+   // Kopia nie dokańcza trwającego obrotu, tylko zatrzymuje go w tym samym miejscu.
+   if($('planetArt').getAnimations().length)for(const id of ['planetArt','planetKeys']){
+    const real=$(id),same=copy.querySelector('#'+id)
+    const pairs=id==='planetArt'?[[real,same]]:[...real.children].map((el,i)=>[el,same.children[i]])
+    for(const [from,to] of pairs)to.style.transform=getComputedStyle(from).transform
+   }
+   veil.append(copy)
+  }
+  return veil
+ }
+ // Skala planety wokół jej środka. Nie rusza transform, więc nie przeszkadza w obrocie.
+ function zoom(art,center,from,to,options){
+  const at=s=>({scale:String(s),translate:center.map(v=>v*(1-s)+'px').join(' ')})
+  run(art,[at(from),at(to)],options)
+ }
+ const center=()=>$('planetArt').style.transform.match(/-?[\d.]+/g).slice(0,2).map(Number)
+ const tiles=wait=>[...$('planetMenu').children].forEach((b,i)=>rise(b,T.tileRise,T.tile,wait+i*T.tileStep))
+ // Po zmianie trybu. Zwraca czas do końca wejścia, a bez ruchu 0.
+ function enter(t,veil){
+  if(!veil)return 0
+  document.body.append(veil)
+  const planet=veil.querySelector('#planetArt')
+  if(planet)zoom(planet,center(),1,1.14,{duration:T.veil,easing:'ease-in',fill:'forwards'})
+  run(veil,[{opacity:1},{opacity:0}],{duration:T.veil,easing:'ease-in',fill:'forwards'},()=>veil.remove())
+  if(t==='learn'){
+   zoom($('planetArt'),center(),.9,1,{duration:T.planet,easing:OUT})
+   fade($('planetKeys'),T.planet)
+   tiles(0)
+   return Math.max(T.planet,T.tile+T.tileStep*($('planetMenu').children.length-1))
+  }
+  fade(document.querySelector('header'),T.bar)
+  CARDS[t].map(s=>document.querySelector(s)).filter(shown).forEach((el,i)=>rise(el,T.cardRise,T.card,T.cardWait+i*T.cardStep))
+  return 0
+ }
+ // Planeta i quiz mają inny układ. Stary ekran znika do samego nieba, a nowy pojawia się dopiero potem.
+ function swap(draw){
+  const veil=shoot(true)
+  draw()
+  if(!veil)return
+  const sky=[veil.style.backgroundColor,getComputedStyle(document.body).backgroundColor],easing='ease-in-out',fill='forwards'
+  document.body.append(veil)
+  run(veil.firstChild,[{opacity:1},{opacity:0}],{duration:T.quizOut,easing,fill})
+  run(veil,sky.map(backgroundColor=>({backgroundColor})),{duration:T.quizOut,easing,fill})
+  run(veil,[{opacity:1},{opacity:0}],{duration:T.quizIn,delay:T.quizOut,easing:'ease-out',fill},()=>veil.remove())
+  if($('theory').dataset.view==='planet')tiles(T.quizOut)
+  else rise($('planetCard'),T.cardRise,T.card,T.quizOut)
+ }
+
+ /* ===== Pytania i wynik ===== */
+ // Nowe zadanie: linie i klucz stoją, a elementy notes się wymieniają. draw() rysuje je od razu.
+ // old: poprzednie zadanie jest rozwiązane, więc jego nuty mogą jeszcze zniknąć na oczach ucznia.
+ function turn(staff,notes,draw,{old=false,go=true}={}){
+  finish()
+  const gone=go&&old&&on()&&shown(staff)?[...staff.querySelectorAll(notes)]:[]
+  draw()
+  if(!go||!on()||!shown(staff))return
+  const fresh=[...staff.querySelectorAll(notes)]
+  for(const el of gone){
+   el.setAttribute('aria-hidden','true');fresh.at(-1).parentNode.append(el)
+   run(el,[{opacity:1},{opacity:0}],{duration:T.noteOut,easing:'ease-in-out',fill:'forwards'},()=>el.remove())
+  }
+  for(const el of fresh)slide(el,SOFT,T.noteWait)
+ }
+ const slide=(el,easing,delay)=>run(el,[{opacity:0,translate:T.noteShift*unit(el)+'px 0'},{opacity:1,translate:'0 0'}],{duration:T.noteIn,delay,easing,fill:'backwards'})
+ // „Nowe nuty”, „Nowy”: wsuwa się cały zapis.
+ function sheet(el){finish();if(on()&&shown(el))slide(el,OUT,0)}
+ // Dobra odpowiedź: małe uniesienie bez odbicia i powiększania.
+ function hop(el,height=2){
+  if(!on()||!shown(el))return
+  run(el,[{translate:'0 0'},{translate:'0 '+-height*unit(el)+'px',offset:.4},{translate:'0 0'}],{duration:T.hop,easing:'ease-in-out'})
+ }
+ function results(list){
+  finish()
+  if(on())[...list].filter(shown).forEach((el,i)=>rise(el,T.endRise,T.end,i*T.endStep))
+ }
+
+
+ /* ===== Planeta, która ożywa ===== */
+ // Rysunek wyrasta od swojego dołu (transform-origin w CSS).
+ function sprout(list){
+  if(on())for(const el of list)run(el,[{transform:'scale(0)'},{transform:'scale(1.18)',offset:.6},{transform:'scale(.96)',offset:.82},{transform:'scale(1)'}],{duration:T.sprout,easing:'ease-out'})
+ }
+ // Pastylka pojawia się, a z podanym gone znika i wtedy go wywołuje, także bez ruchu.
+ function notice(el,gone){
+  if(!on())return gone?.()
+  run(el,gone?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{duration:gone?T.newsOut:T.newsIn,easing:'ease-out',fill:gone?'forwards':'none'},gone)
+ }
+
+ // Położenie elementu w układzie strony, bez przesunięcia z trwającego ruchu.
+ function box(el){
+  const r=el.getBoundingClientRect()
+  let x=0,y=0
+  for(const target of new Set([...live.keys()].map(a=>a.effect.target)))if(target.contains(el)){
+   const [dx,dy]=getComputedStyle(target).translate.split(' ').map(parseFloat)
+   x+=dx||0;y+=dy||0
+  }
+  return x||y?new DOMRect(r.x-x,r.y-y,r.width,r.height):r
+ }
+
+ window.addEventListener('resize',finish)
+ window.addEventListener('beforeprint',finish)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()})
+ still.addEventListener?.('change',finish)
+ return {T,shoot,enter,swap,turn,sheet,hop,results,sprout,notice,finish,box}
+})()
 </script>
 <!-- controls.js -->
 <script>
@@ -8645,6 +8843,41 @@ const HOME_ICONS={
 const HOME_TILE={move:'#62cbf3',two:'#ffd23f',note:'#ff8fb1',maze:'#5fd9a0',interval:'#ffb27a',rhythm:'#b8a4ff'}
 const HOME_DICE='<rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="6.800" cy="6.800" r="1.600"/><circle cx="13.200" cy="6.800" r="1.600"/><circle cx="10" cy="10" r="1.600"/><circle cx="6.800" cy="13.200" r="1.600"/><circle cx="13.200" cy="13.200" r="1.600"/></g>'
 const HOME_PLANET='<circle r="8" fill="#17153f"/><path d="M-10.500 0A10.500 10.500 0 0 1 0-10.500" stroke="#3dae74"/><path d="M0-10.500A10.500 10.500 0 0 1 10.500 0" stroke="#8a93d6"/><path d="M10.500 0A10.500 10.500 0 0 1 0 10.500" stroke="#2a7be0"/><path d="M0 10.500A10.500 10.500 0 0 1-10.500 0" stroke="#ffb84d"/>'
+// Co przybywa na miejscu po ukończonych ćwiczeniach: [nazwa zdarzenia, rysunek], w kolejności pojawiania się.
+// Indeksy jak w PLANET, układ jak w land: 0,0 to grunt pośrodku miejsca, y rośnie w dół. Wulkan nie ma dodatków.
+const PLANET_GROW=(()=>{
+ const at=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
+ const flower=(x,c)=>'<path d="M'+x+' 0v-17" stroke="#0f5c4c" stroke-width="3"/><g fill="'+c+'"><circle cx="'+(x-5)+'" cy="-19" r="5"/><circle cx="'+(x+5)+'" cy="-19" r="5"/><circle cx="'+x+'" cy="-25" r="5"/><circle cx="'+x+'" cy="-14" r="5"/></g><circle cx="'+x+'" cy="-19" r="3.500" fill="#ffd23f"/>'
+ const flowers=flower(-18,'#ff8fb1')+flower(0,'#ffffff')+flower(18,'#ff5a5f')
+ const kite=(a,b)=>'<path d="M0 26q-14 22 2 40t-4 34" fill="none" stroke="#17153f" stroke-width="2"/><path d="M0-30 22-4 0 26-22-4z" fill="'+a+'"/><path d="M0-30 22-4H-22z" fill="'+b+'"/><path d="M-4 44l-9-5v11zM-4 44l9-5v11z" fill="'+b+'"/>'
+ const balloon=(a,b)=>'<path d="M-9 26-6 40M9 26 6 40" stroke="#17153f" stroke-width="2"/><circle r="29" fill="'+a+'"/><path d="M0-29c-16 8-16 50 0 58 16-8 16-50 0-58z" fill="'+b+'"/><path d="M-9 25H9L6 32H-6z" fill="'+a+'"/><rect x="-8" y="39" width="16" height="12" rx="3" fill="#9a6a3a"/>'
+ const birds='<g fill="none" stroke="#17153f" stroke-width="4" stroke-linecap="round"><path d="M-30 0q7-9 13 0q6-9 13 0M2-17q8-10 15 0q7-10 15 0M12 12q6-8 11 0q5-8 11 0"/></g>'
+ const gulls=birds.replace('#17153f','#ffffff')
+ const sheep='<path d="M-10-4v9M8-4v9" stroke="#17153f" stroke-width="4"/><g fill="#ffffff"><circle cx="-11" cy="-12" r="10"/><circle cx="1" cy="-16" r="12"/><circle cx="11" cy="-11" r="10"/></g><ellipse cx="22" cy="-17" rx="8" ry="7" fill="#17153f"/><circle cx="24" cy="-19" r="1.800" fill="#fff"/>'
+ const basket='<path d="M-16-14a16 16 0 0 1 32 0" fill="none" stroke="#7a4a2b" stroke-width="4"/><g fill="#ff5a5f"><circle cx="-9" cy="-15" r="7"/><circle cx="2" cy="-18" r="7"/><circle cx="11" cy="-14" r="7"/></g><path d="M-19-13h38l-5 19h-28z" fill="#d98f5c"/>'
+ const fire='<path d="M-17 6 17-2M-17-2 17 6" stroke="#7a4a2b" stroke-width="6" stroke-linecap="round"/><path d="M0-36c4 12 15 16 13 28C11 2-11 2-13-8c-1-8 6-9 6-17 5 3 7-3 7-11z" fill="#ff6b4a"/><path d="M1-20c2 7 7 9 6 14-2 6-12 6-13 0 0-5 6-6 7-14z" fill="#ffd23f"/>'
+ const snowman='<circle cy="-9" r="15" fill="#ffffff"/><circle cy="-31" r="10" fill="#ffffff"/><path d="M-11-39h22M-7-41v-11H7v11z" stroke="#17153f" stroke-width="3" fill="#17153f"/><path d="M0-31l12 3-12 2z" fill="#ff8c42"/><path d="M-10-22q10 6 20 0" fill="none" stroke="#ff5a5f" stroke-width="4"/>'
+ const fir='<path d="M0 4v-10" stroke="#7a4a2b" stroke-width="6"/><path d="M-20-5 0-34 20-5zM-16-21 0-48 16-21zM-11-37 0-60l11 23z" fill="#0f5c4c"/><path d="M0-70l3 7 8 .5-6 5 2 7.500-7-4-7 4 2-7.500-6-5 8-.5z" fill="#ffd23f"/><g fill="#ff5a5f"><circle cx="-7" cy="-14" r="3"/><circle cx="7" cy="-28" r="3"/></g>'
+ const rocket='<g transform="rotate(24)"><path d="M-7 22 0 42 7 22z" fill="#ffd23f"/><path d="M-12 6-22 24-10 20zM12 6 22 24 10 20z" fill="#ff5a5f"/><path d="M0-38c17 16 16 40 10 60h-20c-6-20-7-44 10-60z" fill="#ffffff"/><circle cy="-9" r="6" fill="#35a0f0"/></g>'
+ const palm='<ellipse cy="6" rx="30" ry="12" fill="#ffdf9a"/><path d="M-2 0q8-22 3-44" fill="none" stroke="#9a6a3a" stroke-width="6"/><path d="M1-44q-14-14-28-2 16-2 28 2q-4-18-20-18 14 4 20 18q8-18 24-14-16 2-24 14q16-6 26 6-12-8-26-6z" fill="#1f9d5c" stroke="#1f9d5c" stroke-width="3" stroke-linejoin="round"/>'
+ const fish='<path d="M-14-4-30-16v24z" fill="#ff8c42"/><ellipse cy="-4" rx="19" ry="12" fill="#ffb84d"/><circle cx="9" cy="-7" r="2.500" fill="#17153f"/><path d="M-4-15q-5 11 0 22" fill="none" stroke="#fff" stroke-width="3"/>'
+ const boat='<path d="M0-6v-40" stroke="#17153f" stroke-width="3"/><path d="M4-44q20 14 18 34H4z" fill="#ffffff"/><path d="M-22-7h44q-4 15-15 15H-9q-10 0-13-15z" fill="#ffd23f"/>'
+ const castle='<path d="M-24 6v-20h48V6zM-24-14v-9h9v9zM15-14v-9h9v9zM-9-14v-16H9v16z" fill="#f0b860"/><path d="M-5 6v-9a5 5 0 0 1 10 0v9z" fill="#9a6a3a"/><path d="M0-30v-16" stroke="#17153f" stroke-width="2"/><path d="M0-46l14 5-14 5z" fill="#ff5a5f"/>'
+ return [
+  [['wyrosły kwiaty',at(-2,20,.95,flowers)],['pojawił się latawiec',at(74,-118,.95,kite('#ffd23f','#ff5a5f'))],['przyleciał balon',at(-66,-124,.95,balloon('#ff8fb1','#ffffff'))]],
+  [['jest kosz jabłek',at(-22,18,1,basket)],['przyszła owca',at(30,17,1,sheep)],['przyleciały ptaki',at(4,-122,1.15,birds)]],
+  [['wyrosły kwiaty',at(-50,18,.95,flowers)],['przyszła owca',at(56,17,1.05,sheep)],['pojawił się latawiec',at(-64,-112,.95,kite('#35a0f0','#ffffff'))]],
+  [['zapłonęło ognisko',at(-28,16,.95,fire)],['przyleciały ptaki',at(-20,-116,1.1,birds)],['przyleciał balon',at(56,-138,.85,balloon('#62cbf3','#fff6e9'))]],
+  [['stanął bałwan',at(-28,16,.95,snowman)],['jest choinka',at(52,17,.9,fir)],['przyleciał balon',at(-60,-134,.9,balloon('#ff5a5f','#ffd23f'))]],
+  [['wystartowała rakieta',at(-62,-122,1,rocket)],['stanął bałwan',at(-42,16,.95,snowman)],['jest choinka',at(58,17,.9,fir)]],
+  [],
+  [['wyrosła palma',at(-70,4,.85,palm)],['wyskoczyła ryba',at(68,-50,1.050,fish)],['przyleciały mewy',at(34,-124,1.150,gulls)]],
+  [['przypłynęła łódka',at(60,14,1,boat)],['przyleciały mewy',at(-70,-112,1.050,gulls)],['wyskoczyła ryba',at(-62,-22,.9,fish)]],
+  [['wyskoczyła ryba',at(32,-70,.7,fish)],['przyleciały mewy',at(34,-112,1.150,gulls)],['pojawił się latawiec',at(-76,-138,.8,kite('#ff8fb1','#ffffff'))]],
+  [['stanął zamek z piasku',at(-30,20,.9,castle)],['przyleciały mewy',at(-52,-124,1.1,gulls)],['przyleciał balon',at(52,-150,.85,balloon('#5fd9a0','#ffffff'))]],
+  [['wyrosły kwiaty',at(-26,18,.9,flowers)],['przyszła owca',at(40,16,1,sheep)],['przyleciał balon',at(6,-138,.95,balloon('#ffd23f','#ff8c42'))]]
+ ]
+})()
 // Wycinek skorupy dla miejsca i (z zakładką 0,3 stopnia, żeby nie było szpar).
 const planetArc=i=>{
  const p=(r,d)=>{const a=(i*30+d-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}
@@ -8667,18 +8900,28 @@ const Planet=(()=>{
    layer(i=>(i===6?planetPlace(6,'<g><g transform="translate(0 -84)"><g class="planetBurst"><g transform="translate(0 84)">'+PLANET_ERUPTION+'</g></g></g></g>'):'')+planetLand(i))+
    layer(i=>planetShade(planetLand(i)),'opacity=".26"')+
    layer(i=>planetPlace(i,PLANET[i].lamps),'fill="#ffe066"')+
-   '<circle r="301" fill="#17153f"/>'
-  const [back,land,dark,lamps]=el.children,burst=el.querySelector('.planetBurst').parentNode.parentNode
+   '<g></g><circle r="301" fill="#17153f"/>'
+  const [back,land,dark,lamps,plants]=el.children,burst=el.querySelector('.planetBurst').parentNode.parentNode
+  let dusk=false
   const show=(node,on)=>node.classList.toggle('planetOff',!on)
   return {
    // open: miejsca w kolorze; back: sylwetki całej planety; pozostałe pola to przełączniki.
-   paint({open=places,back:outline=false,night=false,lamps:lit=false,burst:fire=false}){
-    show(back,outline);show(burst,fire)
+   paint({open=places,back:outline=false,night=false,lamps:lit=false,burst:fire=false,grown=false}){
+    show(back,outline);show(burst,fire);show(plants,grown);dusk=night
+    if(plants.lastChild)show(plants.lastChild,night)
     order.forEach((i,j)=>{
      const on=open.includes(i)
      show(land.children[j],on);show(dark.children[j],on&&night);show(lamps.children[j],on&&lit)
     })
-   }
+   },
+   // Dodatki: counts[i] pierwszych rysunków z PLANET_GROW[i]. Na wierzchu ta sama nocna sylwetka co w krajobrazie.
+   grow(counts){
+    const all=shade=>PLANET_GROW.map((list,i)=>list.slice(0,counts[i]).map(([,body],j)=>
+     planetPlace(i,'<g class="sprout" data-at="'+i+'-'+j+'">'+(shade?planetShade(body):body)+'</g>')).join('')).join('')
+    plants.innerHTML='<g>'+all(false)+'</g><g opacity=".26">'+all(true)+'</g>'
+    show(plants.lastChild,dusk)
+   },
+   sprout:(i,j)=>plants.querySelectorAll('[data-at="'+i+'-'+j+'"]')
   }
  }
  return {places,create}
@@ -8721,6 +8964,51 @@ window.Tonacje=(()=>{
  // To nie zdradza odpowiedzi w „Rozpoznaj tonację”: ten quiz losuje z puli i nie zmienia #key.
  let view='planet',place=0,minor=false,random=false,turn=0,quiz=null
  const angle=()=>quiz?quiz.top:place
+
+ // Planeta ożywa: grown to liczba dodatków na każdym miejscu (0–3), zapisywana od razu po ukończeniu ćwiczenia.
+ // news to ostatni dodatek, którego uczeń jeszcze nie widział. Żyje tylko w pamięci.
+ const growKey='avista-planet-v1',full=i=>PLANET_GROW[i].length
+ let grown=PLANET.map(()=>0),news=null,newsTimer=0
+ try{
+  const saved=JSON.parse(localStorage.getItem(growKey))
+  if(saved?.v===1)grown=PLANET.map((p,i)=>{
+   const n=saved.grown?.[p.f]
+   return Number.isInteger(n)&&n>0&&n<=full(i)?n:0
+  })
+ }catch{}
+ function saveGrown(){
+  try{localStorage.setItem(growKey,JSON.stringify({v:1,grown:Object.fromEntries(PLANET.flatMap((p,i)=>grown[i]?[[p.f,grown[i]]]:[]))}))}catch{}
+ }
+ // Jedyne miejsce, które dolicza dodatek. Wywołują je „W ruchu” i „Dwie ręce” po ukończonym ćwiczeniu.
+ function finished({f,name,minor}){
+  const i=PLANET.findIndex(p=>p.f===f)
+  if(i<0||Duet.quizActive()||grown[i]>=full(i))return
+  news={i,j:grown[i]++,name,minor}
+  saveGrown()
+ }
+ // Po przejściu na planetę: ostatni dodatek wyrasta, a pastylka go nazywa.
+ function announce(wait){
+  if(news)wait?newsTimer=setTimeout(tell,wait):tell()
+ }
+ function tell(){
+  const {i,j,name}=news,pill=document.createElement('p')
+  news=null
+  drawing.grow(grown)
+  Motion.sprout(drawing.sprout(i,j))
+  pill.innerHTML='<b></b><span></span><span aria-hidden="true">'+[0,1,2].map(n=>'<i'+(n<=j?' class="on"':'')+'></i>').join('')+'</span>'
+  pill.children[0].textContent=name+': '+PLANET_GROW[i][j][0]
+  pill.children[1].textContent=', '+(j+1)+' z '+full(i)
+  $('planetNews').replaceChildren(pill)
+  Motion.notice(pill)
+  newsTimer=setTimeout(()=>Motion.notice(pill,()=>pill.remove()),Motion.T.news)
+ }
+ // Wejście do trybu, quizu lub pomocy: komunikat znika, a dodatki stoją na miejscu.
+ function hush(){
+  if(tab!=='learn')return
+  clearTimeout(newsTimer)
+  $('planetNews').replaceChildren()
+  if(news){news=null;drawing.grow(grown)}
+ }
  // Obrót narasta bez zawijania, dlatego przejście zawsze biegnie krótszą drogą.
  function rotate(){turn+=((-30*angle()-turn)%360+540)%360-180}
 
@@ -8742,6 +9030,7 @@ window.Tonacje=(()=>{
   return majors>=3&&majors<=rounds-3&&list.every((v,i)=>!i||scale(v).f!==scale(list[i-1]).f)
  }
  function openQuiz(){
+  hush()
   let list
   do list=draw();while(!fair(list))
   quiz={list,at:0,top:0,found:[],first:0}
@@ -8824,13 +9113,18 @@ window.Tonacje=(()=>{
 
  const flag=(el,name,on)=>on?el.setAttribute(name,'true'):el.removeAttribute(name)
  const setText=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
+ // Przejście między planetą a quizem ustawia nowy układ od razu, bez skalowania i obracania rysunku.
  function render(){
+  if((root.dataset.view==='planet')!==(view==='planet'))Motion.swap(()=>settle(paint))
+  else paint()
+ }
+ function paint(){
   const v=quiz&&view==='quiz'?quiz.list[quiz.at]:keyAt(place,minor),k=scale(v),solved=view==='quiz'&&quiz.solved
   const mode=view==='quiz'?k.minor:minor,open=view==='planet'||solved,roulette=view==='planet'&&random
   root.dataset.view=view
   root.dataset.sky=open&&k.minor?'night':'day'
   document.documentElement.style.setProperty('--sky',roulette?PLANET_QUIZ_SKY:open?PLANET[placeOf(v)][k.minor?'night':'day']:view==='end'?PLANET_END_SKY:PLANET_QUIZ_SKY)
-  drawing.paint(view==='planet'?{night:minor,lamps:minor}:
+  drawing.paint(view==='planet'?{night:minor,lamps:minor,grown:true}:
    {open:view==='end'?[...quiz.found,6]:solved?[...quiz.found,quiz.top]:quiz.found,back:true,night:solved&&k.minor,burst:view==='end'})
   $('planetInfo').hidden=$('planetMenu').hidden=view!=='planet'
   $('planetBar').hidden=$('planetCard').hidden=$('planetMid').hidden=view==='planet'
@@ -9051,8 +9345,41 @@ window.Tonacje=(()=>{
   document.body.classList.remove('planetStill')
  }
  window.addEventListener('resize',()=>{if(tab==='learn')settle(layout)})
- sync();settle(render)
- return {enter:resync=>{if(resync)sync();settle(render)}}
+ // „Wyczyść planetę” w pomocy: pierwsze naciśnięcie pyta, drugie czyści.
+ const wipe=$('planetClear'),section=wipe.closest('details')
+ let asked=false
+ function askWipe(value){
+  asked=value
+  wipe.textContent=asked?'Na pewno wyczyścić?':'Wyczyść planetę'
+  wipe.disabled=!grown.some(Boolean)
+ }
+ function disarm(){askWipe(false);$('planetClearInfo').textContent=''}
+ wipe.onclick=()=>{
+  // Drugie z szybkich stuknięć nie może od razu potwierdzić.
+  if(!asked){$('planetClearInfo').textContent='';askWipe(true);return calmScreen()}
+  grown=grown.map(()=>0);news=null;saveGrown();drawing.grow(grown)
+  // Nieaktywny przycisk gubi fokus, więc przejmuje go nagłówek sekcji.
+  section.querySelector('summary').focus({preventScroll:true})
+  askWipe(false);$('planetClearInfo').textContent='Planeta wyczyszczona.'
+ }
+ // Przytrzymany Enter powtarza kliknięcie.
+ wipe.addEventListener('keydown',e=>{if(e.repeat&&e.key==='Enter')e.preventDefault()})
+ section.addEventListener('toggle',disarm)
+ $('guide').addEventListener('close',disarm)
+ disarm()
+
+ // resync: powrót z „W ruchu” lub „Dwóch rąk”. Nowy dodatek pokazuje dopiero announce().
+ function enter(resync){
+  if(resync)sync()
+  if(news){
+   place=news.i
+   if(!random)minor=news.minor
+   drawing.grow(grown.map((n,i)=>i===news.i?news.j:n))
+  }
+  settle(render)
+ }
+ sync();drawing.grow(grown);settle(render)
+ return {enter,finished,announce,hush}
 })()
 </script>
 <!-- land.js: krajobraz tonacji w „Dwóch rękach” -->
@@ -9088,7 +9415,7 @@ window.Land=(()=>{
   seen=view
 
   // Naturalna wysokość treści. Dodatkowe miejsce leży pod kartą, więc nie zmienia tego wyniku.
-  const box=card.getBoundingClientRect(),bar=deck.offsetHeight,gapTop=parseFloat(getComputedStyle(deck).marginTop)
+  const box=Motion.box(card),bar=deck.offsetHeight,gapTop=parseFloat(getComputedStyle(deck).marginTop)
   const end=box.bottom+scrollY,fits=end+gapTop+bar<=H+.5
   const room=fits||low.matches?0:phone.matches?110:150
   if(room)card.style.setProperty('--room',room+'px')
@@ -9276,7 +9603,7 @@ window.Ride=(()=>{
   body.style.setProperty('--ride-sky',p[minor?'night':'day'])
 
   // Naturalny układ, czyli bez miejsca dodanego przed #info (8 px to jego zwykły margines).
-  const end=card.getBoundingClientRect().bottom+scrollY
+  const end=Motion.box(card).bottom+scrollY
   const text=flat?0:hints.at(-1).getBoundingClientRect().bottom-info.getBoundingClientRect().top
   const textEnd=end+8+text,under=H-textEnd,cap=phone.matches?190:270
   const bottom=under>=150
@@ -9399,11 +9726,11 @@ window.Park=(()=>{
  function updateHills(){
   const {width:W,height:H}=art.getBoundingClientRect(),say=$('ivSay').offsetHeight
   const {level,task}=$('ivApp').dataset,forms=level>1
-  const box=$('ivCard').getBoundingClientRect(),prompt=$('ivPrompt')
+  const box=Motion.box($('ivCard')),prompt=$('ivPrompt')
   // Na poziomach 2 i 3 komunikaty są krótsze.
   const most=level==='2'||level==='3'?(W<380?78:58):W<360?98:phone.matches?78:58
   // Komunikaty o dźwięku pod przyciskami nie zmieniają tła. 14 px to dolny odstęp karty.
-  const end=say?$('ivNext').getBoundingClientRect().bottom+14:box.bottom
+  const end=say?Motion.box($('ivNext')).bottom+14:box.bottom
   // Polecenie „o … kroków” na telefonie i nazwa z postacią do 640 px mają jeden albo dwa wiersze, więc zawsze liczymy dwa.
   const line=say&&(forms?task==='cmd'&&W<640:phone.matches&&prompt.textContent.includes('krok'))?Math.max(0,2*parseFloat(getComputedStyle(prompt).lineHeight)-prompt.getBoundingClientRect().height):0
   // Pod postaciami może pojawić się klawiatura: razem 190 px, a gdy cztery postacie stoją 2×2, 248 px.
@@ -9431,7 +9758,7 @@ window.Park=(()=>{
  function updateBlocks(){
   const {width:W,height:H}=art.getBoundingClientRect(),size=W+','+H
   if(window.Rytm?.isPlaying()&&art.dataset.size===size)return
-  const free=Math.floor(H-$('ryCard').getBoundingClientRect().bottom-scrollY-(window.Rytm?.spare()??0))
+  const free=Math.floor(H-Motion.box($('ryCard')).bottom-scrollY-(window.Rytm?.spare()??0))
   const k=Math.min(Math.max(1,W/900),free/82),bare=low.matches||k<.4
   const next=bare?tab:[tab,W,H,k].join()
   art.dataset.size=size
@@ -9446,12 +9773,12 @@ window.Park=(()=>{
   if(!notes&&tab!=='maze'){art.innerHTML=drawn='';return}
   const {width:W,height:H}=art.getBoundingClientRect(),k=phone.matches||H<900?.85:1.25
   // Dolna krawędź w układzie strony, niezależna od przewinięcia.
-  const end=el=>el.offsetHeight?el.getBoundingClientRect().bottom+scrollY:0
+  const end=el=>el.offsetHeight?Motion.box(el).bottom+scrollY:0
   const free=H-end(card),keys=notes&&document.body.classList.contains('nk')
   // W maleńkim oknie brama (156 jednostek) sięgałaby górnego paska, więc zostaje samo niebo.
   const bare=low.matches||!notes&&end(document.querySelector('header'))>H-160*k
   // „Znajdź klawisz”: łąka stoi tuż nad klawiaturą, a po rundzie na dole okna. Zależy tylko od rozmiaru okna.
-  const board=keys&&$('nkBoard').offsetHeight,ground=board?Math.round($('nkBoard').getBoundingClientRect().top+scrollY):H
+  const board=keys&&$('nkBoard').offsetHeight,ground=board?Math.round(Motion.box($('nkBoard')).top+scrollY):H
   const parts=keys?[false,0,false]:notes?[free>80,free>260&&Math.round(free),free>265*k]:[]
   const next=bare?tab:[tab,W,H,ground,k,...parts].join()
   if(next===drawn)return
@@ -10458,7 +10785,7 @@ window.Park=(()=>{
   const after=engine.configure(settings);
   if(after.roundId!==before.roundId){
    stopNote();
-   renderAll(after,{celebrate:false,focus:false});
+   turnTo(after);
    setMood('idle');
   }else{
    if(beforeView!==settings.answerView&&after.phase==='playing'&&after.current){
@@ -10468,7 +10795,10 @@ window.Park=(()=>{
     progressState(after);
     nextState(after);
    }
-   if(!settings.animations&&currentMood==='oops')setMood('idle');
+   if(!settings.animations){
+    Motion.finish();
+    if(currentMood==='oops')setMood('idle');
+   }
   }
  }
  function onSelectChange(){
@@ -10753,6 +11083,7 @@ window.Park=(()=>{
   fillSummary(s);
   if(celebrate&&active)setMood('celebrate');else setMood('idle');
   if(focusTitle&&active)el.summaryTitle.focus({preventScroll:true});
+  if(celebrate&&motionEnabled())Motion.results(el.summary.children);
  }
  function renderAll(s,options={}){
   if(s.phase==='finished'){showSummary(s,!!options.celebrate,!!options.focus);return;}
@@ -10772,6 +11103,8 @@ window.Park=(()=>{
    playNote(s);
    setFeedback(result.praise,'happy');
    setMood('happy');
+   // Unosi się wnętrze nuty, więc nie przerywa to jej wsuwania.
+   if(motionEnabled()){Motion.hop(btn);Motion.hop(el.staff.querySelector('.nt-note'),3);}
    if(active){
     el.next.focus({preventScroll:true});
     if(typeof el.next.scrollIntoView==='function')el.next.scrollIntoView({block:'nearest'});
@@ -10788,11 +11121,15 @@ window.Park=(()=>{
    if(wrong){wrong.classList.remove('is-wrong');void wrong.offsetWidth;wrong.classList.add('is-wrong');}
   }
  }
+ // Nowa nuta wsuwa się na stojącą pięciolinię. old: poprzednia była na ekranie i jest rozpoznana.
+ function turnTo(s,old=false){
+  Motion.turn(el.staff,'.nt-note-wrap',()=>renderAll(s,{celebrate:false,focus:false}),{old,go:motionEnabled()});
+ }
  function onNextClick(){
   const result=engine.next();if(result.ignored)return;
   if(result.kind==='finish'){showSummary(result.snapshot,true,true);return;}
   stopNote();
-  renderAll(result.snapshot,{celebrate:false,focus:false});
+  turnTo(result.snapshot,true);
   setMood('idle');
   focusFirstAnswer();
  }
@@ -10804,7 +11141,7 @@ window.Park=(()=>{
  function onRestartClick(){
   stopNote();
   const s=engine.reset();
-  renderAll(s,{celebrate:false,focus:false});
+  turnTo(s);
   setMood('idle');
   focusFirstAnswer();
   scrollToGameIfNeeded();
@@ -10812,7 +11149,7 @@ window.Park=(()=>{
  function onReviewClick(){
   const result=engine.startReview();if(result.ignored)return;
   stopNote();
-  renderAll(result.snapshot,{celebrate:false,focus:false});
+  turnTo(result.snapshot);
   setMood('idle');
   focusFirstAnswer();
   scrollToGameIfNeeded();
@@ -11022,14 +11359,15 @@ window.Klawisze=(()=>{
  function arm(){
   clearTimeout(timer)
   if(blocked()){drop();return}
-  if(due)timer=setTimeout(next,due)
+  if(due)timer=setTimeout(()=>next(),due)
  }
- function start(){
+ // quiet: pierwsze zadanie po wejściu ma tylko ruch wejścia.
+ function start(quiet=false){
   round={total:set.level===1?10:5,no:0,first:0,notes:0,hard:[]}
   $('nkEnd').hidden=true;$('nkCard').hidden=$('nkBoard').hidden=false
-  drawKeys();next();window.Park?.update()
+  drawKeys();next(quiet);window.Park?.update()
  }
- function next(){
+ function next(quiet=false){
   clearTimeout(timer);due=0;judged=null
   if(round.no===round.total)return finish()
   round.no++
@@ -11037,7 +11375,8 @@ window.Klawisze=(()=>{
   clearKeys()
   $('nkCount').textContent=(set.level===1?'Nuta ':'Grupa ')+round.no+' z '+round.total
   $('nkBar').firstChild.style.width=(round.no-1)/round.total*100+'%'
-  drawStaff();say(set.level===1?'Zagraj tę nutę na klawiaturze.':'Zagraj nuty po kolei, od lewej.','idle')
+  Motion.turn($('nkStaff'),'.nkNote,.nkNow',drawStaff,{old:round.no>1,go:!quiet})
+  say(set.level===1?'Zagraj tę nutę na klawiaturze.':'Zagraj nuty po kolei, od lewej.','idle')
  }
  function finish(){
   const hard=[...new Set(round.hard)]
@@ -11048,6 +11387,7 @@ window.Klawisze=(()=>{
   // Szybkie dotknięcie klawiatury nie może trafić w przyciski podsumowania.
   calmScreen();window.Park?.update()
   $('nkEndTitle').focus({preventScroll:true})
+  Motion.results($('nkEnd').firstElementChild.children)
  }
  function say(text,mood){
   $('nkMsg').textContent=text
@@ -11064,7 +11404,7 @@ window.Klawisze=(()=>{
    if(task.miss)round.hard.push(n.name)
    else round.first++
    round.notes++;task.i++;task.miss=0
-   clearKeys();el.classList.add('good');el.textContent=n.name
+   clearKeys();el.classList.add('good');el.textContent=n.name;Motion.hop(el)
    drawStaff()
    if(task.i<task.notes.length)return say(pick(['Dobrze, dalej.','Tak! Następna.','Zgadza się.']),'happy')
    say(set.level===1?'Tak, to '+n.name+'!':'Brawo, cała grupa!','happy')
@@ -11099,7 +11439,7 @@ window.Klawisze=(()=>{
   let top=grand?-8.2:-4.6,H=grand?15.8:8.9
   if(set.range==='ledger'){H=9.9;if(set.clef==='treble')top=-5.6}
   let s=''
-  if(!one&&task.i<4)s+='<rect x="'+(xs[task.i]-(signs?2.35:1.3))+'" y="'+(top+.1)+'" width="'+(signs?3.55:2.6)+'" height="'+(H-.2)+'" rx=".8" fill="#fff0b8"/>'
+  if(!one&&task.i<4)s+='<rect class="nkNow" x="'+(xs[task.i]-(signs?2.35:1.3))+'" y="'+(top+.1)+'" width="'+(signs?3.55:2.6)+'" height="'+(H-.2)+'" rx=".8" fill="#fff0b8"/>'
   if(grand)s+='<path fill="#163c34" transform="scale(1 .923)" d="M-.24 -6.5 C-1.6 -5.6 -1.35 -2.35 -.8 -1.1 Q-.48 -.38 -1.55 0 Q-.48 .38 -.8 1.1 C-1.35 2.35 -1.6 5.6 -.24 6.5 C-1.15 5.35 -.96 2.55 -.53 1 Q-.25 .3 -1.2 0 Q-.25 -.3 -.53 -1 C-.96 -2.55 -1.15 -5.35 -.24 -6.5Z"/><path d="M0 -6V6" stroke="#163c34" stroke-width=".11"/>'
   for(const bass of grand?[false,true]:[set.clef==='bass'])s+='<g fill="#163c34" transform="translate(0 '+(bass?h:-h)+')">'+header({f:0},bass,0,W)+'</g>'
   task.notes.forEach((n,i)=>{
@@ -11225,7 +11565,7 @@ window.Klawisze=(()=>{
   window.scrollTo(0,0)
   if(keys){
    window.PoznajNuty.leave()
-   if(!round)start()
+   if(!round)start(true)
   }else{hush();window.PoznajNuty.enter()}
   window.Settings?.reflect();showBrief()
   arm();window.Park?.update()
@@ -11598,6 +11938,7 @@ window.Klawisze=(()=>{
  }
  async function listen(single){
   stopPlayback();
+  Motion.finish();
   el('Message').textContent='';
   const token=++playSessionId;
   playing=true;
@@ -11970,17 +12311,19 @@ window.Interwaly=(()=>{
   const showB=set.mode!=='cmd'||q.done,known=q.done||q.part===2
   // Zielone nuty kończą się przed znakiem drugiej nuty.
   const end=xb-(sign(q.b)?1.9:0)
+  let between=''
   if(q.done||q.part===1&&q.miss>1&&set.mode!=='cmd')span().slice(1,-1).forEach((n,i)=>{
    const x=xa+(end-xa)*(i+1)/q.k,y=Y(n)
-   if(Math.abs(y)>=3)s+='<path d="M'+(x-.5)+' '+3*Math.sign(y)+'h1" stroke="'+ink+'" stroke-width=".1"/>'
-   s+=head(x,y,.5,.36,'#36b37e')
+   if(Math.abs(y)>=3)between+='<path d="M'+(x-.5)+' '+3*Math.sign(y)+'h1" stroke="'+ink+'" stroke-width=".1"/>'
+   between+=head(x,y,.5,.36,'#36b37e')
   })
-  s+=note(q.a,xa)
+  // Wszystko, co należy do zadania, jest w jednej grupie; linie i klucz stoją przed nią.
+  s+='<g class="ivNotes">'+between+note(q.a,xa)
   const badge=(x,n,c)=>'<circle cx="'+x+'" cy="4.4" r=".74" fill="'+c+'"/><text x="'+x+'" y="4.71" text-anchor="middle" fill="#fff" style="font:800 .86px var(--display)">'+n+'</text>'
   if(set.mode!=='read'||known)s+=badge(xa,byDegree()?0:1,'#17153f')
   if(known)s+=badge(xb,byDegree()?q.k:q.k+1,goal)
   if(showB)s+=note(q.b,xb,q.done?goal:'#111')
-  $('ivStaff').innerHTML=s
+  $('ivStaff').innerHTML=s+'</g>'
   $('ivStaff').setAttribute('aria-label',showB?'Dwie nuty na pięciolinii':'Jedna nuta na pięciolinii')
  }
  // Przebudowa odpowiedzi nie gubi fokusu: wraca na ten sam interwał albo tę samą wysokość.
@@ -12082,8 +12425,8 @@ window.Interwaly=(()=>{
   $('ivNext').disabled=!q.done;$('ivHear').disabled=!q.done||!set.sound
   $('ivNext').innerHTML=no===ROUND&&q.done?'Zobacz wynik':NEXT
  }
- function ask(){
-  stop();no++;make();render()
+ function ask(motion){
+  stop();no++;make();Motion.turn($('ivStaff'),'.ivNotes',render,motion)
   say(set.mode==='read'?(set.level===1?'Wybierz odpowiedź.':'Najpierw podaj liczbę.'):set.mode==='play'?'Nuta z numerem 1 to żółty klawisz.':
    byDegree()?'Nuta z numerem 0 to żółty klawisz. Licz kroki w '+(q.d>0?'prawo':'lewo')+'.':'Zacznij od żółtego klawisza.')
  }
@@ -12107,6 +12450,7 @@ window.Interwaly=(()=>{
     '<b>'+cap(name)+': '+line+'</b><span>'+cap(sounds(q.k+1))+', '+moves(q.k)+'.</span>','ok')
   }else say(result,'ok')
   $('ivNext').focus({preventScroll:true})
+  Motion.hop($('ivArea').querySelector('.goal'))
  }
  function family(){
   const list=NAMES.map(n=>n[0]).filter((n,i)=>i<=set.max&&(i||set.level===4)&&i%2===q.k%2)
@@ -12165,10 +12509,11 @@ window.Interwaly=(()=>{
   else text='O '+keysN(Math.abs(got-q.k))+' '+(got>q.k?'za daleko':'za blisko')+'.'
   say(text,'miss')
  }
- function start(){
+ // go: pierwsze zadanie po wejściu ma tylko ruch wejścia.
+ function start(go=true){
   no=0;log=[];wrong={};wrongF={};q=null;last=[]
   $('ivEnd').hidden=true;$('ivGame').hidden=false
-  ask()
+  ask({go})
   // Karta zmienia wysokość, więc tło dopasowuje się w tej samej klatce.
   Park.update()
  }
@@ -12182,6 +12527,7 @@ window.Interwaly=(()=>{
   $('ivOther').textContent='Ćwiczenie „'+next[1]+'”';$('ivOther').dataset.mode=next[0]
   $('ivRes').focus({preventScroll:true})
   Park.update()
+  Motion.results($('ivEnd').children)
  }
  function controls(){
   $('ivModes').innerHTML=MODES.map(([v,t])=>'<button data-mode="'+v+'" aria-pressed="'+(set.mode===v)+'">'+t+'</button>').join('')
@@ -12213,7 +12559,7 @@ window.Interwaly=(()=>{
   else if(b.dataset.f)answerForm(b.dataset.f)
   else answerKey(+b.dataset.midi,b.classList.contains('b'))
  }
- $('ivNext').onclick=()=>{if(no===ROUND)return finish();ask();toPrompt()}
+ $('ivNext').onclick=()=>{if(no===ROUND)return finish();ask({old:true});toPrompt()}
  $('ivHear').onclick=playBoth
  $('ivAgain').onclick=()=>{start();toPrompt()}
  $('ivOther').onclick=()=>{changeMode($('ivOther').dataset.mode);toPrompt()}
@@ -12224,7 +12570,7 @@ window.Interwaly=(()=>{
   wide=roomy()
   if(q&&$('ivKeys'))drawAnswer()
  }).observe($('ivArea'))
- return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start()}},leave(){stop();document.body.append($('pianoNotice'))},stop}
+ return {enter(){$('ivAct').append($('pianoNotice'));if(!q){controls();start(false)}},leave(){stop();document.body.append($('pianoNotice'))},stop}
 })()
 </script>
 <!-- rytm.js -->
@@ -12478,6 +12824,7 @@ window.Rytm=(()=>{
  }
  async function begin(kind,from){
   const token=run={from,beat:-1,row:0}
+  Motion.finish()
   mode='wait';reflect();mark();say('')
   $('ryGo').focus({preventScroll:true})
   measure();reveal(0)
@@ -12558,7 +12905,7 @@ window.Rytm=(()=>{
   halt()
  }
  $('ryHear').onclick=()=>{if(mode==='idle')begin('hear',$('ryHear'))}
- $('ryNew').onclick=()=>{if(mode==='idle'){make();fresh()}}
+ $('ryNew').onclick=()=>{if(mode==='idle'){make();fresh();Motion.sheet($('ryScore'))}}
 
  // Inna szerokość lub wysokość okna: te same nuty w nowym układzie, także w trakcie gry.
  let seen='',queued=0
