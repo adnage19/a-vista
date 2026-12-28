@@ -43,6 +43,7 @@ Aplikacja otwiera się na ekranie startowym z planetą (`#theory`), bez paska za
 | Interwały | `avista.intervals.v1` | `set`, `save()` w `interwaly.js`; nieznana wartość pola wraca do domyślnej |
 | Rytm | `avista.rhythm.v1` | `set`, `save()` w `rytm.js`; nieznana wartość pola wraca do domyślnej, a 6/8 poniżej klasy IV do 4/4 |
 | Ostatni tryb dla „Graj” | `avista-home-v1` | `homeMode` w `switchTo()`; wartość `duet` (domyślna, także dla nieznanej) lub `moving` |
+| Dodatki na planecie | `avista-planet-v1` | `grown`, `saveGrown()` w `planet.js`; `{"v":1,"grown":{"0":2,"-3":1}}`: klucz to `f` miejsca (od -5 do 5), wartość 1–3. Brak, inna wersja, uszkodzony zapis lub zła liczba oznaczają 0 dla danego miejsca |
 
 Zachowaj stare klucze i znaczenie pól. Dla nowych pól zapewnij wartości domyślne. Sprawdzaj odczyt wcześniejszych danych bez kasowania preferencji użytkownika.
 
@@ -57,6 +58,7 @@ Skrypt `motion.js` pokazuje zmianę ekranu, pytania i wyniku. Ruch jest tylko ob
 | `turn()` | nowe zadanie w „Nazwij nutę”, „Znajdź klawisz” i „Interwałach”; linie i klucz stoją, a wymieniają się tylko elementy zadania (`.nt-note-wrap`, `.nkNote` z `.nkNow`, `.ivNotes`) |
 | `sheet()` | „Nowe nuty” i „Nowy” w „Rytmie” |
 | `hop()`, `results()` | dobra odpowiedź i podsumowanie rundy |
+| `sprout()`, `notice()` | nowy dodatek na planecie i pastylka z jego nazwą |
 | `finish()` | kończy cały ruch: przed następnym przejściem, startem grania, wydrukiem, po zmianie rozmiaru okna i po ukryciu strony |
 
 - **Nakładka** `.motionVeil` to tło poprzedniego ekranu, a przy planecie także kopia `#theory` z tymi samymi identyfikatorami. Leży na końcu `body` (`inert`, `aria-hidden`, bez zdarzeń wskaźnika), więc wyszukiwanie po id zwraca prawdziwy element. Jest najwyżej jedna i znika także po przerwaniu. Nie dodawaj jej do `layers` w `Back`.
@@ -232,12 +234,12 @@ Drugie ćwiczenie „Poznaj nuty”. Kod jest w skrypcie `klawisze.js`, HTML w `
 
 ## Tonacje i ekran startowy
 
-`#theory` to ekran startowy: logo, „Dźwięk i pomoc”, obracana planeta, przełącznik Dur / Moll / Losuj, „Graj”, kafelki trybów i wejście do quizu znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, „Losuj”, trwająca runda) żyje w pamięci i nie trafia do `localStorage`. Przy uruchomieniu oraz po powrocie z „Dwóch rąk” i „W ruchu” `sync()` czyta `#randomize` (włączone oznacza „Losuj”) i `#key`. Nie zdradza to odpowiedzi w „Rozpoznaj tonację”: ten quiz zawsze włącza `#randomize`, a losowanie z puli nie zmienia `#key`. Po powrocie z pozostałych trybów planeta zostaje bez zmian.
+`#theory` to ekran startowy: logo, „Dźwięk i pomoc”, obracana planeta, przełącznik Dur / Moll / Losuj, „Graj”, kafelki trybów i wejście do quizu znaków przykluczowych. Cały kod jest w skrypcie `planet.js` w `index.html`, a style w bloku z komentarzem „planeta i quiz”. Stan (miejsce, tryb, „Losuj”, trwająca runda) żyje w pamięci i nie trafia do `localStorage`; zapisują się tylko dodatki. Przy uruchomieniu oraz po powrocie z „Dwóch rąk” i „W ruchu” `sync()` czyta `#randomize` (włączone oznacza „Losuj”) i `#key`. Nie zdradza to odpowiedzi w „Rozpoznaj tonację”: ten quiz zawsze włącza `#randomize`, a losowanie z puli nie zmienia `#key`. Po powrocie z pozostałych trybów planeta zostaje bez zmian.
 
 - **Gra się to, co widać**. `play()` ustawia `#key`, wywołuje `Duet.singlePractice()` i `changeRange()` przed otwarciem trybu. Przy „Losuj” `Duet.randomPractice()` włącza losowanie z puli (pula pozostaje prywatna w `Duet`), a dla „W ruchu” losuje z niej jedną tonację. Ręczna zmiana `#key` w „W ruchu” wywołuje `singlePractice()`.
 
 - **Dane planety**. `PLANET` ma 12 miejsc co 30 stopni, zgodnie z ruchem wskazówek zegara: kolory nieba (`day`, `night`), skorupę, krajobraz i światła. Miejsce 6 to wulkan bez tonacji. `f` to liczba znaków, a indeks w `#key` wynosi `f+7` dla dur i `f+22` dla moll.
-- **Rysunek**. `Planet.create(svg)` składa warstwy raz i zwraca `paint({open, back, night, lamps, burst})`, które tylko przełącza ich widoczność. Moduł nie zależy od widoku. Warstwy od spodu: sylwetki całej planety, kolorowe krajobrazy z wulkanem na końcu, sylwetki przyciemniające noc, światła, granatowe koło.
+- **Rysunek**. `Planet.create(svg)` składa warstwy raz i zwraca `paint({open, back, night, lamps, burst})`, które tylko przełącza ich widoczność. Moduł nie zależy od widoku. Warstwy od spodu: sylwetki całej planety, kolorowe krajobrazy z wulkanem na końcu, sylwetki przyciemniające noc, światła, dodatki z `PLANET_GROW`, granatowe koło. Dodatki składa osobno `grow(counts)`, a `paint({grown})` pokazuje je tylko na planecie, nigdy w quizie i na jego końcu.
 - **Sylwetki** to kopia krajobrazu z `fill` i `stroke` zamienionymi na granat. Przezroczystość ma cała grupa. Noc przyciemnia tylko krajobrazy widoczne w kolorze. Nie używaj CSS `filter` wewnątrz SVG, bo Safari obsługuje go zawodnie.
 - **Obrót** `turn` narasta bez zawijania, więc przejście biegnie krótszą drogą. Obraca się cały `<svg>` przez CSS `transform`, a litery jadą po okręgu i zostają pionowo.
 - **Układ**. `measure()` przelicza wymiary z makiety dla czterech rodzajów (`phone`, `tablet`, `wide`, `low`), a `layout()` ustawia elementy. `#theory` leży na całej szerokości okna jako `position:absolute`. Współrzędne liczy się od góry okna, bo nad `#theory` nie ma paska. `settle()` wyłącza przejścia przy wejściu na ekran, zmianie rozmiaru okna oraz przejściu między planetą a quizem.
@@ -248,6 +250,22 @@ Drugie ćwiczenie „Poznaj nuty”. Kod jest w skrypcie `klawisze.js`, HTML w `
 **Stany quizu**. `view` ma wartość `planet`, `quiz` lub `end`. `quiz` przechowuje osiem wylosowanych tonacji (`draw()`, `fair()`), numer pytania, odkryte miejsca (`found`), pomyłki (`wrong`) i miejsce u góry (`top`). `answer()` obsługuje literę, a `solve()` kończy pytanie po dobrej odpowiedzi, drugiej pomyłce lub „Pokaż odpowiedź”. Kolorowe do końca rundy zostają tylko krajobrazy odgadnięte.
 
 **Nie ujawniaj odpowiedzi**. Do czasu rozwiązania znaki podaje wyłącznie pięciolinia `#planetStaff` i jej opis. Nie dodawaj klas, atrybutów `data-`, tytułów ani opisów zależnych od pytanej tonacji. `quiz.top`, tło i kolory krajobrazów zmieniaj dopiero w `solve()`. Dwa pytania o tych samych odkrytych krajobrazach, trybie i obrocie mogą się różnić tylko pięciolinią.
+
+### Planeta, która ożywa
+
+Po ukończonym ćwiczeniu w krajobrazie jego tonacji na stałe przybywa jeden rysunek, najwyżej trzy na miejsce. Dur i równoległe moll mają wspólny licznik. Rysunki, ich kolejność i nazwy zdarzeń są w `PLANET_GROW` obok `PLANET`.
+
+| Tryb | Kiedy ćwiczenie jest ukończone |
+| --- | --- |
+| W ruchu | `advance()` ustawia `ended`, czyli minął cały czas gry; „Bez limitu” nie ma końca |
+| Po kawałku | „Zagraj” (`drill`) doszło do końca w ostatnim kroku |
+| Posłuchaj | odsłuch całości (`song`) doszedł do końca, a „W odsłuchu zagra” jest wtedy inne niż „Obie ręce” |
+| Metronom | bez przerwy minęło tyle uderzeń, ile ma ćwiczenie; liczy je `tick` odtwarzacza, więc zmiana tempa nie zeruje |
+
+- **Doliczanie.** Dodatek przyznaje tylko `Tonacje.finished()`: sprawdza `Duet.quizActive()` (przy „Rozpoznaj tonację” nic się nie liczy), zwiększa licznik i od razu zapisuje. W „Dwóch rękach” warunki sprawdza `completed()`, a `reward()` pilnuje, żeby jedno ćwiczenie dało jeden dodatek, także odtworzone z numeru. Naturalny koniec podaje `player.done`; zatrzymanie, awaria i przejęcie dźwięku go nie ustawiają.
+- **Pokaz.** W trybie nic się nie zmienia. Po powrocie `enter()` ustawia planetę na miejscu ostatniego nowego dodatku (`news`), a `announce()` po zakończeniu przejścia pokazuje go razem z pastylką `#planetNews`. `hush()` kończy pokaz przy wejściu do trybu, quizu lub pomocy. Po przeładowaniu strony `news` jest puste, więc dodatki po prostu stoją.
+- **Teksty.** Aplikacja nie słyszy gry, więc nie pisz, że uczeń zagrał dobrze.
+- **Czyszczenie.** `#planetClear` w pomocy działa w dwóch krokach i rusza tylko ten jeden klucz.
 
 ## Labirynt (v22.1 / S1b)
 
@@ -302,13 +320,14 @@ Kafelek `#rhythmTab` otwiera `#ryApp` przez `switchTo('rhythm')`. Kod jest w skr
 | Rytm | Zagraj ćwiczenie do końca na każdym poziomie, w tym poziom 3 w 2/4 przy tempie 50. Sprawdź sumy taktów, ciszę po „Zatrzymaj”, „Wstecz” i pomocy, przewijanie wierszy przy 320×568 oraz 1280×800 bez przewijania. |
 | Tonacje | Obróć planetę, zmień tryb, rozegraj rundę z pomyłkami i sprawdź cztery rodzaje układu. Porównaj DOM dwóch pytań poza pięciolinią. |
 | Krótkie przejścia | Wejdź i wróć w każdym trybie i w quizie, także „Wstecz”. Przełączaj szybko z obrotem ekranu: na końcu nie ma `.motionVeil`, jest jeden `#theory` i żadnej trwającej animacji. Odpowiedz w trakcie wsuwania nuty. Powtórz przy ograniczeniu animacji i bez „Animacji postaci”. |
+| Planeta, która ożywa | Ukończ ćwiczenie na każdy sposób z tabeli i zatrzymaj każde tuż przed końcem. Sprawdź powtórkę tego samego ćwiczenia, „Rozpoznaj tonację”, czwarte ukończenie, „Losuj”, uszkodzony zapis i czyszczenie. Obejrzyj pełną planetę w dur i moll w czterech układach oraz quiz bez dodatków. |
 | Ustawienia | W każdym z 7 widoków otwórz panel i zamknij go przez „Gotowe”, Esc, „Wstecz” i dotknięcie obok przy 360 px. Zmień opcję: panel, fokus i przewinięcie zostają, a skrót na pasku się zmienia. Przekrocz 1000 i 1180 px przy otwartym panelu. Przeładuj stronę i sprawdź starszy zapis. |
 
 ## PWA — procedura wydania
 
 `index.html` rejestruje `./sw.js` w zakresie `./` przez HTTPS lub lokalnie na localhost/127.0.0.1. Otwarcie przez `file:` pomija rejestrację i usuwa odnośnik do manifestu.
 
-1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-fix-3-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
+1. Przy wydaniu aplikacji nadaj `CACHE_NAME` w `sw.js` nową, unikalną wartość (obecnie `avista-v23-ruch-1-salamander-audio`). Sprawdź względne ścieżki w `manifest.webmanifest`, `icons/` i `PRECACHE`. Dla nowych zasobów potrzebnych offline zapewnij też obsługę żądań w `fetch`. Siedem pozycji `PRECACHE` nie obejmuje MP3 ani pism, które są częścią `index.html`.
 2. Sprawdź dostępność każdego wpisu `PRECACHE`. Instalacja używa `cache.addAll()`, więc brak pliku może zablokować aktualizację. Przy wdrożeniu udostępnij zasoby przed nowym workerem lub razem z nim.
 3. Na środowisku testowym sprawdź czystą instalację i aktualizację z poprzedniej wersji bez ręcznego czyszczenia danych. Po `skipWaiting()` i aktywacji worker usuwa tylko pamięci podręczne z prefiksem `avista-` z wyjątkiem aktualnego `CACHE_NAME` i `AUDIO_CACHE`. Zachowuje także wszystkie cache bez prefiksu `avista-` i wywołuje `clients.claim()`. Uwzględnij inne aplikacje na wspólnym hoście.
 4. Odśwież online i potwierdź nową treść oraz zachowanie preferencji. Następnie odłącz sieć, otwórz ponownie aplikację i uruchom ćwiczenie. Nawigacja i HTML używają `networkFirstIndex()`, a manifest i ikony z `CACHE_FIRST` korzystają z `cacheFirst()`.
