@@ -1594,8 +1594,13 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #planetMid{transform:translate(-50%,-50%);white-space:nowrap}
  #planetMid svg{width:1.7em;height:1.7em;margin:0 auto .15em}
  #planetMode{position:absolute;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:26px;background:var(--navy-2)}
- #theory #planetMode button{flex:1;min-width:0;padding:0;gap:6px;height:44px;border-radius:22px;font-size:16px;color:white;background:none}
- #theory #planetMode button[aria-pressed=true]{color:var(--navy);background:var(--card)}
+ /* Białe tło wybranego przycisku to jeden element, który przesuwa się między trzema równymi polami. */
+ #planetMode[data-pick]::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/3);border-radius:22px;background:var(--card);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+ #planetMode[data-pick=minor]::before{transform:translateX(100%)}
+ #planetMode[data-pick=random]::before{transform:translateX(200%)}
+ #theory #planetMode button{position:relative;flex:1;min-width:0;padding:0;gap:6px;height:44px;border-radius:22px;font-size:16px;color:white;background:none;transition:color .3s,transform .15s;-webkit-tap-highlight-color:transparent}
+ #theory #planetMode button[aria-pressed=true]{color:var(--navy)}
+ #theory #planetMode button:active{transform:scale(.95)}
  #planetPlayText{display:block;margin-top:3px;font:500 13px/1.25 var(--font);letter-spacing:0;color:inherit}
  #planetMenu{display:grid;grid-template-columns:1fr 1fr}
  #theory #planetMenu button{min-width:0;padding:0 12px;border-radius:18px;font-size:14px;color:white;background:var(--navy-2);justify-content:flex-start;text-align:left;gap:12px}
@@ -1672,7 +1677,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  /* Podwójny obrys jest widoczny na granacie, bieli i każdym kolorze nieba. */
  #theory :focus-visible{outline:3px solid var(--navy);outline-offset:0;box-shadow:0 0 0 6px white;z-index:1}
  #theory h2:focus-visible{border-radius:4px}
- .planetStill,.planetStill #theory *{transition:none!important;animation:none!important}
+ .planetStill,.planetStill #theory *,.planetStill #planetMode::before{transition:none!important;animation:none!important}
  /* Obraz opuszczanego ekranu (motion.js). Kopia planety nie zaczyna od nowa swoich animacji. */
  .motionVeil{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
  .motionVeil *{transition:none!important;animation:none!important}
@@ -1689,7 +1694,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #planetArt g{transition:opacity .8s,visibility .8s}
 #theory[data-view=end] .planetBurst{animation:planetBurst .9s .4s cubic-bezier(.2,1.4,.5,1) both}
 @keyframes planetBurst{from{transform:scale(0)}}
-@media(prefers-reduced-motion:reduce){body.planet,#theory *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){body.planet,#theory *,#planetMode::before{transition:none!important;animation:none!important}}
 @media print{
  #planetNews{display:none}
  #theory{height:auto!important}
@@ -9402,6 +9407,7 @@ window.Tonacje=(()=>{
    const n=Duet.poolSize(),signsText=random?'z '+n+(n===1?' wybranej':' wybranych')+' tonacji':describe(k.f)
    if($('planetSigns').textContent!==signsText)
     $('planetSigns').innerHTML='<span>'+signsText.replace(/: /,':</span> <span>')+'</span>'
+   $('planetMode').dataset.pick=random?'random':minor?'minor':'major'
    $('planetMajor').setAttribute('aria-pressed',String(!random&&!minor))
    $('planetMinor').setAttribute('aria-pressed',String(!random&&minor))
    $('planetRandom').setAttribute('aria-pressed',String(random))
