@@ -397,7 +397,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
 #mazeApp .mz-note{cursor:pointer;touch-action:manipulation;scroll-margin-block:8px calc(var(--mz-bar-height,160px) - 6px)}
 #mazeApp .mz-ring{fill:#ffd23f;fill-opacity:.5;stroke:#17153f;stroke-width:2.5;visibility:hidden}
 #mazeApp .mz-note[aria-current=step] .mz-ring{visibility:visible}
-#mazeApp .mz-note:focus-visible{outline:none}
+#mazeApp .mz-note:focus{outline:none}
 #mazeApp .mz-note:focus-visible .mz-hit{stroke:var(--focus);stroke-width:3}
 @media(min-width:1180px){
  #mazeApp .mz-work:has(>.sidePanel:not([hidden])){grid-template-columns:270px minmax(0,1fr);gap:18px}
@@ -409,7 +409,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
  #mazeApp .mz-toolbar{padding:5px;gap:4px}
  #mazeApp .mz-steps,#mazeApp .mz-listen,#mazeApp .mz-tempo{gap:4px}
  #mazeApp .mz-practice button{font-size:13px;padding:3px 10px}
- #mazeApp .mz-listen button{flex:1 1 0}
+ #mazeApp .mz-listen button{flex:1 1 auto;padding-inline:8px;white-space:nowrap}
  #mazeApp .mz-listen{flex:1 1 250px;max-width:330px}
  #mazeApp .mz-steps{flex:1 1 280px;max-width:345px}
  #mazeApp .mz-readout{flex:1;gap:3px;font-size:14px}
@@ -445,6 +445,7 @@ body.mz-fs-lock{overflow:hidden}
 #mazeApp.mz-fullscreen .mz-toolbar button:not([aria-pressed=true]){background:var(--card)}
 #mazeApp.mz-fullscreen .mz-only-fs{display:flex;font-size:18px;font-variant-emoji:text}
 #mazeApp.mz-fullscreen #mazeTransportToggle{display:none}
+@media(max-width:345px){#mazeApp.mz-fullscreen .mz-toolbar{gap:3px}#mazeApp.mz-fullscreen .mz-toolbar button{flex-basis:40px;min-width:0}}
 #mazeApp.mz-fullscreen .mz-viewport{overflow:auto;overscroll-behavior:contain}
 #mazeApp.mz-fullscreen #mazeBoard{flex:none;width:100%;height:100%;max-width:none;min-height:var(--mz-min-height)}
 
@@ -1901,6 +1902,8 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
    <label class="switch">Dynamika<input id="dyn" checked type="checkbox"></label>
    <label class="switch">Łuki i artykulacja<input id="art" checked type="checkbox"></label>
    <label class="switch">Znaki ostrzegawcze w nawiasach<input id="cautionary" type="checkbox"></label>
+   <label class="switch">Nazwa pierwszej nuty<input id="firstName" type="checkbox"></label>
+   <label class="switch">Podświetl nuty ze znakiem przy kluczu<input id="signGlow" type="checkbox"></label>
    <label class="switch">Przygaś wyciszoną rękę<input id="fadeHand" type="checkbox"></label>
    <label class="switch">Ukryj nuty w połowie granego taktu<input id="hideBar" type="checkbox"></label>
    <label class="inline wrap">Palcowanie
@@ -2026,7 +2029,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <label>Ścieżka
      <select id="mazePath"><option value="full">Pełna linia</option><option value="step">Krok po kroku</option></select>
     </label>
-    <label class="switch">Metronom<input id="mazeMetro" type="checkbox"></label>
+    <label class="switch">Metronom przy odsłuchu<input id="mazeMetro" type="checkbox"></label>
    </div>
   </aside>
   <div class="mz-practice">
@@ -2036,6 +2039,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <button id="mazeQuick" title="Zmień klucz">𝄞<span class="mz-long"></span></button>
     <button id="mazeTransportToggle" aria-expanded="false" aria-controls="mazeTransport">Odsłuch<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>
     <button id="mazeFsPlay" class="mz-only-fs" aria-label="Posłuchaj" aria-pressed="false">▶︎</button>
+    <button id="mazeFsPulse" class="mz-only-fs" aria-label="Metronom" aria-pressed="false"><svg width="19" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21L9 3H14L18 21ZM10 18L21 5M15 8L19 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button id="mazeHelp" class="mz-only-fs" aria-label="Dźwięk i pomoc" aria-haspopup="dialog" aria-controls="guide">♫</button>
     <button id="mazeFsBtn" aria-label="Tryb pełnoekranowy" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mz-expand" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/><path class="mz-close" d="M4 4l12 12M16 4L4 16"/></svg><span class="mz-long">Pełny ekran</span></button>
    </div>
@@ -2049,6 +2053,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <div class="mz-listen">
      <button id="mazeSingle">Jedna nuta</button>
      <button id="mazePlay">▶︎ Posłuchaj</button>
+     <button id="mazePulse" aria-pressed="false">Metronom</button>
     </div>
     <div class="mz-tempo">
      <button id="mazeMinus" aria-label="Wolniej">−</button>
@@ -2367,6 +2372,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
      <p>W „Ustawieniach” wybierz tonację, klasę, metrum i liczbę taktów. Przy losowaniu pole „Tonacja” znika, a tonacje wybierasz w „Puli tonacji”. „Posłuchaj” gra ćwiczenie.</p>
      <p>W „Więcej” ustawisz, która ręka zagra w odsłuchu; drugą dograj samodzielnie. Są tam też „Rozpoznaj tonację”, numer ćwiczenia i „Drukuj / PDF”.</p>
      <p>Coś nie wyszło? „Po kawałku” dzieli ćwiczenie na krótkie odcinki. Zagraj każdy z metronomem, a potem połącz je w całość. Możesz też dotknąć taktów, które chcesz powtórzyć.</p>
+     <p>W „Zapis i odsłuch” włączysz nazwę pierwszej nuty i podświetlenie nut ze znakiem przy kluczu.</p>
     </div>
    </details>
    <details data-guide="notes">
@@ -2381,7 +2387,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <summary><span class="guideTile" style="background:#5fd9a0" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h14v14H7M3 3v14M7 7h6v6H7V9.500"/></svg></span>Labirynt</summary>
     <div>
      <p>Idź za linią od góry i czytaj kolejne nuty. Dotknij nuty, żeby ją zaznaczyć.</p>
-     <p>Przycisk „180°” odwraca planszę: czytasz ją od drugiego końca. Całą drogę gra żółty przycisk ▶︎ („Posłuchaj”). Jeśli go nie widać, naciśnij „Odsłuch”.</p>
+     <p>Przycisk „180°” odwraca planszę: czytasz ją od drugiego końca. Całą drogę gra żółty przycisk ▶︎ („Posłuchaj”). Jeśli go nie widać, naciśnij „Odsłuch”. „Metronom” podaje sam puls, a Ty grasz.</p>
     </div>
    </details>
    <details data-guide="intervals">
@@ -5917,7 +5923,7 @@ function drawBassClef(x,y){return path('𝄢',x+14,y+14,31)}
     return {hands,minimum,place}
   }
 
-  function renderMeasureEvents({ cautionary, events, beamGroups, beamedIndices, barIdx, clef, hand, barCenter, tickToX, staffTopY, showFingering, fullFingering, showArticulation }) {
+  function renderMeasureEvents({ cautionary, events, beamGroups, beamedIndices, barIdx, clef, hand, barCenter, tickToX, staffTopY, showFingering, fullFingering, showArticulation, named, glow }) {
     const midStep = clef === 'treble' ? 34 : 22;
     const positions = events.map((ev) => ({ ev, x: tickToX(ev.tick), ys: ev.isRest ? [] : ev.notes.map((n) => stepToY(n.step, clef, staffTopY)) }));
     let svg = '';
@@ -5997,6 +6003,11 @@ function drawBassClef(x,y){return path('𝄢',x+14,y+14,31)}
         if(Math.abs(notes[k].step-midStep)<6)continue
         ledger.add(drawLedgerLines(notes[k].step,clef,x+xOff[k],staffTopY))
       }
+      if(glow)notes.forEach((n,k)=>{
+        // Tylko znak wynikający z tonacji, którego nie widać przy samej nucie.
+        if(n.acc&&n.acc===glow[Studio.stepToParts(n.step).letter]&&!n.displayAcc)
+          svg+=`<circle class="signGlow" cx="${(x+xOff[k]).toFixed(1)}" cy="${ys[k].toFixed(1)}" r="9.5" fill="#b9a5ff" fill-opacity=".6"/>`
+      })
       svg+=[...ledger].join('')
       for (let k = 0; k < notes.length; k++) {
         const n = notes[k], nx = x + xOff[k], ny = ys[k];
@@ -6036,18 +6047,37 @@ function drawBassClef(x,y){return path('𝄢',x+14,y+14,31)}
           svg+=`<text class="fingering" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-family="Lato,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="${right?'#0A646A':'#533194'}">${digits[k]}</text>`
         }
       }
+      let nameY=null
+      if(ev===named){
+        const right=hand==='rh'
+        const base=right
+          ?Math.min(staffTopY-8,topY-12,inkTop-3,dotY===null?Infinity:dotY-8,stemUp&&stemEndY!==null?stemEndY-8:Infinity,fingerY===null?Infinity:fingerY-13)
+          :Math.max(staffTopY+STAFF_H+15,botY+18,inkBottom+12,dotY===null?-Infinity:dotY+14,!stemUp&&stemEndY!==null?stemEndY+14:-Infinity,fingerY===null?-Infinity:fingerY+14)
+        nameY=base+(right?-1:1)*(notes.length-1)*13
+        notes.forEach((n,k)=>{
+          svg+=`<text class="noteName" x="${x.toFixed(1)}" y="${((right?base:nameY)-13*k).toFixed(1)}" text-anchor="middle" font-family="Lato,system-ui,sans-serif" font-size="13" font-weight="700" fill="${INK}">${noteName(n)}</text>`
+        })
+      }
       svg += `</g>`;
       const vTop=Math.min(inkTop,stemEndY??topY,dotY===null?topY:dotY-2,
-        hand==='rh'&&fingerY!==null?fingerY-10:topY)
+        hand==='rh'&&fingerY!==null?fingerY-10:topY,hand==='rh'&&nameY!==null?nameY-12:topY)
       const vBottom=Math.max(inkBottom,stemEndY??botY,dotY===null?botY:dotY+2,
-        hand==='lh'&&fingerY!==null?fingerY+3:botY)
+        hand==='lh'&&fingerY!==null?fingerY+3:botY,hand==='lh'&&nameY!==null?nameY+4:botY)
       eventAnchors.push({x,topY:vTop,bottomY:vBottom,isRest:false,
         left:Math.max(6,signs.left)-Math.min(0,...xOff),right:Math.max(6,6+Math.max(...xOff))})
     }
     return { svg, eventAnchors };
   }
 
+  function noteName(n){
+    const l='CDEFGAH'[((n.step%7)+7)%7]
+    const flat={A:'As',E:'Es',H:'B'}[l]||l+'es'
+    return n.acc===2?l+'isis':n.acc===1?l+'is':n.acc===-1?flat:n.acc===-2?({A:'Asas',H:'Heses'}[l]||flat+'es'):l
+  }
   function renderGrandStaffSVG(ex, opts = {}) {
+    const firstOf=bars=>opts.firstName?bars.flatMap(b=>b.events).find(e=>!e.isRest):null
+    const names=[firstOf(ex.rhBars),firstOf(ex.lhBars)]
+    const glow=opts.signGlow?Studio.getKeySigMap(ex.keyObj.acc):null
     const { start=0, stop=ex.bars, width = 940, barsPerSystem = 4, showFingering = true, fullFingering = false, showArticulation = true, showDynamics = true, accentKeySig = false, compact = false } = opts;
     const totalBars=ex.bars, systems=[],rhAnchors=[],lhAnchors=[],barGeom=[]
     const padX=compact?13:Math.min(20,width*.024),sysL=padX+12,ksX=sysL+40
@@ -6072,9 +6102,9 @@ function drawBassClef(x,y){return path('𝄢',x+14,y+14,31)}
       const measures=plans.map((plan,k)=>{
         const b=sBar+k,barW=plan.minimum+spare,xStart=bx
         const tickToX=plan.place(bx,barW)
-        const common={barIdx:b,barCenter:bx+barW/2,tickToX,showFingering,fullFingering,showArticulation}
-        const rR=renderMeasureEvents({...plan.hands[0],...common,clef:'treble',hand:'rh',staffTopY:tTop})
-        const bassAt=y=>renderMeasureEvents({...plan.hands[1],...common,clef:'bass',hand:'lh',staffTopY:y})
+        const common={barIdx:b,barCenter:bx+barW/2,tickToX,showFingering,fullFingering,showArticulation,glow}
+        const rR=renderMeasureEvents({...plan.hands[0],...common,named:names[0],clef:'treble',hand:'rh',staffTopY:tTop})
+        const bassAt=y=>renderMeasureEvents({...plan.hands[1],...common,named:names[1],clef:'bass',hand:'lh',staffTopY:y})
         const bass=bassAt(baseBass)
         // The beam's outer edge passes through its stem tips. Keep the
         // dynamic lane clear of these, signs, staccato and ledger notes.
@@ -6228,7 +6258,7 @@ function drawBassClef(x,y){return path('𝄢',x+14,y+14,31)}
     for(const system of systems){
       const {parts,sBar,bottom}=system
       if(sBar===0){
-        const y=system.mX+10<sysL+ex.tempoMark.length*7?Math.floor(system.top)-4:-22
+        const y=system.mX+(names[0]?-6:10)<sysL+ex.tempoMark.length*7?Math.floor(system.top)-4:-22
         parts.push(`<text x="${sysL}" y="${y}" font-family="Lato,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="${INK}">${ex.tempoMark}</text>`)
         system.top=Math.min(system.top,y-13)
       }
@@ -6916,7 +6946,7 @@ class DuetPlayer{
 <!-- studio-ui.js -->
 <script>
 const Duet=(()=>{
- const fields=['randomize','art','dyn','countIn','clickSong','blind','endRest','cautionary','fadeHand','hideBar']
+ const fields=['randomize','art','dyn','countIn','clickSong','blind','endRest','cautionary','firstName','signGlow','fadeHand','hideBar']
  const presets=[]
  function restChoice(){return $('endRest').checked?$('release').value:false}
  function beatIcon(meter){
@@ -7225,7 +7255,7 @@ const Duet=(()=>{
    const dense=ex.grade>=4||ex.meter==='6/8'
    const width=n===4?(dense?1190:1030):(dense?665:570)
    return engrave(ex,{separate:true,width,barsPerSystem:n,compact:paper,showFingering:$('fingers').value!=='off',fullFingering:$('fingers').value==='all',
-     cautionary:$('cautionary').checked,showArticulation:$('art').checked,showDynamics:$('dyn').checked,accentKeySig:!paper&&!solved})
+     cautionary:$('cautionary').checked,firstName:$('firstName').checked&&(!quizOn||solved),signGlow:$('signGlow').checked&&(!quizOn||solved),showArticulation:$('art').checked,showDynamics:$('dyn').checked,accentKeySig:!paper&&!solved})
  }
  function render(){
    if(tab!=='duet'||!scoreData)return
@@ -7272,7 +7302,7 @@ const Duet=(()=>{
    $('suggest').setAttribute('aria-label','Przywróć proponowane tempo '+ex.suggestedBpm+' BPM')
    // A changing mobile toolbar also causes resize events. Only re-engrave
    // when the music, notation settings or the number of bars per row changes.
-   const format=[columns(),hidden,$('cautionary').checked,$('art').checked,$('dyn').checked,$('fingers').value,triadChoice(),ex.restBeats].join('/')
+   const format=[columns(),hidden,$('cautionary').checked,$('firstName').checked,$('signGlow').checked,$('art').checked,$('dyn').checked,$('fingers').value,triadChoice(),ex.restBeats].join('/')
    if(renderedPiece===ex&&renderedFormat===format){
      // After a rotation the played system may have moved out of sight.
      const turned=renderedWidth!==$('sheet').clientWidth
@@ -12178,7 +12208,8 @@ window.Klawisze=(()=>{
   el('Minus').disabled=playing||s.bpm===40;
   el('Plus').disabled=playing||s.bpm===120;
   el('Play').textContent=playing?'■ Zatrzymaj':'▶︎ Posłuchaj';
-  el('TransportToggle').classList.toggle('mz-playing',playing);
+  el('TransportToggle').classList.toggle('mz-playing',playing||pulsing);
+  for(const id of ['Pulse','FsPulse'])el(id).setAttribute('aria-pressed',String(pulsing));
   el('FsPlay').textContent=playing?'■':'▶︎';
   el('FsPlay').setAttribute('aria-label',playing?'Zatrzymaj':'Posłuchaj');
   el('FsPlay').setAttribute('aria-pressed',String(playing));
@@ -12203,6 +12234,51 @@ window.Klawisze=(()=>{
   try{if(typeof syncScreenLock==='function')syncScreenLock();}catch{}
  }
  let mazeAudio=null;
+ // Sam puls: uderzenia bez akcentu, bez końca i bez zmiany zaznaczonej nuty.
+ let pulsing=false,pulseTimer=0;
+ function stopPulse(){
+  if(!pulsing)return;
+  pulsing=false;
+  playSessionId++;
+  clearInterval(pulseTimer);
+  if(sharedAudio.session?.owner==='Maze')sharedAudio.cancel();
+  sharedAudio.idle?.();
+  syncControls(engine.snapshot());
+  screenLock();
+ }
+ async function pulse(){
+  stopPlayback();
+  el('Message').textContent='';
+  const token=++playSessionId;
+  pulsing=true;
+  syncControls(engine.snapshot());
+  screenLock();
+  function failed(){
+   if(token!==playSessionId)return;
+   stopPulse();
+   el('Message').textContent='Dźwięk niedostępny. Możesz dalej czytać nuty.';
+  }
+  const session=await sharedAudio.prepareSession([],'Maze',{failed});
+  if(token!==playSessionId)return;
+  if(!session||session!==sharedAudio.session)return stopPulse();
+  const ctx=sharedAudio.ctx;
+  let last=-Infinity;
+  function pump(){
+   if(session!==sharedAudio.session)return stopPulse();
+   try{
+    if(ctx.state!=='running')return sharedAudio.fail(session);
+    // Tempo czytamy przy każdym uderzeniu, więc jego zmiana nie przerywa pulsu.
+    for(;;){
+     const at=Math.max(last+60/engine.snapshot().settings.bpm,ctx.currentTime+.02);
+     if(at>ctx.currentTime+.2)break;
+     sharedAudio.scheduleClick(at,false);
+     last=at;
+    }
+   }catch{sharedAudio.fail(session);}
+  }
+  pulseTimer=setInterval(pump,30);
+  pump();
+ }
  function finish(cancel){
   if(!playing)return;
   playing=false;
@@ -12218,6 +12294,7 @@ window.Klawisze=(()=>{
   screenLock();
  }
  function stopPlayback(){
+  stopPulse();
   if(!playing&&sharedAudio.session?.owner==='Maze')sharedAudio.cancel();
   finish(true);
  }
@@ -12271,7 +12348,7 @@ window.Klawisze=(()=>{
  }
 
  function configure(change){
-  stopPlayback();
+  if(!(pulsing&&Object.keys(change).every(k=>k==='bpm')))stopPlayback();
   engine.configure(change);
   if(change.pathMode==='step')setTransport(true);
   if(!trial)try{localStorage.setItem(storageKey,JSON.stringify(engine.snapshot().settings));}catch{}
@@ -12285,11 +12362,11 @@ window.Klawisze=(()=>{
   if(fullscreen())board.parentElement.scrollTop=0;
  }
  function move(delta){
-  stopPlayback();
+  if(!pulsing)stopPlayback();
   showStep(engine.snapshot().activeStep+delta);
  }
  function choose(node){
-  stopPlayback();
+  if(!pulsing)stopPlayback();
   engine.select(Number(node.dataset.step));
   highlight(engine.snapshot());
  }
@@ -12323,6 +12400,7 @@ window.Klawisze=(()=>{
  el('Show').onclick=()=>{engine.reveal();highlight(engine.snapshot());};
  el('Single').onclick=()=>listen(true);
  el('Play').onclick=el('FsPlay').onclick=()=>playing?stopPlayback():listen(false);
+ el('Pulse').onclick=el('FsPulse').onclick=()=>pulsing?stopPlayback():pulse();
 
  const app=el('App'),fsBtn=el('FsBtn'),transport=el('Transport'),toggle=el('TransportToggle');
  function setTransport(open){
@@ -12412,7 +12490,7 @@ window.Klawisze=(()=>{
    if(before)refresh(true);
   };
  }
- Object.assign(api,{enter,leave,mission,stopPlayback,isPlaying:()=>playing,getSnapshot:()=>engine?.snapshot()});
+ Object.assign(api,{enter,leave,mission,stopPlayback,isPlaying:()=>playing||pulsing,getSnapshot:()=>engine?.snapshot()});
 
 })();
 </script>
