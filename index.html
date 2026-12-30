@@ -232,8 +232,11 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 #panel p{font-size:13px}
 #classBox p{margin-top:6px}
 #classBox .switch{margin-top:8px}
+#viewPupil,#viewTeacher,#usual,#usualUndo,#pickOne{height:auto;min-height:46px;padding:8px 12px;line-height:1.25}
 #viewPupil,#usual,#usualUndo,#pickOne{border:1.5px solid var(--navy);font-size:14px}
-#viewTeacher{padding:0 6px;color:var(--muted);font-size:14px}
+#viewTeacher{padding-inline:6px;color:var(--muted);font-size:14px}
+.fields .chooseGrid.fingers button{overflow-wrap:anywhere;padding-inline:max(1px,calc(33px - 2em))}
+.fields .chooseGrid.fingers button:first-child{padding-inline:2px}
 #drawnKey b{display:block;margin-bottom:8px}
 #pickOne{width:100%}
 /* Pusta karta nie zajmuje miejsca, ale zostaje na stronie dla czytnika ekranu. */

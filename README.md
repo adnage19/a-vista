@@ -58,7 +58,7 @@ Klasę wybierasz raz dla całej aplikacji, także dla **Rytmu** i **Misji na dzi
 
 W trybie **Dwie ręce** nauczyciel wybiera w grupie **Ćwiczenie** jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. **Rytm melodii** dotyczy zawsze ręki, która prowadzi, a **Akompaniament** drugiej. Za nutami widać krajobraz tonacji ćwiczenia, w dur za dnia, a w moll nocą; w „Rozpoznaj tonację” pojawia się dopiero po rozwiązaniu.
 
-Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
+Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w ważnych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
 
 Na ekranie startowym obracasz planetę, na której każda para tonacji ma własny krajobraz. Dotknij litery, aby zobaczyć tonację i jej znaki, a przełącznikiem **Dur / Moll** zmień dzień w noc. Po ukończonym ćwiczeniu w trybach **W ruchu** i **Dwie ręce** w krajobrazie jego tonacji coś przybywa, najwyżej trzy rzeczy na miejsce. **Misja na dziś** prowadzi codziennie przez krótką trasę zadań z różnych trybów, dobraną do klasy; po wszystkich zadaniach coś przybywa w krajobrazie tonacji dnia. **Graj**, **W ruchu** i **Dwie ręce** otwierają tonację widoczną na planecie. **Losuj** włącza losowanie z Twojej puli tonacji. W **Quizie tonacji** rozpoznajesz tonację po znakach na pięciolinii i wskazujesz ją na planecie. Po ośmiu pytaniach budzi się wulkan.
 
