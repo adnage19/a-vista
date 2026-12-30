@@ -9259,7 +9259,8 @@ window.Panel=(()=>{
  }
  // „Cofnij” dotyczy tylko ostatniego przywrócenia, więc znika po każdej innej zmianie.
  for(const id of ['panel','moreBox'])$(id).addEventListener('change',()=>{undo=null},true)
- panel.addEventListener('input',refresh)
+ // Tylko suwaki: dla przełącznika „input” przychodzi przed „change”, więc odświeżenie cofnęłoby go, zanim zadziała.
+ panel.addEventListener('input',e=>{if(e.target.type==='range')refresh()})
  function closed(){undo=null;refresh()}
  function foldPool(){if(mode==='duet'&&open===3){open=-1;refresh()}}
  arrange()
