@@ -28,27 +28,23 @@
  --focus:var(--orange);--focus-on-navy:var(--go);
  --font:Onest,system-ui,sans-serif;--display:Unbounded,system-ui,sans-serif
 }
-html{-webkit-tap-highlight-color:transparent}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:800 16px var(--display);letter-spacing:-.02em}#play:hover{background:var(--go-hover)}.controls #click{border-radius:23px}.controls #click[aria-pressed=true]{background:var(--card);color:var(--navy);border-color:var(--card)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus .settings,body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
-@media(max-width:780px){.controls{padding:13px;gap:10px}.pace{order:3;justify-content:center;width:100%}input{width:34vw}.settings{grid-template-columns:repeat(2,1fr)}section{margin-top:14px}button{padding:0 11px;font-size:14px}section .row{padding:10px 14px}#score{height:195px}#play{min-width:122px}.settings{gap:9px}select{margin-top:3px}}
+html{-webkit-tap-highlight-color:transparent}*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:16px/1.2 var(--font)}main{width:min(1110px,93%);margin:auto}header,.row,.controls,button,.pace{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{--focus:var(--focus-on-navy);border-bottom:1px solid var(--navy);background:var(--navy);border-image:linear-gradient(var(--navy),var(--navy)) fill 0/0/0 100vw;color:white}button,select{cursor:pointer;color:inherit;font:600 15px var(--font);border:1px solid var(--line);background:var(--card);border-radius:12px;height:46px;padding:0 15px;justify-content:center;touch-action:manipulation}button:hover{background:var(--soft)}button:active{transform:scale(.97)}svg{display:block}h1{font:700 clamp(23px,3.4vw,40px) var(--display);letter-spacing:-.03em;margin:0}label,small{font-size:13px;font-weight:600;color:var(--muted)}select{display:block;width:100%;margin-top:7px;padding:0 9px}section{margin:23px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px #17153f0d}section .row{padding:18px 23px}#state{background:var(--soft);border-radius:30px;font-size:14px;padding:7px 15px;font-weight:600}#time{font-variant-numeric:tabular-nums}#score{width:100%;height:clamp(210px,32vh,355px)}.controls{--focus:var(--focus-on-navy);padding:19px 24px;border-top:1px solid var(--navy);background:var(--navy);color:white;justify-content:space-between;flex-wrap:wrap}.pace{gap:7px}input{accent-color:var(--navy);width:clamp(75px,13vw,165px)}.controls small{color:inherit}.controls input{accent-color:var(--go)}.controls button{background:var(--navy-2);border-color:var(--navy-2)}.controls button:hover{background:var(--navy-hover)}#play{background:var(--go);color:var(--navy);border:0;min-width:145px;height:51px;border-radius:30px;font:800 16px var(--display);letter-spacing:-.02em}#play:hover{background:var(--go-hover)}.controls #click{border-radius:23px}.controls #click[aria-pressed=true]{background:var(--card);color:var(--navy);border-color:var(--card)}.icon{width:42px;padding:0;height:42px;border-radius:50%;font-size:21px}p{line-height:1.55;color:var(--muted);font-size:15px;margin:12px 0}#bar{height:4px;background:#ec8b58;width:0}dialog{border:none;border-radius:20px;max-width:min(440px,93vw);padding:26px;color:inherit}dialog::backdrop{background:#17153f77}h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 15px}#bpm{min-width:69px;text-align:center}body.focus main>p{display:none}body.focus #score{height:calc(100dvh - 270px);min-height:145px}button:disabled,select:disabled{opacity:.6}
+@media(max-width:780px){.controls{padding:13px;gap:10px}.pace{order:3;justify-content:center;width:100%}input{width:34vw}section{margin-top:14px}button{padding:0 11px;font-size:14px}section .row{padding:10px 14px}#score{height:195px}#play{min-width:122px}select{margin-top:3px}}
 @media(max-height:520px) and (orientation:landscape){body.focus section{margin:4px 0}body.focus #score{height:calc(100dvh - 185px);min-height:110px}.controls{flex-wrap:nowrap;padding:6px}.pace{order:0;width:auto}input{width:10vw}section .row{padding:4px 14px}}
 </style><style>
 [hidden],.pair,.both .solo,.focus details,.focus #info,.focus #stage>p{display:none!important}
 .both .pair{display:block!important}
 button.active,button[aria-checked=true],button[aria-pressed=true]:not(#click){background:var(--navy);color:white;border-color:var(--navy)}
-#steps{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}
 details{margin:16px 0;background:var(--card);border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600}details .settings,details .row{margin-top:20px}
-details input{width:100%;display:block;margin:16px 0}output{color:var(--navy)}
+summary{cursor:pointer;font-weight:600}output{color:var(--navy)}
 #message{font-weight:600;color:var(--warn);background:var(--warn-bg);box-shadow:0 0 0 5px var(--warn-bg);border-radius:4px;margin-top:8px}
 #sheet svg{width:100%;height:auto}#sheet{overflow:auto}#sheet svg{min-width:500px}
-#steps button{padding:0 12px;height:40px}
 a{color:var(--navy)}main{padding-bottom:20px}
 #score{height:clamp(210px,32vh,355px)}
 @media(max-width:650px){h1{font-size:21px}details{padding:11px;font-size:14px}#score{height:185px}#pieceInfo{max-width:60%}#sheet svg{min-width:0}.controls{justify-content:space-around}#play{min-width:104px}#click{padding:0 7px;gap:4px}#practice .row{gap:6px}}
-@media print{body,main{width:100%;padding:0;margin:0;background:white;color:black}header,.settings,#print,#message,dialog{display:none!important}#sheet{overflow:visible}#sheet svg{width:100%;break-inside:avoid;min-width:0}#pieceInfo{font-size:15pt}@page{size:A4 portrait;margin:14mm}}
+@media print{body,main{width:100%;padding:0;margin:0;background:white;color:black}header,#print,#message,dialog{display:none!important}#sheet{overflow:visible}#sheet svg{width:100%;break-inside:avoid;min-width:0}#pieceInfo{font-size:15pt}@page{size:A4 portrait;margin:14mm}}
 @media print{body.both #sheet svg{max-height:60mm}body.both #sheet svg:nth-last-child(2):first-child,body.both #sheet svg:nth-last-child(2):first-child+svg{max-height:105mm}#pieceInfo{max-width:100%}}
 #soundWarning{margin:0 18px 12px;color:var(--warn);background:var(--warn-bg);box-shadow:0 0 0 5px var(--warn-bg);border-radius:4px}
-.settings>*{min-width:0}
 [aria-pressed=true]:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:385px){
   .controls .row{gap:4px}
@@ -104,34 +100,22 @@ input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 4px 0
  .printPage svg{width:100%;height:auto;break-inside:avoid}
 }
 
-/* Practice space and collapsible teacher's panel */
+/* Practice space */
 :root{--accent:var(--navy);--rule:var(--line)}
 main{width:min(1360px,94%)}
 h1{font-size:clamp(23px,2.7vw,34px)}
 .workspace{display:grid;grid-template-columns: minmax(0,1fr);gap:18px}
 #panel{align-self:start;min-width:0;background:var(--card);padding:18px;border:1px solid var(--rule);border-radius:18px}
-.gradeNote{margin:0 0 15px;padding:0 0 13px;border-bottom:1px solid var(--rule)}
-.gradeNote strong{font-weight:700;color:var(--accent);font-size:14px}
-.gradeNote p{font-size:14px;margin:4px 0 0}
 #stage{min-width:0}
 #stage>section{margin-top:0;margin-bottom:0}
 #message:empty{display:none}
 #message:not(:empty){margin:0 0 12px}
-#panel details{margin:12px 0 0;padding:0;border:0;border-radius:0;border-top:1px solid var(--rule)}
-#panel summary{padding:14px 0 4px;font-size:14px;line-height:1.55}
-#panel details .row{margin-top:10px}
-#panel p{font-size:13px}
-#panel .settings{gap:12px;grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}
-#panel select{font-size:14px;border-radius:10px;padding:0 5px;color:var(--navy);height:44px}
-#panel .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));align-items:start}
-.options .inline{margin:0}
 .options label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:44px;font-size:14px;color:var(--navy)}
 .options label{background:var(--soft)}
 #pool{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
 #pool div{grid-template-columns:30px 1fr 1fr}
 #pool small{font-size:13px}
-#pool button,#presets button,#steps button{font-size:14px;min-height:43px}
-#presets button,#steps button{padding:0 9px;font-size:13px}
+#pool button{font-size:14px;min-height:44px}
 /* Barwy krzyżyków i bemoli są te same co przy kluczu w nutach. */
 .sharp{--ink:#086568;--tint:var(--soft)}
 .flat{--ink:#684394;--tint:var(--soft)}
@@ -154,40 +138,28 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 @media(min-width:1000px){
  .workspace{grid-template-columns:clamp(306px,25vw,348px) minmax(0,1fr);gap:22px}
  #panel{position:sticky;top:10px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;scrollbar-width:thin}
- #panel .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #panel #settings .row{flex-wrap:wrap}
  #stage .controls .pace input{width:clamp(86px,10vw,155px)}
  body:not(.focus) #stage #score{height:clamp(300px,40vh,470px)}
 }
 @media(max-width:999px){
- #panel .settings{grid-template-columns:repeat(4,minmax(0,1fr))}
- #panel .gradeNote{margin-bottom:10px;padding-bottom:10px}
  .workspace{gap:14px}
 }
 @media(max-width:780px){
- #panel{padding:14px}
- #panel .settings{grid-template-columns:repeat(3,minmax(0,1fr))}
  #stage .controls{padding:12px}
  #stage .controls .pace{width:100%}
 }
 @media(max-width:590px){
- #panel .settings{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- #panel select{font-size:16px}
  .beats{gap:4px}
  .beats i{width:26px;height:25px;font-size:12px}
  #stage .controls{padding:10px;gap:8px}
  #state{font-size:12px;padding:6px 9px}
  #stage #time{font-size:14px}
- #settings .row{flex-wrap:wrap}
  #stage>section>.row{flex-wrap:wrap;padding:10px}
 }
 @media(max-width:480px){
  #stage .controls .pace input{flex:1;min-width:40px}
- #panel select{font-size:14px}
 }
 @media(max-width:360px){
- #panel{padding:10px}
- #panel .settings{gap:7px}
  #stage .controls .row{gap:4px}
  .beats i{width:21px}
 }
@@ -195,8 +167,6 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
  #stage .controls{padding:6px}
  #stage .controls .pace{width:auto}
 }
-#panel summary{min-height:44px}
-#panel .settings select{max-width:100%}
 @media(min-width:1000px) and (max-width:1150px){
  #stage .controls{justify-content:center;gap:8px;padding:12px}
  #stage .controls .pace input{width:7vw}
@@ -215,30 +185,19 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 }
 
 /* Lesson controls */
-#panel .choiceField,#textureField,#dialogueField,#panel #minor{grid-column:1/-1}
-#panel .choiceField:has(#level){order:-1}
 .fieldTitle,.fields legend{display:block;padding:0;color:var(--muted);font-size:14px;line-height:1.3;font-weight:600;margin:0 0 6px}
 .chooseGrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:5px}
 .chooseGrid button{flex-direction:column;justify-content:center;gap:2px;min-width:0;height:44px;background:var(--soft);padding:0 3px;border-radius:10px;font-size:14px}
 .fields .chooseGrid button{height:auto;min-height:44px;padding:4px 5px;line-height:1.2}
 .fields .chooseGrid button:last-child:nth-child(3){grid-column:var(--last,auto)}
-.chooseGrid.level button{height:57px;font:700 17px var(--display)}
-.chooseGrid.level small{font:500 11px var(--font);letter-spacing:-.25px;color:inherit}
+.fields .chooseGrid.level button{min-width:0;min-height:52px;font:700 16px var(--display)}
 .chooseGrid button:is([aria-checked=true],[aria-pressed=true]){box-shadow:0 2px 6px #17153f17}
 .chooseGrid button:disabled{opacity:.48;cursor:default}
 .chooseGrid.style button,.chooseGrid.handMode button{font-size:13px;letter-spacing:-.3px}
 .chooseGrid.handMode button{white-space:nowrap;padding-inline:2px}
-#textureField[hidden],#dialogueField[hidden]{display:none!important}
-#panel .settings{grid-template-columns:repeat(2,minmax(0,1fr))}
-#panel #textureHelp{margin:10px 0 0}
-#panel .gradeNote{margin-bottom:12px}
-.both #singleKey{grid-column:1/-1}
-#panel .settings #textureField{grid-column:1/-1}
-#panel .settings:has(#textureField) label:has(#pieceRhythm){grid-column:1/-1}
 #choices .correct{background:#d6f1df;color:#104b36;opacity:1;border:2px solid #197354}
 #choices .correct::before{content:"✓"}
 #choices .wrong{opacity:.85;text-decoration:line-through}
-#panel #presets button[aria-pressed=true]{background:var(--navy);color:white}
 .keyNames{font-size:14px;font-weight:600;line-height:1.55;text-align:center;padding:9px 14px;color:var(--ink);background:var(--tint)}
 .focus .keyNames,.stand .keyNames{display:none}
 .beatIcon{display:inline-block;vertical-align:middle;flex-shrink:0}
@@ -254,7 +213,7 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 .drawer[open]{animation:slidePanel .18s ease-out}
 @keyframes slidePanel{from{transform:translateX(-20px);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.drawer[open]{animation:none}}
-/* Pola ustawień poza „W ruchu” i „Dwiema rękami”: w oknie i w stałej kolumnie. */
+/* Pola ustawień: w oknie i w stałej kolumnie. */
 .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 16px max(28px,env(safe-area-inset-bottom));line-height:1.35}
 .fields fieldset{min-width:0;margin:0;padding:0;border:0}
 .fields p{margin:0;font-size:14px;line-height:1.4}
@@ -262,6 +221,43 @@ body.stand .workspace,body.focus .workspace,body.folded .workspace{grid-template
 .fields label:not(.switch){font-size:14px;line-height:1.3}
 .fields select{height:48px;margin-top:6px;padding:0 10px;border-radius:12px;color:var(--navy);font-size:16px}
 #nkFields{--last:1/-1}
+.fieldTitle+select{margin-top:0}
+.windowTop small{display:block;margin-top:3px;font-size:13px;line-height:1.3}
+/* „W ruchu” i „Dwie ręce”: widok ucznia i widok nauczyciela. Układa je ustawienia.js. */
+#drawer{scroll-padding:96px 0 12px}
+#panel,#panelFields{gap:16px}
+#panelFields{display:grid;grid-template-columns:minmax(0,1fr)}
+#panelView{font-size:13px;font-weight:600}
+#drawer #panelView{display:none}
+#panel p{font-size:13px}
+#classBox p{margin-top:6px}
+#classBox .switch{margin-top:8px}
+#viewPupil,#usual,#usualUndo,#pickOne{border:1.5px solid var(--navy);font-size:14px}
+#viewTeacher{padding:0 6px;color:var(--muted);font-size:14px}
+#drawnKey b{display:block;margin-bottom:8px}
+#pickOne{width:100%}
+/* Pusta karta nie zajmuje miejsca, ale zostaje na stronie dla czytnika ekranu. */
+#usualBox:not(.on){position:absolute}
+#usualBox.on{padding:12px 14px;border-radius:14px;background:#fff3c9;font-size:14px;line-height:1.4}
+#usualBox p,#usualList{margin:4px 0 10px;color:var(--navy);font-size:14px}
+#usualList{padding-left:18px}
+.setGroup{border:1px solid var(--line);border-radius:14px}
+.setGroup>button{width:100%;height:auto;min-height:60px;padding:9px 14px;gap:10px;border:0;border-radius:14px;text-align:left;font-size:16px;line-height:1.3}
+.setGroup>button:active{transform:none}
+.setGroup>button span{flex:1;min-width:0}
+.setGroup>button small{display:block;font-weight:500;line-height:1.35}
+.setGroup>button i{flex:none;padding:3px 8px;border-radius:9px;background:#fff3c9;font-style:normal;font-size:13px}
+.setGroup>button svg{flex:none}
+.setGroup>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.setGroup>div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 14px 16px}
+.setGroup .switch+.switch{margin-top:-14px;border-top:1px solid var(--line)}
+.rangeField .fieldTitle{float:left;margin:0}
+.rangeField output{float:right;font-variant-numeric:tabular-nums}
+.rangeField input{display:block;clear:both;width:100%;margin:0}
+#config{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#stepsField .fieldTitle{margin:0}
+#stepsField .row{margin-bottom:6px}
+#stepsField p{margin-top:8px}
 .sidePanel{align-self:start;min-width:0;background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
 .sidePanel h2{margin:0;padding:15px 16px;background:var(--soft);border-bottom:1px solid var(--rule)}
 .drawer .sidePanel{border:0;border-radius:0}
@@ -282,7 +278,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
 .seg [aria-pressed=true]{background:var(--navy)}
 .modeBar{margin:0 0 10px}
 @media(min-width:1000px){.workspace{grid-template-columns:clamp(326px,27vw,370px) minmax(0,1fr)}}
-@media(max-width:365px){.chooseGrid.level small{font-size:10px}.chooseGrid.style button,.chooseGrid.handMode button{font-size:12px}#drawer #panel{padding:12px}}
+@media(max-width:365px){.chooseGrid.style button,.chooseGrid.handMode button{font-size:12px}#drawer #panel{padding:12px 12px max(24px,env(safe-area-inset-bottom))}.setGroup>button{padding-inline:12px}.setGroup>div{padding-inline:10px}}
 
 @media print{
  html,body{background:#fff!important}
@@ -290,12 +286,7 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
  #panel,#stage .controls,#stage #bar,#stage section.solo>.row,#soundWarning{display:none!important}
 }
 
-#panel #gapField{grid-column:1/-1}
 #gapInfo{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin:6px 0}
-.mixPanel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 0}
-.mixPanel label{font-size:13px}
-.mixPanel input[type=range]{width:100%;margin:5px 0 8px;min-height:36px}
-.mixPanel output{display:block;font-variant-numeric:tabular-nums;margin:5px 0 0}
 
 #exportBox label{display:flex;align-items:center;gap:8px;margin:14px 0 4px}
 #exportBox input[type="checkbox"]{width:18px;height:18px;flex-shrink:0}
@@ -317,14 +308,11 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
  #sheet .measure-notes.covered{visibility:hidden}
 }
 @media (pointer:coarse),(max-width:590px){
- #panel .settings select,#panel select,#drawer select,#exportBox select{font-size:16px}
-}
-@supports not selector(:has(*)){
- #panel .settings label{min-width:0}
+ #exportBox select{font-size:16px}
 }
 
 @media screen{
- body button,body select,body summary,body input[type=range],#panel .mixPanel input[type=range],#stage .controls .pace input,#pool button,#presets button,#steps button,#exportBox label,#panel .row.wrap>label,.chooseGrid button{
+ body button,body select,body summary,body input[type=range],#stage .controls .pace input,#pool button,#exportBox label,.chooseGrid button{
    min-height:44px;min-width:44px
  }
  summary{padding-block:11px}
@@ -360,7 +348,6 @@ label.switch{display:flex;align-items:center;justify-content:space-between;gap:1
  #stage .controls #click,#stage .controls #play{padding:0 6px;font-size:13px}
 }
 @media screen{
- #panel .row.wrap>label:has(input[type=checkbox]){display:inline-flex;align-items:center}
  #exportBox label{min-height:44px}
 }
 @media screen and (max-width:365px){
@@ -1110,7 +1097,6 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  [data-mode=moving] #stage>#info{margin:var(--ride-room,8px) 0 4px}
  [data-mode=moving] #message{background:var(--card);box-shadow:0 0 0 5px var(--card)}
 }
-#panel #rideWhy{margin:0;font-size:13px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){body.both,#landScene,#landSky .orb{transition:none!important}}
 
 /* Łąka w „Poznaj nuty”, ogród w „Labiryncie”, wzgórza w „Interwałach” i klocki w „Rytmie”: tylko na ekranie. Rysuje je park.js. */
@@ -1859,79 +1845,77 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 <button id="msSkip" hidden>Pomiń</button><button id="partExit" class="partOnly">Zakończ</button></header>
 
 <div id="practice" hidden>
-<div class="workspace"><aside id="panel" aria-label="Ustawienia ćwiczenia">
-<div class="gradeNote"><strong id="levelName"></strong><p id="levelHelp"></p></div>
-<div class="settings">
-<label class="solo">Klucz<select id="clef"><option>Wiolinowy</option><option>Basowy</option></select></label>
-<label id="singleKey">Tonacja<select id="key"></select></label>
-<label hidden id="minor">Odmiana<select id="mode"><option>Harmoniczna</option><option>Mieszana</option><option>Naturalna</option><option>Melodyczna</option><option value="auto" id="autoMode">Według klasy</option></select></label>
-<label hidden id="gapField">Sekundy zwiększone<select id="gapMode"><option value="limit">Ograniczaj</option><option value="allow">Dopuszczaj</option><option value="train">Ćwicz celowo</option></select><small id="gapInfo"></small></label>
-<label>Klasa<select id="level" aria-describedby="levelHelp"></select></label>
-<label class="solo">Czas gry<select id="duration"><option value="30">30 sekund</option><option value="60" selected>1 minuta</option><option value="120">2 minuty</option><option value="180">3 minuty</option><option value="300">5 minut</option><option value="0">Bez limitu</option></select></label>
-<label class="solo">Zapis<select id="type"><option value="0">Równe nuty</option><option value="1">Z rytmem</option></select></label>
-<label class="solo" id="meterWrap">Metrum<select id="meter"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8</option></select></label>
-<label class="pair">Metrum<select id="pieceMeter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>6/8</option></select></label>
-<label class="pair">Liczba taktów<select id="bars"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label>
-<label class="pair"><span id="pieceRhythmLabel">Rytm prawej ręki</span><select id="pieceRhythm"><option value="auto">Według klasy</option><option value="pulse">Równy puls</option><option value="rests">Pauzy</option><option value="dotted">Punktowany</option><option value="sync">Synkopy</option></select></label>
-<label class="pair" id="handModeField">Układ rąk<select id="handMode"><option value="accomp">Melodia w prawej</option><option value="lh_melody">Melodia w lewej</option><option value="mixed">Mieszany</option><option value="dialogue">Dialog</option></select></label>
-<label class="pair" id="dialogueField" hidden>Rodzaj dialogu<select id="dialogueKind"><option value="auto">Według klasy</option><option value="alternate">Naprzemiennie</option><option value="imitation">Imitacja</option></select></label>
-<label class="pair" id="textureField"><span id="textureFieldLabel">Lewa ręka</span><select id="texture"><option value="auto">Według klasy</option><option value="long">Długie wartości</option><option value="dyads">Dwudźwięki</option><option value="broken">Akordy rozłożone</option><option value="waltz">Akompaniament walcowy</option><option value="alberti">Bas Albertiego</option></select></label>
-<label class="pair">Charakter<select id="style"><option>Mieszany</option><option>Melodyczny</option><option>Techniczny</option></select></label>
+<div class="workspace"><aside id="panel" class="fields" aria-label="Ustawienia ćwiczenia">
+<p id="panelView"></p>
+<button id="viewPupil">Wróć do widoku ucznia</button>
+<div id="usualBox">
+ <div id="usualSaid" role="status"></div>
+ <b id="usualCount"></b><ul id="usualList"></ul>
+ <button id="usual">Przywróć zwykłe</button><button id="usualUndo">Cofnij</button>
 </div>
-<details id="settings" class="solo"><summary>Wielkość nut, odstępy, zakres i interwały</summary>
-<div class="settings">
-<label for="size">Wielkość nut <output id="sizeVal"></output><input type="range" min="65" max="145" step="5" value="100" id="size"></label>
-<label for="gap">Odstępy <output id="gapVal"></output><input type="range" min="75" max="180" step="5" value="100" id="gap"></label>
-<label>Zakres<select id="manual"><option value="0">Według klasy</option><option value="1">Własny</option></select></label>
-<label id="loBox">Od<select id="lo"></select></label><label id="hiBox">Do<select id="hi"></select></label></div>
-<div class="row"><b>Dozwolone interwały</b><button id="auto">Według klasy</button></div><div id="steps"></div>
-<p>Wybierz odległości między stopniami gamy. Przy samej tercji zobaczysz np. ruch C–E–G. Własny wybór zastępuje limit klasy.</p>
-</details>
-<p class="pair" id="textureHelp"></p>
+<div id="classBox">
+ <label>Klasa<select id="level"></select></label>
+ <p id="classNote">Ta sama klasa we wszystkich trybach.</p>
+ <p id="levelHelp"></p>
+ <label class="switch" id="ownField"><span>Inna klasa tylko w tym trybie<small id="ownNote"></small></span><input type="checkbox" id="ownClass"></label>
+</div>
+<div id="panelFields"></div>
+<button id="viewTeacher">Wszystkie ustawienia (dla nauczyciela)</button>
+<!-- Każde pole jest tu raz. Do widoku ucznia i do grup nauczyciela przenosi je ustawienia.js. -->
+<div id="fieldStore" hidden>
+<label>Klucz<select id="clef"><option>Wiolinowy</option><option>Basowy</option></select></label>
+<label id="singleKey"><span class="fieldTitle">Tonacja</span><select id="key"></select></label>
+<div id="drawnKey"><span class="fieldTitle">Tonacja</span><b id="drawnText"></b><button id="pickOne">Wybierz jedną tonację</button></div>
+<label hidden id="minor"><span class="fieldTitle">Odmiana</span><select id="mode"><option>Harmoniczna</option><option>Mieszana</option><option>Naturalna</option><option>Melodyczna</option><option value="auto" id="autoMode">Według klasy</option></select></label>
+<label hidden id="gapField"><span class="fieldTitle">Sekundy zwiększone</span><select id="gapMode"><option value="limit">Ograniczaj</option><option value="allow">Dopuszczaj</option><option value="train">Ćwicz celowo</option></select><small id="gapInfo"></small></label>
+<label>Czas gry<select id="duration"><option value="30">30 sekund</option><option value="60" selected>1 minuta</option><option value="120">2 minuty</option><option value="180">3 minuty</option><option value="300">5 minut</option><option value="0">Bez limitu</option></select></label>
+<label>Zapis<select id="type"><option value="0">Równe nuty</option><option value="1">Z rytmem</option></select></label>
+<label id="meterWrap">Metrum<select id="meter"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8</option></select></label>
+<label>Metrum<select id="pieceMeter"><option>2/4</option><option>3/4</option><option selected>4/4</option><option>6/8</option></select></label>
+<label>Liczba taktów<select id="bars"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label>
+<label><span class="fieldTitle">Rytm melodii</span><select id="pieceRhythm"><option value="auto">Według klasy</option><option value="pulse">Równy puls</option><option value="rests">Pauzy</option><option value="dotted">Punktowany</option><option value="sync">Synkopy</option></select></label>
+<p id="rhythmHelp">Rytm punktowany możesz wybrać od klasy III. Od klasy IV dostępne są też synkopy w metrach ćwierćnutowych oraz metrum 6/8. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką.</p>
+<label id="handModeField">Układ rąk<select id="handMode"><option value="accomp">Melodia w prawej</option><option value="lh_melody">Melodia w lewej</option><option value="mixed">Mieszany</option><option value="dialogue">Dialog</option></select></label>
+<label id="dialogueField" hidden><span class="fieldTitle">Rodzaj dialogu</span><select id="dialogueKind"><option value="auto">Według klasy</option><option value="alternate">Naprzemiennie</option><option value="imitation">Imitacja</option></select></label>
+<label id="textureField"><span class="fieldTitle">Akompaniament</span><select id="texture"><option value="auto">Według klasy</option><option value="long">Długie wartości</option><option value="dyads">Dwudźwięki</option><option value="broken">Akordy rozłożone</option><option value="waltz">Akompaniament walcowy</option><option value="alberti">Bas Albertiego</option></select></label>
+<p id="textureHelp"></p>
+<label>Charakter<select id="style"><option>Mieszany</option><option>Melodyczny</option><option>Techniczny</option></select></label>
+<label class="switch">Pauza na końcu melodii<input id="endRest" type="checkbox"></label>
+<label id="releaseWrap"><span class="fieldTitle">Długość pauzy</span><select id="release"><option value="one">1 uderzenie</option><option value="two">2 uderzenia w 4/4</option><option value="vary">Losowo, także bez pauzy</option></select></label>
+<p id="restHelp">Pauza skraca ostatni dźwięk melodii. Akompaniament gra do końca taktu. W wariancie „Melodia w lewej” pauza przypada lewej ręce.</p>
+<label>Palcowanie<select id="fingers"><option value="off">Wyłączone</option><option value="hints">Ważne miejsca</option><option value="all">Każda nuta</option></select></label>
+<label id="triadWrap"><span id="triadLabel" class="fieldTitle">Trójdźwięki lewej ręki</span><select id="triad"><option value="auto">Automatycznie</option><option value="531">5–3–1</option><option value="521">5–2–1</option></select></label>
+<p id="fingersHelp">W trybie „Ważne miejsca” cyfry wskazują początek frazy, zmiany pozycji i przełożenia palców. W akordach czytaj je od dołu do góry. Wybrane palcowanie trójdźwięku dotyczy też akordów rozłożonych i figury Albertiego. Dopasuj palcowanie do dłoni ucznia.</p>
+<label class="switch">Nazwa pierwszej nuty<input id="firstName" type="checkbox"></label>
+<label class="switch">Podświetl nuty ze znakiem przy kluczu<input id="signGlow" type="checkbox"></label>
 <label class="switch">Pokaż znaki przykluczowe z nazwami<input type="checkbox" id="showSigns" checked></label>
+<label class="switch">Znaki ostrzegawcze w nawiasach<input id="cautionary" type="checkbox"></label>
+<label class="switch">Dynamika<input id="dyn" checked type="checkbox"></label>
+<label class="switch">Łuki i artykulacja<input id="art" checked type="checkbox"></label>
+<label class="switch">Ukryj nuty w połowie granego taktu<input id="hideBar" type="checkbox"></label>
+<label class="rangeField"><span class="fieldTitle">Głośność prawej ręki</span><output id="rightValue" for="rightVolume">100%</output><input id="rightVolume" aria-label="Głośność prawej ręki" type="range" min="0" max="100" step="5" value="100"></label>
+<label class="rangeField"><span class="fieldTitle">Głośność lewej ręki</span><output id="leftValue" for="leftVolume">100%</output><input id="leftVolume" aria-label="Głośność lewej ręki" type="range" min="0" max="100" step="5" value="100"></label>
+<label class="switch">Takt wstępny<input id="countIn" checked type="checkbox"></label>
+<label class="switch">Metronom przy odsłuchu<input id="clickSong" type="checkbox"></label>
 <label class="switch">Wizualny metronom<input type="checkbox" id="visual" checked></label>
-<label class="switch solo">Ruchomy krajobraz<input type="checkbox" id="rideOn"></label>
-<p class="solo" id="rideWhy" hidden>Ruch jest wyłączony, bo urządzenie ma włączone ograniczenie animacji.</p>
-<div class="pair">
- <details id="notation">
-  <summary>Zapis i odsłuch</summary>
-  <div class="mixPanel">
-   <label>Głośność prawej ręki <output id="rightValue" for="rightVolume">100%</output><input id="rightVolume" aria-label="Głośność prawej ręki" type="range" min="0" max="100" step="5" value="100"></label>
-   <label>Głośność lewej ręki <output id="leftValue" for="leftVolume">100%</output><input id="leftVolume" aria-label="Głośność lewej ręki" type="range" min="0" max="100" step="5" value="100"></label>
-  </div>
-  <div class="chips options">
-   <label class="switch">Dynamika<input id="dyn" checked type="checkbox"></label>
-   <label class="switch">Łuki i artykulacja<input id="art" checked type="checkbox"></label>
-   <label class="switch">Znaki ostrzegawcze w nawiasach<input id="cautionary" type="checkbox"></label>
-   <label class="switch">Nazwa pierwszej nuty<input id="firstName" type="checkbox"></label>
-   <label class="switch">Podświetl nuty ze znakiem przy kluczu<input id="signGlow" type="checkbox"></label>
-   <label class="switch">Przygaś wyciszoną rękę<input id="fadeHand" type="checkbox"></label>
-   <label class="switch">Ukryj nuty w połowie granego taktu<input id="hideBar" type="checkbox"></label>
-   <label class="inline wrap">Palcowanie
-    <select id="fingers">
-     <option value="off">Wyłączone</option>
-     <option value="hints">Najważniejsze miejsca</option>
-     <option value="all">Każda nuta</option>
-    </select>
-   </label>
-   <label class="inline wrap" id="triadWrap"><span id="triadLabel">Trójdźwięki lewej ręki</span>
-    <select id="triad"><option value="auto">Automatycznie</option><option value="531">5–3–1</option><option value="521">5–2–1</option></select></label>
-   <label class="switch">Pauza na końcu melodii<input id="endRest" type="checkbox"></label>
-   <label id="releaseWrap" class="inline wrap">Długość pauzy<select id="release"><option value="one">1 uderzenie</option><option value="two">2 uderzenia w 4/4</option><option value="vary">Losowo, także bez pauzy</option></select></label>
-   <label class="switch">Takt wstępny<input id="countIn" checked type="checkbox"></label>
-   <label class="switch">Metronom przy odsłuchu<input id="clickSong" type="checkbox"></label>
-  </div>
-  <p>W trybie „Najważniejsze miejsca” cyfry wskazują początek frazy, zmiany pozycji i przełożenia palców. W akordach czytaj je od dołu do góry. Wybrane palcowanie trójdźwięku dotyczy też akordów rozłożonych i figury Albertiego. Dopasuj palcowanie do dłoni ucznia. Pauza skraca ostatni dźwięk melodii. Akompaniament gra do końca taktu. W wariancie „Melodia w lewej” pauza przypada lewej ręce.</p>
-  <p>Rytm punktowany możesz wybrać od klasy III. Od klasy IV dostępne są też synkopy w metrach ćwierćnutowych oraz metrum 6/8. W 6/8 jedno uderzenie odpowiada ćwierćnucie z kropką.</p>
- </details>
- <details id="config">
-  <summary id="configTitle">Pula tonacji</summary>
-  <div class="row wrap"><label><input id="randomize" type="checkbox"> Losuj tonację z puli</label><small id="poolCount"></small></div>
-  <div class="chips" id="presets"></div>
-  <p>Dotknij tonacji, aby dodać ją do puli lub usunąć. Przytrzymaj ją albo kliknij dwukrotnie, aby wybrać tylko tę tonację.</p>
-  <div id="pool"></div>
-  <p>Zmiana puli włącza losowanie. Jeśli bieżąca tonacja pozostaje w puli, nuty się nie zmienią. Wybierz „Nowe nuty”, aby wylosować kolejny przykład.</p>
- </details>
+<label class="switch">Przygaś wyciszoną rękę<input id="fadeHand" type="checkbox"></label>
+<div id="config">
+ <label class="switch"><span>Losuj tonację z puli<small id="poolCount"></small></span><input id="randomize" type="checkbox"></label>
+ <div class="chooseGrid" id="presets" style="--cols:2"></div>
+ <p>Dotknij tonacji, aby dodać ją do puli lub usunąć. Przytrzymaj ją albo kliknij dwukrotnie, aby wybrać tylko tę tonację.</p>
+ <div id="pool"></div>
+ <p>Zmiana puli włącza losowanie. Jeśli bieżąca tonacja pozostaje w puli, nuty się nie zmienią. Wybierz „Nowe nuty”, aby wylosować kolejny przykład.</p>
+</div>
+<label>Zakres<select id="manual"><option value="0">Według klasy</option><option value="1">Własny</option></select></label>
+<label id="loBox"><span class="fieldTitle">Od</span><select id="lo"></select></label>
+<label id="hiBox"><span class="fieldTitle">Do</span><select id="hi"></select></label>
+<div id="stepsField" role="group" aria-labelledby="stepsTitle"><div class="row"><span class="fieldTitle" id="stepsTitle">Dozwolone interwały</span><button id="auto">Według klasy</button></div>
+ <div id="steps" class="chooseGrid" style="--cols:3"></div>
+ <p>Wybierz odległości między stopniami gamy. Przy samej tercji zobaczysz np. ruch C–E–G. Własny wybór zastępuje limit klasy.</p></div>
+<label class="rangeField"><span class="fieldTitle">Wielkość nut</span><output id="sizeVal" for="size"></output><input type="range" min="65" max="145" step="5" value="100" id="size"></label>
+<label class="rangeField"><span class="fieldTitle">Odstępy</span><output id="gapVal" for="gap"></output><input type="range" min="75" max="180" step="5" value="100" id="gap"></label>
+<label class="switch">Ruchomy krajobraz<input type="checkbox" id="rideOn"></label>
+<p id="rideWhy" hidden>Ruch jest wyłączony, bo urządzenie ma włączone ograniczenie animacji.</p>
 </div></aside>
 <div id="stage">
 <div id="message" role="alert"></div>
@@ -2307,7 +2291,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 </dialog>
 <button id="msGo" hidden>Dalej</button>
 
-<dialog id="drawer" class="drawer" aria-label="Ustawienia ćwiczenia"><div class="windowTop"><strong>Ustawienia</strong><button id="closeDrawer">Gotowe</button></div></dialog>
+<dialog id="drawer" class="drawer" aria-label="Ustawienia ćwiczenia"><div class="windowTop"><div><strong>Ustawienia</strong><small id="drawerView"></small></div><button id="closeDrawer">Gotowe</button></div></dialog>
 <dialog id="ntSet" class="drawer" aria-label="Ustawienia ćwiczenia „Nazwij nutę”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div></dialog>
 <dialog id="nkSet" class="drawer" aria-label="Ustawienia ćwiczenia „Znajdź klawisz”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div><div id="nkFields" class="fields"></div></dialog>
 <dialog id="mazeSet" class="drawer" aria-label="Ustawienia ćwiczenia „Labirynt”"><div class="windowTop"><strong>Ustawienia</strong><button>Gotowe</button></div></dialog>
@@ -2344,7 +2328,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
    <details>
     <summary><span class="guideTile" style="background:#c5c2f4" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="4.500"/><path d="M2 13c4 3 14-1 16-6"/></svg></span>Planeta i tonacje</summary>
     <div>
-     <p>Dotknij litery, żeby obrócić planetę. Wybierz Dur albo Moll. „Losuj” bierze tonacje z Twojej puli. Ustawisz ją w „Dwóch rękach”: „Ustawienia”, potem „Pula tonacji”.</p>
+     <p>Dotknij litery, żeby obrócić planetę. Wybierz Dur albo Moll. „Losuj” bierze tonacje z Twojej puli. Ustawisz ją w „Dwóch rękach”: „Ustawienia”, „Wszystkie ustawienia (dla nauczyciela)”, „Pula tonacji”.</p>
      <p>„Graj” otwiera ostatnio używane „Dwie ręce” albo „W ruchu” w tonacji, którą widzisz, a przy losowaniu w tonacji z puli. Przycisk z planetą i systemowe „Wstecz” prowadzą z powrotem tutaj.</p>
      <p>„Quiz tonacji” to 8 pytań. Zobacz znaki przy kluczu i wskaż tonację na planecie.</p>
      <p>Po ukończonym ćwiczeniu w „W ruchu” i „Dwóch rękach” w krajobrazie jego tonacji coś przybywa. Zapis zostaje na tym urządzeniu.</p>
@@ -2356,7 +2340,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <summary><span class="guideTile" style="background:#fff" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="15" cy="16" r="2"/><path d="M7.500 4H13a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h5.500"/></svg></span>Misja na dziś</summary>
     <div>
      <p>Codziennie czeka nowa trasa krótkich zadań. Pierwsze odkrywa tonację dnia, a w pozostałych czytasz nuty, rozpoznajesz interwały, ćwiczysz rytm i grasz na fortepianie. Zadanie możesz pominąć i dokończyć później tego samego dnia. Po wszystkich zadaniach w krajobrazie tej tonacji coś przybywa, jeśli jest tam jeszcze miejsce.</p>
-     <p>Dla nauczyciela: klasa wyznacza trudność, a uczniowie tej samej klasy mają tego dnia tę samą tonację. Klasę i długość misji zmienisz na trasie. Misja nie zmienia ustawień innych ćwiczeń. Aplikacja nie słyszy gry, więc zadania przy fortepianie uczeń zalicza samodzielnie.</p>
+     <p>Dla nauczyciela: klasa wyznacza trudność, a uczniowie tej samej klasy mają tego dnia tę samą tonację. Klasę i długość misji zmienisz na trasie. Klasa jest wspólna dla całej aplikacji, a w rozpoczętej misji nowa obowiązuje od następnego dnia. Zadania misji nie zmieniają ustawień innych ćwiczeń. Aplikacja nie słyszy gry, więc zadania przy fortepianie uczeń zalicza samodzielnie.</p>
      <p>Zapis misji zostaje na tym urządzeniu.</p>
     </div>
    </details>
@@ -2364,16 +2348,17 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
     <summary><span class="guideTile" style="background:#62cbf3" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h9M2 10h12M2 14h9M13 6l4 4-4 4"/></svg></span>W ruchu</summary>
     <div>
      <p>Zagraj nutę, gdy dotrze do pomarańczowej linii. Po pomyłce graj dalej w tym samym pulsie. Patrz kilka nut do przodu. Aplikacja nie nagrywa ani nie ocenia gry.</p>
-     <p>W „Ustawieniach” wybierzesz klasę, klucz, tonację i czas gry oraz włączysz „Ruchomy krajobraz”.</p>
+     <p>W „Ustawieniach” wybierzesz klasę, klucz, tonację i czas gry. „Ruchomy krajobraz” włączysz tutaj: „Ustawienia”, „Wszystkie ustawienia (dla nauczyciela)”, „Wygląd i podpowiedzi”.</p>
     </div>
    </details>
    <details data-guide="duet">
     <summary><span class="guideTile" style="background:#ffd23f" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14v12H3zM7.700 4v7M12.300 4v7"/></svg></span>Dwie ręce</summary>
     <div>
-     <p>W „Ustawieniach” wybierz tonację, klasę, metrum i liczbę taktów. Przy losowaniu pole „Tonacja” znika, a tonacje wybierasz w „Puli tonacji”. „Posłuchaj” gra ćwiczenie.</p>
+     <p>W „Ustawieniach” wybierz klasę, tonację, liczbę taktów i palcowanie. „Posłuchaj” gra ćwiczenie.</p>
+     <p>Metrum, układ rąk i rytm zmienisz tutaj: „Ustawienia”, „Wszystkie ustawienia (dla nauczyciela)”, „Ćwiczenie”. Tonacje do losowania wybierzesz obok, w grupie „Pula tonacji”. Gdy uczeń zobaczy „Zmienione przez nauczyciela”, przycisk „Przywróć zwykłe” cofa te zmiany.</p>
      <p>W „Więcej” ustawisz, która ręka zagra w odsłuchu; drugą dograj samodzielnie. Są tam też „Rozpoznaj tonację”, numer ćwiczenia i „Drukuj / PDF”.</p>
      <p>Coś nie wyszło? „Po kawałku” dzieli ćwiczenie na krótkie odcinki. Zagraj każdy z metronomem, a potem połącz je w całość. Możesz też dotknąć taktów, które chcesz powtórzyć.</p>
-     <p>W „Zapis i odsłuch” włączysz nazwę pierwszej nuty i podświetlenie nut ze znakiem przy kluczu.</p>
+     <p>Nazwę pierwszej nuty i podświetlenie nut ze znakiem przy kluczu włączysz tutaj: „Ustawienia”, „Wszystkie ustawienia (dla nauczyciela)”, „Zapis i podpowiedzi”.</p>
     </div>
    </details>
    <details data-guide="notes">
@@ -7070,10 +7055,8 @@ const Duet=(()=>{
   function syncHandUi(){
     const hm=$('handMode').value,leftMelody=hm==='lh_melody'
     $('textureField').hidden=hm==='dialogue'
-    $('textureFieldLabel').textContent=leftMelody?'Prawa ręka':'Lewa ręka'
     $('texture').querySelector('[value="alberti"]').text=leftMelody?'Figura Albertiego':'Bas Albertiego'
     $('dialogueField').hidden=hm==='accomp'||leftMelody
-    $('pieceRhythmLabel').textContent=leftMelody?'Rytm lewej ręki':hm==='accomp'?'Rytm prawej ręki':'Rytm melodii'
     $('triadLabel').textContent=leftMelody?'Trójdźwięki prawej ręki':'Trójdźwięki lewej ręki'
     $('triad').querySelector('[value="531"]').text=leftMelody?'1–3–5':'5–3–1'
     $('triad').querySelector('[value="521"]').text=leftMelody?'1–2–5':'5–2–1'
@@ -7285,7 +7268,6 @@ const Duet=(()=>{
       }
      if(!found)$('gapInfo').textContent='W tym układzie brakuje miejsca na sekundę zwiększoną. Wybierz nowe nuty lub dłuższe ćwiczenie.'
    }
-   $('configTitle').textContent=$('randomize').checked?'Pula tonacji · '+pool.size+' z '+UI_KEYS.length:'Pula tonacji'
  $('pieceInfo').textContent=(hidden?'Tonacja ukryta':ex.keyObj.name)+' · '+ex.gradeSpec.label+' · '+ex.meter+' · '+ex.bars+(ex.bars===4?' takty':' taktów')+handSuffix(ex.handMode)
    const grade=ex.gradeSpec.label.replace('Klasa ','')
    setBrief('duet',[hidden?'Tonacja ukryta':ex.keyObj.name,'klasa '+grade,ex.meter,ex.bars+(ex.bars===4?' takty':' taktów')].join(' · '),
@@ -7298,6 +7280,7 @@ const Duet=(()=>{
    $('scoreBar').className=$('duetSigns').className.replace('keyNames','').trim()
    $('releaseWrap').hidden=!$('endRest').checked
    triadVisibility()
+   window.Panel?.refresh()
    pulseDisplay()
    $('suggested').innerHTML='Proponowane tempo '+beatIcon(ex.meter)+' = '+ex.suggestedBpm
    $('suggest').setAttribute('aria-label','Przywróć proponowane tempo '+ex.suggestedBpm+' BPM')
@@ -7795,7 +7778,7 @@ const Duet=(()=>{
      closeMore()
      if(!quizOn){
        quizReturn={key:val('key'),randomize:$('randomize').checked}
-       quizOn=true;$('config').open=false;$('randomize').checked=true
+       quizOn=true;window.Panel?.foldPool();$('randomize').checked=true
      }else{
        quizOn=false;solved=true
        if(quizReturn){
@@ -8165,7 +8148,6 @@ function soloPulse(){
 }
 function describeLevel(){
  const spec=Studio.grade[l]
- $('levelName').textContent=spec.label+' · poziom '+spec.tier.toLowerCase()
  const interval=['sekundy','tercji','kwarty','kwinty','seksty','oktawy'][l]
  $('levelHelp').textContent=tab==='duet'?(l===5&&$('handMode').value==='dialogue'?'Przejmuj melodię między rękami bez zatrzymywania pulsu. Zwróć uwagę na szesnastki, artykulację i zmiany harmonii.':spec.shortDesc):
   (custom||val('manual')?'Własny zakres lub interwały. Szczegóły znajdziesz w ustawieniach.':
@@ -8173,8 +8155,42 @@ function describeLevel(){
   (m===6?' Licz na dwa. Każde uderzenie trwa trzy ósemki.':m?' Czytaj rytm w pulsie ćwierćnutowym.':' Graj po jednej nucie na uderzenie.')
 }
 
-// Wartości świeżej instalacji. Z nich misja bierze materiał, którego sama nie określa.
-const freshValues=Object.fromEntries(params.map(id=>[id,$(id).value]))
+// Klasa ucznia: grade jest wspólna dla całej aplikacji, a own to własna klasa „Dwóch rąk” (duet) lub „W ruchu” (moving).
+// chosen mówi, że klasę ktoś wybrał, a nie jest tylko domyślną klasą I. Pole #level ma klasę otwartego trybu.
+const classKey='avista-class-v1',isGrade=g=>Number.isInteger(g)&&g>=1&&g<=6
+const classes=(()=>{
+ const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{}}
+ const now=read(classKey)
+ if(now?.v===1&&isGrade(now.grade))
+  return {v:1,grade:now.grade,own:Object.fromEntries(['duet','moving'].filter(t=>isGrade(now.own?.[t])).map(t=>[t,now.own[t]])),chosen:now.chosen===true}
+ // Pierwsze uruchomienie ze wspólną klasą: najpierw misja, bo tam klasę wybiera się świadomie.
+ const mission=read('avista-mission-v1'),level=read('avista-v2')?.level,rhythm=read('avista.rhythm.v1')?.grade
+ const old=mission?.v===1&&isGrade(mission.grade)?mission.grade:0
+ const grade=old||(['string','number'].includes(typeof level)&&/^[0-5]$/.test(level)?+level+1:isGrade(rhythm)&&rhythm<6?rhythm:1)
+ return {v:1,grade,own:{},chosen:Boolean(old)||grade>1}
+})()
+const gradeOf=t=>classes.own[t]??classes.grade
+function storeClasses(){
+ if(trial)return
+ try{localStorage.setItem(classKey,JSON.stringify(classes))}catch{}
+}
+storeClasses()
+function shareClass(grade){
+ classes.grade=grade;classes.chosen=true
+ storeClasses();window.Misja?.follow()
+}
+// Wstawia do #level klasę trybu, a z nią zakres i proponowane tempo. Nuty zmienia dopiero prepare(true).
+function useClass(t){
+ const level=gradeOf(t)-1
+ if(val('level')===level)return
+ $('level').value=level
+ changeRange(false,!val('manual'));Duet.defaultTempo()
+}
+
+// Zwykłe wartości, czyli świeża instalacja, odczytane z HTML przed zapisem ucznia. Z nich misja bierze materiał,
+// którego sama nie określa, a panel poznaje, co zmienił nauczyciel.
+const fieldValue=id=>$(id).type==='checkbox'?$(id).checked:$(id).value
+const freshValues=Object.fromEntries([...params,...[...$('panel').querySelectorAll('select,input')].map(el=>el.id)].map(id=>[id,fieldValue(id)]))
 let saved={}
 try{saved=JSON.parse(localStorage.getItem(pref))||{}}catch{}
 function save(){
@@ -8244,7 +8260,8 @@ function gapVisibility(hidden){
 function prepare(reuse=false){
  k=scale(val('key'));l=val('level');bass=$('clef').selectedIndex;const six=Studio.grade[l].meters.includes('6/8')
  const meter=$('meter'),equal=!val('type')
- if(!six&&val('meter')===6)meter.value='4'
+ // „Dwie ręce” mogą mieć niższą klasę niż „W ruchu”, więc nie ruszają jego metrum.
+ if(!six&&val('meter')===6&&tab!=='duet')meter.value='4'
  m=val('meter')===6?6:equal?0:val('meter')
  for(const option of meter.options){
    const value=Number(option.value)
@@ -8441,7 +8458,7 @@ function frame(now){
 function pause(){
  run=false;syncScreenLock();cancelAnimationFrame(raf);cancelClicks();sharedAudio.idle();soundStatus()
  $('play').textContent=ended?'▶︎ Powtórz':beat===-leadBeats()?'▶︎　Start':'▶︎　Wznów'
- document.querySelectorAll('select:not(#gapMode,#mazePanel select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=false)
+ document.querySelectorAll('select:not(#gapMode,#mazePanel select),#newSeq,#steps button,#auto,#ownClass,#usual,#usualUndo').forEach(e=>e.disabled=false)
  $('gapMode').disabled=$('gapField').hidden||!gapAvailable()
  window.syncChoices?.()
  draw();window.Ride?.settle()
@@ -8463,7 +8480,7 @@ $('play').onclick=()=>{
  if($('click').getAttribute('aria-pressed')==='true')unlockAudio()
  Motion.finish()
  run=true;syncScreenLock();$('play').textContent='Ⅱ　Pauza'
- document.querySelectorAll('select:not(#mazePanel select),#newSeq,#steps button,#auto').forEach(e=>e.disabled=true)
+ document.querySelectorAll('select:not(#mazePanel select),#newSeq,#steps button,#auto,#ownClass,#usual,#usualUndo').forEach(e=>e.disabled=true)
  window.syncChoices?.()
  speed=val('tempo')/60
  last=performance.now()
@@ -8491,7 +8508,7 @@ $('click').onclick=()=>{
 $('reset').onclick=reset
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,.sidePanel,#ryApp,#partNext'))button.blur()
+ if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#panel,.sidePanel,#ryApp,#partNext'))button.blur()
 })
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
@@ -8509,6 +8526,11 @@ const commonSettings=['clef','key','mode','gapMode','level','duration','type','m
 commonSettings.map($).forEach(e=>e.onchange=()=>{
  if(e.id==='hands'){Duet.setMix();return}
  if(e.id==='seconds'){Duet.analysis();save();return}
+ if(e.id==='level'){
+  const grade=val('level')+1
+  if(classes.own[tab]){classes.own[tab]=grade;storeClasses()}
+  else shareClass(grade)
+ }
  if(['level','style','pieceMeter'].includes(e.id))Duet.defaultTempo()
  if(e.id==='level'&&tab==='moving'){custom=null;$('manual').value='0'}
  if(['clef','key','level','manual'].includes(e.id))changeRange(false,e.id==='clef'||(!val('manual')&&['level','key'].includes(e.id)))
@@ -8593,7 +8615,11 @@ function switchTo(t){
  else{
   // Coming back from a playing mode, the planet shows what was played.
   if(t==='learn')window.Tonacje.enter(played)
-  else prepare(true)
+  else{
+   // W zadaniu misji klasa pochodzi z planu.
+   if(!trial)useClass(t)
+   window.Panel?.arrange();prepare(true)
+  }
   if(trial&&t==='duet')Duet.openParts()
   window.syncChoices?.()
  }
@@ -8663,7 +8689,7 @@ function hidePlayback(){window.Labirynt?.stopPlayback?.();window.Rytm?.stop();pa
 document.onvisibilitychange=()=>{if(document.hidden)hidePlayback();syncScreenLock()}
 window.addEventListener('pageshow',syncScreenLock)
 window.addEventListener('pagehide',hidePlayback)
-Duet.init();changeRange(true);prepare();tempo(0);zoom()
+Duet.init();changeRange(true);useClass('moving');prepare();tempo(0);zoom()
 new ResizeObserver(layout).observe(svg)
 window.addEventListener('resize',()=>{if(tab==='duet')Duet.render();placeHelp();fitBar()})
 new MutationObserver(fitBar).observe($('pieceBrief'),{childList:true,subtree:true,characterData:true})
@@ -8859,8 +8885,9 @@ const Motion=(()=>{
  const groups=[]
  const panel=$('panel')
  const specs={
-   level:['Klasa',3], meter:['Metrum',3],pieceMeter:['Metrum',4],
-   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2],
+   level:['Klasa',6],meter:['Metrum',3],pieceMeter:['Metrum',4],
+   bars:['Liczba taktów',4],style:['Charakter',3],handMode:['Układ rąk',2],fingers:['Palcowanie',3],
+   clef:['Klucz',2],duration:['Czas gry',3],type:['Zapis',2],manual:['Zakres',2],
    hands:['W odsłuchu zagra',4],
    mazeClef:['Klucz',2],mazeRange:['Zakres',3],mazeLanes:['Pięciolinie',4],mazeCount:['Liczba nut',4],mazePath:['Ścieżka',2],
    ntClef:['Klucz',3],ntAcc:['Znaki przygodne',2],ntChoices:['Liczba odpowiedzi',3],ntView:['Widok odpowiedzi',2],ntRound:['Długość rundy',4]
@@ -8881,19 +8908,12 @@ const Motion=(()=>{
    grid.style.setProperty('--cols',cols)
    grid.setAttribute('role','radiogroup')
    grid.setAttribute('aria-label',title)
-   const description=select.getAttribute('aria-describedby')
-   if(description)grid.setAttribute('aria-describedby',description)
    const buttons=Array.from(select.options,(o,i)=>{
      const b=document.createElement('button')
      b.type='button'
      b.setAttribute('role','radio')
      b.textContent=o.text
-     if(id==='level'){
-       const tier=document.createElement('small')
-       tier.textContent=Studio.grade[i].tier
-       b.append(tier)
-       b.setAttribute('aria-label','Klasa '+o.text+' · '+tier.textContent)
-     }
+     if(id==='level')b.setAttribute('aria-label','Klasa '+o.text+' · '+Studio.grade[i].tier)
      b.onclick=()=>{
        if(select.disabled||o.disabled||select.selectedIndex===i)return
        // Safari nie ustawia fokusu po kliknięciu.
@@ -8941,6 +8961,7 @@ const Motion=(()=>{
        b.tabIndex=i===entry?0:-1
      })
    }
+   window.Panel?.refresh()
  }
  panel.addEventListener('change',window.syncChoices)
  $('moreBox').addEventListener('change',window.syncChoices)
@@ -8973,6 +8994,7 @@ const Motion=(()=>{
  function redraw(v){
    if(v!==playing)return
    document.body.classList.toggle('folded',inWindow(v)||v.folded)
+   window.Panel?.closed()
    if(tab==='duet')Duet.render()
    else layout()
  }
@@ -8992,7 +9014,7 @@ const Motion=(()=>{
    document.body.classList.remove('drawerOpen')
    reflect()
    toggle.focus({preventScroll:true})
-   if(v===playing)Duet.drawerClosed()
+   if(v===playing){window.Panel?.closed();Duet.drawerClosed()}
  }
  toggle.onclick=()=>{
    const v=views[viewNow()]
@@ -9050,6 +9072,199 @@ const Options={
  }
 }
 
+</script>
+<!-- ustawienia.js -->
+<script>
+// Panel „Dwóch rąk” i „W ruchu” w dwóch widokach. Każde pole jest w DOM raz: arrange() przenosi je z #fieldStore
+// do widoku ucznia albo do grup nauczyciela, więc kolejność Tab zgadza się z widokiem.
+window.Panel=(()=>{
+ const viewKey='avista-view-v1',panel=$('panel'),store=$('fieldStore'),list=$('panelFields')
+ // Pola każdej grupy w kolejności widoku. Gwiazdka: widzi je także uczeń, plus: tylko uczeń. Wpisy bez wartości to objaśnienia.
+ const MODES={
+  duet:{name:'Dwie ręce',groups:[
+   ['Ćwiczenie','*key +drawnKey mode gapMode *bars pieceMeter handMode dialogueKind pieceRhythm rhythmHelp texture textureHelp style endRest release restHelp'],
+   ['Zapis i podpowiedzi','*fingers triad fingersHelp firstName signGlow showSigns cautionary dyn art hideBar'],
+   ['Odsłuch','rightVolume leftVolume countIn clickSong visual fadeHand'],
+   ['Pula tonacji','randomize']]},
+  moving:{name:'W ruchu',groups:[
+   ['Ćwiczenie','*clef *key mode gapMode *duration type meter'],
+   ['Zakres i interwały','manual lo hi steps'],
+   ['Wygląd i podpowiedzi','size gap showSigns visual rideOn rideWhy']]}
+ }
+ const chosen=id=>$(id).selectedOptions[0].text
+ const BRIEFS={
+  duet:[
+   ()=>[Duet.landState()?.hidden?'Tonacja ukryta':$('randomize').checked?'Losowana tonacja':chosen('key'),chosen('pieceMeter'),val('bars')+(val('bars')===4?' takty':' taktów')].join(' · '),
+   ()=>'Palcowanie: '+chosen('fingers').toLowerCase(),
+   ()=>$('countIn').checked?'Z taktem wstępnym':'Bez taktu wstępnego',
+   ()=>$('randomize').checked?'Losowanie włączone · '+Duet.poolSize()+' z '+UI_KEYS.length:'Losowanie wyłączone'],
+  moving:[
+   ()=>[chosen('key'),chosen('clef').toLowerCase(),chosen('duration')].join(' · '),
+   ()=>val('manual')||custom?'Własne':'Według klasy',
+   ()=>'Nuty '+val('size')+'% · krajobraz '+($('rideOn').checked?'w ruchu':'nieruchomy')]
+ }
+ const nodes={}
+ for(const mode of Object.values(MODES))for(const group of mode.groups){
+  group[1]=group[1].split(' ').map(entry=>{
+   const id=entry.replace(/^[*+]/,'')
+   nodes[id]??=$(id).closest('#fieldStore>*')
+   return {id,pupil:id!==entry,teacher:entry[0]!=='+',field:id==='steps'||$(id).matches('select,input')}
+  })
+ }
+ let view='pupil',mode='duet',open=0,undo=null
+ try{if(localStorage.getItem(viewKey)==='teacher')view='teacher'}catch{}
+
+ /* ===== Zwykłe wartości i zmiany nauczyciela ===== */
+ // „Od” i „Do” należą do pola „Zakres”, a dozwolone interwały nie mają pola: null to wybór według klasy.
+ const read=id=>id==='steps'?custom&&custom.join():fieldValue(id)
+ const changed=({id,field})=>field&&id!=='lo'&&id!=='hi'&&read(id)!==(id==='steps'?null:freshValues[id])
+ // Metrum równych nut nic nie znaczy, choć przy 6/8 od klasy IV pole jest widoczne.
+ const shown=({id})=>!nodes[id].hidden&&(id!=='meter'||m>0)
+ // Pole widoczne może dziś nic nie robić, np. głośność ręki, której nie ma w odsłuchu. Gra blokuje tylko listy.
+ const works=item=>shown(item)&&(item.id==='gapMode'?gapAvailable():item.id==='steps'||!$(item.id).matches('input:disabled'))
+ const secret=()=>MODES[mode].groups.flatMap(group=>group[1]).filter(item=>item.field&&!item.pupil&&item.id!=='randomize')
+ const title=id=>(nodes[id].querySelector('.fieldTitle')||nodes[id]).textContent.trim()
+ function describe({id}){
+  const el=$(id)
+  return title(id)+': '+(id==='steps'?[...custom].sort().map(i=>stepNames[i-1].toLowerCase()).join(', ')||'brak':
+   el.type==='checkbox'?(el.checked?'włączone':'wyłączone'):el.type==='range'?el.value+'%':chosen(id))
+ }
+ const stamp=()=>JSON.stringify([classes,custom,Duet.quizActive(),Object.keys(freshValues).map(fieldValue)])
+ // Podstawia wartości ukrytych pól otwartego trybu i jego własną klasę. Wartości wyglądu i dźwięku ustawia ich
+ // własna obsługa, a materiał jedno prepare(true), więc powstaje najwyżej jedno nowe ćwiczenie.
+ function apply(values,own){
+  const ids=Object.keys(values).filter(id=>read(id)!==values[id])
+  if(own)classes.own[mode]=own
+  else delete classes.own[mode]
+  storeClasses()
+  for(const id of ids){
+   if(id==='steps')custom=values.steps?values.steps.split(',').map(Number):null
+   else if($(id).type==='checkbox')$(id).checked=values[id]
+   else $(id).value=values[id]
+  }
+  useClass(mode)
+  if(mode==='moving'){
+   changeRange(false,!val('manual'))
+   if(val('manual'))for(const id of ['lo','hi'])$(id).value=values[id]
+  }
+  for(const id of ids){
+   // Długość pauzy, której nie ma, nie może skrócić ćwiczenia odtworzonego z numeru.
+   if(id==='steps'||commonSettings.includes(id)||id==='release'&&!$('endRest').checked)continue
+   ;($(id).oninput||$(id).onchange)()
+  }
+  if(mode==='duet')Duet.defaultTempo()
+  prepare(true);window.syncChoices()
+ }
+ const snapshot=()=>Object.fromEntries(secret().map(({id})=>[id,read(id)]))
+ $('usual').onclick=()=>{
+  const values=snapshot(),own=classes.own[mode]
+  // Zakres według klasy wylicza changeRange(), więc „Od” i „Do” nie mają zwykłej wartości.
+  apply(Object.fromEntries(Object.keys(values).map(id=>[id,id==='steps'?null:id==='lo'||id==='hi'?values[id]:freshValues[id]])))
+  undo={values,own,stamp:stamp()}
+  refresh();$('usualUndo').focus()
+ }
+ $('usualUndo').onclick=()=>{
+  const {values,own}=undo
+  undo=null
+  apply(values,own)
+  $('usual').focus()
+ }
+
+ /* ===== Widoki ===== */
+ const groupEls=Object.fromEntries(Object.entries(MODES).map(([name,{groups}])=>[name,groups.map(([label],i)=>{
+  const el=document.createElement('div'),id='set-'+name+'-'+i
+  el.className='setGroup'
+  el.innerHTML='<button aria-expanded="false" aria-controls="'+id+'"><span><b>'+label+'</b><small></small></span><i hidden></i>'+
+   '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><div id="'+id+'" hidden></div>'
+  el.firstChild.onclick=()=>toggle(i)
+  return el
+ })]))
+ const put=(el,text)=>{if(el.textContent!==text)el.textContent=text}
+ function refresh(){
+  const own=classes.own[mode],teacher=view==='teacher'
+  if(undo&&undo.stamp!==stamp())undo=null
+  $('drawnKey').hidden=!$('randomize').checked
+  put($('drawnText'),'Losowana z puli ('+Duet.poolSize()+')')
+  $('pickOne').hidden=Duet.quizActive()
+  $('classNote').hidden=teacher||Boolean(own)
+  $('ownClass').checked=Boolean(own)
+  put($('ownNote'),own?'Pozostałe tryby: klasa '+Studio.grade[classes.grade-1].label.replace('Klasa ','')+'.':'Teraz klasa jest wspólna dla całej aplikacji.')
+  if(teacher)MODES[mode].groups.forEach(([,items],i)=>{
+   const [head,body]=groupEls[mode][i].children,[name,count]=head.children,n=items.filter(item=>shown(item)&&changed(item)).length
+   head.setAttribute('aria-expanded',String(open===i));body.hidden=open!==i
+   put(name.lastChild,BRIEFS[mode][i]())
+   put(count,'zmiany: '+n);count.hidden=!n
+  })
+  const lines=teacher||undo?[]:secret().filter(item=>changed(item)&&works(item)).map(describe)
+  if(own&&!teacher&&!undo)lines.unshift('Klasa tylko w tym trybie: '+$('level').options[own-1].text)
+  const more=lines.length-4
+  $('usualBox').classList.toggle('on',lines.length>0||Boolean(undo))
+  $('usualCount').hidden=$('usualList').hidden=$('usual').hidden=!lines.length
+  $('usualUndo').hidden=!undo
+  put($('usualCount'),'Zmienione przez nauczyciela: '+lines.length)
+  const rows=more>0?[...lines.slice(0,4),'i jeszcze '+more]:lines
+  if([...$('usualList').children].map(li=>li.textContent).join('\n')!==rows.join('\n'))
+   $('usualList').replaceChildren(...rows.map(text=>Object.assign(document.createElement('li'),{textContent:text})))
+  // Stały region: czytnik ogłasza przywrócenie raz, a zmian liczby nie ogłasza wcale.
+  if(Boolean($('usualSaid').firstChild)!==Boolean(undo))
+   $('usualSaid').innerHTML=undo?'<b>Przywrócono zwykłe ustawienia</b><p>Resztę dobiera teraz klasa.</p>':''
+ }
+ function arrange(entering=true){
+  const teacher=view==='teacher',{name,groups}=MODES[mode=tab==='moving'?'moving':'duet']
+  const text=name+' · widok '+(teacher?'nauczyciela':'ucznia')
+  if(entering)open=0
+  undo=null
+  store.append(...new Set(Object.values(nodes)))
+  const pick=(items,who)=>items.filter(item=>item[who]).map(({id})=>nodes[id])
+  list.replaceChildren(...teacher?groupEls[mode]:groups.flatMap(([,items])=>pick(items,'pupil')))
+  if(teacher)groups.forEach(([,items],i)=>groupEls[mode][i].lastChild.append(...pick(items,'teacher')))
+  put($('panelView'),text);put($('drawerView'),text)
+  $('viewPupil').hidden=$('levelHelp').hidden=$('ownField').hidden=!teacher
+  $('viewTeacher').hidden=teacher
+  const grades=$('classBox').querySelector('[role=radiogroup]')
+  if(teacher)grades.setAttribute('aria-describedby','levelHelp')
+  else grades.removeAttribute('aria-describedby')
+  refresh()
+ }
+ const scroller=()=>panel.closest('dialog')||panel
+ function show(next,button){
+  view=next
+  try{localStorage.setItem(viewKey,view)}catch{}
+  arrange(false)
+  scroller().scrollTop=0
+  $(button).focus({preventScroll:true})
+ }
+ $('viewTeacher').onclick=()=>show('teacher','viewPupil')
+ $('viewPupil').onclick=()=>show('pupil','viewTeacher')
+ // Naciśnięty nagłówek zostaje na miejscu, a otwarta grupa przewija się tylko o tyle, ile trzeba, żeby ją zobaczyć.
+ function toggle(i){
+  const head=groupEls[mode][i].firstChild,box=scroller(),top=head.getBoundingClientRect().top
+  open=open===i?-1:i
+  refresh()
+  box.scrollTop+=head.getBoundingClientRect().top-top
+  if(open<0)return
+  const view=box.getBoundingClientRect(),bar=box===panel?0:box.querySelector('.windowTop').offsetHeight
+  const hidden=groupEls[mode][i].getBoundingClientRect().bottom+12-view.bottom,room=head.getBoundingClientRect().top-view.top-bar-12
+  if(hidden>0)box.scrollTop+=Math.min(hidden,Math.max(0,room))
+ }
+ $('ownClass').onchange=()=>{
+  if($('ownClass').checked)classes.own[mode]=val('level')+1
+  else delete classes.own[mode]
+  storeClasses();useClass(mode);prepare(true)
+ }
+ $('pickOne').onclick=()=>{
+  $('randomize').checked=false
+  $('randomize').onchange()
+  $('key').focus()
+ }
+ // „Cofnij” dotyczy tylko ostatniego przywrócenia, więc znika po każdej innej zmianie.
+ for(const id of ['panel','moreBox'])$(id).addEventListener('change',()=>{undo=null},true)
+ panel.addEventListener('input',refresh)
+ function closed(){undo=null;refresh()}
+ function foldPool(){if(mode==='duet'&&open===3){open=-1;refresh()}}
+ arrange()
+ return {arrange,refresh,closed,foldPool}
+})()
 </script>
 <!-- planet.js -->
 <script>
@@ -9401,7 +9616,7 @@ window.Tonacje=(()=>{
   place=placeOf(v);minor=scale(v).minor
  }
  function playText(){
-  const grade=Studio.grade[val('level')].label.replace('Klasa','klasa'),bars=val('bars')
+  const grade=Studio.grade[gradeOf(homeMode)-1].label.replace('Klasa','klasa'),bars=val('bars')
   const rest=random?'z puli':homeMode==='duet'?bars+(bars===4?' takty':' taktów'):'klucz '+($('clef').selectedIndex?'basowy':'wiolinowy')
   setText('planetPlayText',(homeMode==='duet'?'Dwie ręce':'W ruchu')+', '+grade+', '+rest)
  }
@@ -13280,6 +13495,7 @@ window.Rytm=(()=>{
   b.focus({preventScroll:true})
   if(v===set[key])return
   set[key]=v
+  if(key==='grade')shareClass(v)
   if(tooHard(set.meter,set.grade))set.meter='4/4'
   save();controls()
   if(['meter','grade','rests'].includes(key))make()
@@ -13318,7 +13534,17 @@ window.Rytm=(()=>{
  }
  return {
   mission,
-  enter(){if(!piece){controls();make()}fresh();measure()},
+  enter(){
+   // Klasa wspólna dla całej aplikacji. Klasy V i VI mają tu ten sam materiał.
+   const grade=Math.min(5,classes.grade)
+   if(!trial&&set.grade!==grade){
+    set.grade=grade;piece=null
+    if(tooHard(set.meter,grade))set.meter='4/4'
+    save()
+   }
+   if(!piece){controls();make()}
+   fresh();measure()
+  },
   leave:stop,stop,spare,isPlaying:()=>mode!=='idle'
  }
 })()
@@ -13394,15 +13620,21 @@ window.Misja=(()=>{
   try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
   if(old?.v!==1||!Number.isInteger(old.grade)||!GRADE[old.grade])return
   const long=typeof old.long==='boolean'?old.long:old.grade>2,list=plan(old.day,0,long).list
-  if(old.day!==today()||old.long!==long||!Array.isArray(old.state)||old.state.length!==list.length||!old.state.every(x=>['','done','skip'].includes(x)))return begin(old.grade,long)
+  if(old.day!==today()||old.long!==long||!Array.isArray(old.state)||old.state.length!==list.length||!old.state.every(x=>['','done','skip'].includes(x)))return begin(classes.grade,long)
   st={v:1,grade:old.grade,long,day:old.day,state:old.state,gift:old.gift===true}
   now=plan(st.day,st.grade,long)
+  follow()
  }
  // Nowy dzień zaczyna się tylko poza trasą i zadaniem.
  function wake(){
   if(st.day===today())return
-  if(st.grade)begin(st.grade,st.long)
+  if(st.grade)begin(classes.grade,st.long)
   else{st.day=today();now=plan(st.day,0,true)}
+ }
+ // Nowa wspólna klasa od razu zmienia plan, w którym nic dziś nie zrobiono. Rozpoczęta misja czeka z nią do jutra.
+ function follow(){
+  wake()
+  if(st.grade&&st.grade!==classes.grade&&!started())begin(classes.grade,st.long)
  }
  const current=()=>st.grade?st.state.indexOf(''):0
  const started=()=>st.state.some(Boolean),skipped=()=>st.state.filter(x=>x==='skip').length
@@ -13570,9 +13802,10 @@ window.Misja=(()=>{
  let pick=null
  grades.innerHTML=ROMAN.map((r,i)=>'<button value="'+(i+1)+'" aria-label="Klasa '+r+'">'+r+'</button>').join('')
  lens.innerHTML=[['Krótka','4 zadania, ok. 5 minut',''],['Cała','7 zadań, ok. 10 minut','1']].map(([name,info,v])=>'<button value="'+v+'">'+name+'<small>'+info+'</small></button>').join('')
- // Do pierwszego wyboru klasy długość jest nieznana (null) i podpowiada ją klasa.
+ // Przed pierwszą misją zaznaczona jest klasa wybrana wcześniej w innym trybie. Bez niej długość jest nieznana (null), a podpowiada ją klasa.
  function settings(){
-  pick={grade:st.grade,long:st.grade?st.long:null}
+  const grade=st.grade||(classes.chosen?classes.grade:0)
+  pick={grade,long:st.grade?st.long:grade?grade>2:null}
   choose();box.showModal();box.scrollTop=0;$('msSetTitle').focus()
  }
  function choose(){
@@ -13591,6 +13824,7 @@ window.Misja=(()=>{
  lens.onclick=e=>{const b=e.target.closest('button');if(b){pick.long=Boolean(b.value);choose()}}
  $('msSetOk').onclick=()=>{
   if(pick.grade!==st.grade||pick.long!==st.long)begin(pick.grade,pick.long)
+  shareClass(pick.grade)
   box.close()
  }
  // Dotknięcie obok okna zamyka je bez zmian. Bez wybranej klasy trasa też się zamyka.
@@ -13619,7 +13853,7 @@ window.Misja=(()=>{
   if(e.key==='Escape'&&!e.defaultPrevented&&!e.repeat&&shown()&&!document.querySelector('dialog[open]'))close()
  },true)
  load();tile()
- return {plan,turn,close,shown,active:()=>shown()||trial!==null}
+ return {plan,turn,follow,close,shown,active:()=>shown()||trial!==null}
 })()
 </script>
 <script>

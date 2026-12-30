@@ -50,9 +50,13 @@ Nagrania Salamander Grand Piano przygotował Alexander Holm. [Źródło i licenc
 
 Aplikacja otwiera się na ekranie startowym z planetą. Wybierz na niej tonację i naciśnij **Graj**, żeby wrócić do ostatnio używanego z trybów **Dwie ręce** i **W ruchu**, albo otwórz tryb kafelkiem: **W ruchu**, **Dwie ręce**, **Poznaj nuty**, **Labirynt**, **Interwały**, **Rytm**. Przycisk z planetą na górnym pasku oraz systemowe „Wstecz” wracają na ekran startowy.
 
-W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie. Pod nutami stoi pociąg w krajobrazie tonacji; ruszy w rytm pulsu, gdy w **Ustawieniach** włączysz **Ruchomy krajobraz** (domyślnie wyłączony).
+W trybie **W ruchu** czytaj przesuwające się nuty w wybranym tempie. Pod nutami stoi pociąg w krajobrazie tonacji; ruszy w rytm pulsu, gdy włączysz **Ruchomy krajobraz** (domyślnie wyłączony): **Ustawienia**, **Wszystkie ustawienia (dla nauczyciela)**, **Wygląd i podpowiedzi**.
 
-W trybie **Dwie ręce** wybierz jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. Wybierz poziom, tonację i metrum. Przy zmianie ręki prowadzącej etykiety podpowiedzą, dla której ręki ustawiasz rytm melodii i dla której wybierasz akompaniament. Za nutami widać krajobraz tonacji ćwiczenia, w dur za dnia, a w moll nocą; w „Rozpoznaj tonację” pojawia się dopiero po rozwiązaniu.
+**Ustawienia** w trybach **Dwie ręce** i **W ruchu** mają dwa widoki. Uczeń widzi klasę i trzy najważniejsze pola, a przycisk **Wszystkie ustawienia (dla nauczyciela)** otwiera pełny panel w rozwijanych grupach. To uproszczenie, nie blokada. Gdy nauczyciel zmieni coś, czego uczeń nie widzi, u góry widoku ucznia pojawia się lista tych zmian i przycisk **Przywróć zwykłe**, który wraca do wartości świeżej instalacji.
+
+Klasę wybierasz raz dla całej aplikacji, także dla **Rytmu** i **Misji na dziś**. Jeśli w **Dwóch rękach** albo **W ruchu** ma być inna, w widoku nauczyciela włącz **Inna klasa tylko w tym trybie**.
+
+W trybie **Dwie ręce** nauczyciel wybiera w grupie **Ćwiczenie** jeden z czterech układów w siatce 2×2. W górnym rzędzie znajdziesz **Melodię w prawej** i **Melodię w lewej**, w dolnym **Mieszany** i **Dialog**. **Rytm melodii** dotyczy zawsze ręki, która prowadzi, a **Akompaniament** drugiej. Za nutami widać krajobraz tonacji ćwiczenia, w dur za dnia, a w moll nocą; w „Rozpoznaj tonację” pojawia się dopiero po rozwiązaniu.
 
 Spróbuj zagrać samą melodię, a potem dołącz drugą rękę. Możesz wyświetlić palcowanie w najważniejszych miejscach lub przy każdej nucie. Aby położyć nuty na pulpicie, wybierz **Drukuj / PDF** i **To ćwiczenie**.
 
