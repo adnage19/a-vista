@@ -1197,7 +1197,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #ivApp #ivHear{padding-inline:18px;background:var(--soft)}
 #ivApp :is(#ivNext,#ivAgain){background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
 #ivApp :is(#ivNext,#ivAgain):hover{background:var(--go-hover)}
-#ivApp #ivNext{flex:1;min-width:min-content;scroll-margin-block:5px}
+#ivApp #ivNext{flex:1;min-width:min-content;scroll-margin-block:7px}
 #ivAct :disabled{opacity:.45;cursor:default}
 #ivEnd{display:grid;gap:14px;justify-items:center;padding:26px 6px 8px;text-align:center}
 #ivEnd h2{font:800 clamp(24px,7vw,34px)/1.1 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
@@ -7294,13 +7294,13 @@ const Duet=(()=>{
    // A changing mobile toolbar also causes resize events. Only re-engrave
    // when the music, notation settings or the number of bars per row changes.
    const format=[columns(),hidden,$('cautionary').checked,$('firstName').checked,$('signGlow').checked,$('art').checked,$('dyn').checked,$('fingers').value,triadChoice(),ex.restBeats].join('/')
+   const turned=renderedWidth!==$('sheet').clientWidth
    if(renderedPiece===ex&&renderedFormat===format){
      // After a rotation the played system may have moved out of sight.
-     const turned=renderedWidth!==$('sheet').clientWidth
      if(turned)previousBar=-1
      renderedWidth=$('sheet').clientWidth
      fit();window.Land?.update()
-     if(turned&&!player.mode)revealPart()
+     if(turned&&!player.mode)revealPartAfterLayout(turned)
      return
    }
    clearLights()
@@ -7309,7 +7309,7 @@ const Duet=(()=>{
    renderedPiece=ex;renderedFormat=format;renderedWidth=$('sheet').clientWidth
    fit();window.Land?.update()
    drawHits();showPart()
-   if(!player.mode)revealPart()
+   if(!player.mode)revealPartAfterLayout(turned)
    if(held)$('sheet').querySelector('.partHit[tabindex][data-step="'+held+'"]')?.focus({preventScroll:true})
    previousBar=-1
    if(player.mode&&position)report(position)
@@ -7569,6 +7569,14 @@ const Duet=(()=>{
    const [top,bottom]=partPlan()[part].map(bar=>$('sheet').querySelector('.bar-highlight[data-bar="'+bar+'"]').ownerSVGElement.getBoundingClientRect())
    scrollToMusic({top:top.top,bottom:bottom.bottom},true)
  }
+ function firstMissionPartInLowLandscape(){
+   return part===0&&trial&&matchMedia('(max-height:520px) and (orientation:landscape)').matches
+ }
+ function revealPartAfterLayout(turned){
+   if(!firstMissionPartInLowLandscape()){revealPart();return}
+   // Keep „Pomiń” in view and cancel any scroll started in portrait.
+   if(turned)window.scrollTo({top:0,behavior:'instant'})
+ }
  function goPart(i){
    player.stop()
    part=i;partPlayed=false
@@ -7581,7 +7589,7 @@ const Duet=(()=>{
    document.body.classList.add('pieces')
    fitBar();drawHits();render()
    // Na początku zadania misji w niskim poziomie pokaż także „Pomiń”.
-   if(trial&&matchMedia('(max-height:520px) and (orientation:landscape)').matches)showPart()
+   if(firstMissionPartInLowLandscape())showPart()
    else goPart(0)
    $('partPlay').focus({preventScroll:true})
    calmScreen()
@@ -13084,7 +13092,8 @@ window.Interwaly=(()=>{
   const next=$('ivNext')
   next.focus({preventScroll:true})
   const {top,bottom}=next.getBoundingClientRect()
-  if(top<5||bottom>innerHeight-5)next.scrollIntoView({block:'nearest',behavior:'instant'})
+  const margin=parseFloat(getComputedStyle(next).scrollMarginBlockStart)
+  if(top<margin||bottom>innerHeight-margin)next.scrollIntoView({block:'nearest',behavior:'instant'})
   Motion.hop($('ivArea').querySelector('.goal'))
  }
  function family(){
