@@ -1275,9 +1275,11 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #ryApp #ryAct #ryGo{font-size:20px}
 }
 @media(max-height:520px) and (orientation:landscape){
- #rySay.help{order:-1;min-height:0;padding:5px 12px}
+ #ryApp{--foot:8px}
+ #ryCard:has(#rySay.help){gap:4px;padding-top:5px}
+ #rySay.help{order:-1;min-height:0;padding:4px 12px}
  .ryPlay header{display:none}
- .ryPlay #ryApp{--foot:8px;padding-top:6px}
+ .ryPlay #ryApp{padding-top:6px}
  .ryPlay #ryCard{padding-top:4px}
  .ryPlay #rySay{min-height:44px;padding:4px 12px}
  .ryPlay #ryApp #ryAct button{min-height:44px}
@@ -8516,7 +8518,7 @@ $('click').onclick=()=>{
 $('reset').onclick=reset
 document.addEventListener('click',e=>{
  const button=e.target.closest('button')
- if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,#panel,.sidePanel,#ryApp,#partNext'))button.blur()
+ if(button&&e.detail>0&&document.activeElement===button&&!button.closest('dialog,[role=dialog],#mazeFsBtn,#panel,.sidePanel,#ryApp,#partNext'))button.blur()
 })
 $('newSeq').onclick=()=>{
  if(tab==='duet')Duet.prepare(false)
