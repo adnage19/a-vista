@@ -1275,6 +1275,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
  #ryApp #ryAct #ryGo{font-size:20px}
 }
 @media(max-height:520px) and (orientation:landscape){
+ #rySay.help{order:-1;min-height:0;padding:5px 12px}
  .ryPlay header{display:none}
  .ryPlay #ryApp{--foot:8px;padding-top:6px}
  .ryPlay #ryCard{padding-top:4px}
@@ -7575,7 +7576,10 @@ const Duet=(()=>{
    pauseAll();sayDone('');Motion.finish()
    part=0;partPlayed=false
    document.body.classList.add('pieces')
-   fitBar();drawHits();render();goPart(0)
+   fitBar();drawHits();render()
+   // Na początku zadania misji w niskim poziomie pokaż także „Pomiń”.
+   if(trial&&matchMedia('(max-height:520px) and (orientation:landscape)').matches)showPart()
+   else goPart(0)
    $('partPlay').focus({preventScroll:true})
    calmScreen()
  }
@@ -12623,6 +12627,7 @@ window.Klawisze=(()=>{
  el('Pulse').onclick=el('FsPulse').onclick=()=>pulsing?stopPlayback():pulse();
 
  const app=el('App'),fsBtn=el('FsBtn'),transport=el('Transport'),toggle=el('TransportToggle');
+ const fullscreenBackground=[];
  function setTransport(open){
   transport.hidden=!open;
   toggle.setAttribute('aria-expanded',String(open));
@@ -12638,7 +12643,25 @@ window.Klawisze=(()=>{
   document.body.classList.toggle('mz-fs-lock',open);
   fsBtn.setAttribute('aria-pressed',String(open));
   fsBtn.setAttribute('aria-label',open?'Zamknij pełny ekran':'Tryb pełnoekranowy');
-  if(!open&&restoreFocus)fsBtn.focus({preventScroll:true});
+  if(open){
+   app.setAttribute('role','dialog');
+   app.setAttribute('aria-modal','true');
+   app.setAttribute('aria-label','Labirynt — pełny ekran');
+   // Zostaw pomoc jako osobne okno, które można otworzyć nad planszą.
+   for(let layer=app;layer!==document.body;layer=layer.parentElement)
+    for(const sibling of layer.parentElement.children){
+     if(sibling===layer||!(sibling instanceof HTMLElement)||sibling.inert||sibling.matches('dialog,script,style'))continue;
+     sibling.inert=true;
+     fullscreenBackground.push(sibling);
+    }
+   fsBtn.focus({preventScroll:true});
+  }else{
+   app.removeAttribute('role');
+   app.removeAttribute('aria-modal');
+   app.removeAttribute('aria-label');
+   for(const sibling of fullscreenBackground.splice(0))sibling.inert=false;
+   if(restoreFocus)fsBtn.focus({preventScroll:true});
+  }
   // Nakładka CSS działa także bez zgody na natywny pełny ekran.
   try{
    if(open)await app.requestFullscreen?.();
@@ -12649,15 +12672,17 @@ window.Klawisze=(()=>{
  document.addEventListener('fullscreenchange',()=>{
   if(document.fullscreenElement!==app)setFullscreen(false);
   else if(!fullscreen())document.exitFullscreen().catch(()=>{});
+  else if(!app.contains(document.activeElement)&&!$('guide').open)fsBtn.focus({preventScroll:true});
  });
  document.addEventListener('keydown',event=>{
-  if(!fullscreen()||document.getElementById('guide').open)return;
+  if(!fullscreen()||document.querySelector('dialog[open]'))return;
   if(event.key==='Escape'){
    event.preventDefault();
    setFullscreen(false);
   }else if(event.key==='Tab'){
-   const first=el(trial?'FsPlay':'New'),last=trial?document.getElementById('msGo'):board.querySelector('.mz-note:last-child');
-   if(event.shiftKey?event.target===first:event.target===last){
+   const controls=[...app.querySelectorAll('button:not(:disabled),[tabindex="0"]')].filter(node=>node.getClientRects().length);
+   const first=controls[0],last=controls.at(-1),active=document.activeElement;
+   if(!controls.includes(active)||active===(event.shiftKey?first:last)){
     event.preventDefault();
     (event.shiftKey?last:first).focus();
    }
@@ -13044,7 +13069,10 @@ window.Interwaly=(()=>{
    say(byDegree()?'<b>'+line+'</b><span>'+steps(q.k)+' '+way()+'. To '+name+'.</span>':
     '<b>'+cap(name)+': '+line+'</b><span>'+cap(sounds(q.k+1))+', '+moves(q.k)+'.</span>','ok')
   }else say(result,'ok')
-  $('ivNext').focus({preventScroll:true})
+  const next=$('ivNext')
+  next.focus({preventScroll:true})
+  const {top,bottom}=next.getBoundingClientRect()
+  if(top<0||bottom>innerHeight)next.scrollIntoView({block:'nearest',behavior:'instant'})
   Motion.hop($('ivArea').querySelector('.goal'))
  }
  function family(){
@@ -13405,7 +13433,7 @@ window.Rytm=(()=>{
   $('ryHear').disabled=$('ryNew').disabled=on
   syncScreenLock()
  }
- function halt(text=HELP[set.level],kind=''){
+ function halt(text=HELP[set.level],kind='help'){
   const from=run?.from,focused=document.activeElement===$('ryGo')
   cancelAnimationFrame(raf);hush();mode='idle';run=null
   reflect();mark();say(text,kind)
@@ -13492,7 +13520,7 @@ window.Rytm=(()=>{
   bpm.closest('fieldset').firstChild.textContent='Tempo pulsu'+(set.meter==='6/8'?' (ćwierćnuta z kropką, licz na dwa)':'')
   setBrief('rhythm',`kl. ${OPTS[1][2].find(x=>x[0]===set.grade)[1]} · ${set.meter} · ${set.bpm}`)
  }
- function fresh(){draw();reflect();say(HELP[set.level]);Park.update()}
+ function fresh(){draw();reflect();say(HELP[set.level],'help');Park.update()}
  for(const id of ['ryLevels','ryOpts'])Options.listen($(id),[['level','',LEVELS],...OPTS],(key,v,b)=>{
   if(mode!=='idle')return
   // Safari nie ustawia fokusu po kliknięciu.
