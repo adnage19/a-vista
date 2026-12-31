@@ -1854,6 +1854,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 <button id="viewPupil">Wróć do widoku ucznia</button>
 <div id="usualBox">
  <div id="usualSaid" role="status"></div>
+ <p id="usualOwn" hidden></p>
  <b id="usualCount"></b><ul id="usualList"></ul>
  <button id="usual">Przywróć zwykłe</button><button id="usualUndo">Cofnij</button>
 </div>
@@ -9197,16 +9198,25 @@ window.Panel=(()=>{
   $('ownClass').checked=Boolean(own)
   put($('ownNote'),own?'Pozostałe tryby: klasa '+Studio.grade[classes.grade-1].label.replace('Klasa ','')+'.':'Teraz klasa jest wspólna dla całej aplikacji.')
   if(teacher)MODES[mode].groups.forEach(([,items],i)=>{
-   const [head,body]=groupEls[mode][i].children,[name,count]=head.children,n=items.filter(item=>shown(item)&&changed(item)).length
+   const [head,body]=groupEls[mode][i].children,[name,count]=head.children,n=items.filter(item=>changed(item)&&works(item)).length
    head.setAttribute('aria-expanded',String(open===i));body.hidden=open!==i
    put(name.lastChild,BRIEFS[mode][i]())
    put(count,'zmiany: '+n);count.hidden=!n
   })
   const lines=teacher||undo?[]:secret().filter(item=>changed(item)&&works(item)).map(describe)
-  if(own&&!teacher&&!undo)lines.unshift('Klasa tylko w tym trybie: '+$('level').options[own-1].text)
+  let sameOwnClass=''
+  if(own&&!teacher&&!undo){
+   const label='Klasa tylko w tym trybie: '+$('level').options[own-1].text
+   if(own===classes.grade)sameOwnClass=label+' (obecnie taka sama jak wspólna).'
+   else lines.unshift(label)
+  }
+  $('usualOwn').hidden=!sameOwnClass
+  put($('usualOwn'),sameOwnClass)
   const more=lines.length-4
-  $('usualBox').classList.toggle('on',lines.length>0||Boolean(undo))
-  $('usualCount').hidden=$('usualList').hidden=$('usual').hidden=!lines.length
+  const canReset=Boolean(lines.length||sameOwnClass)
+  $('usualBox').classList.toggle('on',canReset||Boolean(undo))
+  $('usualCount').hidden=$('usualList').hidden=!lines.length
+  $('usual').hidden=!canReset
   $('usualUndo').hidden=!undo
   put($('usualCount'),'Zmienione przez nauczyciela: '+lines.length)
   const rows=more>0?[...lines.slice(0,4),'i jeszcze '+more]:lines
