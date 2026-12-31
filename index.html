@@ -1197,7 +1197,7 @@ body:not(.pieces) .partOnly,.pieces :is(#learn,#title,#panelSwitch,#stand,#newSe
 #ivApp #ivHear{padding-inline:18px;background:var(--soft)}
 #ivApp :is(#ivNext,#ivAgain){background:var(--go);font:800 16px/1 var(--display);letter-spacing:-.02em}
 #ivApp :is(#ivNext,#ivAgain):hover{background:var(--go-hover)}
-#ivApp #ivNext{flex:1;min-width:min-content}
+#ivApp #ivNext{flex:1;min-width:min-content;scroll-margin-block:5px}
 #ivAct :disabled{opacity:.45;cursor:default}
 #ivEnd{display:grid;gap:14px;justify-items:center;padding:26px 6px 8px;text-align:center}
 #ivEnd h2{font:800 clamp(24px,7vw,34px)/1.1 var(--display);letter-spacing:-.03em;overflow-wrap:anywhere}
@@ -13082,7 +13082,7 @@ window.Interwaly=(()=>{
   const next=$('ivNext')
   next.focus({preventScroll:true})
   const {top,bottom}=next.getBoundingClientRect()
-  if(top<0||bottom>innerHeight)next.scrollIntoView({block:'nearest',behavior:'instant'})
+  if(top<5||bottom>innerHeight-5)next.scrollIntoView({block:'nearest',behavior:'instant'})
   Motion.hop($('ivArea').querySelector('.goal'))
  }
  function family(){
